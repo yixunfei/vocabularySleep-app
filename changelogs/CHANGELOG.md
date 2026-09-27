@@ -1,5 +1,34 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-阶段0基线画像] - 2026-09-27
+
+### 原因
+
+- 接手 PLAN_453，先建立可复现的数据证据和目标回归基线，为后续优化提供可审查依据。
+
+### 新增
+
+- 新增 `scripts/profile_learning_wordbook.js`，以只读方式统计词库文件大小、SHA-256、字段存在/非空计数、数组状态和 `normalized_word` 重复；对象递归判断，数组按元素数量判断，非空率以条目数为分母。
+- 新增 [`docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md`](../docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md) 和 [`PLAN_454`](../plans/PLAN_454_学习练习阶段0基线与数据画像.md)。
+
+### 修改
+
+- PLAN_453 进入“进行中”，阶段 0 标记当前 15k 样本画像已完成；50k、SQLite 和真机采集保留为未完成事项。
+- PLAN_454 离线切片完成；同步开发指导、PROJECT_DOMAIN 与 practice 模块说明，纠正“重复 normalized word”的歧义：当前样本重复组为 0。
+
+### 验证
+
+- `node --check scripts/profile_learning_wordbook.js`
+- `node --test scripts/tests/profile_learning_wordbook.test.js`（11 项通过）
+- `node scripts/profile_learning_wordbook.js assets/en_zh_15000_wordbook.json --output build/wordbook-profile-20260927-v3.json`（通过，源文件哈希未变）
+- `flutter test --no-pub test/app_state_practice_test.dart test/memory_lane_selector_test.dart test/playback_service_test.dart test/database_service_test.dart test/word_entry_test.dart test/app_state_wordbook_search_test.dart test/wordbook_query_worker_test.dart --reporter expanded`（63 项通过）
+- `git diff --check`
+
+### 风险变更
+
+- 本轮未修改 Dart 代码、数据库 schema、学习语义、词库资源和 i18n catalog；静态画像不代表移动端性能结论。
+- i18n 新增/退休 key 均为 0；未触达 UI 文案，未运行 i18n 专项和全量 Flutter 测试。目标测试出现 secure storage 原生插件缺失日志，但退出码为 0；真实插件行为仍需设备验收。
+
 ## [Unreleased-PLAN_453-学习与练习深入优化方案归档] - 2026-09-27
 
 ### 原因
