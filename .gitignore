@@ -120,10 +120,17 @@ AGENTS.md
 BRANCH_README.md
 CLAUDE.md
 docs/
+!docs/
+docs/*
+!docs/learning/
+!docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md
 ios/
 linux/
 macos/
 plans/
+!plans/
+plans/*
+!plans/PLAN_453_学习与练习深入优化执行计划.md
 records/
 web/
 # Windows runner sources are required to reproduce published desktop builds.

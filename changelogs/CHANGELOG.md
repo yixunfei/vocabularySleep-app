@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-学习与练习深入优化方案归档] - 2026-09-27
+
+### 原因
+
+- 用户要求为后续会话建立学习/练习模块深入优化的开发指导和执行计划，覆盖词库精简、移动端性能、专业学习闭环与全局 AI 接入预留。
+
+### 新增
+
+- 新增 [`docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md`](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)，规定现状基线、数据边界、移动端性能指标、AI 接口约束、开发工作流和审查清单。
+- 新增 [`plans/PLAN_453_学习与练习深入优化执行计划.md`](../plans/PLAN_453_学习与练习深入优化执行计划.md)，将工作拆分为基线画像、词库 schema、查询性能、学习闭环、移动端 UX、AI 预留和整体验收七个阶段。
+
+### 修改
+
+- 本轮仅归档方案文档；未修改 Dart 代码、数据库 schema、词库资源、运行时行为或 i18n catalog。
+
+### 验证
+
+- 已核对现有 `PLAN_452`、`PROJECT_DOMAIN.md`、`modules/practice/README.md`、词库模型/查询/导入/练习状态和既有性能计划。
+- 本轮未运行代码测试；文档变更后执行 `git diff --check`。
+
 ## [1.0.2] - 2026-09-23
 
 ### 原因
