@@ -29,6 +29,28 @@
 - 本轮未修改 Dart 代码、数据库 schema、学习语义、词库资源和 i18n catalog；静态画像不代表移动端性能结论。
 - i18n 新增/退休 key 均为 0；未触达 UI 文案，未运行 i18n 专项和全量 Flutter 测试。目标测试出现 secure storage 原生插件缺失日志，但退出码为 0；真实插件行为仍需设备验收。
 
+## [Unreleased-PLAN_453-阶段1canonical映射统计] - 2026-09-27
+
+### 新增
+
+- 新增 `scripts/profile_wordbook_canonical_mapping.js` 和 3 项 Node 测试，生成只读 `wordbook.v2-draft` 映射估算。
+- 新增 [`PLAN_455`](../plans/PLAN_455_词库canonical映射统计试验.md) 与 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](../docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)。
+
+### 结果
+
+- 15k 样本 source 32,480,966 bytes，candidate 8,562,643 bytes，静态 JSON 估算减少 73.64%。
+- 必需词面/释义缺失为 0，候选 UID 冲突组为 0；这些 UID 仍不能用于用户进度迁移。
+
+### 验证
+
+- `node --check scripts/profile_wordbook_canonical_mapping.js`
+- `node --test scripts/tests/profile_wordbook_canonical_mapping.test.js`（3 项通过）
+- `node scripts/profile_wordbook_canonical_mapping.js assets/en_zh_15000_wordbook.json --output build/wordbook-canonical-profile-20260927-v2.json`
+
+### 风险变更
+
+- 本轮未修改 JSON、数据库 schema、Dart 运行时、学习语义或 i18n catalog；candidate 字节数不等同 SQLite 体积。
+
 ## [Unreleased-PLAN_453-学习与练习深入优化方案归档] - 2026-09-27
 
 ### 原因

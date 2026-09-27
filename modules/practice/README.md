@@ -17,6 +17,7 @@
 
 - 学习与练习深入优化由 [`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md) 统筹，阶段 0 离线切片见 [`PLAN_454`](../../plans/PLAN_454_学习练习阶段0基线与数据画像.md)。
 - 15k 内置词库静态画像见 [`LEARNING_PRACTICE_BASELINE_20260927`](../../docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md)；该报告不替代真机性能数据，也不改变练习语义。
+- canonical 映射统计见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](../../docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)；候选 UID 不能直接用于已有学习记录迁移。
 
 ## 注意事项
 - 本模块是 `PLAN_024` 阶段 2 的优先试点域。
@@ -26,3 +27,4 @@
 - 2026-04-13：纳入模块化重构路线，完成首批入口级可插拔接入。
 - 2026-04-13：接入 `PracticeRepository`，练习域数据读写从 `AppState` 直连数据库改为仓库分层。
 - 2026-09-27：接入 PLAN_453 执行入口；完成 15k 词库静态画像和 63 项目标 Flutter 回归，50k、SQLite 和真机采样保留待办。
+- 2026-09-27：完成 PLAN_455 离线 canonical 映射统计；未修改运行时数据和练习语义。

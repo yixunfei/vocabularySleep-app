@@ -230,6 +230,7 @@ const apiTimeout = Duration(seconds: 30);
 - 内置词本目录现已恢复，可从本地 asset 目录发现并建立懒加载占位；真实导入时支持从本地文件或字节流解析，后续可平滑切换到 S3/远端词本源。
 - 大词本运行态继续采用“轻量列表 + 按需详情 + 懒加载 built-in”的策略，避免在移动端启动时无条件把整本词典一次性加载进 UI 内存。
 - 学习与练习优化执行见 [`PLAN_453`](plans/PLAN_453_学习与练习深入优化执行计划.md)；阶段 0 已为仓库内 15k 词库建立只读静态画像，报告见 [`LEARNING_PRACTICE_BASELINE_20260927`](docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md)。50k、SQLite 和真机数据仍待采集，静态画像不代表性能改善。
+- 阶段 1 已完成只读 canonical 映射统计，报告见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)；候选结构将空数组和词性重复释义压缩为最小投影，但尚未获得稳定用户进度映射或数据库迁移授权。
 
 ---
 

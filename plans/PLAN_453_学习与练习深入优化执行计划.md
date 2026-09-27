@@ -68,7 +68,7 @@
 - [ ] 定义主词条、结构化详情、检索投影、媒体引用和用户扩展的最小字段集合。
 - [ ] 明确 `wordbook.v1` 输入到 v2 的映射、重复去除规则、空字段规则和内容保留规则。
 - [ ] 设计 `entry_uid` 不稳定时的学习记录映射与冲突报告。
-- [ ] 编写离线迁移统计工具，对现有词库生成 before/after 体积和丢弃字段报告。
+- [x] 编写离线迁移统计工具，对现有 15k 词库生成 before/after 体积、字段保留和风险报告；报告见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](../docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)。
 - [ ] 为 SQLite 增加新 schema 版本、备份、事务、失败恢复和迁移状态。
 - [ ] 先在测试数据库和复制样本上验证，再考虑真实用户数据库迁移。
 
@@ -178,3 +178,4 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 对 `assets/en_zh_15000_wordbook.json` 完成静态画像：32,480,966 bytes、15,000 条、`normalized_word` 重复组为 0。
 - 生成基线报告；Node 回归 11 项、既有目标 Flutter 回归 63 项通过。50k、SQLite 和真机 profile 仍未采集，不据此宣称性能改善。
 - PLAN_454 的离线切片完成；下一切片优先补齐固定 50k 样本、复制数据库及设备采样方案。全量测试、SM-2 更细粒度的算法 golden 和真机验收仍需按后续改动补充。
+- PLAN_455 的 canonical 映射统计完成；15k 候选 JSON 估算减少 73.64%，但不代表 SQLite 体积或迁移可执行性。

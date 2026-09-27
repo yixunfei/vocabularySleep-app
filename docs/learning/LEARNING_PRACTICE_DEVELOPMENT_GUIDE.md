@@ -12,6 +12,8 @@
 
 阶段 0 的首份静态画像见 [`LEARNING_PRACTICE_BASELINE_20260927`](./LEARNING_PRACTICE_BASELINE_20260927.md)，执行切片见 [`PLAN_454`](../../plans/PLAN_454_学习练习阶段0基线与数据画像.md)。该报告只覆盖仓库内 15k 词库，不替代 50k、SQLite 或真机测量。
 
+阶段 1 的首份 canonical 映射统计见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](./LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)，执行切片见 [`PLAN_455`](../../plans/PLAN_455_词库canonical映射统计试验.md)。候选 UID 和体积均为迁移前估算，不能直接用于真实用户库。
+
 ## 一、当前基线
 
 ### 已有能力

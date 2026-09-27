@@ -125,6 +125,7 @@ docs/*
 !docs/learning/
 !docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md
 !docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md
+!docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md
 ios/
 linux/
 macos/
@@ -133,6 +134,7 @@ plans/
 plans/*
 !plans/PLAN_453_学习与练习深入优化执行计划.md
 !plans/PLAN_454_学习练习阶段0基线与数据画像.md
+!plans/PLAN_455_词库canonical映射统计试验.md
 records/
 web/
 # Windows runner sources are required to reproduce published desktop builds.
