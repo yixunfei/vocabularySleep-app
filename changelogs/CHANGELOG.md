@@ -1,5 +1,38 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_456-REMOTE-WORDBOOK-DOWNLOAD] - 2026-09-27
+
+### 原因
+
+- 用户要求下载远程 `wordbooks/` 全部词库到 `L:\wordbook2.0`，并交接给较小模型完成高质量逐行清理。
+
+### 新增
+
+- `scripts/download_remote_wordbooks.py`：独立标准库 S3 SigV4 下载器，支持分页列举、manifest、路径穿越防护、重试、响应长度校验、临时文件和冲突/失败报告。
+- `scripts/verify_remote_wordbooks.py`：只读下载验收工具，检查本地 SHA-256、远程大小、严格 JSON 语法、词条容器和语言标签分布，不替代人工语义校对。
+- `plans/PLAN_456_远程词库下载与低模型清理交接.md`：记录下载范围、路径映射、Dart 阻塞、fallback、验证和风险。
+- `docs/learning/WORD_BOOK_CLEANUP_HANDOFF_PROMPT.md`：可直接交给低能力模型的多语言分阶段逐条清理提示词。
+
+### 修改
+
+- `docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md` 增加远程词库内容清理交接规则，明确脚本仅作审计/校验，语义修正必须逐条复核。
+
+### 验证
+
+- Python AST 语法检查通过。
+- `python -X utf8 -B -m unittest discover -s scripts/tests -p test_remote_wordbooks.py -v`（16 项通过）
+- `python scripts/download_remote_wordbooks.py --help`
+- `python scripts/verify_remote_wordbooks.py`（32 文件、387,000 条词条、611,804,329 bytes、失败 0）
+- `git diff --check`
+- i18n 新增/退休 key 均为 0；本轮未触达 UI 文案、catalog 或 registry，未运行 i18n 专项检查。
+
+### 风险变更
+
+- Dart 词库列举入口在 Dart VM FFI transformer 阶段崩溃，未发起请求；远程统计与下载必须使用 Python fallback，并通过 `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` 注入凭据。
+- 远程对象共 33 个、611,804,329 字节，其中 32 个词库文件已完整下载，目录标记 1 个；结构验收为 387,000 条词条、失败 0。下载文件、manifest 和失败清单不纳入 Git。
+- 修正版重跑为 32 文件跳过、0 冲突、0 失败、1 目录标记；下载目录 `_handoff/tasks/` 提供 32 份已填写路径和哈希的独立启动提示词。每批默认 20 条，两轮全量内容复核，支持断点恢复。
+- 远程 15k 为 33,783,160 bytes，与仓库内样本不同；本地 SHA-256 仅为备份和追溯基线，非远程校验和对照。内容质量仍需后续会话逐条校正。
+
 ## [Unreleased-PLAN_453-阶段0基线画像] - 2026-09-27
 
 ### 原因
