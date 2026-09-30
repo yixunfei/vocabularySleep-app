@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_456-SINGLE-SESSION-SUBTASKS] - 2026-09-30
+
+### 原因
+
+- 现有“每批 20～40 条”容易被理解为每批都要新开会话；对 32 份、单份 12,000～15,000 条的词库会产生不可执行的会话数量。
+
+### 修改
+
+- 交接提示词改为“一份词库一个主会话、一次性启动”，由执行模型在主会话内部自动建立并连续执行子任务队列。
+- 20 条（长内容 5～10 条、上限 40 条）现在仅作为上下文和验证边界，不再作为会话边界；主会话必须自动推进到完整范围或保存可恢复断点。
+- 同步 PLAN_456、学习与练习开发指南，以及 `_handoff/tasks/` 下 32 份带参数启动提示词的执行口径。
+
+### 验证
+
+- 32 份启动提示词已重新生成并通过参数扫描：`session_scope=whole_wordbook`、`execution_mode=single_session_with_internal_subtasks` 均为 32/32。
+- `python -X utf8 -B -m unittest discover -s scripts/tests -p test_remote_wordbooks.py -v`（16 项通过）
+- `python -X utf8 -B scripts/verify_remote_wordbooks.py`（32 文件、387,000 条词条、611,804,329 bytes、失败 0）
+- `git diff --check`（通过）；未生成仓库内 `__pycache__` 或临时重建脚本。
+
 ## [Unreleased-PLAN_456-REMOTE-WORDBOOK-DOWNLOAD] - 2026-09-27
 
 ### 原因
@@ -30,8 +49,8 @@
 
 - Dart 词库列举入口在 Dart VM FFI transformer 阶段崩溃，未发起请求；远程统计与下载必须使用 Python fallback，并通过 `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` 注入凭据。
 - 远程对象共 33 个、611,804,329 字节，其中 32 个词库文件已完整下载，目录标记 1 个；结构验收为 387,000 条词条、失败 0。下载文件、manifest 和失败清单不纳入 Git。
-- 修正版重跑为 32 文件跳过、0 冲突、0 失败、1 目录标记；下载目录 `_handoff/tasks/` 提供 32 份已填写路径和哈希的独立启动提示词。每批默认 20 条，两轮全量内容复核，支持断点恢复。
-- 远程 15k 为 33,783,160 bytes，与仓库内样本不同；本地 SHA-256 仅为备份和追溯基线，非远程校验和对照。内容质量仍需后续会话逐条校正。
+- 修正版重跑为 32 文件跳过、0 冲突、0 失败、1 目录标记；下载目录 `_handoff/tasks/` 提供 32 份已填写路径和哈希的独立启动提示词。每份词库一次性启动一个主会话，内部子任务默认 20 条（长内容 5～10 条、上限 40 条），两轮全量内容复核并支持断点恢复。
+- 远程 15k 为 33,783,160 bytes，与仓库内样本不同；本地 SHA-256 仅为备份和追溯基线，非远程校验和对照。内容质量仍需后续主会话逐条校正。
 
 ## [Unreleased-PLAN_453-阶段0基线画像] - 2026-09-27
 
