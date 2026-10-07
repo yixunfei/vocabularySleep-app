@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_474-STABLE-ENTRY-UID] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 1 要求在复制样本上验证稳定 entry_uid 生成和用户进度映射率（PLAN_455 后续动作第 1 条）。PLAN_472/ADR_473 建议了 `normalized_lemma + wordbook_scope + primary_gloss` 内容哈希算法，需在 15k 样本上离线验证其确定性与冲突率。
+
+### 新增
+
+- `scripts/verify_stable_entry_uid.js`：只读验证脚本。`stableEntryUid = sha256(normalized_lemma|scope|primary_gloss)`（24 hex 截断），**index 无关**；`buildReport` 统计确定性（乱序同输出）、唯一性、冲突组（含成员明细）、空 gloss/空 lemma、与 PLAN_455 候选 UID 差异；输出到新文件（拒绝覆盖）。
+- `scripts/tests/verify_stable_entry_uid.test.js`：10 项测试（确定性、多义 gloss 区分、同 gloss 冲突设计、scope 隔离、空 lemma 丢弃、gloss 三级回退、乱序确定性、完美映射率、空输入）。
+
+### 验证
+
+- `node --test scripts/tests/verify_stable_entry_uid.test.js`（10 项通过）
+- `node scripts/verify_stable_entry_uid.js assets/en_zh_15000_wordbook.json --output build/stable-entry-uid-20261007.json`：**15,000 词条全部生成、全部唯一（mappingRate = 1.0）、确定性 true、0 冲突组、0 缺失 primary_gloss、0 缺失 lemma**；`divergentFromCandidateUid=15000` 为预期（新算法与含 index 的候选 UID 完全不同）。
+- 纯只读脚本验证，未改运行时/schema/词库/迁移脚本；`git diff --check` 通过。
+
 ## [Unreleased-PLAN_473-CANONICAL-V2-ADR] - 2026-10-07
 
 ### 原因
