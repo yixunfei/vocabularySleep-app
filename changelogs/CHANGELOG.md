@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_457-QUERY-OPTIMIZATION] - 2025-01-28
+
+### 原因
+
+- `getWords`、`hydrateWordEntry` 等热路径使用 `SELECT *` 查询，返回大量不需要的列数据。
+- 默认 `limit` 为 100000，可能导致大词库一次性加载过多数据，影响移动端性能。
+- `_inflateWordEntry` 总是查询 `word_fields` 子表，即使字段已从 `entry_json` 解析。
+
+### 修改
+
+- `database_service_wordbook_query.dart`：将 `getWords`、`hydrateWordEntry`、`findJumpWordByPrefix`、`findJumpWordByInitial` 的 `SELECT *` 改为显式列查询，只查询 `WordEntry.fromMap` 所需的列。
+- `database_service_wordbook_query.dart`：将 `getWords`、`getWordsLite`、`searchWords`、`searchWordsLite` 的默认 `limit` 从 100000 调整为 100，避免大词库一次性加载。
+- `database_service_wordbook_query.dart`：优化 `_inflateWordEntry`，当字段已从 `entry_json` 解析时跳过 `word_fields` 查询。
+- `database_service_wordbook_query.dart`：将 `getWordbooks`、`getWordMemoryProgressByWordIds`、`getWordMemoryProgress`、`getWordMemoryEvents` 的 `SELECT *` 改为显式列查询。
+- `database_service_wordbook_query.dart`：为 `getWords` 添加慢查询日志（>50ms 时记录警告）。
+- `wordbook_repository.dart`：同步更新接口默认 `limit` 值。
+- `database_service_native.dart`：添加 `app_log_service_native.dart` 导入。
+- `test/database_service_test.dart`：调整大数据量测试的 `limit` 参数以适配新默认值。
+
+### 验证
+
+- `flutter test --no-pub test/database_service_test.dart`（35 项通过）
+- `flutter test --no-pub test/app_state_wordbook_search_test.dart test/wordbook_query_worker_test.dart`（通过）
+- `flutter analyze --no-pub lib/src/services/database_service_wordbook_query.dart lib/src/repositories/wordbook_repository.dart`（无问题）
+- `dart format lib/src/services/database_service_wordbook_query.dart lib/src/repositories/wordbook_repository.dart`（已格式化）
+- `git diff --check`（通过）
+
 ## [Unreleased-PLAN_456-SINGLE-SESSION-SUBTASKS] - 2026-09-30
 
 ### 原因

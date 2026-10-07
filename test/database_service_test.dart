@@ -1293,7 +1293,7 @@ void main() {
     final wordbook = database.getWordbooks().firstWhere(
       (item) => item.path == 'custom:test_large_field_queries',
     );
-    final words = database.getWords(wordbook.id);
+    final words = database.getWords(wordbook.id, limit: 1200);
 
     expect(words, hasLength(1100));
     final last = words.last;

@@ -11,6 +11,20 @@ const String _wordEntryLiteSelectColumns = '''
   sort_index
 ''';
 
+const String _wordEntryFullSelectColumns = '''
+  id,
+  wordbook_id,
+  word,
+  meaning,
+  entry_uid,
+  primary_gloss,
+  schema_version,
+  sort_index,
+  extension_json,
+  entry_json,
+  source_payload_json
+''';
+
 extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   void ensureSpecialWordbooks() {
     for (final entry in AppDatabaseService._specialWordbooks.entries) {
@@ -240,7 +254,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
 
   List<Wordbook> getWordbooks() {
     final rows = _selectMaps('''
-      SELECT * FROM wordbooks
+      SELECT id, name, path, word_count, created_at, schema_version, metadata_json FROM wordbooks
       ORDER BY
         CASE
           WHEN path = 'builtin:task' THEN 0
@@ -268,13 +282,10 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     return Wordbook.fromMap(row);
   }
 
-  List<WordEntry> getWords(
-    int wordbookId, {
-    int limit = 100000,
-    int offset = 0,
-  }) {
+  List<WordEntry> getWords(int wordbookId, {int limit = 100, int offset = 0}) {
+    final watch = Stopwatch()..start();
     final rows = _selectMaps(
-      'SELECT * FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause} LIMIT ? OFFSET ?',
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause} LIMIT ? OFFSET ?',
       <Object?>[wordbookId, limit, offset],
     );
     final wordIds = rows
@@ -283,7 +294,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
         .where((id) => id > 0)
         .toList(growable: false);
     final fieldsByWordId = _getWordFieldsByWordIds(wordIds);
-    return rows
+    final result = rows
         .map((row) {
           final entry = WordEntry.fromMap(row);
           final wordId = (row['id'] as num?)?.toInt();
@@ -296,11 +307,25 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
           return entry.copyWith(fields: fields);
         })
         .toList(growable: false);
+    if (watch.elapsedMilliseconds > 50) {
+      AppLogService.instance.w(
+        'database',
+        'getWords slow query',
+        data: <String, Object?>{
+          'wordbookId': wordbookId,
+          'limit': limit,
+          'offset': offset,
+          'elapsedMs': watch.elapsedMilliseconds,
+          'resultCount': result.length,
+        },
+      );
+    }
+    return result;
   }
 
   List<WordEntry> getWordsLite(
     int wordbookId, {
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) {
     final rows = _selectMaps(
@@ -335,7 +360,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     int wordbookId, {
     required String query,
     required String mode,
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) {
     final (whereClause, params) = _buildSearchWhereClause(
@@ -387,7 +412,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     int wordbookId, {
     required String query,
     required String mode,
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) {
     final (whereClause, params) = _buildSearchWhereClause(
@@ -416,7 +441,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     final wordId = entry.id;
     if (wordId != null && wordId > 0) {
       final row = _selectOne(
-        'SELECT * FROM words WHERE id = ? LIMIT 1',
+        'SELECT $_wordEntryFullSelectColumns FROM words WHERE id = ? LIMIT 1',
         <Object?>[wordId],
       );
       if (row != null) {
@@ -433,7 +458,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     if (normalizedEntryUid != null) {
       final row = _selectOne(
         '''
-        SELECT *
+        SELECT $_wordEntryFullSelectColumns
         FROM words
         WHERE wordbook_id = ? AND entry_uid = ?
         ORDER BY ${AppDatabaseService._wordOrderClause}
@@ -453,7 +478,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
 
     final rows = _selectMaps(
       '''
-      SELECT *
+      SELECT $_wordEntryFullSelectColumns
       FROM words
       WHERE wordbook_id = ? AND word = ?
       ORDER BY ${AppDatabaseService._wordOrderClause}
@@ -639,7 +664,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     );
     final row = _selectOne(
       '''
-      SELECT *
+      SELECT $_wordEntryFullSelectColumns
       FROM words
       WHERE $whereClause
         AND search_word_compact LIKE ?
@@ -674,7 +699,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     );
     final row = normalized == '#'
         ? _selectOne('''
-            SELECT *
+            SELECT $_wordEntryFullSelectColumns
             FROM words
             WHERE $whereClause
               AND (
@@ -687,7 +712,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
             ''', params)
         : _selectOne(
             '''
-            SELECT *
+            SELECT $_wordEntryFullSelectColumns
             FROM words
             WHERE $whereClause
               AND substr(search_word_compact, 1, 1) = ?
@@ -706,6 +731,10 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     final entry = WordEntry.fromMap(row);
     final wordId = (row['id'] as num?)?.toInt();
     if (wordId == null || wordId <= 0) {
+      return entry;
+    }
+    // Check if fields are already parsed from fields_json or entry_json
+    if (entry.fields.isNotEmpty) {
       return entry;
     }
     final fieldsByWordId = _getWordFieldsByWordIds(<int>[wordId]);
@@ -971,7 +1000,11 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     }
     final rows = _selectMapsByChunkedIntIds(
       ids: ids,
-      selectSqlPrefix: 'SELECT * FROM progress',
+      selectSqlPrefix: '''
+      SELECT word_id, times_played, times_correct, last_played, familiarity,
+             ease_factor, interval_days, next_review, consecutive_correct, memory_state
+      FROM progress
+      ''',
       whereColumn: 'word_id',
     );
     final progressList = rows
@@ -984,7 +1017,11 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
 
   WordMemoryProgress? getWordMemoryProgress(int wordId) {
     final row = _selectOne(
-      'SELECT * FROM progress WHERE word_id = ?',
+      '''
+      SELECT word_id, times_played, times_correct, last_played, familiarity,
+             ease_factor, interval_days, next_review, consecutive_correct, memory_state
+      FROM progress WHERE word_id = ?
+      ''',
       <Object?>[wordId],
     );
     if (row == null) {
@@ -1077,7 +1114,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     }
     return _selectMaps(
       '''
-      SELECT *
+      SELECT id, word_id, event_kind, quality, weak_reasons_json, session_title, created_at
       FROM word_memory_events
       WHERE word_id = ?
       ORDER BY created_at DESC, id DESC

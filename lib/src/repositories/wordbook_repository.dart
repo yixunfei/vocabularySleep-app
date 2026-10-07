@@ -24,7 +24,7 @@ abstract class WordbookRepository {
   /// Defaults to the synchronous repository path for non-database adapters.
   Future<List<WordEntry>> getWordsLiteAsync(
     int wordbookId, {
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) async {
     return getWordsLite(wordbookId, limit: limit, offset: offset);
@@ -50,7 +50,7 @@ abstract class WordbookRepository {
     int wordbookId, {
     required String query,
     required String mode,
-    int limit,
+    int limit = 100,
   });
 
   WordEntry? hydrateWordEntry(WordEntry entry);
@@ -189,18 +189,14 @@ class DatabaseWordbookRepository implements WordbookRepository {
   List<Wordbook> getWordbooks() => _database.getWordbooks();
 
   @override
-  List<WordEntry> getWords(
-    int wordbookId, {
-    int limit = 100000,
-    int offset = 0,
-  }) {
+  List<WordEntry> getWords(int wordbookId, {int limit = 100, int offset = 0}) {
     return _database.getWords(wordbookId, limit: limit, offset: offset);
   }
 
   @override
   List<WordEntry> getWordsLite(
     int wordbookId, {
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) {
     return _database.getWordsLite(wordbookId, limit: limit, offset: offset);
@@ -209,7 +205,7 @@ class DatabaseWordbookRepository implements WordbookRepository {
   @override
   Future<List<WordEntry>> getWordsLiteAsync(
     int wordbookId, {
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) async {
     try {
@@ -231,7 +227,7 @@ class DatabaseWordbookRepository implements WordbookRepository {
     int wordbookId, {
     required String query,
     required String mode,
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) {
     return _database.searchWords(
@@ -248,7 +244,7 @@ class DatabaseWordbookRepository implements WordbookRepository {
     int wordbookId, {
     required String query,
     required String mode,
-    int limit = 100000,
+    int limit = 100,
     int offset = 0,
   }) {
     return _database.searchWordsLite(
@@ -265,7 +261,7 @@ class DatabaseWordbookRepository implements WordbookRepository {
     int wordbookId, {
     required String query,
     required String mode,
-    int limit = 100000,
+    int limit = 100,
   }) => searchWordbookLiteInBackground(
     databasePath: _database.dbPath,
     wordbookId: wordbookId,
