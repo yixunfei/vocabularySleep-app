@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-STAGE4-SUBPAGE-REVIEW] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 4 的「将详情、统计、导入高级选项和算法设置拆入子页或抽屉」一项需复核代码证据确认是否已满足，避免重复工作。
+
+### 复核结果（代码证据，无代码改动）
+
+- 词条详情：`word_detail_page.dart` 子页。
+- 练习统计：`practice_review_page.dart` 子页；错题本：`practice_notebook_page.dart` 子页。
+- 导入高级选项：`WordbookManagementPage` 子页（library/more/help_center 三处入口）。
+- 算法/播放设置：Play 页连续路径经 `_continuousPathExpanded` 折叠；练习 Round 设置经 `practiceRoundSettings.collapsed` 折叠。
+- 该项据此在 PLAN_453 勾选。阶段 4 仅剩「文字换行/触摸尺寸/键盘顶起/滚动手势/横竖屏检查」与「低端 Android 真机回归」，均确需真机/窄屏环境。
+- 全量回归：完整 `flutter test --no-pub` **1040 项** + `node --test scripts/tests/*.test.js` **24 项**全部通过。
+
 ## [Unreleased-PLAN_474-STABLE-ENTRY-UID] - 2026-10-07
 
 ### 原因
