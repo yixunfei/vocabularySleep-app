@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_468-LEARNING-GOAL-PERSIST] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 3 接入第二刀：`LearningGoal` 需要持久化才能在重启后保留。schema 为 new-only baseline（新增表会破坏既有用户库），而 `settings` KV 通道新增 key 无需 schema 迁移，是安全通道。
+
+### 新增
+
+- `lib/src/services/settings_service.dart`：`learningGoalKey='learning_goal_v1'` + `loadLearningGoal()`（缺失/损坏返回 null）/`saveLearningGoal(goal)`/`clearLearningGoal()`，复用 settings KV 通道与 `practiceDashboard` 同模式，零 schema 迁移。
+- `lib/src/state/app_state.dart`：`learningGoal`（getter，懒加载缓存）/`saveLearningGoal(goal)`/`clearLearningGoal()`，写入路径独立于判题/SM-2/练习写入，通知复用 `_practiceStore.notifyChanged()` 单一通道。
+- `test/app_state_learning_goal_test.dart`：6 项测试（未设置 null、保存 round-trip、重启后持久化、清除、损坏 JSON 容错、不影响练习计数器）。
+
+### 验证
+
+- `flutter test --no-pub test/app_state_learning_goal_test.dart`（6 项通过）
+- `flutter test --no-pub test/app_state_practice_test.dart test/app_state_learning_derived_test.dart test/app_state_learning_goal_test.dart`（23 项不受影响）
+- `flutter analyze`（0 error）；`dart format`、`git diff --check`（通过）
+- 未改 schema、未加表、未接 UI、未改判题/SM-2/练习写入路径/i18n catalog（i18n key 新增/退休均为 0）。
+
 ## [Unreleased-PLAN_467-LEARNING-DERIVED-LAYER] - 2026-10-07
 
 ### 原因

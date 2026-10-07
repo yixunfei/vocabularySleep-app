@@ -5,6 +5,7 @@ import '../core/module_system/module_toggle_state.dart';
 import '../models/ambient_preset.dart';
 import '../models/app_home_tab.dart';
 import '../models/focus_startup_tab.dart';
+import '../models/learning_goal.dart';
 import '../models/play_config.dart';
 import '../models/settings_dto.dart';
 import '../models/study_startup_tab.dart';
@@ -358,6 +359,35 @@ class SettingsService {
 
   void savePracticeDashboard(PracticeDashboardState data) {
     _store.setSetting('practiceDashboard', jsonEncode(data.toJsonMap()));
+  }
+
+  /// [风险] LearningGoal 持久化复用 settings KV 通道（PLAN_468），
+  /// 零 schema 迁移、不触碰 new-only baseline 约束。
+  static const String learningGoalKey = 'learning_goal_v1';
+
+  /// 读取学习目标；缺失或损坏时返回 null（启动安全）。
+  LearningGoal? loadLearningGoal() {
+    final raw = _store.getSetting(learningGoalKey);
+    if (raw == null || raw.trim().isEmpty) {
+      return null;
+    }
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return LearningGoal.fromMap(decoded.cast<String, Object?>());
+      }
+    } catch (_) {
+      // 损坏数据按无目标处理，不阻断启动。
+    }
+    return null;
+  }
+
+  void saveLearningGoal(LearningGoal goal) {
+    _store.setSetting(learningGoalKey, jsonEncode(goal.toMap()));
+  }
+
+  void clearLearningGoal() {
+    _store.setSetting(learningGoalKey, '');
   }
 
   Set<String> loadRememberedWords() {

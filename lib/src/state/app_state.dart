@@ -51,6 +51,7 @@ import '../services/sleep/sleep_sound_player.dart';
 import '../services/memory_lane_selector.dart';
 import '../services/learning/learning_progress_service.dart';
 import '../services/learning/learning_scheduler.dart';
+import '../models/learning_goal.dart';
 import '../services/online_ambient_catalog_service.dart';
 import '../services/playback_service.dart';
 import '../services/settings_service.dart';
@@ -647,6 +648,37 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       dailyReviewLimit: dailyReviewLimit,
       newWordQuota: newWordQuota,
     );
+  }
+
+  // [风险] LearningGoal 持久化（PLAN_468）：经 settings KV 通道，
+  // 零 schema 迁移。写入路径独立于判题/SM-2/练习写入；通知复用
+  // _practiceStore revision 单一通道，不新增订阅。
+  LearningGoal? _learningGoal;
+  bool _learningGoalLoaded = false;
+
+  /// 当前学习目标；未设置或数据损坏时为 null。
+  LearningGoal? get learningGoal {
+    if (!_learningGoalLoaded) {
+      _learningGoalLoaded = true;
+      _learningGoal = _settings.loadLearningGoal();
+    }
+    return _learningGoal;
+  }
+
+  /// 保存学习目标并通知派生层刷新。
+  void saveLearningGoal(LearningGoal goal) {
+    _learningGoalLoaded = true;
+    _learningGoal = goal;
+    _settings.saveLearningGoal(goal);
+    _practiceStore.notifyChanged();
+  }
+
+  /// 清除学习目标。
+  void clearLearningGoal() {
+    _learningGoalLoaded = true;
+    _learningGoal = null;
+    _settings.clearLearningGoal();
+    _practiceStore.notifyChanged();
   }
 
   List<AmbientSource> get ambientSources => _ambient.sources;
