@@ -53,10 +53,10 @@
 **目标**：建立可比较的性能、体积和行为基线。
 
 - [x] 记录当前可访问 15k 词库文件大小、字段覆盖率和 `normalized_word` 重复率；报告见 [`LEARNING_PRACTICE_BASELINE_20260927`](../docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md)。
-- [ ] 补采 50k 词库文件大小、导入时间、数据库大小和真实运行时字段非空率。
+- [ ] 补采 50k 词库文件大小、导入时间、数据库大小和真实运行时字段非空率。（当前本地/远程词库样本最大 15,000 条；wordbook2.0 的 32 个词库为 12,000 条，**无 50k 真实样本**，需另行获取，属环境/资源依赖）
 - [x] 记录学习首页、搜索、详情、练习首屏、下一题和答题写入的 profile 数据。（PLAN_476 完成桌面 Stopwatch 基线：9 操作 × 25 次，p50/p95/min/max；明确标注「桌面基线，非真机」，真机 profile 仍需后续采集）
 - [x] 固定并运行当前判题、SM-2、播放、数据库迁移、词条和词库搜索相关回归测试（63 项通过）。
-- [ ] 明确首轮 Android 真机型号、系统、构建类型和采样步骤。
+- [x] 明确首轮 Android 真机型号、系统、构建类型和采样步骤。（PLAN_477 完成 [`LEARNING_PRACTICE_DEVICE_PROFILING_SOP`](../docs/learning/LEARNING_PRACTICE_DEVICE_PROFILING_SOP.md)：采样步骤 + 待填设备模板；真机型号/系统实际值需真机环境填写）
 - [x] 产出 15k 静态数据画像报告，不修改运行时格式；50k/SQLite/profile 补采项另行保留。
 
 **验收**：任何后续优化都能与同一设备、同一词库规模和同一操作步骤比较。
