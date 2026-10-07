@@ -49,6 +49,8 @@ import '../services/sleep/sleep_day_program.dart';
 import '../services/sleep/sleep_sound_controller.dart';
 import '../services/sleep/sleep_sound_player.dart';
 import '../services/memory_lane_selector.dart';
+import '../services/learning/learning_progress_service.dart';
+import '../services/learning/learning_scheduler.dart';
 import '../services/online_ambient_catalog_service.dart';
 import '../services/playback_service.dart';
 import '../services/settings_service.dart';
@@ -606,6 +608,47 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           0.0,
           1.0,
         );
+
+  // [风险] 学习派生层（PLAN_467）：只读聚合，内部调用纯服务
+  // （DefaultLearningProgressService / Sm2LearningScheduler），输入
+  // _practiceStore 同源数据，不写任何状态、不发通知、不改判题/调度/SM-2。
+  // 这些是按需派生：UI 触发时才计算，不要在 build/notify 链路每帧调用。
+  static const DefaultLearningProgressService _learningProgressService =
+      DefaultLearningProgressService();
+  static const Sm2LearningScheduler _learningScheduler = Sm2LearningScheduler();
+
+  /// 全局学习进度报告（只读派生）。
+  ///
+  /// 范围取「已跟踪进度的词」与「当前词本的词」的并集 id：已跟踪词
+  /// 即使不在当前词本也计入词道分布/连续天数/到期统计。
+  LearningProgressReport get learningProgressReport {
+    final scopeIds = <int>{
+      ..._practiceStore.wordMemoryProgressByWordId.keys.where((id) => id > 0),
+      ..._words.map((entry) => entry.id).whereType<int>().where((id) => id > 0),
+    }.toList(growable: false);
+    return _learningProgressService.buildReport(
+      scopeWordIds: scopeIds,
+      progressByWordId: _practiceStore.wordMemoryProgressByWordId,
+      sessionHistory: _practiceStore.sessionHistory,
+    );
+  }
+
+  /// 当前词本范围的当日学习队列（只读派生）。
+  ///
+  /// - [dailyReviewLimit]：每日到期复习上限；<= 0 表示不设限。
+  /// - [newWordQuota]：每日新词配额；<= 0 表示不引入新词。
+  LearningSchedule learningDailySchedule({
+    int dailyReviewLimit = 0,
+    int newWordQuota = 0,
+  }) {
+    return _learningScheduler.buildDailySchedule(
+      scope: _words,
+      progressByWordId: _practiceStore.wordMemoryProgressByWordId,
+      dailyReviewLimit: dailyReviewLimit,
+      newWordQuota: newWordQuota,
+    );
+  }
+
   List<AmbientSource> get ambientSources => _ambient.sources;
   bool get ambientEnabled => _ambient.isEnabled;
   double get ambientMasterVolume => _ambient.masterVolume;

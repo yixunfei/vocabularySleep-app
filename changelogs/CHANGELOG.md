@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_467-LEARNING-DERIVED-LAYER] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 3 服务层能力（PLAN_459/461）需接入 `AppState` 才能产生用户价值。第一刀选择**只读派生层**：不新增写入路径、不持久化、不改 UI/判题/SM-2/数据库，把已存在的内存数据通过纯服务转成学习报告/当日队列暴露。
+
+### 新增
+
+- `lib/src/state/app_state.dart`：`learningProgressReport`（getter，范围=已跟踪进度词∪当前词本词，调用 `DefaultLearningProgressService.buildReport`）与 `learningDailySchedule({dailyReviewLimit, newWordQuota})`（方法，范围当前词本，调用 `Sm2LearningScheduler.buildDailySchedule`）。两个服务实例为 `static const`，注释标注「只读派生、勿在 build/notify 链路每帧调用」。
+- `test/app_state_learning_derived_test.dart`：5 项测试（空状态报告、跟踪进度词道分布、今日会话计入、空词本空队列、派生调用不改变既有练习 getter）。
+
+### 验证
+
+- `flutter test --no-pub test/app_state_learning_derived_test.dart`（5 项通过）
+- `flutter test --no-pub test/app_state_practice_test.dart test/learning_scheduler_test.dart test/learning_progress_service_test.dart`（27 项既有测试不受影响）
+- `flutter analyze --no-pub lib/src/state/app_state.dart test/app_state_learning_derived_test.dart`（0 error；5 条既有 initializing-formals info）
+- `dart format`、`git diff --check`（通过）
+- 未新增写入路径、未持久化、未改 UI/判题/SM-2/数据库/i18n catalog（i18n key 新增/退休均为 0）。
+
 ## [Unreleased-PLAN_466-IMPORT-STREAMING-EVAL] - 2026-10-07
 
 ### 原因
