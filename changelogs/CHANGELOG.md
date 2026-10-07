@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_473-CANONICAL-V2-ADR] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 1 要求为 SQLite 增加新 schema 版本、备份、事务、失败恢复和迁移状态；阶段 6 要求产出必要 ADR。PLAN_472 已定字段规范与映射规则，本切片产出迁移架构决策记录。
+
+### 新增
+
+- `decisions/ADR_473_wordbook_canonical_schema_v2_migration.md`（状态：提议中）：**双库影子迁移 + 显式切换**——不动现有表运行时 schema（绕开 new-only baseline 就地 ALTER 限制），v2 以影子库/影子表承载；schema 版本提升（v2 表 CREATE IF NOT EXISTS + 列断言，v1 不变）；备份先行（复用 `_backupFilePattern`）；分批事务（每词本一事务，单批失败回滚该批）；迁移状态机（pending/in_progress/paused/completed/failed，幂等续跑，状态持久化 settings KV）；进度 old→new word_id 映射率可测量、unmapped 标记不静默丢弃；三重校验（行数一致/抽样一致/映射率达标）后才切换读路径且可回退；entry_uid 用 PLAN_472 稳定算法。备选方案（就地 ALTER/独立 v2 库文件/只导入层读 v2）评估并否决。回滚策略三级（批级/整体/切换后）。验收门槛 5 条。
+
+### 验证
+
+- 纯决策文档，无迁移/代码/schema/数据变更；`git diff --check` 通过。
+- 与 PLAN_472 字段规范/映射规则一致；明确「未实施」边界；测试库验证与真实用户库迁移留后续切片（需 ADR 转「已接受」+ 测试库验证）。
+
 ## [Unreleased-PLAN_472-CANONICAL-V2-DESIGN] - 2026-10-07
 
 ### 原因
