@@ -364,8 +364,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // Large wordbooks keep lite rows in _words. Hydrated details are retained in
   // a small LRU so playback can serve the current card without replacing and
   // copying the full word list on every word change.
-  final Map<String, WordEntry> _hydratedWordCache = <String, WordEntry>{};
-  final List<String> _hydratedWordCacheOrder = <String>[];
+  // LinkedHashMap keyed LRU: removing and reinserting a key moves it to the
+  // most-recent position, and the first key is always the least recently used.
+  // Both touch and evict are O(1); the previous Map + List order tracker made
+  // every cache hit O(n) via List.remove/removeAt(0).
+  final LinkedHashMap<String, WordEntry> _hydratedWordCache =
+      LinkedHashMap<String, WordEntry>();
 
   bool get initializing => _initializing;
   bool get initialized => _initialized;
@@ -3125,13 +3129,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _touchHydratedWordCache(String key, WordEntry entry) {
+    _hydratedWordCache.remove(key);
     _hydratedWordCache[key] = entry;
-    _hydratedWordCacheOrder
-      ..remove(key)
-      ..add(key);
-    while (_hydratedWordCacheOrder.length > _maxHydratedWordCacheEntries) {
-      final evicted = _hydratedWordCacheOrder.removeAt(0);
-      _hydratedWordCache.remove(evicted);
+    while (_hydratedWordCache.length > _maxHydratedWordCacheEntries) {
+      _hydratedWordCache.remove(_hydratedWordCache.keys.first);
     }
     _currentWordCacheValid = false;
   }
@@ -3141,7 +3142,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       return;
     }
     _hydratedWordCache.clear();
-    _hydratedWordCacheOrder.clear();
     _currentWordCacheValid = false;
   }
 
