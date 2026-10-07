@@ -134,7 +134,7 @@
 - [ ] 既有测试与新增测试全绿。
 - [ ] 运行目标 `flutter analyze`、格式检查和 `git diff --check`。
 - [ ] 触达 i18n 时运行 placeholder audit、maintenance report 和旧 helper 扫描。
-- [ ] 更新 `PROJECT_DOMAIN.md`、`modules/practice/README.md`、学习模块 README 和 changelog。
+- [x] 更新 `PROJECT_DOMAIN.md`、`modules/practice/README.md`、学习模块 README 和 changelog。（PLAN_463 完成三处文档同步；无独立学习模块 README，已在 practice README 与开发指南统一收口）
 - [ ] 更新风险清单、迁移报告、性能报告和必要 ADR。
 - [ ] 记录真机限制、未处理项和后续计划编号。
 

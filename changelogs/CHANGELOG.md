@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_463-MODULE-DOCS-SYNC] - 2026-10-07
+
+### 原因
+
+- PLAN_457-462 六个切片已落地学习/练习服务层能力与练习首屏重排，但模块文档（`modules/practice/README.md`、开发指南「已有能力」、`PROJECT_DOMAIN.md`）停留在 PLAN_455 阶段，后续会话无法从文档恢复完整上下文（PLAN_453 阶段 6）。
+
+### 修改
+
+- `modules/practice/README.md`：新增「学习/练习深入优化能力清单（PLAN_453）」章节，逐项记录 PLAN_457-462 的能力与接入边界（查询优化、事件队列 O(1)、hydrate LRU、AI 接口层、learning 服务层三件套 + 质量/错因/目标/进度、练习首屏重排），并明确「均未接 AppState/UI，接入切片另建计划」；更新历史补 2026-10-07 条目。
+- `docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md`：「已有能力」下新增「学习闭环服务层（PLAN_457-462 已落地，未接 AppState/UI）」小节与接入约束。
+- `PROJECT_DOMAIN.md`：学习与练习优化记录补充阶段 2-5 服务层与首屏 UI 基线条目。
+
+### 验证
+
+- 纯文档改动，无代码/测试/i18n 变更；`git diff --check` 通过。
+- 文档引用的服务文件路径均存在于 `lib/src/services/ai/`、`lib/src/services/learning/`、`lib/src/models/`。
+
 ## [Unreleased-PLAN_462-PRACTICE-HOME-REORDER] - 2026-10-07
 
 ### 原因

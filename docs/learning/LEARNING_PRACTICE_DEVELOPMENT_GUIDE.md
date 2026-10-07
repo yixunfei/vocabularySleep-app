@@ -24,6 +24,17 @@
 - 练习域已有 `PracticeRepository`，高频答题状态使用独立 revision，部分页面使用 Riverpod selector 降低无关重建。
 - 应用遵循本地优先；当前没有 LLM chat-completion 运行时接入，AI 只能先预留接口和离线占位。
 
+### 学习闭环服务层（PLAN_457-462 已落地，未接 AppState/UI）
+
+- `lib/src/services/learning/`：`LearningScheduler`（到期/逾期队列、新词配额、每日上限、7 日到期分桶）、`PracticeSessionEngine`（会话快照、暂停/恢复、快照恢复、同词幂等）、`QuestionGenerator`（弱因→题型 + 轮换）、`WeakReasonAdvisor`（错因规则建议）、`LearningProgressService`（词道分布、连续天数、今日复习、目标 mastered）。
+- `lib/src/models/answer_quality.dart`：again/hard/good/easy 四档与 SM-2 quality 1/3/4/5 映射，旧 `remembered ? 4 : 1` 双向解释。
+- `lib/src/models/learning_goal.dart`：目标词数/期限/每日配额模型与 `dailyNewTarget`/`isAchievable`。
+- `lib/src/services/ai/`：`AiAssistantGateway`/`AiAssistantProvider`/`AiCapability`/降级链 `AiAssistantService`；默认 `NoopAiProvider`，离线 `LocalTemplateAiProvider`；无网络依赖，未接 DI/UI。
+- 查询/内存性能：词库热路径显式列、默认 limit 100、`_inflateWordEntry` 去重、慢查询日志；练习事件队列 O(1)；hydrate 缓存 LinkedHashMap LRU。
+- 练习首屏已按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排（PLAN_462）。
+
+**接入约束**：以上服务层均未修改 SM-2、`AppState`、数据库 schema 或 i18n；接入前须另建切片并先固定旧练习行为 golden test。
+
 ### 已确认的主要债务
 
 - `WordEntry` 同时承载旧字段、新动态字段、原始恢复字段和兼容序列化，数据职责过重。

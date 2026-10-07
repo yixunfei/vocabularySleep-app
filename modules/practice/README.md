@@ -9,6 +9,26 @@
 - 已完成仓库首刀接入：练习域数据库读写通过 `PracticeRepository` 进入数据层。
 - 后续阶段将继续拆分为独立状态容器与用例层。
 
+## 学习/练习深入优化能力清单（PLAN_453）
+
+以下能力由 PLAN_457-462 落地，均为**服务层/纯逻辑**，尚未接入 `AppState` 与 UI（接入切片另建计划）：
+
+- **查询性能（PLAN_457）**：词库热路径 `SELECT *` 改为显式列；`getWords`/`getWordsLite`/`searchWords(Lite)` 默认 limit 100000 → 100；`_inflateWordEntry` 在字段已从 `entry_json` 解析时跳过 `word_fields` 重复查询；`getWords` 慢查询日志（>50ms）。
+- **练习事件队列（2026-10-07）**：`_pendingPracticeMemoryEvents` 由 `List.removeAt(0)`（O(n)，flush 内 O(n²)）改为 `Queue(ListQueue).removeFirst()`（O(1)）；批量写入在 debounce Timer 中异步执行。
+- **hydrate 缓存（2026-10-07）**：`_hydratedWordCache` 由 `Map`+`List` 改为单个 `LinkedHashMap`，touch/evict 降为 O(1)；64 条 LRU 上限与失效点不变。
+- **AI 辅助接口层（PLAN_458）**：`lib/src/services/ai/` 定义 `AiAssistantGateway`/`AiAssistantProvider`/`AiCapability`/`AiCancellationToken` 与降级链 `AiAssistantService`；默认 `NoopAiProvider`，离线降级 `LocalTemplateAiProvider`；无网络依赖、未接 DI/UI。
+- **学习闭环服务层（PLAN_459-461）**：`lib/src/services/learning/` 提供——
+  - `LearningScheduler`/`Sm2LearningScheduler`：到期/逾期复习队列、新词配额、每日上限溢出、未来 7 日到期分桶（只读，复用 `MemoryLaneSelector` 语义）。
+  - `PracticeSessionEngine`/`DefaultPracticeSessionEngine`：不可变会话快照、会话 ID 注入、暂停/恢复、快照恢复、同词幂等跳过。
+  - `QuestionGenerator`/`DefaultQuestionGenerator`：弱因→题型映射 + 确定性轮换，保留四题型。
+  - `AnswerQuality`（PLAN_460）：again/hard/good/easy → SM-2 quality 1/3/4/5，旧 `remembered`/事件质量双向解释。
+  - `WeakReasonAdvisor`/`LocalWeakReasonAdvisor`（PLAN_460）：只读错因规则建议（主导弱因/连续错误/弱因分散），不写入状态。
+  - `LearningGoal`（PLAN_461）：目标词数/期限/每日配额模型，`dailyNewTarget`/`isAchievable`/storage。
+  - `LearningProgressService`/`DefaultLearningProgressService`（PLAN_461）：词道分布、未来 7 日到期、连续学习天数、今日已复习、目标 mastered 计数（只读聚合）。
+- **练习首屏重排（PLAN_462）**：首屏按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排，快速启动卡（4 主操作）前移至 Next 卡后，统计快照卡后移至历史卡后；纯 UI 移动，零逻辑改动。
+
+**接入边界**：以上服务层能力均未修改 SM-2 算法、`AppState`、数据库 schema 或 i18n catalog；接入 `AppState`/持久化/UI 需另建切片并先固定旧练习行为 golden test。
+
 ## 使用指南
 - 入口来自底部导航 `practice` tab。
 - 依赖词本可见范围与练习设置，支持错题本联动。
@@ -28,3 +48,4 @@
 - 2026-04-13：接入 `PracticeRepository`，练习域数据读写从 `AppState` 直连数据库改为仓库分层。
 - 2026-09-27：接入 PLAN_453 执行入口；完成 15k 词库静态画像和 63 项目标 Flutter 回归，50k、SQLite 和真机采样保留待办。
 - 2026-09-27：完成 PLAN_455 离线 canonical 映射统计；未修改运行时数据和练习语义。
+- 2026-10-07：完成 PLAN_457-462 六个切片——词库查询显式列与分页、练习事件队列 O(1)、hydrate 缓存 LinkedHashMap LRU、AI 辅助接口层（`lib/src/services/ai/`）、学习闭环服务层三件套 + 质量/错因/目标/进度（`lib/src/services/learning/`、`AnswerQuality`、`LearningGoal`）、练习首屏信息层级重排；服务层能力均未接 `AppState`/UI，接入切片另建计划。

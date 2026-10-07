@@ -231,6 +231,7 @@ const apiTimeout = Duration(seconds: 30);
 - 大词本运行态继续采用“轻量列表 + 按需详情 + 懒加载 built-in”的策略，避免在移动端启动时无条件把整本词典一次性加载进 UI 内存。
 - 学习与练习优化执行见 [`PLAN_453`](plans/PLAN_453_学习与练习深入优化执行计划.md)；阶段 0 已为仓库内 15k 词库建立只读静态画像，报告见 [`LEARNING_PRACTICE_BASELINE_20260927`](docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md)。50k、SQLite 和真机数据仍待采集，静态画像不代表性能改善。
 - 阶段 1 已完成只读 canonical 映射统计，报告见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)；候选结构将空数组和词性重复释义压缩为最小投影，但尚未获得稳定用户进度映射或数据库迁移授权。
+- 阶段 2-5 已由 PLAN_457-462 落地服务层与首屏 UI 基线：词库查询显式列与分页、练习事件队列 O(1)、hydrate 缓存 LRU、`lib/src/services/ai/` AI 辅助接口层（默认关闭、离线降级）、`lib/src/services/learning/` 学习闭环服务层（调度/会话引擎/题型/质量四档/错因建议/目标/进度聚合）以及练习首屏信息层级重排。上述服务层能力均未接 `AppState`/持久化/UI，接入需另建切片并先固定旧练习行为回归。
 
 ---
 
