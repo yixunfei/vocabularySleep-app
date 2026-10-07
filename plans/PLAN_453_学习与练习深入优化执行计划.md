@@ -95,10 +95,10 @@
 
 - [x] 抽离 `LearningScheduler`、`PracticeSessionEngine` 和 `QuestionGenerator` 接口。（PLAN_459 完成：接口 + 纯逻辑默认实现 + 18 项测试；未接 AppState）
 - [x] 支持新词配额、到期复习、逾期处理、每日上限、范围筛选和继续学习。（PLAN_459 调度层完成：配额/上限/逾期排序/范围/恢复；UI 接入留后续切片）
-- [ ] 将回答质量细化为 Again/Hard/Good/Easy 或等价本地化模型，并保留旧记录解释。
+- [x] 将回答质量细化为 Again/Hard/Good/Easy 或等价本地化模型，并保留旧记录解释。（PLAN_460 完成：`AnswerQuality` 四档 + SM-2 quality 映射 + 旧 remembered/事件质量双向解释；接入答题流留 UI 切片）
 - [x] 增加会话 ID、暂停、恢复、异常退出恢复和重复提交幂等性。（PLAN_459 会话引擎完成：会话 ID 注入、暂停/恢复、快照恢复、同词幂等）
 - [x] 保留 flashcard、释义选择、拼写、mixed，后续再增加听辨、例句填空等题型。（PLAN_459 题型策略保留四题型；新题型扩展点已在接口预留）
-- [ ] 将错因从手工标签扩展为本地规则建议，用户可采纳或忽略。
+- [x] 将错因从手工标签扩展为本地规则建议，用户可采纳或忽略。（PLAN_460 完成：`LocalWeakReasonAdvisor` 只读规则，输出建议+依据，不写入状态）
 - [ ] 增加目标、每日计划、连续学习、词道分布、未来 7 日到期和学习报告。
 
 **验收**：用户可在 3 步内建立一个可执行目标，退出后能恢复会话；调度、统计和历史在重启后保持一致；旧练习行为测试全绿。
@@ -223,3 +223,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 新增 18 项单元测试；实现中修正两处设计并以注释标注：调度排序对连败无 nextReview 采用恢复优先；会话幂等语义为「同一 wordId 一次会话只记录一次答案，重复出现跳过并推进游标」。
 - 边界确认：未修改 SM-2 算法、quality 映射、`AppState`、页面、数据库、i18n catalog；调度/引擎/题型均未接线，UI 接入与目标/计划持久化留后续切片。
 - 验证：18 项新测试通过；47 项既有测试（practice + database）不受影响；`flutter analyze lib/src/services/learning/` 无问题；格式与 diff 检查通过。
+
+### 2026-10-07（阶段 3 回答质量细化与错因规则建议）
+
+- 完成 [`PLAN_460`](./PLAN_460_回答质量细化与错因规则建议切片.md)：新增 `AnswerQuality` 四档模型（again/hard/good/easy → SM-2 quality 1/3/4/5），`fromRemembered`/`fromSm2Quality` 与现有 `remembered ? 4 : 1` 完全对齐并测试固定 round-trip；新增 `LocalWeakReasonAdvisor` 只读规则引擎（单词级主导弱因 → focusReason、连续错误 → reduceNewWords、整体弱因分散 → spreadPractice），输出建议+依据+优先级，不写入状态。
+- 新增 18 项单元测试（质量映射/旧记录解释/storage、单词级与整体级规则）。
+- 边界确认：未修改 SM-2、`MemoryAlgorithm`、quality 调用点、AppState、页面、数据库、i18n；四档接入答题流与建议 UI 留后续切片。
+- 验证：18 项新测试通过；25 项既有测试（practice + scheduler + engine）不受影响；分析与格式检查通过。

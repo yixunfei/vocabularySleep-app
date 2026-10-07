@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_460-ANSWER-QUALITY] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 3 要求将回答质量细化为 Again/Hard/Good/Easy 并保留旧记录解释，同时将错因从手工标签扩展为本地规则建议（用户可采纳或忽略），且不修改 SM-2 算法与现有答题行为。
+
+### 新增
+
+- `lib/src/models/answer_quality.dart`：`AnswerQuality` 四档枚举，`toSm2Quality()` 映射（again=1/hard=3/good=4/easy=5），`isRemembered`（hard/good/easy 计对），`fromRemembered()`/`fromSm2Quality()` 旧记录双向解释（与现有 `remembered ? 4 : 1` 完全对齐），storage 序列化。
+- `lib/src/services/learning/weak_reason_advisor.dart`：`WeakReasonAdvisor` 接口与 `LocalWeakReasonAdvisor` 只读规则引擎。单词级：某弱因占比 ≥60% 且 ≥2 次 → focusReason 建议；连续 ≥2 次错误 → reduceNewWords 建议。整体级：≥3 类弱因无主导 → spreadPractice 建议。输出「建议 + 依据 + 优先级」，不写入任何状态。
+- `test/answer_quality_test.dart`、`test/weak_reason_advisor_test.dart`：共 18 项单元测试。
+
+### 验证
+
+- `flutter test --no-pub test/answer_quality_test.dart test/weak_reason_advisor_test.dart`（18 项通过）
+- `flutter test --no-pub test/app_state_practice_test.dart test/learning_scheduler_test.dart test/practice_session_engine_test.dart`（25 项既有测试不受影响）
+- `flutter analyze --no-pub lib/src/models/answer_quality.dart lib/src/services/learning/weak_reason_advisor.dart`（无问题）
+- `dart format`、`git diff --check`（通过）
+- 未修改 SM-2、`MemoryAlgorithm`、quality 调用点、AppState、页面、数据库、i18n catalog（i18n key 新增/退休均为 0）。
+
 ## [Unreleased-PLAN_459-LEARNING-ENGINE] - 2026-10-07
 
 ### 原因
