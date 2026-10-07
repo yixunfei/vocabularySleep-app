@@ -36,11 +36,14 @@ import 'package:vocabulary_sleep_app/src/models/weather_snapshot.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/word_field.dart';
 import 'package:vocabulary_sleep_app/src/models/word_memory_progress.dart';
+import 'package:vocabulary_sleep_app/src/models/learning_goal.dart';
 import 'package:vocabulary_sleep_app/src/models/wordbook.dart';
 import 'package:vocabulary_sleep_app/src/services/ambient_service.dart';
 import 'package:vocabulary_sleep_app/src/services/asr_service.dart';
 import 'package:vocabulary_sleep_app/src/services/cstcloud_resource_cache_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/learning_progress_service.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/learning_scheduler.dart';
 import 'package:vocabulary_sleep_app/src/services/focus_service.dart';
 import 'package:vocabulary_sleep_app/src/services/online_ambient_catalog_service.dart';
 import 'package:vocabulary_sleep_app/src/services/todo_reminder_service.dart';
@@ -7621,6 +7624,51 @@ class _FakeAppState extends ChangeNotifier
 
   @override
   WordMemoryProgress? memoryProgressForWordEntry(WordEntry entry) => null;
+
+  // [PLAN_467/468/469] 学习派生层与目标持久化的 fake 实现：
+  // 默认空目标/空报告，可在具体测试中覆盖。
+  LearningGoal? _learningGoal;
+
+  @override
+  LearningGoal? get learningGoal => _learningGoal;
+
+  @override
+  void saveLearningGoal(LearningGoal goal) {
+    _learningGoal = goal;
+    notifyListeners();
+  }
+
+  @override
+  void clearLearningGoal() {
+    _learningGoal = null;
+    notifyListeners();
+  }
+
+  @override
+  LearningProgressReport get learningProgressReport {
+    return LearningProgressReport(
+      generatedAt: DateTime(2026, 1, 1),
+      currentStreakDays: 0,
+      laneDistribution: const LaneDistribution(),
+      dueToday: 0,
+      dueNext7Days: const <int>[0, 0, 0, 0, 0, 0, 0],
+      reviewedToday: _practiceTodayReviewed,
+      masteredTowardGoal: 0,
+    );
+  }
+
+  @override
+  LearningSchedule learningDailySchedule({
+    int dailyReviewLimit = 0,
+    int newWordQuota = 0,
+  }) {
+    return const Sm2LearningScheduler().buildDailySchedule(
+      scope: _visibleWords,
+      progressByWordId: const <int, WordMemoryProgress>{},
+      dailyReviewLimit: dailyReviewLimit,
+      newWordQuota: newWordQuota,
+    );
+  }
 
   @override
   List<WordEntry> practiceBatchSourceWords(PracticeRoundSource source) {

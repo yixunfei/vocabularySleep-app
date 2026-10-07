@@ -16899,3 +16899,26 @@ toolbox.sound.focus.recommendedAnimation,推荐动画：{label},Recommended anim
 inline.ui.pages.toolbox_human_tests_cognition.rounds,{rounds} 回合,{rounds} rounds,{rounds} ラウンド,{rounds} Runden,Tours {rounds},Rondas {rounds},Раунды {rounds}
 inline.ui.pages.toolbox_human_tests_cognition.livesLeft,{count} lives left,{count} lives left,{count} ラウンド残り,{count} verbleibende Leben,{count} vies restantes,{count} vidas restantes,{count} жизней осталось
 inline.ui.pages.toolbox_human_tests_bimanual.sync_window_ms,{ms} ms sync,{ms} ms sync,{ms} ms 同期,{ms} ms Synchronisierung,{ms} ms synchronisation,{ms} ms sincronización,{ms} мс синхронизация
+practice.learning.card_title,学习目标与进度,Learning goal & progress,学习目标と進捗,Lernziel & Fortschritt,Objectif et progression,Meta y progreso,Цель и прогресс
+practice.learning.set_goal_action,设定目标,Set goal,目標を設定,Ziel festlegen,Définir un objectif,Definir meta,Задать цель
+practice.learning.edit_goal_action,调整目标,Edit goal,目標を編集,Ziel bearbeiten,Modifier l'objectif,Editar meta,Изменить цель
+practice.learning.no_goal_message,还没有学习目标。设定一个词数目标，系统会为你排好每日新学与复习量。,No learning goal yet. Set a word goal and we will plan your daily new words and reviews.,学習目標がまだありません。語数の目標を設定すると、1日の新規学習と復習量を自動で計画します。,"Noch kein Lernziel. Lege ein Wortziel fest, und wir planen tägliche neue Wörter und Wiederholungen.",Pas encore d'objectif. Définissez un objectif de mots et nous planifierons vos nouveaux mots et révisions quotidiens.,Aún no hay meta de aprendizaje. Define una meta de palabras y planificaremos tus palabras nuevas y repasos diarios.,"Цель обучения ещё не задана. Задайте цель по словам, и мы спланируем ежедневные новые слова и повторения."
+practice.learning.goal_progress_label,已掌握 {mastered}/{target} 词,Mastered {mastered}/{target} words,{target}語中{mastered}語を習得,{mastered}/{target} Wörter gemeistert,{mastered}/{target} mots maîtrisés,{mastered}/{target} palabras dominadas,Освоено {mastered}/{target} слов
+practice.learning.streak_label,连续学习,Day streak,連続学習,Lernserie,Série,Racha,Серия дней
+practice.learning.due_today_label,今日到期,Due today,今日の期限,Heute fällig,À réviser aujourd'hui,Para hoy,На сегодня
+practice.learning.daily_new_label,今日新词目标,Daily new target,今日の新規目標,Tägliches Neuziel,Nouveaux mots du jour,Nuevas hoy,Новых на сегодня
+practice.learning.lane_new,新词,New,新規,Neu,Nouveaux,Nuevas,Новые
+practice.learning.lane_learning,学习中,Learning,学習中,Lernend,En cours,Aprendiendo,Изучаются
+practice.learning.lane_familiar,熟悉,Familiar,慣れた,Vertraut,Familiers,Familiares,Знакомые
+practice.learning.lane_mastered,已掌握,Mastered,習得済み,Gemeistert,Maîtrisés,Dominadas,Освоены
+practice.learning.wizard_title,设定学习目标,Set learning goal,学習目標を設定,Lernziel festlegen,Définir l'objectif d'apprentissage,Definir meta de aprendizaje,Задать цель обучения
+practice.learning.wizard_step_target,第 1 步 / 共 3 步：要掌握多少词？,Step 1 of 3: how many words to master?,ステップ1/3：何語を習得しますか？,Schritt 1 von 3: Wie viele Wörter meistern?,Étape 1 sur 3 : combien de mots maîtriser ?,Paso 1 de 3: ¿cuántas palabras dominar?,Шаг 1 из 3: сколько слов освоить?
+practice.learning.wizard_step_deadline,第 2 步 / 共 3 步：目标期限（天）,Step 2 of 3: deadline (days),ステップ2/3：期限（日）,Schritt 2 von 3: Frist (Tage),Étape 2 sur 3 : échéance (jours),Paso 2 de 3: plazo (días),Шаг 2 из 3: срок (дней)
+practice.learning.wizard_step_quota,第 3 步 / 共 3 步：每日新词上限,Step 3 of 3: daily new-word quota,ステップ3/3：1日の新規上限,Schritt 3 von 3: Tägliche Quote neuer Wörter,Étape 3 sur 3 : quota quotidien de nouveaux mots,Paso 3 de 3: cuota diaria de palabras nuevas,Шаг 3 из 3: дневная квота новых слов
+practice.learning.wizard_back,上一步,Back,戻る,Zurück,Retour,Atrás,Назад
+practice.learning.wizard_next,下一步,Next,次へ,Weiter,Suivant,Siguiente,Далее
+practice.learning.wizard_save,保存目标,Save goal,目標を保存,Ziel speichern,Enregistrer l'objectif,Guardar meta,Сохранить цель
+practice.learning.wizard_cancel,取消,Cancel,キャンセル,Abbrechen,Annuler,Cancelar,Отмена
+practice.learning.wizard_summary,{days} 天内掌握 {target} 词，每日新学约 {quota} 词。,"Master {target} words in {days} days, about {quota} new words a day.",{days}日で{target}語を習得、1日約{quota}語。,"{target} Wörter in {days} Tagen meistern, etwa {quota} neue Wörter pro Tag.","Maîtriser {target} mots en {days} jours, environ {quota} nouveaux mots par jour.","Dominar {target} palabras en {days} días, unas {quota} palabras nuevas al día.","Освоить {target} слов за {days} дней, около {quota} новых слов в день."
+practice.learning.word_count_unit,词,words,語,Wörter,mots,palabras,слов
+practice.learning.days_unit,天,days,日,Tage,jours,días,дней

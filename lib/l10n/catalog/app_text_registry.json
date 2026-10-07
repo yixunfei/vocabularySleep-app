@@ -371259,7 +371259,567 @@
       "placeholders": [
         "ms"
       ]
+    },
+    {
+      "id": "practice.learning.card_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Learning goal & progress",
+        "ja": "学习目标と進捗",
+        "de": "Lernziel & Fortschritt",
+        "fr": "Objectif et progression",
+        "es": "Meta y progreso",
+        "zh": "学习目标与进度",
+        "ru": "Цель и прогресс"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.set_goal_action",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Set goal",
+        "ja": "目標を設定",
+        "de": "Ziel festlegen",
+        "fr": "Définir un objectif",
+        "es": "Definir meta",
+        "zh": "设定目标",
+        "ru": "Задать цель"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.edit_goal_action",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Edit goal",
+        "ja": "目標を編集",
+        "de": "Ziel bearbeiten",
+        "fr": "Modifier l'objectif",
+        "es": "Editar meta",
+        "zh": "调整目标",
+        "ru": "Изменить цель"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.no_goal_message",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "No learning goal yet. Set a word goal and we will plan your daily new words and reviews.",
+        "ja": "学習目標がまだありません。語数の目標を設定すると、1日の新規学習と復習量を自動で計画します。",
+        "de": "Noch kein Lernziel. Lege ein Wortziel fest, und wir planen tägliche neue Wörter und Wiederholungen.",
+        "fr": "Pas encore d'objectif. Définissez un objectif de mots et nous planifierons vos nouveaux mots et révisions quotidiens.",
+        "es": "Aún no hay meta de aprendizaje. Define una meta de palabras y planificaremos tus palabras nuevas y repasos diarios.",
+        "zh": "还没有学习目标。设定一个词数目标，系统会为你排好每日新学与复习量。",
+        "ru": "Цель обучения ещё не задана. Задайте цель по словам, и мы спланируем ежедневные новые слова и повторения."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.goal_progress_label",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Mastered {mastered}/{target} words",
+        "ja": "{target}語中{mastered}語を習得",
+        "de": "{mastered}/{target} Wörter gemeistert",
+        "fr": "{mastered}/{target} mots maîtrisés",
+        "es": "{mastered}/{target} palabras dominadas",
+        "zh": "已掌握 {mastered}/{target} 词",
+        "ru": "Освоено {mastered}/{target} слов"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "mastered",
+        "target"
+      ]
+    },
+    {
+      "id": "practice.learning.streak_label",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Day streak",
+        "ja": "連続学習",
+        "de": "Lernserie",
+        "fr": "Série",
+        "es": "Racha",
+        "zh": "连续学习",
+        "ru": "Серия дней"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.due_today_label",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Due today",
+        "ja": "今日の期限",
+        "de": "Heute fällig",
+        "fr": "À réviser aujourd'hui",
+        "es": "Para hoy",
+        "zh": "今日到期",
+        "ru": "На сегодня"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.daily_new_label",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Daily new target",
+        "ja": "今日の新規目標",
+        "de": "Tägliches Neuziel",
+        "fr": "Nouveaux mots du jour",
+        "es": "Nuevas hoy",
+        "zh": "今日新词目标",
+        "ru": "Новых на сегодня"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.lane_new",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "New",
+        "ja": "新規",
+        "de": "Neu",
+        "fr": "Nouveaux",
+        "es": "Nuevas",
+        "zh": "新词",
+        "ru": "Новые"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.lane_learning",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Learning",
+        "ja": "学習中",
+        "de": "Lernend",
+        "fr": "En cours",
+        "es": "Aprendiendo",
+        "zh": "学习中",
+        "ru": "Изучаются"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.lane_familiar",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Familiar",
+        "ja": "慣れた",
+        "de": "Vertraut",
+        "fr": "Familiers",
+        "es": "Familiares",
+        "zh": "熟悉",
+        "ru": "Знакомые"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.lane_mastered",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Mastered",
+        "ja": "習得済み",
+        "de": "Gemeistert",
+        "fr": "Maîtrisés",
+        "es": "Dominadas",
+        "zh": "已掌握",
+        "ru": "Освоены"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Set learning goal",
+        "ja": "学習目標を設定",
+        "de": "Lernziel festlegen",
+        "fr": "Définir l'objectif d'apprentissage",
+        "es": "Definir meta de aprendizaje",
+        "zh": "设定学习目标",
+        "ru": "Задать цель обучения"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_step_target",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Step 1 of 3: how many words to master?",
+        "ja": "ステップ1/3：何語を習得しますか？",
+        "de": "Schritt 1 von 3: Wie viele Wörter meistern?",
+        "fr": "Étape 1 sur 3 : combien de mots maîtriser ?",
+        "es": "Paso 1 de 3: ¿cuántas palabras dominar?",
+        "zh": "第 1 步 / 共 3 步：要掌握多少词？",
+        "ru": "Шаг 1 из 3: сколько слов освоить?"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_step_deadline",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Step 2 of 3: deadline (days)",
+        "ja": "ステップ2/3：期限（日）",
+        "de": "Schritt 2 von 3: Frist (Tage)",
+        "fr": "Étape 2 sur 3 : échéance (jours)",
+        "es": "Paso 2 de 3: plazo (días)",
+        "zh": "第 2 步 / 共 3 步：目标期限（天）",
+        "ru": "Шаг 2 из 3: срок (дней)"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_step_quota",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Step 3 of 3: daily new-word quota",
+        "ja": "ステップ3/3：1日の新規上限",
+        "de": "Schritt 3 von 3: Tägliche Quote neuer Wörter",
+        "fr": "Étape 3 sur 3 : quota quotidien de nouveaux mots",
+        "es": "Paso 3 de 3: cuota diaria de palabras nuevas",
+        "zh": "第 3 步 / 共 3 步：每日新词上限",
+        "ru": "Шаг 3 из 3: дневная квота новых слов"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_back",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Back",
+        "ja": "戻る",
+        "de": "Zurück",
+        "fr": "Retour",
+        "es": "Atrás",
+        "zh": "上一步",
+        "ru": "Назад"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_next",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Next",
+        "ja": "次へ",
+        "de": "Weiter",
+        "fr": "Suivant",
+        "es": "Siguiente",
+        "zh": "下一步",
+        "ru": "Далее"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_save",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Save goal",
+        "ja": "目標を保存",
+        "de": "Ziel speichern",
+        "fr": "Enregistrer l'objectif",
+        "es": "Guardar meta",
+        "zh": "保存目标",
+        "ru": "Сохранить цель"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_cancel",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Cancel",
+        "ja": "キャンセル",
+        "de": "Abbrechen",
+        "fr": "Annuler",
+        "es": "Cancelar",
+        "zh": "取消",
+        "ru": "Отмена"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_summary",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "Master {target} words in {days} days, about {quota} new words a day.",
+        "ja": "{days}日で{target}語を習得、1日約{quota}語。",
+        "de": "{target} Wörter in {days} Tagen meistern, etwa {quota} neue Wörter pro Tag.",
+        "fr": "Maîtriser {target} mots en {days} jours, environ {quota} nouveaux mots par jour.",
+        "es": "Dominar {target} palabras en {days} días, unas {quota} palabras nuevas al día.",
+        "zh": "{days} 天内掌握 {target} 词，每日新学约 {quota} 词。",
+        "ru": "Освоить {target} слов за {days} дней, около {quota} новых слов в день."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "days",
+        "target",
+        "quota"
+      ]
+    },
+    {
+      "id": "practice.learning.word_count_unit",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "words",
+        "ja": "語",
+        "de": "Wörter",
+        "fr": "mots",
+        "es": "palabras",
+        "zh": "词",
+        "ru": "слов"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.days_unit",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "en": "days",
+        "ja": "日",
+        "de": "Tage",
+        "fr": "jours",
+        "es": "días",
+        "zh": "天",
+        "ru": "дней"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "line": 1,
+          "context": "AppI18n.t"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
+
   ],
   "lastPlan424HistoryPeriodic": {
     "date": "2026-08-29",

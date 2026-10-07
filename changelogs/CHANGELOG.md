@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_469-LEARNING-GOAL-UI] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 3 验收要求「用户可在 3 步内建立一个可执行目标」。PLAN_467/468 已接入派生报告与目标持久化，本切片把它们渲染为练习页的目标卡片与 3 步目标向导。
+
+### 新增
+
+- i18n：23 个 `practice.learning.*` key（7 语言），同步 `app_texts.csv` 与 `app_text_registry.json`。
+- `lib/src/ui/pages/practice_learning_goal_card.dart`：学习目标与进度卡片——空目标态引导设定；有目标时显示完成度进度条、连续学习天数、今日到期、每日新词目标 badges 与词道分布摘要，复用练习页既有 Card/titleLarge/badge 设计语言。
+- `lib/src/ui/pages/learning_goal_setup_sheet.dart`：3 步目标向导 bottom sheet（词数 → 期限(天) → 每日新词配额 → 摘要保存），每步默认值、可上一步/取消。
+- `test/practice_learning_goal_card_test.dart`：5 项 widget 测试（空态、进度态、向导 3 步保存、上一步、取消）。
+
+### 修改
+
+- `lib/src/ui/pages/practice_page.dart`：在快速启动卡之后（Round 设置卡前）插入目标卡片。**位置修正**：初版插在 Next 卡后会把 Quick start 挤出首屏致 smoke 失败，移到快速启动卡后保持 PLAN_462 首屏结构不变。
+- `test/ui_smoke_test.dart`：`_FakeAppState` 补 `learningGoal`/`learningProgressReport`/`learningDailySchedule`/`saveLearningGoal`/`clearLearningGoal` fake 实现。
+
+### 验证
+
+- `flutter test --no-pub test/practice_learning_goal_card_test.dart`（5 项通过）
+- `flutter test --no-pub test/app_state_learning_goal_test.dart test/app_state_learning_derived_test.dart test/practice_learning_goal_card_test.dart`（16 项通过）
+- `flutter test --no-pub test/ui_smoke_test.dart --plain-name "practice page"`（4 项通过）
+- `node scripts/audit_i18n_placeholders.js`（missing=0、mismatch=0）；`node scripts/maintain_i18n_catalog.js --limit 20`（fatal 全 0、23 key 全被引用）
+- `flutter analyze`（0 error）；`dart format`、`git diff --check`（通过）
+- 未改判题/SM-2/练习写入/schema。
+
 ## [Unreleased-PLAN_468-LEARNING-GOAL-PERSIST] - 2026-10-07
 
 ### 原因

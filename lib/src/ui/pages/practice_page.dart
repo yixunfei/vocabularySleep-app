@@ -16,6 +16,7 @@ import '../widgets/setting_tile.dart';
 import '../widgets/study_wordbook_status.dart';
 import '../widgets/study_search_loading_view.dart';
 import 'follow_along_page.dart';
+import 'practice_learning_goal_card.dart';
 import 'practice_notebook_page.dart';
 import 'practice_review_page.dart';
 import 'practice_support.dart';
@@ -289,6 +290,20 @@ class PracticePage extends ConsumerWidget {
               ],
             ),
           ),
+        ),
+        const SizedBox(height: 16),
+        PracticeLearningGoalCard(
+          i18n: i18n,
+          goal: state.learningGoal,
+          report: state.learningProgressReport,
+          dailyNewTarget: state.learningGoal == null
+              ? 0
+              : state.learningGoal!.dailyNewTarget(
+                  DateTime.now(),
+                  state.learningProgressReport.masteredTowardGoal,
+                ),
+          onSaveGoal: state.saveLearningGoal,
+          onClearGoal: state.clearLearningGoal,
         ),
         const SizedBox(height: 16),
         _buildPracticeRoundSetupCard(
