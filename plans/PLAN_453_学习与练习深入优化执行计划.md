@@ -289,3 +289,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 实现中修正两处：卡片位置由 Next 卡后移到快速启动卡后（避免把 Quick start 挤出首屏致 smoke 失败）；registry 初版被脚本重序列化产生 74 万行无意义 diff，改为文本级纯追加后用 `git reset --soft` 合并为单个干净提交。
 - 新增 5 项 widget 测试（空态、进度态、向导 3 步保存、上一步、取消）；`_FakeAppState` 补 5 个新成员。
 - 验证：5 widget + 16 目标相关 + 4 练习页 smoke 通过；i18n 审计/维护报告通过（fatal 全 0、23 key 全被引用）；`flutter analyze` 0 error；格式与 diff 检查通过。
+
+### 2026-10-07（阶段 5 OpenAI 兼容 provider 落地）
+
+- 完成 [`PLAN_470`](./PLAN_470_OpenAI兼容AI_provider切片.md)：新增 `OpenAiCompatibleProvider`（184 行），实现 `AiAssistantProvider`。`isAvailable` 双条件（enabled + key 非空），key 惰性读取不缓存明文，请求体仅 model/messages/prompt + 单条 system 约束（无词库/历史/用户标识），错误分类 offline/timeout/providerFailure/invalidResponse/missingCredentials/unavailable，`refreshAvailability()` 不在 build 中预取。
+- 新增 11 项测试（可用性双条件、降级、最小请求体断言、Bearer 头、错误分类、取消不发 HTTP）。
+- 验证：11 项新测试通过；11 项既有 AI 接口测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
+- 未接 DI/AppState/UI/设置页（接线留后续切片）；默认仍关闭，`AiAssistantService` 降级链（PLAN_458）在无 key/未授权时降级到本地模板。
