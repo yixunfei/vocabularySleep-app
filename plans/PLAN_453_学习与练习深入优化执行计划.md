@@ -101,7 +101,7 @@
 - [x] 将错因从手工标签扩展为本地规则建议，用户可采纳或忽略。（PLAN_460 完成：`LocalWeakReasonAdvisor` 只读规则，输出建议+依据，不写入状态）
 - [x] 增加目标、每日计划、连续学习、词道分布、未来 7 日到期和学习报告。（PLAN_461 完成：`LearningGoal` 模型 + `LearningProgressService` 聚合服务；PLAN_467 已将报告/当日队列以只读派生 getter 接入 AppState，目标持久化与 UI 留后续切片）
 
-**验收**：用户可在 3 步内建立一个可执行目标，退出后能恢复会话；调度、统计和历史在重启后保持一致；旧练习行为测试全绿。
+**验收**：用户可在 3 步内建立一个可执行目标（PLAN_469 达成），退出后能恢复会话（PLAN_459 会话引擎快照恢复）；调度、统计和历史在重启后保持一致（PLAN_468 目标 settings 持久化 + 既有练习持久化）；旧练习行为测试全绿（1009 项 + 后续新增）。
 
 ### 阶段 4：移动端 UX 与可访问性收口
 
@@ -282,3 +282,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 新增 6 项测试（null 默认、round-trip、重启持久化、清除、损坏容错、不影响练习计数器）。
 - 验证：6 项新测试通过；23 项既有测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
 - 后续：报告页/目标向导 UI（阶段 3 最后一批接入，PLAN_469）与阶段 4 真机验证。
+
+### 2026-10-07（阶段 3 学习目标卡片与 3 步向导 UI）
+
+- 完成 [`PLAN_469`](./PLAN_469_学习目标与进度卡片目标向导切片.md)：首个新增 i18n key 的切片。新增 23 个 `practice.learning.*` key（7 语言，CSV 与 registry 同步，registry 纯追加 560 行未触碰已有行）；新增 `PracticeLearningGoalCard`（空目标引导/进度条/连续天数/今日到期/每日新词目标/词道分布）与 `LearningGoalSetupSheet`（3 步向导：词数→期限→每日新词配额→摘要保存，默认值+上一步/取消）；卡片插入练习页快速启动卡之后（保持 PLAN_462 首屏结构）。阶段 3 验收「3 步内建立可执行目标」达成。
+- 实现中修正两处：卡片位置由 Next 卡后移到快速启动卡后（避免把 Quick start 挤出首屏致 smoke 失败）；registry 初版被脚本重序列化产生 74 万行无意义 diff，改为文本级纯追加后用 `git reset --soft` 合并为单个干净提交。
+- 新增 5 项 widget 测试（空态、进度态、向导 3 步保存、上一步、取消）；`_FakeAppState` 补 5 个新成员。
+- 验证：5 widget + 16 目标相关 + 4 练习页 smoke 通过；i18n 审计/维护报告通过（fatal 全 0、23 key 全被引用）；`flutter analyze` 0 error；格式与 diff 检查通过。
