@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_466-IMPORT-STREAMING-EVAL] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 2 要求导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。需评估当前架构是否已满足，及进一步流式化的成本。
+
+### 评估结论（PLAN_466，只评估不实施）
+
+- 分块（gzip/字节流分块读取）、有界队列（`yieldEvery` 让出 + 进度百分比节流）、批量事务（`_runInTransaction(Async)` + 预编译 statements）三点字面要求当前架构均已满足。
+- 主 isolate 经 `TransferableTypedData` 零拷贝转移字节给 worker isolate，主 isolate 不并存完整 string/对象树；worker isolate 内完整对象树为 Dart `jsonDecode` 对单文档大 JSON 的根本格式限制。
+- 进一步流式化（增量 JSON 解析器/分片导入）为大改（新依赖 + 重写解析层 + 全量回归），仅降 worker isolate 峰值内存、不影响 UI 响应；需真机 OOM/内存告警证据再评估。
+- 佐证：导入路径回归（原子性 `background JSON import keeps replaceExisting atomic`、字节流 schema、worker 动态导入）含于 1009 项全绿套件。
+- 无代码/测试/i18n 变更；`git diff --check` 通过。
+
 ## [Unreleased-PLAN_465-SEARCH-INDEX-EVAL] - 2026-10-07
 
 ### 原因

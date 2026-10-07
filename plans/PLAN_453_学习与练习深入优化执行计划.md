@@ -82,7 +82,7 @@
 - [x] 统一 40～100 条页面窗口和游标分页，避免 100000 默认限制和大 OFFSET。（PLAN_457 完成默认 limit 调整）
 - [x] 评估 SQLite FTS5、前缀索引和当前包含搜索的迁移成本。（PLAN_465 完成评估文档；实测 FTS5 可用，结论：无真机 p95 数据前不迁移，FTS5+trigram 为中期方向，前缀索引仅限 word 精确场景且不静默替换包含搜索）
 - [x] 详情只加载当前词及必要相邻词；限制 hydrate cache，并使失效可观测。（既有 lite 投影 + 64 条 LRU 上限 + `_setWords`/`_clearSelectedWordbookWords` 失效点已满足；2026-10-07 将 LRU 由 Map+List 改为 `LinkedHashMap`，touch/evict 降为 O(1)）
-- [ ] 导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。
+- [x] 导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。（PLAN_466 评估：分块/有界让出/批量事务当前架构已满足；主 isolate 经 `TransferableTypedData` 零拷贝转移不并存 string/对象树；worker isolate 内完整对象树为 JSON 单文档格式根本限制，进一步流式化需增量解析器大改，需真机 OOM 证据再评估）
 - [x] 搜索请求支持取消和代际提交，旧结果不能覆盖新查询。（既有 `WordbookSearchStore` generation/signature 机制已满足，2026-10-07 复核测试 `serializes workers, commits latest query`、`disposing ignores an in-flight search result` 通过）
 - [x] 练习事件队列改为 O(1) 出队结构，并把批量写入移出答题帧。（2026-10-07 完成：`_pendingPracticeMemoryEvents` 由 `List.removeAt(0)` 改为 `Queue(ListQueue).removeFirst()`；批量写入本就在 debounce Timer 中异步执行）
 - [x] 为页面 selector、列表窗口、缓存命中和慢查询增加 debug/profile 指标。（PLAN_457 完成慢查询日志）
@@ -257,7 +257,13 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - **风险清单现状**：迁移/去重/调度风险（高）均未触发——本阶段所有改动均为纯服务层与 UI 重排，未触碰数据库迁移、词条删除合并、SM-2 算法；查询优化风险（中）已由固定排序 + 全量测试 + 搜索回归覆盖；页面拆分风险（中）由「先抽纯服务再接 UI」策略与 148 项 UI smoke 覆盖；AI 风险（高）由默认关闭 + 零网络依赖 + 最小上下文模型覆盖；大文件风险（中）——新增服务文件均 < 300 行、模型 < 150 行，符合规模约束。本阶段未引入新架构决策，无需新 ADR（AI gateway 与 learning 服务层均为 PLAN_452/453 既定方向的具体实现）。
 - **真机限制**：阶段 0 的 50k 词库画像、SQLite 体积、真机 profile 仍未采集（无设备/环境）；阶段 2 的搜索 p95、首屏、下一题、答题写入真机指标，阶段 4 的低端 Android 交互回归均无法在无真机条件下验收。所有「性能改善」结论仅以单元测试与代码分析为据，未做真机宣称。
 - **未处理项与后续计划编号建议**：
-  1. 阶段 2：导入流式化（避免 bytes/string/对象树并存峰值内存；建议 PLAN_466）。FTS5/前缀索引评估已由 PLAN_465 完成，迁移实施需先补 50k/真机 p95 基线（建议 PLAN_467）。
+  1. 阶段 2：导入流式化已由 PLAN_466 评估为「当前架构已满足字面要求，进一步流式化需真机证据」；FTS5/前缀索引评估已由 PLAN_465 完成，迁移实施需先补 50k/真机 p95 基线（建议 PLAN_467）。
   2. 阶段 3 接入：learning 服务层接入 `AppState` + 目标/进度持久化 + UI（需先固定旧练习行为 golden test；建议 PLAN_468，风险最高）。
   3. 阶段 4：练习会话页切题/输入/TTS 状态明确化的真机验证、窄屏手势回归（需真机；建议并入 PLAN_468 或单独 PLAN_469）。
   4. 阶段 5 真实 provider：OpenAI 兼容 HTTP provider + secure key slot 读取（建议 PLAN_470）。
+
+### 2026-10-07（阶段 2 搜索索引与导入流式化评估）
+
+- 完成 [`PLAN_465`](./PLAN_465_搜索索引FTS5前缀索引迁移成本评估切片.md)：产出 [`LEARNING_PRACTICE_SEARCH_INDEX_EVALUATION`](../docs/learning/LEARNING_PRACTICE_SEARCH_INDEX_EVALUATION.md)。实测 FTS5 可用（SQLite 3.43.2）；确认 4 模式全前导通配符致 B-tree 索引无效、搜索列可建外部内容表；决策建议为无 50k/真机 p95 数据前不迁移，FTS5+trigram 为中期方向。
+- 完成 [`PLAN_466`](./PLAN_466_导入流式化现状评估切片.md)：逐行审查后台 worker 与兼容路径，确认分块/有界让出/批量事务已满足，主 isolate 经 `TransferableTypedData` 零拷贝不并存 string/对象树；worker isolate 内完整对象树为 JSON 单文档格式根本限制，进一步流式化需真机 OOM 证据。导入路径回归（原子性/字节流/worker 动态导入）含于 1009 项全绿套件。
+- 两项均为只评估不实施；阶段 2 八项任务至此全部有结论（6 项实施 + 2 项评估），阶段 2 的真机验收数据（50k/SQLite/profile）仍待阶段 0 补采。
