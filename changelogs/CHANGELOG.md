@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_461-LEARNING-GOAL-PROGRESS] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 3 要求增加目标、每日计划、连续学习、词道分布、未来 7 日到期和学习报告。第一步先落地目标模型与进度聚合纯服务，不接状态层与 UI。
+
+### 新增
+
+- `lib/src/models/learning_goal.dart`：`LearningGoal` 模型（目标词数、期限、每日新词/复习配额、可选词本范围），纯推导 `remainingDays`/`dailyNewTarget`（均摊剩余词数不超配额，过期积压到今天）/`completionRatio`/`isAchievable`，storage 序列化。
+- `lib/src/services/learning/learning_progress_service.dart`：`LearningProgressService` 接口与 `DefaultLearningProgressService`。只读聚合 `LearningProgressReport`：`LaneDistribution`（new/learning/familiar/mastered，直接读 memoryState）、未来 7 日到期分桶（逾期归今天）、连续学习天数（会话历史按自然日去重，今天或昨天起算，空会话不计）、今日已复习、目标 mastered 计数。
+- `test/learning_goal_test.dart`、`test/learning_progress_service_test.dart`：共 22 项单元测试。
+
+### 验证
+
+- `flutter test --no-pub test/learning_goal_test.dart test/learning_progress_service_test.dart`（22 项通过）
+- `flutter test --no-pub test/learning_scheduler_test.dart test/app_state_practice_test.dart test/practice_session_engine_test.dart`（25 项既有测试不受影响）
+- `flutter analyze --no-pub lib/src/models/learning_goal.dart lib/src/services/learning/learning_progress_service.dart`（无问题）
+- `dart format`、`git diff --check`（通过）
+- 未修改 AppState、页面、数据库、i18n、SM-2（i18n key 新增/退休均为 0）；未引入持久化。
+
 ## [Unreleased-PLAN_460-ANSWER-QUALITY] - 2026-10-07
 
 ### 原因
