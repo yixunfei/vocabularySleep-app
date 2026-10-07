@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_470-OPENAI-PROVIDER] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 5 要求真实 provider 走依赖注入、超时、取消和离线降级，且没有用户授权和真实 key 前不发送网络请求。PLAN_458 已预留接口与降级链，本切片落地 OpenAI 兼容 provider。
+
+### 新增
+
+- `lib/src/services/ai/openai_compatible_provider.dart`：`OpenAiCompatibleProvider` 实现 `AiAssistantProvider`。构造注入 `endpoint`/`model`/`apiKeyReader`/`enabledReader`/`httpClient`/`timeout`/`systemInstruction`。`isAvailable` 同时要求 enabled 且 key 非空；key 惰性读取不缓存明文；请求体仅 model/messages/prompt + 单条 system 约束（无词库/历史/用户标识）；错误分类 offline/timeout/providerFailure/invalidResponse/missingCredentials/unavailable；`refreshAvailability()` 供设置变更/启动调用，不在 build 中预取。
+- `test/openai_compatible_provider_test.dart`：11 项测试（可用性双条件、降级、最小请求体断言、Bearer 头、HTTP/离线/解析错误分类、取消不发 HTTP）。
+
+### 验证
+
+- `flutter test --no-pub test/openai_compatible_provider_test.dart`（11 项通过）
+- `flutter test --no-pub test/ai_assistant_service_test.dart`（11 项既有测试不受影响）
+- `flutter analyze`（0 error；3 条 initializing-formals info 已注释说明）
+- `dart format`、`git diff --check`（通过）
+- 未接 DI/AppState/UI/设置页；未改 `AiAssistantService`/i18n catalog（i18n key 新增/退休均为 0）；测试断言默认关闭、无 key 不可用、请求体不含词库/历史字段、key 不缓存明文。
+
 ## [Unreleased-PLAN_469-LEARNING-GOAL-UI] - 2026-10-07
 
 ### 原因
