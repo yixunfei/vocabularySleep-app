@@ -70,7 +70,7 @@
 - [x] 设计 `entry_uid` 不稳定时的学习记录映射与冲突报告。（PLAN_472：entry_uid 稳定生成建议 + old→new word_id 映射率可测量 + 四类冲突报告要求；PLAN_474 在 15k 样本上离线验证算法 mappingRate=1.0、确定性 true、0 冲突）
 - [x] 编写离线迁移统计工具，对现有 15k 词库生成 before/after 体积、字段保留和风险报告；报告见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](../docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)。
 - [ ] 为 SQLite 增加新 schema 版本、备份、事务、失败恢复和迁移状态。（设计已由 PLAN_472/473 完成：ADR_473 双库影子迁移 + 备份先行 + 分批事务 + 状态机 + 回滚策略；实施留测试库验证切片，需 ADR 转「已接受」）
-- [ ] 先在测试数据库和复制样本上验证，再考虑真实用户数据库迁移。（PLAN_474 已完成 entry_uid 算法的 15k 样本离线验证；完整迁移的测试库验证需复制数据库，留后续切片）
+- [ ] 先在测试数据库和复制样本上验证，再考虑真实用户数据库迁移。（PLAN_474 完成 entry_uid 算法 15k 离线验证（mappingRate=1.0）；PLAN_475 在临时内存库完成 v2 schema 最小闭环验证（三表 15,000 行、rowParity/detailParity=true、抽样全有效）；完整迁移的测试库验证需复制真实结构数据库 + ADR 接受，留后续切片）
 
 **验收**：迁移报告能逐条说明保留、合并、丢弃和无法映射的内容；失败不会破坏原库；用户进度映射率可测量。
 

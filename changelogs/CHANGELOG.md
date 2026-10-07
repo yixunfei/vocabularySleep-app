@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_475-V2-MINIMAL-LOOP] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 1 要求先在测试数据库和复制样本上验证。PLAN_474 已验证 entry_uid 算法，本切片在临时内存库上验证 ADR_473 核心机制（v2 影子表 + 映射 + id_map + 校验）的最小闭环。
+
+### 新增
+
+- `scripts/verify_canonical_v2_minimal_loop.dart`：内存库建 v2 影子表（`v2_words`/`v2_word_details`/`v2_id_map`）→ 读词库 JSON → 按映射规则写入（事务，失败回滚）→ 校验行数一致性、entry_uid 唯一性、id_map 完整性、抽样内容有效性。复用 PLAN_474 `stableEntryUid`。
+- `test/canonical_v2_minimal_loop_test.dart`：6 项测试（uid 确定性/gloss 区分、空 lemma 丢弃、行数/id_map 一致、唯一约束下重复 uid 回滚、空输入）。
+
+### 验证
+
+- `flutter test --no-pub test/canonical_v2_minimal_loop_test.dart`（6 项通过）
+- `dart run scripts/verify_canonical_v2_minimal_loop.dart assets/en_zh_15000_wordbook.json build/canonical-v2-minimal-loop-20261007.json`：**15,000 词条全部写入三表（各 15,000 行）、rowParity=true、detailParity=true、mappingRate=1.0、50 抽样内容全有效**。
+- `flutter analyze`（0 error）；`dart format`、`git diff --check`（通过）
+- 临时内存库用完即弃，未触碰真实用户库/运行时/schema；不做完整迁移（备份/状态机/进度重指向/读路径切换需 ADR 接受）。
+
 ## [Unreleased-PLAN_453-STAGE4-SUBPAGE-REVIEW] - 2026-10-07
 
 ### 原因
