@@ -136,7 +136,7 @@
 - [x] 触达 i18n 时运行 placeholder audit、maintenance report 和旧 helper 扫描。（PLAN_464 复核：placeholder 审计 missing=0/mismatch=0；维护报告 fatal 全 0、activeRetirements=0；代码文件旧 helper 零匹配；catalog 无 Dart 插值泄漏；本轮新增/退休 key 均为 0）
 - [x] 更新 `PROJECT_DOMAIN.md`、`modules/practice/README.md`、学习模块 README 和 changelog。（PLAN_463 完成三处文档同步；无独立学习模块 README，已在 practice README 与开发指南统一收口）
 - [x] 更新风险清单、迁移报告、性能报告和必要 ADR。（PLAN_464：风险清单见下「风险与缓解」表更新；迁移报告已有 PLAN_455 canonical 统计；性能报告以 PLAN_457 慢查询日志 + 阶段 0 画像为基线，真机性能数据待补；本阶段未引入新架构决策，无需新 ADR——AI gateway/learning 服务层均为 PLAN_453 既定方向的具体实现）
-- [x] 记录真机限制、未处理项和后续计划编号。（PLAN_464 记录，见下方执行记录）
+- [x] 记录真机限制、未处理项和后续计划编号。（PLAN_464 记录 + 2026-10-07 整体验收证据固化 [`LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE`](../docs/learning/LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md)：六阶段交付索引、整体验证命令结果、剩余项外部依赖分类、结论边界）
 
 ## 风险与缓解
 

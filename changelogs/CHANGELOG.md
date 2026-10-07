@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-ACCEPTANCE-EVIDENCE] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 6 收尾：把各阶段的可复现验证证据集中固化成一份可审查的整体验收报告。
+
+### 新增
+
+- `docs/learning/LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md`：整体验收证据记录——整体验证命令结果（六阶段交付索引与证据链接）、剩余项外部依赖分类（50k 样本/真机环境/真实迁移实施/AI 授权 UI）、结论边界（桌面基线非真机结论、设计验证非已实施迁移）。
+
+### 验证（2026-10-07 复核）
+
+- `flutter test --no-pub`：**1048 项全部通过**（含 PLAN_475/476 新增）。
+- `node --test scripts/tests/*.test.js`：**24 项全部通过**。
+- `node scripts/audit_i18n_placeholders.js`：missing=0、mismatch=0、missingParams=0。
+- `flutter analyze --no-pub`：**0 error**；4 warning（未跟踪临时工具，不属本计划范围）；131 info（既有风格 lint）。
+- `dart format`、`git diff --check`：通过。
+
 ## [Unreleased-PLAN_477-DEVICE-SOP] - 2026-10-07
 
 ### 原因
