@@ -275,3 +275,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 新增 5 项测试（空报告、词道分布、今日会话计入、空队列、派生不改既有 getter）。
 - 验证：5 项新测试通过；27 项既有测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
 - 后续：目标持久化（repository/DB schema）与报告页/目标向导 UI 为阶段 3 的下一批接入子切片（PLAN_468），需先固定旧练习行为 golden test。
+
+### 2026-10-07（阶段 3 学习目标 settings 持久化接入）
+
+- 完成 [`PLAN_468`](./PLAN_468_学习目标settings持久化接入切片.md)：`SettingsService` 新增 `learning_goal_v1` KV 通道（`loadLearningGoal`/`saveLearningGoal`/`clearLearningGoal`，缺失/损坏返回 null，与 `practiceDashboard` 同模式）；`AppState` 新增 `learningGoal` getter（懒加载缓存）与 save/clear 写入路径，通知复用 `_practiceStore.notifyChanged()` 单一通道。**零 schema 迁移**（new-only baseline 禁止加表，settings KV 无需迁移），未改判题/SM-2/练习写入。
+- 新增 6 项测试（null 默认、round-trip、重启持久化、清除、损坏容错、不影响练习计数器）。
+- 验证：6 项新测试通过；23 项既有测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
+- 后续：报告页/目标向导 UI（阶段 3 最后一批接入，PLAN_469）与阶段 4 真机验证。
