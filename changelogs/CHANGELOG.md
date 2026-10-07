@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_472-CANONICAL-V2-DESIGN] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 1 要求定义 canonical schema v2 的最小字段集合、v1→v2 映射规则、entry_uid 学习记录映射与冲突报告。PLAN_455 提供了离线映射统计基础，但正式设计文档尚未形成。
+
+### 新增
+
+- `docs/learning/LEARNING_PRACTICE_CANONICAL_V2_FIELD_SPEC.md`：最小字段集合定义——主词条 5 字段（entry_uid/lemma/normalized_lemma/primary_gloss/sort_index）、结构化详情 6 组（glosses/parts_of_speech/pronunciations/examples/forms/relations）、检索投影 2 派生、媒体引用 1、用户扩展 4 类（extra/style/tags/legacy 列），逐项标注类型/必要性/来源/空值规则；明确去除的运行时冗余（`source_payload_json`/`entry_json`/`extension_json`/legacy 独立列）；附与 `WordEntry.fromMap`/`WordFieldItem`/legacy key 别名的对应验证依据。
+- `docs/learning/LEARNING_PRACTICE_CANONICAL_V2_MAPPING_RULES.md`：v1 三种输入形态（原始 JSON/运行时兼容列/word_fields 子表）的字段映射、词条/释义两级去重、空字段不写入、内容保留/转换保留/不再保留分类、entry_uid 稳定生成建议（明确不用 PLAN_455 候选 UID）、old→new word_id 学习记录映射率可测量要求、四类冲突报告（保留/合并/丢弃/无法映射）。
+
+### 验证
+
+- 纯设计文档，无代码/schema/数据/迁移脚本变更；`git diff --check` 通过。
+- 字段与规则有代码证据支撑（`WordEntry.fromMap` 所需列、`WordFieldItem` 结构、legacy key 别名映射、PLAN_455 统计数据）。
+- entry_uid 稳定映射的用户进度验证与 schema 版本/备份/事务/回滚留后续切片。
+
 ## [Unreleased-PLAN_453-STAGE4-STATE-REVIEW] - 2026-10-07
 
 ### 原因

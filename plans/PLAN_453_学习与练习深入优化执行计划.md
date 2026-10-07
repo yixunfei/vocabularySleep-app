@@ -65,9 +65,9 @@
 
 **目标**：去掉运行时冗余，同时建立可回滚迁移。
 
-- [ ] 定义主词条、结构化详情、检索投影、媒体引用和用户扩展的最小字段集合。
-- [ ] 明确 `wordbook.v1` 输入到 v2 的映射、重复去除规则、空字段规则和内容保留规则。
-- [ ] 设计 `entry_uid` 不稳定时的学习记录映射与冲突报告。
+- [x] 定义主词条、结构化详情、检索投影、媒体引用和用户扩展的最小字段集合。（PLAN_472 完成 [`LEARNING_PRACTICE_CANONICAL_V2_FIELD_SPEC`](../docs/learning/LEARNING_PRACTICE_CANONICAL_V2_FIELD_SPEC.md)）
+- [x] 明确 `wordbook.v1` 输入到 v2 的映射、重复去除规则、空字段规则和内容保留规则。（PLAN_472 完成 [`LEARNING_PRACTICE_CANONICAL_V2_MAPPING_RULES`](../docs/learning/LEARNING_PRACTICE_CANONICAL_V2_MAPPING_RULES.md)）
+- [x] 设计 `entry_uid` 不稳定时的学习记录映射与冲突报告。（PLAN_472：entry_uid 稳定生成建议 + old→new word_id 映射率可测量 + 四类冲突报告要求；用户进度映射验证需复制数据库，留后续切片）
 - [x] 编写离线迁移统计工具，对现有 15k 词库生成 before/after 体积、字段保留和风险报告；报告见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](../docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)。
 - [ ] 为 SQLite 增加新 schema 版本、备份、事务、失败恢复和迁移状态。
 - [ ] 先在测试数据库和复制样本上验证，再考虑真实用户数据库迁移。
