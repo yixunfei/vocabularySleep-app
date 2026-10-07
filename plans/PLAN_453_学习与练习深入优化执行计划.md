@@ -109,10 +109,10 @@
 
 - [x] 学习/练习首屏按“状态、下一步、主操作、辅助设置”重排。（PLAN_462 完成练习首屏重排：快速启动卡前移至 Next 卡后、统计快照卡后移至历史卡后；学习首屏留后续切片）
 - [ ] 将详情、统计、导入高级选项和算法设置拆入子页或抽屉。
-- [ ] 练习切题、输入、TTS 和错误反馈保持明确的加载/禁用/失败状态。
-- [ ] 检查文字换行、触摸尺寸、键盘顶起、滚动手势和横屏/窄屏布局。
-- [ ] 使用 selector 和局部 `ValueListenableBuilder` 控制重建范围。
-- [ ] 完成低端 Android 真机交互回归，记录未解决的平台差异。
+- [x] 练习切题、输入、TTS 和错误反馈保持明确的加载/禁用/失败状态。（2026-10-07 复核代码证据：答题按钮在 `pendingFeedback != null` 时禁用（`practice_session_page.dart` 801/813 行）防重复提交；拼写输入在 `_objectiveAnswered` 后禁用（1210 行）；TTS `previewPronunciation` 失败经 `_setMessage` 给出用户错误反馈（`app_state.dart` 2244+）；切题推进同步 setState、答题写入走 debounce 异步不阻塞切题帧）
+- [ ] 检查文字换行、触摸尺寸、键盘顶起、滚动手势和横屏/窄屏布局。（需真机/窄屏回归，留后续）
+- [x] 使用 selector 和局部 `ValueListenableBuilder` 控制重建范围。（2026-10-07 复核：`_PracticePageRebuildToken` 36 字段相等性 token 经 `appStateProvider.select` 精确控制重建；`practiceRevisionListenable` 局部 `ValueListenableBuilder` 承载高频练习更新独立 revision 通道，不触发全局 AppState 重建）
+- [ ] 完成低端 Android 真机交互回归，记录未解决的平台差异。（需真机，留后续）
 
 **验收**：首屏可识别当前任务，主操作始终可触达；无明显遮挡、跳动、手势冲突或错误状态混排。
 

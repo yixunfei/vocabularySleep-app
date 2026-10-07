@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-STAGE4-STATE-REVIEW] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 4 的「练习切题/输入/TTS/错误反馈状态明确」与「selector/局部 ValueListenableBuilder 控制重建范围」两项需复核代码证据确认是否已满足，避免重复工作。
+
+### 复核结果（代码证据，无代码改动）
+
+- **状态明确**：答题按钮在 `pendingFeedback != null` 时禁用（`practice_session_page.dart` 801/813 行）防重复提交；拼写输入在 `_objectiveAnswered` 后禁用（1210 行）；TTS `previewPronunciation` 失败经 `_setMessage` 给出用户错误反馈（`app_state.dart` 2244+）；切题推进同步 setState、答题写入走 debounce 异步不阻塞切题帧。
+- **重建范围控制**：`_PracticePageRebuildToken` 36 字段相等性 token 经 `appStateProvider.select` 精确控制重建；`practiceRevisionListenable` 局部 `ValueListenableBuilder` 承载高频练习更新独立 revision 通道，不触发全局 AppState 重建。
+- 两项据此在 PLAN_453 勾选；剩余「文字换行/触摸尺寸/键盘顶起/滚动手势/横竖屏」与「低端 Android 真机回归」需真机/窄屏环境，留后续。
+- 全量复核：完整 `flutter test --no-pub` **1040 项全部通过**（含 PLAN_467-471 新增）。
+
 ## [Unreleased-PLAN_471-AI-DI-WIRING] - 2026-10-07
 
 ### 原因
