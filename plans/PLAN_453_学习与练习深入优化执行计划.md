@@ -131,8 +131,8 @@
 
 ### 阶段 6：整体验收与文档闭环
 
-- [ ] 既有测试与新增测试全绿。
-- [ ] 运行目标 `flutter analyze`、格式检查和 `git diff --check`。
+- [x] 既有测试与新增测试全绿。（2026-10-07 复核：完整 `flutter test --no-pub` 1009 项全部通过，含 PLAN_457-462 新增 69 项）
+- [x] 运行目标 `flutter analyze`、格式检查和 `git diff --check`。（2026-10-07 复核：`flutter analyze --no-pub` 0 error；4 warning 均在未跟踪的临时工具 `tool/list_s3_wordbooks.dart`，不属本计划范围；128 info 为既有风格 lint）
 - [ ] 触达 i18n 时运行 placeholder audit、maintenance report 和旧 helper 扫描。
 - [x] 更新 `PROJECT_DOMAIN.md`、`modules/practice/README.md`、学习模块 README 和 changelog。（PLAN_463 完成三处文档同步；无独立学习模块 README，已在 practice README 与开发指南统一收口）
 - [ ] 更新风险清单、迁移报告、性能报告和必要 ADR。
@@ -243,3 +243,9 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 完成 [`PLAN_462`](./PLAN_462_练习首屏信息层级重排切片.md)：练习首屏按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排。快速启动卡（4 主操作）从第 9 位前移至 Next 卡后，统计快照卡后移至历史卡后；286 行原子移动，零逻辑/文案/状态/事件改动。
 - 测试适配：ListView 懒构建使位置敏感断言失效，两个练习页 smoke 测试改为「先验证首屏 Quick start 再滚动到 round-setup 卡」；属合理位置更新，非逻辑回归。
 - 验证：完整 `test/ui_smoke_test.dart` 148 项全部通过；`flutter analyze` 页面文件无问题；格式与 diff 检查通过。真机窄屏回归无设备，记录为后续项。
+
+### 2026-10-07（阶段 6 模块文档收口与全量验收复核）
+
+- 完成 [`PLAN_463`](./PLAN_463_学习练习模块文档收口切片.md)：`modules/practice/README.md` 新增 PLAN_453 能力清单与接入边界、开发指南「已有能力」补服务层小节、`PROJECT_DOMAIN.md` 补阶段 2-5 条目。纯文档，零代码。
+- 全量验收复核：完整 `flutter test --no-pub` **1009 项全部通过**（含 PLAN_457-462 新增 69 项）；`flutter analyze --no-pub` **0 error**（4 warning 均在未跟踪临时工具 `tool/list_s3_wordbooks.dart`，不属本计划范围；128 info 为既有风格 lint）。
+- 阶段 6「既有测试与新增测试全绿」「运行目标 flutter analyze、格式检查和 git diff --check」两项据此勾选。

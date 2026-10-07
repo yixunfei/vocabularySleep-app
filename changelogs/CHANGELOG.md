@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-STAGE6-FULL-VERIFY] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 6 要求复核既有测试与新增测试全绿、运行目标 `flutter analyze`、格式检查和 `git diff --check`，作为 7 个切片累积改动后的整体验收。
+
+### 验证（复核结果）
+
+- 完整 `flutter test --no-pub`：**1009 项全部通过**（含 PLAN_457-462 新增 69 项：AI 接口 11、learning 服务层 18、质量/错因 18、目标/进度 22，及既有套件）。
+- `flutter analyze --no-pub`：**0 error**；4 warning 均在未跟踪临时工具 `tool/list_s3_wordbooks.dart`（PLAN_456 临时工具，不属本计划范围）；128 info 为既有风格 lint。
+- `git diff --check`：通过。
+- 阶段 6「既有测试与新增测试全绿」「运行目标 flutter analyze、格式检查和 git diff --check」两项据此在 PLAN_453 勾选。
+
 ## [Unreleased-PLAN_463-MODULE-DOCS-SYNC] - 2026-10-07
 
 ### 原因
