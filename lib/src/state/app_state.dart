@@ -229,8 +229,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   bool _practiceDashboardPersistPending = false;
   final Map<int, WordMemoryProgress> _pendingPracticeProgressByWordId =
       <int, WordMemoryProgress>{};
-  final List<_PendingPracticeMemoryEvent> _pendingPracticeMemoryEvents =
-      <_PendingPracticeMemoryEvent>[];
+  // Queue (ListQueue) gives O(1) removeFirst; List.removeAt(0) is O(n) and
+  // would run once per persisted event inside the answer flush loop.
+  final Queue<_PendingPracticeMemoryEvent> _pendingPracticeMemoryEvents =
+      ListQueue<_PendingPracticeMemoryEvent>();
   final LinkedHashMap<int, WordMemoryProgress?> _memoryProgressIndex =
       LinkedHashMap<int, WordMemoryProgress?>();
   bool _disposed = false;
@@ -3387,7 +3389,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           weakReasonIds: event.weakReasonIds,
           sessionTitle: event.sessionTitle,
         );
-        _pendingPracticeMemoryEvents.removeAt(0);
+        _pendingPracticeMemoryEvents.removeFirst();
         persistedEvents += 1;
       }
     } catch (error, stackTrace) {
