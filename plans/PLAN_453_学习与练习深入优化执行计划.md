@@ -99,7 +99,7 @@
 - [x] 增加会话 ID、暂停、恢复、异常退出恢复和重复提交幂等性。（PLAN_459 会话引擎完成：会话 ID 注入、暂停/恢复、快照恢复、同词幂等）
 - [x] 保留 flashcard、释义选择、拼写、mixed，后续再增加听辨、例句填空等题型。（PLAN_459 题型策略保留四题型；新题型扩展点已在接口预留）
 - [x] 将错因从手工标签扩展为本地规则建议，用户可采纳或忽略。（PLAN_460 完成：`LocalWeakReasonAdvisor` 只读规则，输出建议+依据，不写入状态）
-- [x] 增加目标、每日计划、连续学习、词道分布、未来 7 日到期和学习报告。（PLAN_461 完成：`LearningGoal` 模型 + `LearningProgressService` 聚合服务，纯模型/只读服务层；持久化与 UI 接入留后续切片）
+- [x] 增加目标、每日计划、连续学习、词道分布、未来 7 日到期和学习报告。（PLAN_461 完成：`LearningGoal` 模型 + `LearningProgressService` 聚合服务；PLAN_467 已将报告/当日队列以只读派生 getter 接入 AppState，目标持久化与 UI 留后续切片）
 
 **验收**：用户可在 3 步内建立一个可执行目标，退出后能恢复会话；调度、统计和历史在重启后保持一致；旧练习行为测试全绿。
 
@@ -267,3 +267,11 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 完成 [`PLAN_465`](./PLAN_465_搜索索引FTS5前缀索引迁移成本评估切片.md)：产出 [`LEARNING_PRACTICE_SEARCH_INDEX_EVALUATION`](../docs/learning/LEARNING_PRACTICE_SEARCH_INDEX_EVALUATION.md)。实测 FTS5 可用（SQLite 3.43.2）；确认 4 模式全前导通配符致 B-tree 索引无效、搜索列可建外部内容表；决策建议为无 50k/真机 p95 数据前不迁移，FTS5+trigram 为中期方向。
 - 完成 [`PLAN_466`](./PLAN_466_导入流式化现状评估切片.md)：逐行审查后台 worker 与兼容路径，确认分块/有界让出/批量事务已满足，主 isolate 经 `TransferableTypedData` 零拷贝不并存 string/对象树；worker isolate 内完整对象树为 JSON 单文档格式根本限制，进一步流式化需真机 OOM 证据。导入路径回归（原子性/字节流/worker 动态导入）含于 1009 项全绿套件。
 - 两项均为只评估不实施；阶段 2 八项任务至此全部有结论（6 项实施 + 2 项评估），阶段 2 的真机验收数据（50k/SQLite/profile）仍待阶段 0 补采。
+
+### 2026-10-07（阶段 3 学习派生层只读接入）
+
+- 完成 [`PLAN_467`](./PLAN_467_学习派生层只读接入切片.md)：`AppState` 新增 `learningProgressReport`（范围=已跟踪词∪当前词本）与 `learningDailySchedule({dailyReviewLimit, newWordQuota})` 两个只读派生成员，委托 PLAN_459/461 的纯服务；**未新增写入路径、未持久化、未改 UI/判题/SM-2/数据库**。
+- 范围设计：报告范围取「已跟踪进度词∪当前词本词」并集 id（全局报告语义，避免依赖词本加载状态）。
+- 新增 5 项测试（空报告、词道分布、今日会话计入、空队列、派生不改既有 getter）。
+- 验证：5 项新测试通过；27 项既有测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
+- 后续：目标持久化（repository/DB schema）与报告页/目标向导 UI 为阶段 3 的下一批接入子切片（PLAN_468），需先固定旧练习行为 golden test。
