@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_476-OPERATIONS-BASELINE] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 0 要求记录学习首页、搜索、详情、练习首屏、下一题和答题写入的 profile 数据。真机优先，但桌面基线是合法的可比基线（「任何后续优化都能与同一设备、同一词库规模和同一操作步骤比较」）。
+
+### 新增
+
+- `scripts/profile_learning_operations.dart`：真实 `AppDatabaseService`（临时 SQLite）+ 可控词库样本，对 9 个操作各做 25 次 `Stopwatch` 测量，输出 p50/p95/min/max；预热后测量。
+- `test/profile_learning_operations_test.dart`：结构验证 + 报告产物生成（1500 词等比样本，`build/profile-learning-operations-20261007.json`）。
+
+### 验证（桌面基线，1500 词，明确标注非真机）
+
+- `flutter test --no-pub test/profile_learning_operations_test.dart`（2 项通过）
+- 基线数据：search_all p95=461µs、search_word p95=151µs、search_fuzzy p95=1.3ms、hydrate_detail p95=66µs、answer_progress_upsert p95=78µs、answer_event_insert p95=88µs、getWordsLite_100 p95=941µs、getWords_100_full p95=6.5ms、advance_question_index≈0。
+- 指南目标（搜索 p95 < 250 ms、下一题 p95 < 100 ms）在桌面基线下均满足；**不宣称任何性能改善**，真机 profile 仍需后续采集。
+- `flutter analyze`（0 error）；`dart format`、`git diff --check`（通过）
+
 ## [Unreleased-PLAN_475-V2-MINIMAL-LOOP] - 2026-10-07
 
 ### 原因
