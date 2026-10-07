@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_464-STAGE6-CLOSEOUT] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 6 要求完成 i18n 专项复核、更新风险清单/迁移报告/性能报告/必要 ADR、记录真机限制与未处理项及后续计划编号。
+
+### 验证（i18n 专项复核）
+
+- `node scripts/audit_i18n_placeholders.js`：catalog 16312 keys、missing=0、placeholderMismatch=0、missingParams=0。
+- `node scripts/maintain_i18n_catalog.js --limit 20`：fatal 全 0（duplicateCsvKeys/duplicateRegistryIds/missingLocaleColumns）、activeRetirements=0；3505 unreferenced + 417 staleRegistrySources 为历史债务，按计划不清空。
+- 旧 helper 扫描：`rg "pickUiText|lookupBySourcePair|_lifeText|_lifeCatalogPairText|pickSleepText" lib --glob "*.dart"` 代码文件零匹配。
+- Dart 插值泄漏扫描：`rg "\$\{|\$[A-Za-z_]" lib/l10n/catalog/app_texts.csv` 零匹配。
+- 本轮 PLAN_457-462 新增/退休 i18n key 均为 0，未触达 catalog/registry。
+
+### 风险清单现状
+
+- 迁移/去重/调度（高）未触发：本阶段改动均为纯服务层与 UI 重排，未触碰数据库迁移、词条合并、SM-2。
+- 查询优化（中）：固定排序 + 全量测试 + 搜索回归覆盖。
+- 页面拆分（中）：「先抽纯服务再接 UI」+ 148 项 UI smoke 覆盖。
+- AI（高）：默认关闭 + 零网络依赖 + 最小上下文模型覆盖。
+- 大文件（中）：新增服务 < 300 行、模型 < 150 行，符合规模约束。
+- 本阶段无新架构决策，无需新 ADR（AI gateway/learning 服务层为 PLAN_452/453 既定方向的具体实现）。
+
+### 真机限制与未处理项
+
+- 真机限制：50k 画像、SQLite 体积、真机 profile 未采集（无设备）；搜索 p95/首屏/下一题/答题写入真机指标、低端 Android 交互回归无法验收；未做真机性能宣称。
+- 后续计划编号建议：PLAN_465（阶段 2 FTS5/导入流式化，需 50k 基线）、PLAN_466（阶段 3 接入 AppState + 持久化 + UI，需 golden test，风险最高）、PLAN_467（阶段 4 真机验证）、PLAN_468（阶段 5 真实 provider + secure key slot）。
+
 ## [Unreleased-PLAN_453-STAGE6-FULL-VERIFY] - 2026-10-07
 
 ### 原因

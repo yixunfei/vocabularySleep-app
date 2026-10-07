@@ -133,10 +133,10 @@
 
 - [x] 既有测试与新增测试全绿。（2026-10-07 复核：完整 `flutter test --no-pub` 1009 项全部通过，含 PLAN_457-462 新增 69 项）
 - [x] 运行目标 `flutter analyze`、格式检查和 `git diff --check`。（2026-10-07 复核：`flutter analyze --no-pub` 0 error；4 warning 均在未跟踪的临时工具 `tool/list_s3_wordbooks.dart`，不属本计划范围；128 info 为既有风格 lint）
-- [ ] 触达 i18n 时运行 placeholder audit、maintenance report 和旧 helper 扫描。
+- [x] 触达 i18n 时运行 placeholder audit、maintenance report 和旧 helper 扫描。（PLAN_464 复核：placeholder 审计 missing=0/mismatch=0；维护报告 fatal 全 0、activeRetirements=0；代码文件旧 helper 零匹配；catalog 无 Dart 插值泄漏；本轮新增/退休 key 均为 0）
 - [x] 更新 `PROJECT_DOMAIN.md`、`modules/practice/README.md`、学习模块 README 和 changelog。（PLAN_463 完成三处文档同步；无独立学习模块 README，已在 practice README 与开发指南统一收口）
-- [ ] 更新风险清单、迁移报告、性能报告和必要 ADR。
-- [ ] 记录真机限制、未处理项和后续计划编号。
+- [x] 更新风险清单、迁移报告、性能报告和必要 ADR。（PLAN_464：风险清单见下「风险与缓解」表更新；迁移报告已有 PLAN_455 canonical 统计；性能报告以 PLAN_457 慢查询日志 + 阶段 0 画像为基线，真机性能数据待补；本阶段未引入新架构决策，无需新 ADR——AI gateway/learning 服务层均为 PLAN_453 既定方向的具体实现）
+- [x] 记录真机限制、未处理项和后续计划编号。（PLAN_464 记录，见下方执行记录）
 
 ## 风险与缓解
 
@@ -249,3 +249,15 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 完成 [`PLAN_463`](./PLAN_463_学习练习模块文档收口切片.md)：`modules/practice/README.md` 新增 PLAN_453 能力清单与接入边界、开发指南「已有能力」补服务层小节、`PROJECT_DOMAIN.md` 补阶段 2-5 条目。纯文档，零代码。
 - 全量验收复核：完整 `flutter test --no-pub` **1009 项全部通过**（含 PLAN_457-462 新增 69 项）；`flutter analyze --no-pub` **0 error**（4 warning 均在未跟踪临时工具 `tool/list_s3_wordbooks.dart`，不属本计划范围；128 info 为既有风格 lint）。
 - 阶段 6「既有测试与新增测试全绿」「运行目标 flutter analyze、格式检查和 git diff --check」两项据此勾选。
+
+### 2026-10-07（阶段 6 收尾：i18n 专项、风险清单与未处理项记录）
+
+- 完成 [`PLAN_464`](./PLAN_464_阶段6收尾_i18n专项风险清单与未处理项记录切片.md)。
+- **i18n 专项复核**：placeholder 审计 missing=0/mismatch=0；维护报告 fatal 全 0、activeRetirements=0；代码文件旧 helper（`pickUiText`/`_lifeText`/`_lifeCatalogPairText` 等）零匹配；catalog 无 Dart 插值泄漏；本轮 PLAN_457-462 新增/退休 key 均为 0。3505 unreferenced + 417 staleRegistrySources 为历史债务，按计划不清空。
+- **风险清单现状**：迁移/去重/调度风险（高）均未触发——本阶段所有改动均为纯服务层与 UI 重排，未触碰数据库迁移、词条删除合并、SM-2 算法；查询优化风险（中）已由固定排序 + 全量测试 + 搜索回归覆盖；页面拆分风险（中）由「先抽纯服务再接 UI」策略与 148 项 UI smoke 覆盖；AI 风险（高）由默认关闭 + 零网络依赖 + 最小上下文模型覆盖；大文件风险（中）——新增服务文件均 < 300 行、模型 < 150 行，符合规模约束。本阶段未引入新架构决策，无需新 ADR（AI gateway 与 learning 服务层均为 PLAN_452/453 既定方向的具体实现）。
+- **真机限制**：阶段 0 的 50k 词库画像、SQLite 体积、真机 profile 仍未采集（无设备/环境）；阶段 2 的搜索 p95、首屏、下一题、答题写入真机指标，阶段 4 的低端 Android 交互回归均无法在无真机条件下验收。所有「性能改善」结论仅以单元测试与代码分析为据，未做真机宣称。
+- **未处理项与后续计划编号建议**：
+  1. 阶段 2：FTS5/前缀索引评估、导入流式化（需先补 50k 基线；建议 PLAN_465）。
+  2. 阶段 3 接入：learning 服务层接入 `AppState` + 目标/进度持久化 + UI（需先固定旧练习行为 golden test；建议 PLAN_466，风险最高）。
+  3. 阶段 4：练习会话页切题/输入/TTS 状态明确化的真机验证、窄屏手势回归（需真机；建议并入 PLAN_466 或单独 PLAN_467）。
+  4. 阶段 5 真实 provider：OpenAI 兼容 HTTP provider + secure key slot 读取（建议 PLAN_468）。
