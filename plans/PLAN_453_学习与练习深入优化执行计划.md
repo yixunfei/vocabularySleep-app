@@ -83,8 +83,8 @@
 - [ ] 评估 SQLite FTS5、前缀索引和当前包含搜索的迁移成本。
 - [ ] 详情只加载当前词及必要相邻词；限制 hydrate cache，并使失效可观测。
 - [ ] 导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。
-- [ ] 搜索请求支持取消和代际提交，旧结果不能覆盖新查询。
-- [ ] 练习事件队列改为 O(1) 出队结构，并把批量写入移出答题帧。
+- [x] 搜索请求支持取消和代际提交，旧结果不能覆盖新查询。（既有 `WordbookSearchStore` generation/signature 机制已满足，2026-10-07 复核测试 `serializes workers, commits latest query`、`disposing ignores an in-flight search result` 通过）
+- [x] 练习事件队列改为 O(1) 出队结构，并把批量写入移出答题帧。（2026-10-07 完成：`_pendingPracticeMemoryEvents` 由 `List.removeAt(0)` 改为 `Queue(ListQueue).removeFirst()`；批量写入本就在 debounce Timer 中异步执行）
 - [x] 为页面 selector、列表窗口、缓存命中和慢查询增加 debug/profile 指标。（PLAN_457 完成慢查询日志）
 
 **验收**：目标设备上搜索 p95、首屏、下一题和答题写入达到指导文档指标；无持续掉帧；内存峰值和数据库体积有前后数据。
@@ -196,3 +196,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 为 `getWords` 添加慢查询日志（>50ms 时记录警告）。
 - 所有现有测试通过（35 项数据库测试 + 搜索相关测试）。
 - 本次未修改学习语义、数据库 schema 或 i18n catalog。
+
+### 2026-10-07（阶段 2 事件队列与搜索代际复核）
+
+- 练习事件队列 O(1) 化：`_pendingPracticeMemoryEvents` 由 `List` + `removeAt(0)`（O(n)，flush 内逐事件调用导致 O(n²)）改为 `Queue(ListQueue)` + `removeFirst()`（O(1)）。FIFO 顺序与失败重试语义不变；批量写入本就在 debounce Timer 中异步执行，不在答题帧。
+- 搜索取消与代际提交复核：既有 `WordbookSearchStore` 的 generation/signature 机制已满足 PLAN_453 要求——`schedule()` 递增 generation 使旧请求失效，`complete()` 双校验防止旧结果覆盖新查询，`cancel()` 清空 pending；AppState 提交前再校验词本与 signature。隔离 worker 层无硬中断 API，结果在提交前被丢弃即可。
+- 验证：`flutter test --no-pub test/app_state_practice_test.dart`（12 项通过，含队列重试、暂停生命周期 flush、延迟持久化）；`test/app_state_wordbook_search_test.dart` 搜索代际测试通过；`flutter analyze` 修改文件无新增问题；`dart format` 与 `git diff --check` 通过。
+- 未修改学习语义、数据库 schema、搜索行为或 i18n catalog。

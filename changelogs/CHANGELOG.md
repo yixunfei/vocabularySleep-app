@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-EVENT-QUEUE-O1] - 2026-10-07
+
+### 原因
+
+- `_pendingPracticeMemoryEvents` 使用 `List` + `removeAt(0)` 出队，单次 O(n)，在 flush 循环内逐事件调用使整批写入退化为 O(n²)，连续答题时持久化成本随队列长度平方增长。
+
+### 修改
+
+- `lib/src/state/app_state.dart`：`_pendingPracticeMemoryEvents` 由 `List<_PendingPracticeMemoryEvent>` 改为 `Queue<_PendingPracticeMemoryEvent>`（`ListQueue`），flush 中 `removeAt(0)` 改为 `removeFirst()`，出队 O(1)。FIFO 顺序与失败重试语义不变。
+- 搜索取消与代际提交复核：既有 `WordbookSearchStore` generation/signature 机制确认满足 PLAN_453 要求（旧结果不能覆盖新查询），无代码改动。
+
+### 验证
+
+- `flutter test --no-pub test/app_state_practice_test.dart`（12 项通过，含队列重试、暂停生命周期 flush、延迟持久化）
+- `flutter test --no-pub test/app_state_wordbook_search_test.dart`（搜索代际提交测试通过）
+- `flutter analyze --no-pub lib/src/state/app_state.dart`（仅 5 条既有 info 级 lint，与本次修改无关）
+- `dart format`、`git diff --check`（通过）
+
 ## [Unreleased-PLAN_457-QUERY-OPTIMIZATION] - 2025-01-28
 
 ### 原因
