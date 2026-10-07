@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_453-HYDRATE-LRU] - 2026-10-07
+
+### 原因
+
+- `_hydratedWordCache` 使用 `Map` + `List` 跟踪 LRU 顺序，每次缓存命中执行 `List.remove()`、每次淘汰执行 `removeAt(0)`，均为 O(n)（n≤64），命中路径存在不必要的线性成本。
+
+### 修改
+
+- `lib/src/state/app_state.dart`：`_hydratedWordCache` 改为单个 `LinkedHashMap`。touch = 删除重插（O(1)），evict = 删除首个 key（O(1)）。淘汰顺序（LRU）、64 条上限与失效点（`_setWords`、`_clearSelectedWordbookWords`）不变。
+
+### 验证
+
+- `flutter test --no-pub test/database_service_test.dart test/app_state_init_test.dart`（52 项通过，含动态字段 hydrate、按需 hydrate、大词本延迟 hydrate）
+- `flutter analyze --no-pub lib/src/state/app_state.dart`（仅 5 条既有 info 级 lint，与本次修改无关）
+- `dart format`、`git diff --check`（通过）
+
 ## [Unreleased-PLAN_453-EVENT-QUEUE-O1] - 2026-10-07
 
 ### 原因

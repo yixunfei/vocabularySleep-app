@@ -81,7 +81,7 @@
 - [x] 所有运行时查询改为显式列，移除详情热路径的 `SELECT *`。（PLAN_457 完成）
 - [x] 统一 40～100 条页面窗口和游标分页，避免 100000 默认限制和大 OFFSET。（PLAN_457 完成默认 limit 调整）
 - [ ] 评估 SQLite FTS5、前缀索引和当前包含搜索的迁移成本。
-- [ ] 详情只加载当前词及必要相邻词；限制 hydrate cache，并使失效可观测。
+- [x] 详情只加载当前词及必要相邻词；限制 hydrate cache，并使失效可观测。（既有 lite 投影 + 64 条 LRU 上限 + `_setWords`/`_clearSelectedWordbookWords` 失效点已满足；2026-10-07 将 LRU 由 Map+List 改为 `LinkedHashMap`，touch/evict 降为 O(1)）
 - [ ] 导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。
 - [x] 搜索请求支持取消和代际提交，旧结果不能覆盖新查询。（既有 `WordbookSearchStore` generation/signature 机制已满足，2026-10-07 复核测试 `serializes workers, commits latest query`、`disposing ignores an in-flight search result` 通过）
 - [x] 练习事件队列改为 O(1) 出队结构，并把批量写入移出答题帧。（2026-10-07 完成：`_pendingPracticeMemoryEvents` 由 `List.removeAt(0)` 改为 `Queue(ListQueue).removeFirst()`；批量写入本就在 debounce Timer 中异步执行）
@@ -203,3 +203,9 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 搜索取消与代际提交复核：既有 `WordbookSearchStore` 的 generation/signature 机制已满足 PLAN_453 要求——`schedule()` 递增 generation 使旧请求失效，`complete()` 双校验防止旧结果覆盖新查询，`cancel()` 清空 pending；AppState 提交前再校验词本与 signature。隔离 worker 层无硬中断 API，结果在提交前被丢弃即可。
 - 验证：`flutter test --no-pub test/app_state_practice_test.dart`（12 项通过，含队列重试、暂停生命周期 flush、延迟持久化）；`test/app_state_wordbook_search_test.dart` 搜索代际测试通过；`flutter analyze` 修改文件无新增问题；`dart format` 与 `git diff --check` 通过。
 - 未修改学习语义、数据库 schema、搜索行为或 i18n catalog。
+
+### 2026-10-07（阶段 2 hydrate cache LRU 优化）
+
+- `_hydratedWordCache` 由 `Map` + `List` 顺序跟踪改为单个 `LinkedHashMap`：touch = 删除重插（O(1)），evict = 删除首个 key（O(1)）。此前每次缓存命中 `List.remove()`、每次淘汰 `removeAt(0)` 均为 O(n)（n≤64）。
+- 淘汰顺序（LRU）、64 条上限与 `_setWords`/`_clearSelectedWordbookWords` 失效点不变；「限制 hydrate cache、失效可观测」一项确认满足。
+- 验证：`flutter test --no-pub test/database_service_test.dart test/app_state_init_test.dart`（52 项通过，含动态字段 hydrate、按需 hydrate、大词本延迟 hydrate）；分析与格式检查通过。
