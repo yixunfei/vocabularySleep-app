@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_459-LEARNING-ENGINE] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 3 要求从「做题并记录」扩展为可持续的长期学习流程，第一步是抽离 `LearningScheduler`、`PracticeSessionEngine`、`QuestionGenerator` 三个接口，且不得修改 SM-2 算法与现有练习行为。
+
+### 新增
+
+- `lib/src/services/learning/learning_scheduler.dart`：`LearningScheduler` 接口与 `Sm2LearningScheduler` 默认实现。在既有 `WordMemoryProgress` 上只读调度：到期/逾期复习队列（连败恢复优先 + 最逾期优先）、新词配额、每日复习上限与溢出计数、范围筛选、未来 7 日到期分桶。到期语义与 `MemoryLaneSelector` 对齐。
+- `lib/src/services/learning/practice_session_engine.dart`：`PracticeSessionEngine` 接口与 `DefaultPracticeSessionEngine`。不可变 `PracticeSessionSnapshot`、会话 ID 注入、暂停/恢复、快照恢复（异常退出继续）、同一 wordId 一次会话幂等（重复出现跳过并推进游标）。
+- `lib/src/services/learning/question_generator.dart`：`QuestionGenerator` 接口与 `DefaultQuestionGenerator`。弱因→题型映射（spelling→拼写、meaning/recall→释义选择、pronunciation→flashcard），无历史时确定性轮换；保留 flashcard/释义选择/拼写/mixed 四题型。
+- 三个测试文件共 18 项单元测试。
+
+### 验证
+
+- `flutter test --no-pub test/learning_scheduler_test.dart test/practice_session_engine_test.dart test/question_generator_test.dart`（18 项通过）
+- `flutter test --no-pub test/app_state_practice_test.dart test/database_service_test.dart`（47 项既有测试不受影响）
+- `flutter analyze --no-pub lib/src/services/learning/`（无问题）
+- `dart format`、`git diff --check`（通过）
+- 未修改 SM-2、AppState、页面、数据库、i18n catalog（i18n key 新增/退休均为 0）；接口未接线，UI 接入留后续切片。
+
 ## [Unreleased-PLAN_458-AI-GATEWAY] - 2026-10-07
 
 ### 原因

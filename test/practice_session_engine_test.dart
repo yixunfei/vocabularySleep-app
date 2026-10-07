@@ -1,0 +1,117 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/practice_session_engine.dart';
+
+WordEntry _word(int id) => WordEntry(id: id, wordbookId: 1, word: 'word_$id');
+
+void main() {
+  final words = <WordEntry>[_word(1), _word(2), _word(3)];
+
+  group('DefaultPracticeSessionEngine lifecycle', () {
+    test('starts active at first word with empty answers', () {
+      final engine = DefaultPracticeSessionEngine.start(
+        sessionId: 's-1',
+        words: words,
+      );
+      final snapshot = engine.snapshot;
+
+      expect(snapshot.sessionId, 's-1');
+      expect(snapshot.status, PracticeSessionStatus.active);
+      expect(snapshot.currentWord?.id, 1);
+      expect(snapshot.answeredCount, 0);
+      expect(snapshot.totalCount, 3);
+    });
+
+    test('submitAnswer advances and completes after last word', () {
+      final engine = DefaultPracticeSessionEngine.start(
+        sessionId: 's-2',
+        words: words,
+      );
+
+      engine.submitAnswer(remembered: true);
+      expect(engine.snapshot.currentWord?.id, 2);
+      expect(engine.snapshot.rememberedCount, 1);
+
+      engine.submitAnswer(remembered: false, weakReasonIds: const ['meaning']);
+      expect(engine.snapshot.currentWord?.id, 3);
+
+      final done = engine.submitAnswer(remembered: true);
+      expect(done.status, PracticeSessionStatus.completed);
+      expect(done.currentWord, isNull);
+      expect(done.answeredCount, 3);
+      expect(done.rememberedCount, 2);
+    });
+
+    test('duplicate word in queue is answered once and skipped later', () {
+      final engine = DefaultPracticeSessionEngine.start(
+        sessionId: 's-3',
+        words: <WordEntry>[_word(1), _word(1), _word(2)],
+      );
+
+      engine.submitAnswer(remembered: true);
+      expect(engine.snapshot.answeredCount, 1);
+      expect(engine.snapshot.currentWord?.id, 1);
+
+      // 第二次遇到同词：不重复记录答案，但游标推进到下一题。
+      engine.submitAnswer(remembered: false);
+      expect(engine.snapshot.answeredCount, 1);
+      expect(engine.snapshot.answers.single.remembered, isTrue);
+      expect(engine.snapshot.currentWord?.id, 2);
+    });
+
+    test('pause blocks submission until resumed', () {
+      final engine = DefaultPracticeSessionEngine.start(
+        sessionId: 's-4',
+        words: words,
+      );
+
+      engine.pause();
+      expect(engine.snapshot.status, PracticeSessionStatus.paused);
+
+      final blocked = engine.submitAnswer(remembered: true);
+      expect(blocked.answeredCount, 0);
+
+      engine.resume();
+      expect(engine.snapshot.status, PracticeSessionStatus.active);
+
+      engine.submitAnswer(remembered: true);
+      expect(engine.snapshot.answeredCount, 1);
+    });
+
+    test('completed session ignores further submissions', () {
+      final engine = DefaultPracticeSessionEngine.start(
+        sessionId: 's-5',
+        words: <WordEntry>[_word(1)],
+      );
+
+      engine.submitAnswer(remembered: true);
+      final completed = engine.snapshot;
+      final ignored = engine.submitAnswer(remembered: false);
+
+      expect(identical(completed, ignored), isTrue);
+      expect(completed.answeredCount, 1);
+    });
+  });
+
+  group('DefaultPracticeSessionEngine restore', () {
+    test('restores snapshot and continues from cursor', () {
+      final original = DefaultPracticeSessionEngine.start(
+        sessionId: 's-6',
+        words: words,
+      );
+      original.submitAnswer(remembered: false);
+      original.pause();
+
+      final restored = DefaultPracticeSessionEngine.restore(original.snapshot);
+      expect(restored.snapshot.sessionId, 's-6');
+      expect(restored.snapshot.status, PracticeSessionStatus.paused);
+      expect(restored.snapshot.answeredCount, 1);
+      expect(restored.snapshot.currentWord?.id, 2);
+
+      restored.resume();
+      restored.submitAnswer(remembered: true);
+      expect(restored.snapshot.answeredCount, 2);
+    });
+  });
+}

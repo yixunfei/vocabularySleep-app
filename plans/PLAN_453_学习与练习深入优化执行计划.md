@@ -93,11 +93,11 @@
 
 **目标**：从“做题并记录”扩展为可持续的长期学习流程。
 
-- [ ] 抽离 `LearningScheduler`、`PracticeSessionEngine` 和 `QuestionGenerator` 接口。
-- [ ] 支持新词配额、到期复习、逾期处理、每日上限、范围筛选和继续学习。
+- [x] 抽离 `LearningScheduler`、`PracticeSessionEngine` 和 `QuestionGenerator` 接口。（PLAN_459 完成：接口 + 纯逻辑默认实现 + 18 项测试；未接 AppState）
+- [x] 支持新词配额、到期复习、逾期处理、每日上限、范围筛选和继续学习。（PLAN_459 调度层完成：配额/上限/逾期排序/范围/恢复；UI 接入留后续切片）
 - [ ] 将回答质量细化为 Again/Hard/Good/Easy 或等价本地化模型，并保留旧记录解释。
-- [ ] 增加会话 ID、暂停、恢复、异常退出恢复和重复提交幂等性。
-- [ ] 保留 flashcard、释义选择、拼写、mixed，后续再增加听辨、例句填空等题型。
+- [x] 增加会话 ID、暂停、恢复、异常退出恢复和重复提交幂等性。（PLAN_459 会话引擎完成：会话 ID 注入、暂停/恢复、快照恢复、同词幂等）
+- [x] 保留 flashcard、释义选择、拼写、mixed，后续再增加听辨、例句填空等题型。（PLAN_459 题型策略保留四题型；新题型扩展点已在接口预留）
 - [ ] 将错因从手工标签扩展为本地规则建议，用户可采纳或忽略。
 - [ ] 增加目标、每日计划、连续学习、词道分布、未来 7 日到期和学习报告。
 
@@ -216,3 +216,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 新增 11 项单元测试覆盖：noop 默认、模板确定性、主备降级、关闭 AI 快速失败、取消不重试、超时、失败可捕获、缓存键稳定。
 - 边界确认：无网络依赖（`rg` 零匹配）、未接 DI/页面/AppState/数据库/i18n；secure key slot 复用既有 `SecureKeyValueStore` blob 协议，真实 provider 切片再落地 key 读取。
 - 验证：11 项新测试通过，12 项既有练习测试不受影响，分析与格式检查通过。
+
+### 2026-10-07（阶段 3 学习调度与会话引擎接口抽离）
+
+- 完成 [`PLAN_459`](./PLAN_459_学习调度与会话引擎接口抽离切片.md)：新增 `lib/src/services/learning/` 三个接口与纯逻辑默认实现——`LearningScheduler`/`Sm2LearningScheduler`（到期/逾期排序、新词配额、每日上限溢出、未来 7 日到期计数，只读复用 `MemoryLaneSelector` 语义）、`PracticeSessionEngine`/`DefaultPracticeSessionEngine`（不可变快照、会话 ID 注入、暂停/恢复、快照恢复、同词幂等跳过）、`QuestionGenerator`/`DefaultQuestionGenerator`（弱因→题型映射 + 确定性轮换，保留四题型）。
+- 新增 18 项单元测试；实现中修正两处设计并以注释标注：调度排序对连败无 nextReview 采用恢复优先；会话幂等语义为「同一 wordId 一次会话只记录一次答案，重复出现跳过并推进游标」。
+- 边界确认：未修改 SM-2 算法、quality 映射、`AppState`、页面、数据库、i18n catalog；调度/引擎/题型均未接线，UI 接入与目标/计划持久化留后续切片。
+- 验证：18 项新测试通过；47 项既有测试（practice + database）不受影响；`flutter analyze lib/src/services/learning/` 无问题；格式与 diff 检查通过。
