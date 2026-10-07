@@ -296,3 +296,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - 新增 11 项测试（可用性双条件、降级、最小请求体断言、Bearer 头、错误分类、取消不发 HTTP）。
 - 验证：11 项新测试通过；11 项既有 AI 接口测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
 - 未接 DI/AppState/UI/设置页（接线留后续切片）；默认仍关闭，`AiAssistantService` 降级链（PLAN_458）在无 key/未授权时降级到本地模板。
+
+### 2026-10-07（阶段 5 AI provider DI 接线）
+
+- 完成 [`PLAN_471`](./PLAN_471_AI_provider_DI接线切片.md)：`SettingsService` 新增 `ai_assistant_enabled_v1` 布尔开关（KV 通道零 schema 迁移，默认 false，不存凭据）；`AppDependencies` 组装 `OpenAiCompatibleProvider`（enabled/key reader 委托 settings/secure storage slot `ai_assistant.api_key.v1`）+ 本地模板 fallback → `AiAssistantService`，暴露为 `aiAssistantGateway` 依赖。不在启动时 `refreshAvailability()`，用户不开启即等于无 AI。
+- 新增 4 项测试（默认降级、无 key 降级、双条件可用、activeProviderId 反映 fallback）。
+- 验证：4 项新测试通过；22 项既有 AI 测试不受影响；`flutter analyze` 0 error；格式与 diff 检查通过。
+- 未接设置页 UI/AppState AI 调用入口/新 i18n key（用户授权流程留后续切片，需用户决策）；endpoint/model 为常量占位，设置页切片再暴露编辑。
