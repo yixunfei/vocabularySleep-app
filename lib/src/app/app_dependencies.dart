@@ -4,6 +4,10 @@ import 'package:provider/provider.dart';
 
 import '../repositories/repositories.dart';
 import '../services/ambient_service.dart';
+import '../services/ai/ai_assistant_gateway.dart';
+import '../services/ai/ai_assistant_service.dart';
+import '../services/ai/local_template_ai_provider.dart';
+import '../services/ai/openai_compatible_provider.dart';
 import '../services/asr_service.dart';
 import '../services/built_in_wordbook_source.dart';
 import '../services/cstcloud_resource_cache_service.dart';
@@ -12,6 +16,7 @@ import '../services/database_service.dart';
 import '../services/focus_service.dart';
 import '../services/playback_service.dart';
 import '../services/reminder_service.dart';
+import '../services/secure_key_value_store.dart';
 import '../services/settings_service.dart';
 import '../services/system_calendar_service.dart';
 import '../services/todo_reminder_service.dart';
@@ -39,6 +44,7 @@ class AppDependencies {
     required this.asr,
     required this.focusService,
     required this.appState,
+    required this.aiAssistantGateway,
   });
 
   final AppDatabaseService database;
@@ -57,6 +63,7 @@ class AppDependencies {
   final AsrServiceContract asr;
   final FocusService focusService;
   final AppState appState;
+  final AiAssistantGateway aiAssistantGateway;
 
   factory AppDependencies.create() {
     final importer = WordbookImportService();
@@ -112,6 +119,24 @@ class AppDependencies {
       remoteResourcePrewarm: cstCloudResourcePrewarm,
     );
 
+    // [风险] AI 辅助 DI 接线（PLAN_471）：OpenAI primary + 本地模板
+    // fallback。enabled reader 读 settings KV（默认 false），key reader 委托
+    // secure storage slot（惰性读取不缓存明文）。endpoint/model 用常量占位 +
+    // settings 读取预留，设置页切片再暴露编辑。不在启动时调用
+    // refreshAvailability()，可用性在首次 complete 时惰性判断——用户不开启
+    // 即等于无 AI。
+    final secureKeyValueStore = FlutterSecureKeyValueStore();
+    final aiProvider = OpenAiCompatibleProvider(
+      endpoint: _defaultAiEndpoint,
+      model: _defaultAiModel,
+      enabledReader: () async => settings.loadAiAssistantEnabled(),
+      apiKeyReader: () => secureKeyValueStore.read(aiAssistantApiKeySlot),
+    );
+    final aiAssistantGateway = AiAssistantService(
+      primaryProvider: aiProvider,
+      fallbackProvider: const LocalTemplateAiProvider(),
+    );
+
     return AppDependencies._(
       database: database,
       maintenanceRepository: maintenanceRepository,
@@ -129,8 +154,18 @@ class AppDependencies {
       asr: asr,
       focusService: focusService,
       appState: appState,
+      aiAssistantGateway: aiAssistantGateway,
     );
   }
+
+  /// AI 辅助 secure storage slot（PLAN_471）。key 本身只存于系统安全存储，
+  /// 不落 settings 行/备份/导出。
+  static const String aiAssistantApiKeySlot = 'ai_assistant.api_key.v1';
+
+  // endpoint/model 占位常量：设置页切片再暴露编辑（届时读 settings）。
+  static const String _defaultAiEndpoint =
+      'https://api.openai.com/v1/chat/completions';
+  static const String _defaultAiModel = 'gpt-4o-mini';
 
   List<Override> get riverpodOverrides => <Override>[
     appStateProvider.overrideWith((ref) => appState),

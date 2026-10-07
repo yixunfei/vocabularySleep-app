@@ -390,6 +390,19 @@ class SettingsService {
     _store.setSetting(learningGoalKey, '');
   }
 
+  /// [风险] AI 辅助启用开关（PLAN_471）：默认 false，用户显式授权才开启。
+  /// KV 通道零 schema 迁移；key 本身走 secure storage slot（见 PLAN_470），
+  /// 此处只存布尔开关，不存凭据。
+  static const String aiAssistantEnabledKey = 'ai_assistant_enabled_v1';
+
+  bool loadAiAssistantEnabled() {
+    return _store.getSetting(aiAssistantEnabledKey) == '1';
+  }
+
+  void saveAiAssistantEnabled(bool enabled) {
+    _store.setSetting(aiAssistantEnabledKey, enabled ? '1' : '0');
+  }
+
   Set<String> loadRememberedWords() {
     final raw = _store.getSetting('rememberedWords');
     if (raw == null || raw.trim().isEmpty) {

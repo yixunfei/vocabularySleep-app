@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_471-AI-DI-WIRING] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 5 要求未来 provider 走依赖注入。PLAN_470 已落地 `OpenAiCompatibleProvider`，本切片把它组装进 `AppDependencies` DI 容器（默认关闭、无 UI）。
+
+### 新增
+
+- `lib/src/services/settings_service.dart`：`aiAssistantEnabledKey='ai_assistant_enabled_v1'` + `loadAiAssistantEnabled()`/`saveAiAssistantEnabled(bool)`（KV 通道零 schema 迁移，默认 false，只存布尔开关不存凭据）。
+- `lib/src/app/app_dependencies.dart`：组装 `OpenAiCompatibleProvider`（enabled reader 委托 settings、key reader 委托 `FlutterSecureKeyValueStore.read('ai_assistant.api_key.v1')`，endpoint/model 常量占位）+ `LocalTemplateAiProvider` fallback → `AiAssistantService`，暴露为 `aiAssistantGateway` 依赖。不在启动时调用 `refreshAvailability()`，可用性首次 complete 时惰性判断。
+- `test/ai_assistant_di_wiring_test.dart`：4 项测试（默认降级、无 key 降级、双条件可用、activeProviderId 反映 fallback）。
+
+### 验证
+
+- `flutter test --no-pub test/ai_assistant_di_wiring_test.dart`（4 项通过）
+- `flutter test --no-pub test/ai_assistant_service_test.dart test/openai_compatible_provider_test.dart`（22 项既有测试不受影响）
+- `flutter analyze`（0 error）；`dart format`、`git diff --check`（通过）
+- 未接设置页/AppState UI/新 i18n key；默认 enabled=false，用户不开启即等于无 AI；key 不落 settings 行/备份/导出。
+
 ## [Unreleased-PLAN_470-OPENAI-PROVIDER] - 2026-10-07
 
 ### 原因
