@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_465-SEARCH-INDEX-EVAL] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 2 要求评估 SQLite FTS5、前缀索引和当前包含搜索的迁移成本（只评估，不实施）。
+
+### 新增
+
+- `docs/learning/LEARNING_PRACTICE_SEARCH_INDEX_EVALUATION.md`：搜索索引迁移成本评估。现状事实（4 模式全前导通配符 `LIKE '%q%'`、6 个搜索 B-tree 索引对前导 `%` 无效必全表扫描、搜索列已冗余可建外部内容表、new-only baseline 迁移策略）、三路径对比表、FTS5 迁移成本明细（建表/回填/触发器同步/查询改写/LIKE 降级）与风险点（CJK 分词、fuzzy 等价、排序、baseline 协调）、前缀索引成本与「改变搜索结果」风险、决策建议与前置条件。
+
+### 验证
+
+- FTS5 可用性实测：`sqlite3: ^2.9.4` 捆绑 SQLite 3.43.2，临时探针创建 fts5 虚拟表成功（探针已删除，未入库）。
+- 边界确认：未创建虚拟表、未改 schema 版本/查询、未做真机测量；结论均有代码证据与实测支撑。
+- 决策建议：无 50k/真机 p95 数据前不迁移；FTS5+trigram 为中期方向（CJK 友好）；前缀索引仅限 word 精确场景且不静默替换包含搜索。
+- 纯文档/评估改动，无代码/测试/i18n 变更；`git diff --check` 通过。
+
 ## [Unreleased-PLAN_464-STAGE6-CLOSEOUT] - 2026-10-07
 
 ### 原因

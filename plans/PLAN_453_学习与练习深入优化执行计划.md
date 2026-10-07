@@ -80,7 +80,7 @@
 
 - [x] 所有运行时查询改为显式列，移除详情热路径的 `SELECT *`。（PLAN_457 完成）
 - [x] 统一 40～100 条页面窗口和游标分页，避免 100000 默认限制和大 OFFSET。（PLAN_457 完成默认 limit 调整）
-- [ ] 评估 SQLite FTS5、前缀索引和当前包含搜索的迁移成本。
+- [x] 评估 SQLite FTS5、前缀索引和当前包含搜索的迁移成本。（PLAN_465 完成评估文档；实测 FTS5 可用，结论：无真机 p95 数据前不迁移，FTS5+trigram 为中期方向，前缀索引仅限 word 精确场景且不静默替换包含搜索）
 - [x] 详情只加载当前词及必要相邻词；限制 hydrate cache，并使失效可观测。（既有 lite 投影 + 64 条 LRU 上限 + `_setWords`/`_clearSelectedWordbookWords` 失效点已满足；2026-10-07 将 LRU 由 Map+List 改为 `LinkedHashMap`，touch/evict 降为 O(1)）
 - [ ] 导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。
 - [x] 搜索请求支持取消和代际提交，旧结果不能覆盖新查询。（既有 `WordbookSearchStore` generation/signature 机制已满足，2026-10-07 复核测试 `serializes workers, commits latest query`、`disposing ignores an in-flight search result` 通过）
@@ -257,7 +257,7 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - **风险清单现状**：迁移/去重/调度风险（高）均未触发——本阶段所有改动均为纯服务层与 UI 重排，未触碰数据库迁移、词条删除合并、SM-2 算法；查询优化风险（中）已由固定排序 + 全量测试 + 搜索回归覆盖；页面拆分风险（中）由「先抽纯服务再接 UI」策略与 148 项 UI smoke 覆盖；AI 风险（高）由默认关闭 + 零网络依赖 + 最小上下文模型覆盖；大文件风险（中）——新增服务文件均 < 300 行、模型 < 150 行，符合规模约束。本阶段未引入新架构决策，无需新 ADR（AI gateway 与 learning 服务层均为 PLAN_452/453 既定方向的具体实现）。
 - **真机限制**：阶段 0 的 50k 词库画像、SQLite 体积、真机 profile 仍未采集（无设备/环境）；阶段 2 的搜索 p95、首屏、下一题、答题写入真机指标，阶段 4 的低端 Android 交互回归均无法在无真机条件下验收。所有「性能改善」结论仅以单元测试与代码分析为据，未做真机宣称。
 - **未处理项与后续计划编号建议**：
-  1. 阶段 2：FTS5/前缀索引评估、导入流式化（需先补 50k 基线；建议 PLAN_465）。
-  2. 阶段 3 接入：learning 服务层接入 `AppState` + 目标/进度持久化 + UI（需先固定旧练习行为 golden test；建议 PLAN_466，风险最高）。
-  3. 阶段 4：练习会话页切题/输入/TTS 状态明确化的真机验证、窄屏手势回归（需真机；建议并入 PLAN_466 或单独 PLAN_467）。
-  4. 阶段 5 真实 provider：OpenAI 兼容 HTTP provider + secure key slot 读取（建议 PLAN_468）。
+  1. 阶段 2：导入流式化（避免 bytes/string/对象树并存峰值内存；建议 PLAN_466）。FTS5/前缀索引评估已由 PLAN_465 完成，迁移实施需先补 50k/真机 p95 基线（建议 PLAN_467）。
+  2. 阶段 3 接入：learning 服务层接入 `AppState` + 目标/进度持久化 + UI（需先固定旧练习行为 golden test；建议 PLAN_468，风险最高）。
+  3. 阶段 4：练习会话页切题/输入/TTS 状态明确化的真机验证、窄屏手势回归（需真机；建议并入 PLAN_468 或单独 PLAN_469）。
+  4. 阶段 5 真实 provider：OpenAI 兼容 HTTP provider + secure key slot 读取（建议 PLAN_470）。
