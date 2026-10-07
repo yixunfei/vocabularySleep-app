@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_462-PRACTICE-HOME-REORDER] - 2026-10-07
+
+### 原因
+
+- 练习首屏的 4 个主操作（快速启动卡）位于第 9 位，375dp 首屏只能看到头部 + 词本状态 + Next 卡顶部，主操作完全下沉，违背「主操作始终可触达」（PLAN_453 阶段 4）。
+
+### 修改
+
+- `lib/src/ui/pages/practice_page.dart`：练习首屏按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排。快速启动卡（当前词速练/7 词热身/随机冲刺/跟读）从第 9 位前移至 Next 卡后；统计快照卡后移至历史卡后。最终顺序：PageHeader → 词本状态条 → Next 卡 → 快速启动卡 → Round 设置卡 → 词道卡 → 错题本卡 → 历史卡 → 统计快照卡 → SettingTile 列表。纯卡片顺序移动（286 行），零逻辑、文案、状态、事件改动。
+- `test/ui_smoke_test.dart`：两个练习页 smoke 测试适配 ListView 懒构建——改为「先验证首屏 Quick start（无需滚动），再滚动到 round-setup 卡」。属位置变化导致的合理更新，非逻辑回归。
+
+### 验证
+
+- `flutter test --no-pub test/ui_smoke_test.dart`（148 项全部通过）
+- `flutter analyze --no-pub lib/src/ui/pages/practice_page.dart`（无问题）
+- `dart format`、`git diff --check`（通过）
+- i18n 新增/退休 key 均为 0；未触达 catalog、registry、状态或逻辑。
+- 真机窄屏回归无设备，记录为后续项。
+
 ## [Unreleased-PLAN_461-LEARNING-GOAL-PROGRESS] - 2026-10-07
 
 ### 原因

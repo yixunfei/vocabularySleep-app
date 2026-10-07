@@ -6055,6 +6055,21 @@ void main() {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const PracticePage());
 
+      // Quick start card now sits right below the Next card (PLAN_462),
+      // inside the first viewport: verify it before any scrolling.
+      expect(find.text('Quick start'), findsOneWidget);
+      expect(find.text('7-word warmup'), findsOneWidget);
+      expect(find.text('Shuffle sprint'), findsOneWidget);
+
+      // Quick start card was moved above round setup (PLAN_462), so the
+      // round setup card may sit below the fold: scroll it into view first.
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey<String>('practice-round-setup-card')),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
       expect(
         find.byKey(const ValueKey<String>('practice-round-setup-card')),
         findsOneWidget,
@@ -6096,17 +6111,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Wrong notebook'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('Quick start'),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Quick start'), findsOneWidget);
-      expect(find.text('7-word warmup'), findsOneWidget);
-      expect(find.text('Shuffle sprint'), findsOneWidget);
     });
 
     testWidgets('practice page distinguishes search loading from empty', (
@@ -6165,6 +6169,11 @@ void main() {
       final state = _FakeAppState.sample(uiLanguage: 'zh');
       await _pumpPage(tester, state: state, child: const PracticePage());
 
+      // Quick start card sits below the Next card (PLAN_462), inside the
+      // first viewport: verify it before any scrolling.
+      expect(find.text('\u5feb\u901f\u5f00\u59cb'), findsOneWidget);
+      expect(find.text('\u5f53\u524d\u8bcd\u901f\u7ec3'), findsWidgets);
+
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey<String>('practice-memory-card')),
         250,
@@ -6184,16 +6193,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('\u9519\u9898\u672c'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('\u5feb\u901f\u5f00\u59cb'),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('\u5feb\u901f\u5f00\u59cb'), findsOneWidget);
-      expect(find.text('\u5f53\u524d\u8bcd\u901f\u7ec3'), findsWidgets);
       expect(find.textContaining('\u8930\u64b3'), findsNothing);
     });
 

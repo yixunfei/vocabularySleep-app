@@ -148,6 +148,149 @@ class PracticePage extends ConsumerWidget {
           wordbookWords: wordbookWords,
         ),
         const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  i18n.t('inline.ui.pages.practice_page.quick_start_c5b829'),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  i18n.t(
+                    'inline.ui.pages.practice_page.keep_warmups_shuffled_sprints_and_pronunciation_drills_t_54bd03',
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: <Widget>[
+                    _buildQuickLaunchCard(
+                      context,
+                      icon: Icons.flash_on_rounded,
+                      title: i18n.t(
+                        'inline.ui.pages.practice_page.current_word_sprint_5c2877',
+                      ),
+                      subtitle: i18n.t(
+                        'inline.ui.pages.practice_page.1_card_warmup_f2bf20',
+                      ),
+                      onTap: () => _openPracticeSession(
+                        context,
+                        title: i18n.t(
+                          'inline.ui.pages.practice_page.current_word_sprint_5c2877',
+                        ),
+                        subtitle: i18n.t(
+                          'inline.ui.pages.practice_page.single_item_mini_session_424690',
+                        ),
+                        words: <WordEntry>[current],
+                        shuffle: false,
+                        rotationKey: _buildPracticeScopeRotationKey(
+                          state,
+                          slot: 'current-word',
+                        ),
+                        rotationSource: buckets.currentSprintSource,
+                        rotationSourceCount: currentSprintSourceWords.length,
+                        rotationBatchSize: 1,
+                        rotationAnchorWord: current,
+                      ),
+                    ),
+                    _buildQuickLaunchCard(
+                      context,
+                      icon: Icons.local_fire_department_rounded,
+                      title: i18n.t(
+                        'inline.ui.pages.practice_page.7_word_warmup_5e2367',
+                      ),
+                      subtitle: i18n.t(
+                        'inline.ui.pages.practice_page.start_fast_from_current_scope_662ffa',
+                      ),
+                      onTap: warmupWords.isEmpty
+                          ? () => _showNoWordsSnack(context, i18n)
+                          : () => _openPracticeSession(
+                              context,
+                              title: i18n.t(
+                                'inline.ui.pages.practice_page.7_word_warmup_5e2367',
+                              ),
+                              subtitle: i18n.t(
+                                'inline.ui.pages.practice_page.warmupwords_length_words_494b66',
+                                params: <String, Object?>{
+                                  'warmupWords': warmupWords.length,
+                                },
+                              ),
+                              words: scopedWords,
+                              shuffle: false,
+                              rotationKey: _buildPracticeScopeRotationKey(
+                                state,
+                                slot: 'warmup-7',
+                              ),
+                              rotationSource: PracticeRoundSource.currentScope,
+                              rotationSourceCount: scopedWords.length,
+                              rotationBatchSize: 7,
+                            ),
+                    ),
+                    _buildQuickLaunchCard(
+                      context,
+                      icon: Icons.shuffle_rounded,
+                      title: i18n.t(
+                        'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
+                      ),
+                      subtitle: i18n.t(
+                        'inline.ui.pages.practice_page.shuffle_the_current_scope_11281f',
+                      ),
+                      onTap: scopedWords.isEmpty
+                          ? () => _showNoWordsSnack(context, i18n)
+                          : () => _openPracticeSession(
+                              context,
+                              title: i18n.t(
+                                'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
+                              ),
+                              subtitle: i18n.t(
+                                'inline.ui.pages.practice_page.scopedwords_length_words_33fa4f',
+                                params: <String, Object?>{
+                                  'scope': scopedWords.length,
+                                },
+                              ),
+                              words: scopedWords,
+                              shuffle: true,
+                              rotationKey: _buildPracticeScopeRotationKey(
+                                state,
+                                slot: 'shuffle-sprint',
+                              ),
+                              rotationSource: PracticeRoundSource.currentScope,
+                              rotationSourceCount: scopedWords.length,
+                              rotationBatchSize:
+                                  state.practiceRoundSettings.roundSize,
+                              rotationCursorAdvance:
+                                  state.practiceRoundSettings.roundSize,
+                            ),
+                    ),
+                    _buildQuickLaunchCard(
+                      context,
+                      icon: Icons.mic_external_on_rounded,
+                      title: i18n.t(
+                        'inline.ui.pages.practice_page.pronunciation_drill_cb58bf',
+                      ),
+                      subtitle: i18n.t(
+                        'inline.ui.pages.practice_page.follow_along_with_current_word_3b5d8d',
+                      ),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => FollowAlongPage(word: current),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
         _buildPracticeRoundSetupCard(
           context,
           i18n: i18n,
@@ -292,149 +435,6 @@ class PracticePage extends ConsumerWidget {
                       label: i18n.t(
                         'toolbox.sound.soothing.mode_filter_favorites',
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  i18n.t('inline.ui.pages.practice_page.quick_start_c5b829'),
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.keep_warmups_shuffled_sprints_and_pronunciation_drills_t_54bd03',
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: <Widget>[
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.flash_on_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.current_word_sprint_5c2877',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.1_card_warmup_f2bf20',
-                      ),
-                      onTap: () => _openPracticeSession(
-                        context,
-                        title: i18n.t(
-                          'inline.ui.pages.practice_page.current_word_sprint_5c2877',
-                        ),
-                        subtitle: i18n.t(
-                          'inline.ui.pages.practice_page.single_item_mini_session_424690',
-                        ),
-                        words: <WordEntry>[current],
-                        shuffle: false,
-                        rotationKey: _buildPracticeScopeRotationKey(
-                          state,
-                          slot: 'current-word',
-                        ),
-                        rotationSource: buckets.currentSprintSource,
-                        rotationSourceCount: currentSprintSourceWords.length,
-                        rotationBatchSize: 1,
-                        rotationAnchorWord: current,
-                      ),
-                    ),
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.local_fire_department_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.7_word_warmup_5e2367',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.start_fast_from_current_scope_662ffa',
-                      ),
-                      onTap: warmupWords.isEmpty
-                          ? () => _showNoWordsSnack(context, i18n)
-                          : () => _openPracticeSession(
-                              context,
-                              title: i18n.t(
-                                'inline.ui.pages.practice_page.7_word_warmup_5e2367',
-                              ),
-                              subtitle: i18n.t(
-                                'inline.ui.pages.practice_page.warmupwords_length_words_494b66',
-                                params: <String, Object?>{
-                                  'warmupWords': warmupWords.length,
-                                },
-                              ),
-                              words: scopedWords,
-                              shuffle: false,
-                              rotationKey: _buildPracticeScopeRotationKey(
-                                state,
-                                slot: 'warmup-7',
-                              ),
-                              rotationSource: PracticeRoundSource.currentScope,
-                              rotationSourceCount: scopedWords.length,
-                              rotationBatchSize: 7,
-                            ),
-                    ),
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.shuffle_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.shuffle_the_current_scope_11281f',
-                      ),
-                      onTap: scopedWords.isEmpty
-                          ? () => _showNoWordsSnack(context, i18n)
-                          : () => _openPracticeSession(
-                              context,
-                              title: i18n.t(
-                                'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
-                              ),
-                              subtitle: i18n.t(
-                                'inline.ui.pages.practice_page.scopedwords_length_words_33fa4f',
-                                params: <String, Object?>{
-                                  'scope': scopedWords.length,
-                                },
-                              ),
-                              words: scopedWords,
-                              shuffle: true,
-                              rotationKey: _buildPracticeScopeRotationKey(
-                                state,
-                                slot: 'shuffle-sprint',
-                              ),
-                              rotationSource: PracticeRoundSource.currentScope,
-                              rotationSourceCount: scopedWords.length,
-                              rotationBatchSize:
-                                  state.practiceRoundSettings.roundSize,
-                              rotationCursorAdvance:
-                                  state.practiceRoundSettings.roundSize,
-                            ),
-                    ),
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.mic_external_on_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.pronunciation_drill_cb58bf',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.follow_along_with_current_word_3b5d8d',
-                      ),
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => FollowAlongPage(word: current),
-                          ),
-                        );
-                      },
                     ),
                   ],
                 ),
