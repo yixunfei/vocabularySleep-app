@@ -120,12 +120,12 @@
 
 **目标**：预留交互方式和数据边界，不让 AI 成为学习链路依赖。
 
-- [ ] 新增 `AiAssistantGateway`、`AiCapability`、请求/响应、取消和错误模型。
-- [ ] 提供 `NoopAiProvider` 与本地模板 provider，默认关闭且可测试。
-- [ ] 预留全局入口和上下文入口协议：当前词、练习反馈、报告和设置页。
-- [ ] 设计上下文裁剪、隐私级别、缓存键、过期、限流和清空策略。
-- [ ] 预留 secure storage key slot，但没有用户授权和真实 provider 前不发送网络请求。
-- [ ] 未来 provider 必须走依赖注入、超时、取消和离线降级；不在 build 中预取。
+- [x] 新增 `AiAssistantGateway`、`AiCapability`、请求/响应、取消和错误模型。（PLAN_458 完成）
+- [x] 提供 `NoopAiProvider` 与本地模板 provider，默认关闭且可测试。（PLAN_458 完成）
+- [x] 预留全局入口和上下文入口协议：当前词、练习反馈、报告和设置页。（PLAN_458 完成 `AiAssistantContext`：当前词/当前题/弱因/用户选择的摘要；UI 入口接线留给后续切片）
+- [x] 设计上下文裁剪、隐私级别、缓存键、过期、限流和清空策略。（PLAN_458 完成隐私级别三档 + 能力作用域缓存键 + `clearCache` 协议；过期/限流随真实 provider 切片落地）
+- [x] 预留 secure storage key slot，但没有用户授权和真实 provider 前不发送网络请求。（PLAN_458 确认复用既有 `SecureKeyValueStore` blob 协议；本切片无网络依赖，`rg` 扫描零匹配）
+- [x] 未来 provider 必须走依赖注入、超时、取消和离线降级；不在 build 中预取。（PLAN_458：`AiAssistantService` 构造注入 provider、20s 超时、取消 token、降级链）
 
 **验收**：关闭 AI、无 key、离线、请求失败和取消时，学习与练习全部可用；接口可由 fake provider 测试；没有上传整本词库的路径。
 
@@ -209,3 +209,10 @@ node scripts/maintain_i18n_catalog.js --limit 20
 - `_hydratedWordCache` 由 `Map` + `List` 顺序跟踪改为单个 `LinkedHashMap`：touch = 删除重插（O(1)），evict = 删除首个 key（O(1)）。此前每次缓存命中 `List.remove()`、每次淘汰 `removeAt(0)` 均为 O(n)（n≤64）。
 - 淘汰顺序（LRU）、64 条上限与 `_setWords`/`_clearSelectedWordbookWords` 失效点不变；「限制 hydrate cache、失效可观测」一项确认满足。
 - 验证：`flutter test --no-pub test/database_service_test.dart test/app_state_init_test.dart`（52 项通过，含动态字段 hydrate、按需 hydrate、大词本延迟 hydrate）；分析与格式检查通过。
+
+### 2026-10-07（阶段 5 AI 辅助接口预留切片）
+
+- 完成 [`PLAN_458`](./PLAN_458_全局AI辅助接口预留切片.md)：新增 `lib/src/services/ai/` 接口层——`AiAssistantGateway`/`AiAssistantProvider` 抽象、`AiCapability` 五类能力、`AiCancellationToken`、错误模型八类、隐私级别三档、能力作用域缓存键、`NoopAiProvider` 与 `LocalTemplateAiProvider`、`AiAssistantService`（降级链 + 20s 超时 + 取消 + 运行期开关 + `clearCache` 协议）。
+- 新增 11 项单元测试覆盖：noop 默认、模板确定性、主备降级、关闭 AI 快速失败、取消不重试、超时、失败可捕获、缓存键稳定。
+- 边界确认：无网络依赖（`rg` 零匹配）、未接 DI/页面/AppState/数据库/i18n；secure key slot 复用既有 `SecureKeyValueStore` blob 协议，真实 provider 切片再落地 key 读取。
+- 验证：11 项新测试通过，12 项既有练习测试不受影响，分析与格式检查通过。

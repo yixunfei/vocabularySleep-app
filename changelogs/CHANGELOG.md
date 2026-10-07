@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_458-AI-GATEWAY] - 2026-10-07
+
+### 原因
+
+- PLAN_453 阶段 5 要求预留全局 AI 辅助接口：默认关闭、可离线降级、可由 fake provider 测试，且 AI 失败不能阻断学习与练习流程。代码库此前没有任何 LLM 接口边界。
+
+### 新增
+
+- `lib/src/services/ai/ai_assistant_models.dart`：`AiCapability`（错因讲解/例句生成/智能出题/会话总结/自由问答）、`AiPrivacyLevel`（localOnly/minimalContext/userConsented）、`AiAssistantErrorKind` 八类、`AiAssistantContext`（仅当前词/当前题/弱因/用户选择的摘要，无词库批量字段）、`AiAssistantRequest/Response` 与能力作用域缓存键。
+- `lib/src/services/ai/ai_assistant_gateway.dart`：`AiAssistantGateway` 与 `AiAssistantProvider` 抽象、`AiCancellationToken`。
+- `lib/src/services/ai/noop_ai_provider.dart`：默认不可用 provider（关闭 AI 时抛出 unavailable）。
+- `lib/src/services/ai/local_template_ai_provider.dart`：离线确定性模板 provider（无网络、无词库访问、相同输入相同输出）。
+- `lib/src/services/ai/ai_assistant_service.dart`：gateway 默认实现，构造注入 provider、主备降级链、20s 超时、取消不重试、运行期开关与 `clearCache` 协议。
+- `test/ai_assistant_service_test.dart`：11 项单元测试。
+
+### 验证
+
+- `flutter test --no-pub test/ai_assistant_service_test.dart`（11 项通过）
+- `flutter test --no-pub test/app_state_practice_test.dart`（12 项既有测试不受影响）
+- `rg "package:dio|package:http|dart:io" lib/src/services/ai/`（零匹配：无网络依赖）
+- `flutter analyze --no-pub lib/src/services/ai/ test/ai_assistant_service_test.dart`（无 error；4 条 initializing-formals info 已在代码注释说明保留原因）
+- `dart format`、`git diff --check`（通过）
+- i18n 新增/退休 key 均为 0；未触达 UI、catalog、registry、数据库或 AppState。
+
 ## [Unreleased-PLAN_453-HYDRATE-LRU] - 2026-10-07
 
 ### 原因
