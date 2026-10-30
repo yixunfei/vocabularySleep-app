@@ -46,6 +46,10 @@ class _MemoryDatabaseService extends AppDatabaseService {
 
   Map<String, String> get settingsValues => _settings;
 
+  // Settings live in this adapter's map, outside the native SQLite transaction.
+  @override
+  bool get supportsAtomicPracticePersistence => false;
+
   @override
   Future<void> init() async {
     initCalls += 1;

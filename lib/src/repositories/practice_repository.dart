@@ -1,3 +1,4 @@
+import '../models/practice_persistence_batch.dart';
 import '../models/word_memory_progress.dart';
 import '../services/database_service.dart';
 
@@ -26,10 +27,25 @@ abstract class PracticeRepository {
   });
 }
 
-class DatabasePracticeRepository implements PracticeRepository {
+/// Optional capability for stores that can commit all runtime projections together.
+abstract interface class AtomicPracticePersistence {
+  bool get supportsAtomicPracticePersistence;
+  void persistPracticeBatch(PracticePersistenceBatch batch);
+}
+
+class DatabasePracticeRepository
+    implements PracticeRepository, AtomicPracticePersistence {
   DatabasePracticeRepository(this._database);
 
   final AppDatabaseService _database;
+
+  @override
+  bool get supportsAtomicPracticePersistence =>
+      _database.supportsAtomicPracticePersistence;
+
+  @override
+  void persistPracticeBatch(PracticePersistenceBatch batch) =>
+      _database.persistPracticeBatch(batch);
 
   @override
   Map<int, WordMemoryProgress> getWordMemoryProgressByWordIds(

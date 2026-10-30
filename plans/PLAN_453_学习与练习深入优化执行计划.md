@@ -29,6 +29,8 @@ PLAN_484 已完成下一轮任务规划（首个实施子切片 PLAN_485 已交�
 
 [PLAN_485](PLAN_485_真实答题草案与链路基线.md)已完成真实AppState答案草案接线与15k最小基线：固定计数/remembered/weak/错因/tracked/SM-2及答题时间，补7项回归，Flutter全量1115项通过（另1项opt-in采样默认跳过，已显式通过）；实际内存/延迟存储顺序未变。A/B均仅部分完成，下一步是B的真实结构复制库、备份/增量迁移、异步单写执行器与提交后发布，再启用C的恢复入口。具体采样与验证边界见计划和[基线报告](../docs/learning/LEARNING_RUNTIME_BASELINE_20261030.md)，不把桌面AppState耗时当作页面或真机验收。
 
+[PLAN_486](PLAN_486_练习批量保存与备份恢复加固.md)已加固现有原生答案保存：进度/事件/dashboard/remembered同事务flush，失败保留待写，dashboard定时器不再单独提前落盘；安全备份恢复先验证/暂存，保护替换前失败及WAL/锁竞争场景。新增9项真实库回归，联合74项目标通过，最终Flutter全量1124项通过（1项opt-in采样跳过）。此处仍为同步延迟写入；异步执行器、题位账本、任务outbox、提交后UI发布和会话重启续练仍待完成。
+
 历史证据见 [2026-10-07 验收记录](../docs/learning/LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md)，保留原始时间与数据；本轮结果单独记录，不覆盖旧证据。
 
 PLAN_479 已完成：收尾练习加载/退出生命周期修复、补 5 项边界回归并修正搜索测试日志清理竞争；最终 Flutter 1055 项、Node 24 项通过，Windows Release 在 K: 构建通过。静态分析仍有既有 4 warning/132 info；Android 真机和实际会话重启恢复不在已验收范围。

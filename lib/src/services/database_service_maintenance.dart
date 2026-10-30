@@ -503,82 +503,92 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
 
   Future<void> restoreSafetyBackup(String backupPath) async {
     await init();
-
-    final backupFile = File(backupPath);
-    if (!await backupFile.exists()) {
-      throw FileSystemException('Backup file does not exist', backupPath);
+    if (p.equals(p.absolute(backupPath), p.absolute(dbPath))) {
+      throw ArgumentError('Cannot restore the active database onto itself');
     }
-
-    final currentDb = File(dbPath);
-    final rollbackPath = '$dbPath.restore_previous';
-    final rollbackDb = File(rollbackPath);
-    final walFile = File('$dbPath-wal');
-    final shmFile = File('$dbPath-shm');
-    final rollbackWal = File('$rollbackPath-wal');
-    final rollbackShm = File('$rollbackPath-shm');
-    var reopenedRestoredDatabase = false;
-
-    _db.execute('PRAGMA wal_checkpoint(FULL);');
-    _db.dispose();
-
+    final source = sqlite3.open(backupPath, mode: OpenMode.readOnly);
+    final suffix = '${DateTime.now().microsecondsSinceEpoch}_$pid';
+    final staged = File('$dbPath.restore_staged_$suffix');
+    final rollback = File('$dbPath.restore_previous_$suffix');
     try {
-      if (await rollbackDb.exists()) {
-        await rollbackDb.delete();
-      }
-      if (await rollbackWal.exists()) {
-        await rollbackWal.delete();
-      }
-      if (await rollbackShm.exists()) {
-        await rollbackShm.delete();
-      }
-      if (await walFile.exists()) {
-        await walFile.delete();
-      }
-      if (await shmFile.exists()) {
-        await shmFile.delete();
-      }
-      if (await currentDb.exists()) {
-        await currentDb.rename(rollbackPath);
-      }
-
-      await backupFile.copy(dbPath);
-      _openDatabase();
-      reopenedRestoredDatabase = true;
-      await _prepareDatabase();
-
-      if (await rollbackDb.exists()) {
-        await rollbackDb.delete();
-      }
-      if (await rollbackWal.exists()) {
-        await rollbackWal.delete();
-      }
-      if (await rollbackShm.exists()) {
-        await rollbackShm.delete();
-      }
+      _validateRestoreSource(source);
+      // SQLite snapshot includes a source WAL; a raw file copy does not.
+      source.execute("VACUUM INTO '${_escapeSqlString(staged.path)}';");
     } catch (_) {
-      if (reopenedRestoredDatabase) {
+      if (await staged.exists()) await staged.delete();
+      rethrow;
+    } finally {
+      source.dispose();
+    }
+    var movedOriginal = false;
+    var openedReplacement = false;
+    var closedOriginal = false;
+    try {
+      final checkpoint = _db.select('PRAGMA wal_checkpoint(FULL);');
+      if (checkpoint.isNotEmpty && checkpoint.first['busy'] != 0) {
+        throw StateError('Cannot restore while database checkpoint is busy');
+      }
+      _db.dispose();
+      closedOriginal = true;
+      await File(dbPath).rename(rollback.path);
+      movedOriginal = true;
+      await _removeRestoreSidecars();
+      await staged.rename(dbPath);
+      openedReplacement = true;
+      _openDatabase();
+      await _prepareDatabase();
+    } catch (_) {
+      if (openedReplacement) {
         try {
           _db.dispose();
-        } catch (_) {}
+        } catch (_) {
+          /* Opening may already have failed. */
+        }
       }
-
-      final restoredDb = File(dbPath);
-      if (await restoredDb.exists()) {
-        await restoredDb.delete();
+      // Before rename, the original file is still authoritative: never delete it.
+      if (movedOriginal) {
+        final replacement = File(dbPath);
+        if (await replacement.exists()) await replacement.delete();
+        await _removeRestoreSidecars();
+        await rollback.rename(dbPath);
       }
-      if (await walFile.exists()) {
-        await walFile.delete();
+      if (closedOriginal) {
+        _openDatabase();
+        await _prepareDatabase();
       }
-      if (await shmFile.exists()) {
-        await shmFile.delete();
-      }
-      if (await rollbackDb.exists()) {
-        await rollbackDb.rename(dbPath);
-      }
-
-      _openDatabase();
-      await _prepareDatabase();
       rethrow;
+    } finally {
+      if (await staged.exists()) await staged.delete();
+    }
+    // Cleanup failure must not roll back a successfully opened replacement.
+    // Keep the old file as recovery evidence if deletion is unavailable.
+    try {
+      if (await rollback.exists()) await rollback.delete();
+    } on FileSystemException {
+      // A uniquely named previous copy never blocks the next restoration.
+    }
+  }
+
+  void _validateRestoreSource(Database source) {
+    final checks = source.select('PRAGMA quick_check;');
+    if (checks.length != 1 || checks.single.values.single != 'ok') {
+      throw const FormatException('Backup database integrity check failed');
+    }
+    for (final table in ['wordbooks', 'words', 'settings']) {
+      final rows = source.select(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
+        [table],
+      );
+      if (rows.isEmpty) {
+        throw FormatException('Backup lacks required table: $table');
+      }
+    }
+  }
+
+  Future<void> _removeRestoreSidecars() async {
+    for (final suffix in ['-wal', '-shm']) {
+      final file = File('$dbPath$suffix');
+      if (await file.exists()) await file.delete();
     }
   }
 

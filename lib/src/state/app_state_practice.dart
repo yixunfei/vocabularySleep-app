@@ -249,7 +249,9 @@ extension _AppStatePractice on AppState {
       ..addAll(draft.trackedEntriesByWord);
     if (!setEquals(_rememberedWords, draft.rememberedWords)) {
       _rememberedWords = Set.of(draft.rememberedWords);
-      _settings.saveRememberedWords(_rememberedWords);
+      if (!_supportsAtomicPracticePersistence) {
+        _settings.saveRememberedWords(_rememberedWords);
+      }
     }
     final progress = draft.progress;
     if (progress != null) {
@@ -1378,7 +1380,9 @@ extension _AppStatePractice on AppState {
       return;
     }
     _rememberedWords = next;
-    _settings.saveRememberedWords(_rememberedWords);
+    if (!_supportsAtomicPracticePersistence) {
+      _settings.saveRememberedWords(_rememberedWords);
+    }
   }
 
   List<WordEntry> _mergeTrackedWordEntries(List<List<WordEntry>> groups) {

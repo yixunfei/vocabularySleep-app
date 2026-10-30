@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_486-PERSISTENCE-HARDENING] - 2026-10-30
+
+### 修复与修改
+- 真实原生练习答案flush统一事务写入progress、word_memory_events、practiceDashboard及rememberedWords；dashboard计时器也走同一批量入口，成功后才清理待写队列，异常保留整批重试。即时dashboard保存失败会保留dirty标记并安排重试。
+- 原生仓库启用批量能力时不提前写remembered setting，避免故障时仅记住集合落盘。新增独立批量模型、数据库part与AppState part，保留高频独立revision及现有UI行为。
+- 安全备份恢复先只读验证完整性/基础表，再由SQLite生成暂存快照（包含源WAL）；拒绝直接恢复自身，checkpoint忙时保留当前连接与数据。按旧库实际移动状态回退，修复替换前失败可能删除当前库的问题；清理旧副本失败不会反向撤销成功恢复。
+
+### 验证与边界
+- 新增9项真实SQLite回归；与既有数据库/AppState保存/初始化联合74项通过。四个写入阶段故障全回滚，去除故障后重试只写一次；另验数据库重开、损坏/无关备份、替换失败回退、checkpoint锁竞争和源WAL内容。
+- Flutter全量1124项通过、1项opt-in采样跳过；目标分析0 error/warning、7条既有info；10个Dart文件格式0 changed，差异/文档链接检查通过。详情见[PLAN_486](../plans/PLAN_486_练习批量保存与备份恢复加固.md)。没有修改用户库或schema/版本/依赖，未运行原生构建或真机验收。
+- 此处是现有同步延迟保存的事务加固，未接题位持久账本、单一异步执行器、任务outbox、成功后UI发布或会话重启恢复；内存队列在进程异常退出前尚未flush仍可丢失。旧聚合recordPracticeSession接口仍有直接写入，不等同于答案批量事务。
+- i18n新增/退休key均0；未触达用户文案/catalog/AppI18n调用，不执行无关文案审计或清理历史债务。
+
 ## [Unreleased-PLAN_485-RUNTIME-ANSWER-DRAFT] - 2026-10-30
 
 ### 修改与修复

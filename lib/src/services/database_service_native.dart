@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../models/todo_item.dart';
+import '../models/practice_persistence_batch.dart';
 import '../utils/play_config_api_key_persistence.dart';
 import '../models/tomato_timer.dart';
 import '../models/user_data_export.dart';
@@ -32,6 +33,7 @@ part 'database_service_wordbook_import.dart';
 part 'database_service_wordbook_import_worker.dart';
 part 'database_service_tasks.dart';
 part 'database_service_core.dart';
+part 'database_service_practice_persistence.dart';
 part 'database_service_schema.dart';
 
 class WordbookMergeResult {
@@ -191,6 +193,8 @@ class AppDatabaseService {
   late Database _db;
   late final String dbPath;
   bool _initialized = false;
+
+  bool get supportsAtomicPracticePersistence => _initialized;
   Future<void>? _initFuture;
   int _transactionDepth = 0;
 

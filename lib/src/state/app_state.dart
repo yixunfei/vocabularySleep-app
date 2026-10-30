@@ -18,6 +18,7 @@ import '../models/focus_startup_tab.dart';
 import '../models/export_dto.dart';
 import '../models/play_config.dart';
 import '../models/practice_export_format.dart';
+import '../models/practice_persistence_batch.dart';
 import '../models/practice_question_type.dart';
 import '../models/practice_session_record.dart';
 import '../models/settings_dto.dart';
@@ -69,6 +70,7 @@ import 'startup_store.dart';
 import '../utils/search_text_normalizer.dart' as search_text;
 
 part 'app_state_practice.dart';
+part 'app_state_practice_persistence.dart';
 part 'app_state_playback.dart';
 part 'app_state_startup.dart';
 part 'app_state_sleep.dart';
@@ -3317,7 +3319,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _practiceDashboardPersistTimer?.cancel();
       _practiceDashboardPersistTimer = null;
       _practiceDashboardPersistPending = false;
-      _persistPracticeDashboardNow();
+      try {
+        _persistPracticeDashboardNow();
+      } catch (_) {
+        _practiceDashboardPersistPending = true;
+        if (!_disposed) _persistPracticeDashboard(immediate: false);
+        rethrow;
+      }
       return;
     }
     _practiceDashboardPersistPending = true;
@@ -3388,6 +3396,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _persistPracticeDashboardNow() {
+    final repository = _practiceRepository;
+    if (_supportsAtomicPracticePersistence) {
+      _persistAtomicPracticeBatch(repository as AtomicPracticePersistence);
+      return;
+    }
     final watch = Stopwatch()..start();
     final snapshot = _practiceDashboardSnapshot();
     final trackedEntries = snapshot.trackedEntries;
@@ -3458,6 +3471,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     var persistedEvents = 0;
 
     try {
+      final repository = _practiceRepository;
+      if (_supportsAtomicPracticePersistence) {
+        _persistAtomicPracticeBatch(repository as AtomicPracticePersistence);
+        return;
+      }
       for (final progress in progressUpdates) {
         _practiceRepository.upsertWordMemoryProgress(progress);
         if (identical(
