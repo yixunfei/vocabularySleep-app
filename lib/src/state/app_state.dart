@@ -113,7 +113,7 @@ class _PendingPracticeMemoryEvent {
 }
 
 class AppState extends ChangeNotifier with WidgetsBindingObserver {
-  static const int _practiceSessionHistoryLimit = 365;
+  static const int _practiceSessionHistoryLimit = practiceSessionHistoryLimit;
   static const int _startupEagerWordLoadLimit = 1500;
   static const int _maxHydratedWordCacheEntries = 64;
   // Progress rows are tiny compared with WordEntry details, but an app can

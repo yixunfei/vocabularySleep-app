@@ -1,0 +1,40 @@
+import 'dart:convert';
+
+import 'practice_session_snapshot.dart';
+import 'settings_dto.dart';
+import 'word_entry.dart';
+
+/// Captures identity, local day and input once. Retry this same immutable payload.
+final class PracticeSessionSubmission {
+  PracticeSessionSubmission({
+    required PracticeQuestionIdentity question,
+    required WordEntry entry,
+    required bool remembered,
+    required DateTime createdAt,
+    bool addToWrongNotebook = true,
+    bool addToTask = false,
+    List<String> weakReasonIds = const [],
+  }) : sessionId = question.sessionId,
+       questionIndex = question.index,
+       payload = jsonEncode({
+         'entry': PracticeTrackedEntrySnapshot.fromWordEntry(entry).toJsonMap(),
+         'remembered': remembered,
+         'createdAt': createdAt.toUtc().toIso8601String(),
+         'dateKey':
+             '${createdAt.year}-${createdAt.month.toString().padLeft(2, '0')}-${createdAt.day.toString().padLeft(2, '0')}',
+         'addToWrongNotebook': addToWrongNotebook,
+         'addToTask': addToTask,
+         'weakReasonIds': weakReasonIds,
+       }) {
+    if (sessionId.trim().isEmpty ||
+        questionIndex < 0 ||
+        weakReasonIds.length > 32 ||
+        utf8.encode(payload).length > 16384) {
+      throw ArgumentError('Invalid or oversized practice submission');
+    }
+  }
+
+  final String sessionId;
+  final int questionIndex;
+  final String payload;
+}

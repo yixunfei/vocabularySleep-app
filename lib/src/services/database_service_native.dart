@@ -178,6 +178,16 @@ class _WordImportInsertStatements {
 }
 
 class AppDatabaseService {
+  /// Worker-only adapter. The caller owns and closes [connection]. No migration
+  /// or platform channel is run here; the ledger validates the existing schema.
+  factory AppDatabaseService.forPracticeWriter(
+    Database connection,
+    String path,
+  ) => AppDatabaseService(WordbookImportService())
+    .._db = connection
+    ..dbPath = path
+    .._initialized = true;
+
   AppDatabaseService(
     WordbookImportService importService, {
     BuiltInWordbookSource? builtInWordbookSource,

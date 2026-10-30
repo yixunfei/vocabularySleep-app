@@ -3,6 +3,11 @@ part of 'database_service_native.dart';
 extension AppDatabaseServiceMaintenance on AppDatabaseService {
   Future<String> createSafetyBackup({String reason = 'manual'}) async {
     await init();
+    if (hasActivePracticeWriter) {
+      throw StateError(
+        'Close the practice writer before creating a safety backup',
+      );
+    }
 
     final source = File(dbPath);
     if (!await source.exists()) {
@@ -503,6 +508,9 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
 
   Future<void> restoreSafetyBackup(String backupPath) async {
     await init();
+    if (hasActivePracticeWriter) {
+      throw StateError('Close the practice writer before restoring a database');
+    }
     if (p.equals(p.absolute(backupPath), p.absolute(dbPath))) {
       throw ArgumentError('Cannot restore the active database onto itself');
     }

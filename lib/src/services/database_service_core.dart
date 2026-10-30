@@ -13,7 +13,6 @@ extension AppDatabaseServiceCore on AppDatabaseService {
 
     try {
       final result = action();
-      _transactionDepth -= 1;
       if (depth == 0) {
         _db.execute('COMMIT;');
       } else {
@@ -21,7 +20,6 @@ extension AppDatabaseServiceCore on AppDatabaseService {
       }
       return result;
     } catch (_) {
-      _transactionDepth -= 1;
       if (depth == 0) {
         _db.execute('ROLLBACK;');
       } else {
@@ -29,6 +27,8 @@ extension AppDatabaseServiceCore on AppDatabaseService {
         _db.execute('RELEASE SAVEPOINT $savepoint;');
       }
       rethrow;
+    } finally {
+      _transactionDepth = depth;
     }
   }
 
@@ -44,7 +44,6 @@ extension AppDatabaseServiceCore on AppDatabaseService {
 
     try {
       final result = await action();
-      _transactionDepth -= 1;
       if (depth == 0) {
         _db.execute('COMMIT;');
       } else {
@@ -52,7 +51,6 @@ extension AppDatabaseServiceCore on AppDatabaseService {
       }
       return result;
     } catch (_) {
-      _transactionDepth -= 1;
       if (depth == 0) {
         _db.execute('ROLLBACK;');
       } else {
@@ -60,6 +58,8 @@ extension AppDatabaseServiceCore on AppDatabaseService {
         _db.execute('RELEASE SAVEPOINT $savepoint;');
       }
       rethrow;
+    } finally {
+      _transactionDepth = depth;
     }
   }
 

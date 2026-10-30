@@ -1,3 +1,5 @@
+const practiceSessionHistoryLimit = 365;
+
 class PracticeSessionRecord {
   const PracticeSessionRecord({
     required this.title,

@@ -1,0 +1,223 @@
+import 'dart:async';
+import 'dart:isolate';
+
+import 'package:sqlite3/sqlite3.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../models/practice_session_submission.dart';
+import '../../repositories/native_practice_session_ledger.dart';
+
+final class PracticeWriterException implements Exception {
+  const PracticeWriterException(this.message);
+  final String message;
+  @override
+  String toString() => 'PracticeWriterException: $message';
+}
+
+/// One isolate owns SQLite. Callers retain submissions until acknowledged.
+/// This explicit capability is not enabled by the legacy page/startup path.
+final class PracticeSessionWriter {
+  PracticeSessionWriter._(this.path, this.maxPending) {
+    // The startup/close callers still receive these errors; avoid an unobserved
+    // termination error when a worker dies before close is requested.
+    _ready.future.ignore();
+    _terminated.future.ignore();
+  }
+
+  final String path;
+  final int maxPending;
+  final String _owner = const Uuid().v4();
+  final ReceivePort _replies = ReceivePort();
+  final ReceivePort _exits = ReceivePort();
+  final ReceivePort _errors = ReceivePort();
+  final Completer<void> _ready = Completer();
+  final Completer<void> _terminated = Completer();
+  final Map<int, Completer<Object?>> _pending = {};
+  late Isolate _isolate;
+  SendPort? _commands;
+  int _sequence = 0;
+  bool _closing = false;
+  bool _dead = false;
+  Future<void>? _closeFuture;
+
+  static Future<PracticeSessionWriter> open({
+    required String path,
+    required String backupPath,
+    int maxPending = 32,
+  }) async {
+    if (maxPending <= 0 || maxPending > 256) {
+      throw ArgumentError.value(maxPending);
+    }
+    final writer = PracticeSessionWriter._(path, maxPending);
+    writer._replies.listen(writer._onReply);
+    writer._exits.listen((_) => writer._onExit());
+    writer._errors.listen((error) => writer._fail('$error'));
+    try {
+      writer._isolate = await Isolate.spawn(
+        _practiceWriterMain,
+        [writer._replies.sendPort, path, backupPath, writer._owner],
+        onExit: writer._exits.sendPort,
+        onError: writer._errors.sendPort,
+        errorsAreFatal: true,
+      );
+      await writer._ready.future;
+      return writer;
+    } catch (_) {
+      // Spawn failure has no worker/lease; startup failure exits its own worker.
+      writer._replies.close();
+      writer._exits.close();
+      writer._errors.close();
+      rethrow;
+    }
+  }
+
+  Future<void> startSession({
+    required String sessionId,
+    required String title,
+    required List<int?> wordIds,
+  }) async {
+    await _request('start', [sessionId, title, List<int?>.of(wordIds)]);
+  }
+
+  Future<Map<String, Object?>> submit(PracticeSessionSubmission answer) async =>
+      (await _request('submit', [
+                answer.sessionId,
+                answer.questionIndex,
+                answer.payload,
+              ])
+              as Map)
+          .cast<String, Object?>();
+
+  Future<Object?> _request(
+    String operation,
+    Object? arguments, {
+    bool closing = false,
+  }) {
+    if (_dead || (_closing && !closing)) {
+      return Future.error(StateError('Practice writer is closed'));
+    }
+    if (!closing && _pending.length >= maxPending) {
+      return Future.error(StateError('Practice write queue is full'));
+    }
+    final id = ++_sequence;
+    final completion = Completer<Object?>();
+    _pending[id] = completion;
+    _commands!.send([id, operation, arguments]);
+    return completion.future;
+  }
+
+  void _onReply(dynamic message) {
+    final response = message as List;
+    if (response[0] == 0) {
+      if (response[1] == true) {
+        _commands = response[2] as SendPort;
+        if (!_ready.isCompleted) _ready.complete();
+      } else {
+        _fail('${response[2]}');
+      }
+      return;
+    }
+    final completion = _pending.remove(response[0]);
+    if (completion == null) return;
+    if (response[1] == true) {
+      completion.complete(response[2]);
+    } else {
+      completion.completeError(PracticeWriterException('${response[2]}'));
+    }
+  }
+
+  void _fail(String message) {
+    final error = PracticeWriterException(message);
+    if (!_ready.isCompleted) _ready.completeError(error);
+    for (final completion in _pending.values) {
+      completion.completeError(error);
+    }
+    _pending.clear();
+  }
+
+  void _onExit() {
+    _dead = true;
+    _fail(
+      'Practice worker exited; a missing acknowledgement may have committed',
+    );
+    // Only after this exact worker has exited may its lease be recovered.
+    // Never steal a different writer's lease or release on timeout/cancellation.
+    try {
+      final connection = sqlite3.open(path, mode: OpenMode.readWrite);
+      try {
+        connection.execute('DELETE FROM practice_writer_lease WHERE owner=?', [
+          _owner,
+        ]);
+      } finally {
+        connection.dispose();
+      }
+      if (!_terminated.isCompleted) _terminated.complete();
+    } catch (error, stack) {
+      if (!_terminated.isCompleted) _terminated.completeError(error, stack);
+    }
+    _replies.close();
+    _exits.close();
+    _errors.close();
+  }
+
+  Future<void> close() => _closeFuture ??= _close();
+
+  Future<void> _close() async {
+    if (_dead) return _terminated.future;
+    _closing = true;
+    try {
+      // FIFO close is reserved even when the bounded work queue is full.
+      await _request('close', null, closing: true);
+    } finally {
+      _isolate.kill(priority: Isolate.immediate);
+      await _terminated.future;
+    }
+  }
+}
+
+void _practiceWriterMain(List<Object?> args) {
+  final replies = args[0] as SendPort;
+  NativePracticeSessionLedger? ledger;
+  try {
+    ledger = NativePracticeSessionLedger.open(
+      path: args[1] as String,
+      backupPath: args[2] as String,
+      owner: args[3] as String,
+    );
+    final commands = ReceivePort();
+    replies.send([0, true, commands.sendPort]);
+    commands.listen((dynamic message) {
+      final command = message as List;
+      final id = command[0] as int;
+      try {
+        final arguments = command[2] as List?;
+        Object? result;
+        switch (command[1]) {
+          case 'start':
+            ledger!.startSession(
+              arguments![0] as String,
+              arguments[1] as String,
+              (arguments[2] as List).cast<int?>(),
+            );
+          case 'submit':
+            result = ledger!.commit(
+              arguments![0] as String,
+              arguments[1] as int,
+              arguments[2] as String,
+            );
+          case 'close':
+            ledger!.close();
+            ledger = null;
+          default:
+            throw StateError('Unknown practice writer operation');
+        }
+        replies.send([id, true, result]);
+      } catch (error) {
+        replies.send([id, false, error.toString()]);
+      }
+    });
+  } catch (error) {
+    ledger?.close();
+    Isolate.exit(replies, [0, false, error.toString()]);
+  }
+}

@@ -53,3 +53,5 @@ PLAN_483 新增显式 SQLite 试验仓库 `SqlitePracticeCommitTrial` 与不可�
 - 2026-10-07：完成 PLAN_457-462 六个切片——词库查询显式列与分页、练习事件队列 O(1)、hydrate 缓存 LinkedHashMap LRU、AI 辅助接口层（`lib/src/services/ai/`）、学习闭环服务层三件套 + 质量/错因/目标/进度（`lib/src/services/learning/`、`AnswerQuality`、`LearningGoal`）、练习首屏信息层级重排；服务层能力均未接 `AppState`/UI，接入切片另建计划。
 
 - 2026-10-30：PLAN_482 完成会话题位身份、快照一致性校验和实际答题接线；桌面反馈绑定题位与尝试身份，磁盘恢复仍待事务化提交切片。
+
+- 2026-10-30：PLAN_487 增加真实表的显式isolate writer/持久题位回执、任务outbox意图和旧写入隔离；默认入口未启用，仍需协调旧写入方、提交后发布和恢复流程。

@@ -1,6 +1,17 @@
 part of 'database_service_native.dart';
 
 extension AppDatabasePracticePersistence on AppDatabaseService {
+  bool get hasActivePracticeWriter =>
+      _db
+          .select(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='practice_writer_lease'",
+          )
+          .isNotEmpty &&
+      _db.select('SELECT 1 FROM practice_writer_lease LIMIT 1').isNotEmpty;
+
+  T runPracticeWriterTransaction<T>(T Function() action) =>
+      _runInTransaction(action);
+
   void persistPracticeBatch(PracticePersistenceBatch batch) {
     if (!_initialized) throw StateError('Database is not initialized');
     // Serialize before BEGIN so invalid input cannot leave an open transaction.
