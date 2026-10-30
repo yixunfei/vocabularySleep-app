@@ -105,6 +105,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   bool _autoPlayPronunciation = false;
   bool _answerFeedbackDialogEnabled = true;
   bool _sessionPreferencesLoaded = false;
+  int _questionRevision = 0;
+  bool _answerConfirmationPending = false;
 
   PracticeQuestionType _questionType = PracticeQuestionType.flashcard;
   List<String> _meaningOptions = const <String>[];
@@ -751,6 +753,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     WordEntry current,
   ) {
     final pendingFeedback = _pendingFeedbackForCurrent(current);
+    final questionRevision = _questionRevision;
     return <Widget>[
       WordCard(
         word: current,
@@ -808,7 +811,11 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
           Expanded(
             child: OutlinedButton.icon(
               onPressed: pendingFeedback == null
-                  ? () => _markResult(state, false)
+                  ? () => _markResult(
+                      state,
+                      false,
+                      questionRevision: questionRevision,
+                    )
                   : null,
               icon: const Icon(Icons.refresh_rounded),
               label: Text(
@@ -820,7 +827,11 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
           Expanded(
             child: FilledButton.icon(
               onPressed: pendingFeedback == null
-                  ? () => _markResult(state, true)
+                  ? () => _markResult(
+                      state,
+                      true,
+                      questionRevision: questionRevision,
+                    )
                   : null,
               icon: const Icon(Icons.check_rounded),
               label: Text(
@@ -853,6 +864,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     WordEntry current,
   ) {
     final pendingFeedback = _pendingFeedbackForCurrent(current);
+    final questionRevision = _questionRevision;
     return <Widget>[
       Card(
         child: Padding(
@@ -893,7 +905,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         )
       else if (_objectiveAnswered)
         FilledButton.icon(
-          onPressed: () => _continueObjectiveQuestion(state),
+          onPressed: () => _continueObjectiveQuestion(state, questionRevision),
           icon: Icon(
             _objectiveCorrect
                 ? Icons.check_circle_rounded
@@ -1294,10 +1306,16 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   Future<void> _markResult(
     AppState state,
     bool remembered, {
+    required int questionRevision,
     List<String> weakReasonIds = const <String>[],
   }) async {
     final current = _currentWord;
-    if (current == null) {
+    if (current == null ||
+        !mounted ||
+        questionRevision != _questionRevision ||
+        _answerConfirmationPending ||
+        _pendingAnswerFeedback != null ||
+        !state.isModuleEnabled(ModuleIds.practice)) {
       return;
     }
     final resolvedWeakReasonIds = remembered
@@ -1328,13 +1346,20 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       });
       return;
     }
-    final decision = await _showAnswerFeedbackDialog(
-      state,
-      current: current,
-      remembered: remembered,
-      weakReasonIds: resolvedWeakReasonIds,
-    );
-    if (!mounted || decision == null) {
+    // 弹窗的 Future 完成前锁定提交，遮罩不能防止同帧已排队的回调。
+    _answerConfirmationPending = true;
+    _PracticeAnswerDecision? decision;
+    try {
+      decision = await _showAnswerFeedbackDialog(
+        state,
+        current: current,
+        remembered: remembered,
+        weakReasonIds: resolvedWeakReasonIds,
+      );
+    } finally {
+      _answerConfirmationPending = false;
+    }
+    if (!mounted || decision == null || questionRevision != _questionRevision) {
       return;
     }
     _applyAnswerResult(
@@ -1353,6 +1378,11 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     required List<String> weakReasonIds,
     required bool addToWrongNotebook,
   }) {
+    if (!mounted ||
+        !identical(current, _currentWord) ||
+        !state.isModuleEnabled(ModuleIds.practice)) {
+      return;
+    }
     final transitionWatch = Stopwatch()..start();
     var stateWriteElapsedMs = 0;
     var prepareElapsedMs = 0;
@@ -1395,6 +1425,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
     final nextIndex = _index + 1;
     setState(() {
+      _questionRevision += 1;
       _remembered = nextRemembered;
       _rememberedWords
         ..clear()
@@ -1441,8 +1472,11 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     );
   }
 
-  Future<void> _continueObjectiveQuestion(AppState state) async {
-    if (!_objectiveAnswered) {
+  Future<void> _continueObjectiveQuestion(
+    AppState state,
+    int questionRevision,
+  ) async {
+    if (!_objectiveAnswered || questionRevision != _questionRevision) {
       return;
     }
     final weakReason = switch (_resolvedQuestionType) {
@@ -1453,6 +1487,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     await _markResult(
       state,
       _objectiveCorrect,
+      questionRevision: questionRevision,
       weakReasonIds: _objectiveCorrect
           ? const <String>[]
           : <String>[weakReason],
@@ -1747,6 +1782,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   }
 
   void _prepareCurrentQuestion() {
+    _questionRevision += 1;
     final current = _currentWord;
     _pendingAnswerFeedback = null;
     _selectedWeakReasons.clear();
