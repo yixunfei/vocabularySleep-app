@@ -12,12 +12,16 @@ class _PracticeAnswerDecision {
 
 class _PendingPracticeAnswerFeedback {
   const _PendingPracticeAnswerFeedback({
+    required this.question,
+    required this.confirmationToken,
     required this.current,
     required this.remembered,
     required this.addToWrongNotebook,
     required this.weakReasonIds,
   });
 
+  final PracticeQuestionIdentity question;
+  final Object confirmationToken;
   final WordEntry current;
   final bool remembered;
   final bool addToWrongNotebook;
@@ -28,6 +32,8 @@ class _PendingPracticeAnswerFeedback {
     List<String>? weakReasonIds,
   }) {
     return _PendingPracticeAnswerFeedback(
+      question: question,
+      confirmationToken: confirmationToken,
       current: current,
       remembered: remembered,
       addToWrongNotebook: addToWrongNotebook ?? this.addToWrongNotebook,

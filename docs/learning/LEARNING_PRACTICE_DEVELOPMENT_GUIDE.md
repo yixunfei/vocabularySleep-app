@@ -26,17 +26,17 @@
 
 ### 学习闭环接入状态（2026-10-30 核对）
 
-- `lib/src/services/learning/`：`LearningScheduler`（到期/逾期队列、新词配额、每日上限、7 日到期分桶）、`PracticeSessionEngine`（会话快照、暂停/恢复、快照恢复、同词幂等）、`QuestionGenerator`（弱因→题型 + 轮换）、`WeakReasonAdvisor`（错因规则建议）、`LearningProgressService`（词道分布、连续天数、今日复习、目标 mastered）。
+- `lib/src/services/learning/`：`LearningScheduler`（到期/逾期队列、新词配额、每日上限、7 日到期分桶）、`PracticeSessionEngine`（会话快照、暂停/恢复、内存快照恢复、会话 ID + 题位幂等）、`QuestionGenerator`（弱因→题型 + 轮换）、`WeakReasonAdvisor`（错因规则建议）、`LearningProgressService`（词道分布、连续天数、今日复习、目标 mastered）。
 - `lib/src/models/answer_quality.dart`：again/hard/good/easy 四档与 SM-2 quality 1/3/4/5 映射，旧 `remembered ? 4 : 1` 双向解释。
 - `lib/src/models/learning_goal.dart`：目标词数/期限/每日配额模型与 `dailyNewTarget`/`isAchievable`。
 - `lib/src/services/ai/`：gateway/provider/取消/降级链已具备，`AppDependencies.aiAssistantGateway` 已接远程 provider 与本地模板；开关默认 false，key 从 secure storage 惰性读取。此能力尚未接授权 UI，不能把构造 provider 视为用户授权。
-- PLAN_467–469 已将进度/调度只读派生 getter、`learning_goal_v1` settings 持久化和目标卡片/三步向导接入 AppState/UI；会话引擎快照、质量四档与错因建议尚未接入实际答题流程。
+- PLAN_467–469 已将进度/调度只读派生 getter、`learning_goal_v1` settings 持久化和目标卡片/三步向导接入 AppState/UI；PLAN_482 已将会话引擎接入实际答题页的队列、游标和记住数量；磁盘恢复、质量四档与错因建议仍待接入。
 - 查询/内存性能：词库热路径显式列、默认 limit 100、`_inflateWordEntry` 去重、慢查询日志；练习事件队列 O(1)；hydrate 缓存 LinkedHashMap LRU。
 - 练习首屏已按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排（PLAN_462）。
 
 **接入约束**：已有目标接入修改了 AppState 与 i18n（23 key），未迁移数据库 schema 或替换 SM-2。后续答题流接入须另建切片并先固定旧练习行为回归；纯逻辑快照测试不能替代应用退出/重启恢复验收。
 
-PLAN_481 已增加实际页面答题基线和题目代际/弹窗等待防护。接线前须处理引擎与页面的语义差异：页面按题位计次，同词在不同题位可以再次作答，无数据库 ID 的词也可练习；引擎目前按 wordId 去重并拒绝无 ID。提交身份应采用会话 ID + 题位，不能把同词复现误当重复提交。持久化快照必须验证与记忆事件的原子性及崩溃重放；当前仍未实现页面重启恢复。
+PLAN_481 已固定实际答题基线，PLAN_482 已对齐引擎：按会话 ID + 题位幂等，同词不同题位分别计次，无数据库 ID 词可练习。内存快照在构造时复制并冻结列表、校验游标/状态/答案连续性；页面通过 UUID 区分新轮次，反馈尝试也有独立身份，取消或跨题位后的旧回调失效。当前统计、记忆进度和事件仍分别延迟写入；必须先统一事务及幂等提交边界，再启用磁盘快照，验证崩溃重放。内存快照尚不包含错题收录选择、路由/轮换及题型等完整恢复元数据，不能直接当作完整 UI 恢复格式。当前未实现页面重启恢复。
 
 ### 已确认的主要债务
 

@@ -3,13 +3,16 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
+import '../../models/practice_session_snapshot.dart';
 import '../../models/settings_dto.dart';
 import '../../models/word_entry.dart';
 import '../../services/app_log_service.dart';
+import '../../services/learning/practice_session_engine.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../module/module_access.dart';
@@ -82,7 +85,8 @@ class PracticeSessionPage extends ConsumerStatefulWidget {
 class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   final AppLogService _log = AppLogService.instance;
   AppState? _appState;
-  late List<WordEntry> _sessionWords;
+  late PracticeSessionEngine _sessionEngine;
+  List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
   Map<String, String> _sessionMeaningByEntryKey = <String, String>{};
   List<_PracticeMeaningCandidate> _sessionMeaningCandidates =
       const <_PracticeMeaningCandidate>[];
@@ -94,8 +98,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   final FocusNode _spellingFocusNode = FocusNode();
   final Set<String> _selectedWeakReasons = <String>{};
 
-  int _index = 0;
-  int _remembered = 0;
+  int get _index => _sessionEngine.snapshot.currentIndex;
+  int get _remembered => _sessionEngine.snapshot.rememberedCount;
   bool _revealed = false;
   bool _hintRevealed = false;
   bool _reported = false;
@@ -116,24 +120,25 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   String? _lastAutoPlayedKey;
   _PendingPracticeAnswerFeedback? _pendingAnswerFeedback;
 
-  bool get _isCompleted => _index >= _sessionWords.length;
+  bool get _isCompleted => _sessionEngine.snapshot.isCompleted;
   bool get _usesInlineAnswerFeedback =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
 
-  WordEntry? get _currentWord {
-    if (_sessionWords.isEmpty || _isCompleted) {
-      return null;
-    }
-    return _sessionWords[_index];
+  WordEntry? get _currentWord => _sessionEngine.snapshot.currentWord;
+
+  void _startSessionEngine(List<WordEntry> words, {bool shuffle = false}) {
+    final queue = List<WordEntry>.of(words);
+    if (shuffle) queue.shuffle();
+    _sessionEngine = DefaultPracticeSessionEngine.start(
+      sessionId: const Uuid().v4(),
+      words: queue,
+    );
   }
 
   @override
   void initState() {
     super.initState();
-    _sessionWords = List<WordEntry>.from(widget.words);
-    if (widget.shuffle) {
-      _sessionWords.shuffle();
-    }
+    _startSessionEngine(widget.words, shuffle: widget.shuffle);
     _rebuildSessionDerivedCaches();
   }
 
@@ -934,11 +939,21 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     WordEntry current,
   ) {
     final pending = _pendingAnswerFeedback;
-    if (pending == null || !_isSameWord(pending.current, current)) {
+    if (pending == null ||
+        pending.question != _sessionEngine.snapshot.currentQuestion ||
+        !_isSameWord(pending.current, current)) {
       return null;
     }
     return pending;
   }
+
+  bool _isCurrentFeedback(_PendingPracticeAnswerFeedback feedback) =>
+      mounted &&
+      feedback.question == _sessionEngine.snapshot.currentQuestion &&
+      identical(
+        feedback.confirmationToken,
+        _pendingAnswerFeedback?.confirmationToken,
+      );
 
   Widget _buildInlineAnswerFeedbackCard(
     BuildContext context, {
@@ -1019,6 +1034,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                   ),
                   value: feedback.addToWrongNotebook,
                   onChanged: (value) {
+                    if (!_isCurrentFeedback(feedback)) return;
                     setState(() {
                       _pendingAnswerFeedback = feedback.copyWith(
                         addToWrongNotebook: value,
@@ -1047,6 +1063,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                           ),
                           label: Text(practiceWeakReasonLabel(i18n, reasonId)),
                           onSelected: (selected) {
+                            if (!_isCurrentFeedback(feedback)) return;
                             final nextReasons = Set<String>.from(
                               feedback.weakReasonIds,
                             );
@@ -1085,6 +1102,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                 children: <Widget>[
                   TextButton(
                     onPressed: () {
+                      if (!_isCurrentFeedback(feedback)) return;
                       setState(() {
                         _pendingAnswerFeedback = null;
                       });
@@ -1096,7 +1114,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                     ),
                   ),
                   FilledButton.icon(
-                    onPressed: () => _commitInlineAnswerFeedback(state),
+                    onPressed: () =>
+                        _commitInlineAnswerFeedback(state, feedback),
                     icon: Icon(
                       isLastItem
                           ? Icons.flag_rounded
@@ -1310,7 +1329,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     List<String> weakReasonIds = const <String>[],
   }) async {
     final current = _currentWord;
+    final question = _sessionEngine.snapshot.currentQuestion;
     if (current == null ||
+        question == null ||
         !mounted ||
         questionRevision != _questionRevision ||
         _answerConfirmationPending ||
@@ -1328,6 +1349,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     if (!_answerFeedbackDialogEnabled) {
       _applyAnswerResult(
         state,
+        question: question,
         current: current,
         remembered: remembered,
         weakReasonIds: resolvedWeakReasonIds,
@@ -1338,6 +1360,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     if (_usesInlineAnswerFeedback) {
       setState(() {
         _pendingAnswerFeedback = _PendingPracticeAnswerFeedback(
+          question: question,
+          confirmationToken: Object(),
           current: current,
           remembered: remembered,
           addToWrongNotebook: !remembered,
@@ -1364,6 +1388,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
     _applyAnswerResult(
       state,
+      question: question,
       current: current,
       remembered: remembered,
       weakReasonIds: decision.weakReasonIds,
@@ -1373,12 +1398,14 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
   void _applyAnswerResult(
     AppState state, {
+    required PracticeQuestionIdentity question,
     required WordEntry current,
     required bool remembered,
     required List<String> weakReasonIds,
     required bool addToWrongNotebook,
   }) {
     if (!mounted ||
+        question != _sessionEngine.snapshot.currentQuestion ||
         !identical(current, _currentWord) ||
         !state.isModuleEnabled(ModuleIds.practice)) {
       return;
@@ -1386,14 +1413,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final transitionWatch = Stopwatch()..start();
     var stateWriteElapsedMs = 0;
     var prepareElapsedMs = 0;
-    var nextRemembered = _remembered;
     final nextRememberedWords = List<WordEntry>.from(_rememberedWords);
     final nextWeakWords = List<WordEntry>.from(_weakWords);
     final shouldAddToTask =
         !remembered && _autoAddWeakWordsToTask && !state.isTaskEntry(current);
 
     if (remembered) {
-      nextRemembered += 1;
       if (nextRememberedWords.every((item) => !_isSameWord(item, current))) {
         nextRememberedWords.add(current);
       }
@@ -1423,17 +1448,21 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     );
     stateWriteElapsedMs = stateWriteWatch.elapsedMilliseconds;
 
-    final nextIndex = _index + 1;
+    final nextSnapshot = _sessionEngine.submitAnswer(
+      question: question,
+      remembered: remembered,
+      weakReasonIds: remembered ? const [] : weakReasonIds,
+    );
+    final nextIndex = nextSnapshot.currentIndex;
+    final nextRemembered = nextSnapshot.rememberedCount;
     setState(() {
       _questionRevision += 1;
-      _remembered = nextRemembered;
       _rememberedWords
         ..clear()
         ..addAll(nextRememberedWords);
       _weakWords
         ..clear()
         ..addAll(nextWeakWords);
-      _index = nextIndex;
       _revealed = false;
       _hintRevealed = state.practiceShowHintsByDefault;
       _pendingAnswerFeedback = null;
@@ -1514,16 +1543,11 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       return;
     }
     setState(() {
-      _sessionWords = List<WordEntry>.from(words);
-      if (shuffle) {
-        _sessionWords.shuffle();
-      }
+      _startSessionEngine(words, shuffle: shuffle);
       _rebuildSessionDerivedCaches();
       _rememberedWords.clear();
       _weakWords.clear();
       _weakReasonIdsByWord.clear();
-      _index = 0;
-      _remembered = 0;
       _revealed = false;
       _hintRevealed = ref.read(appStateProvider).practiceShowHintsByDefault;
       _reported = false;
@@ -1862,13 +1886,17 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     });
   }
 
-  void _commitInlineAnswerFeedback(AppState state) {
+  void _commitInlineAnswerFeedback(
+    AppState state,
+    _PendingPracticeAnswerFeedback source,
+  ) {
     final feedback = _pendingAnswerFeedback;
-    if (feedback == null) {
+    if (feedback == null || !_isCurrentFeedback(source)) {
       return;
     }
     _applyAnswerResult(
       state,
+      question: feedback.question,
       current: feedback.current,
       remembered: feedback.remembered,
       weakReasonIds: feedback.remembered

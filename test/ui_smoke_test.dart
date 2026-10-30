@@ -86,6 +86,7 @@ import 'package:vocabulary_sleep_app/src/ui/widgets/word_card.dart';
 
 part 'ui_smoke/practice_lifecycle_cases.dart';
 part 'ui_smoke/practice_answer_cases.dart';
+part 'ui_smoke/practice_engine_cases.dart';
 
 /// Hosts a PracticePage under a session route so popping the session runs the
 /// session page's dispose while the dashboard's ValueListenableBuilder is
@@ -134,6 +135,7 @@ void main() {
   group('UI smoke', () {
     _registerPracticeLifecycleCases();
     _registerPracticeAnswerCases();
+    _registerPracticeEngineCases();
     testWidgets('voice settings shows TTS provider controls', (tester) async {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const VoiceSettingsPage());

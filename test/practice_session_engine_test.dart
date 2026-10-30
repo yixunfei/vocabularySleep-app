@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_session_snapshot.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/practice_session_engine.dart';
 
 WordEntry _word(int id) => WordEntry(id: id, wordbookId: 1, word: 'word_$id');
@@ -21,6 +22,7 @@ void main() {
     final reasons = ['meaning'];
     final answers = [
       PracticeAnswerRecord(
+        questionIndex: 0,
         wordId: 1,
         remembered: false,
         weakReasonIds: reasons,
@@ -71,34 +73,51 @@ void main() {
         words: words,
       );
 
-      engine.submitAnswer(remembered: true);
+      engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: true,
+      );
       expect(engine.snapshot.currentWord?.id, 2);
       expect(engine.snapshot.rememberedCount, 1);
 
-      engine.submitAnswer(remembered: false, weakReasonIds: const ['meaning']);
+      engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: false,
+        weakReasonIds: const ['meaning'],
+      );
       expect(engine.snapshot.currentWord?.id, 3);
 
-      final done = engine.submitAnswer(remembered: true);
+      final done = engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: true,
+      );
       expect(done.status, PracticeSessionStatus.completed);
       expect(done.currentWord, isNull);
       expect(done.answeredCount, 3);
       expect(done.rememberedCount, 2);
     });
 
-    test('duplicate word in queue is answered once and skipped later', () {
+    test('duplicate word in different positions is answered separately', () {
       final engine = DefaultPracticeSessionEngine.start(
         sessionId: 's-3',
         words: <WordEntry>[_word(1), _word(1), _word(2)],
       );
 
-      engine.submitAnswer(remembered: true);
+      engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: true,
+      );
       expect(engine.snapshot.answeredCount, 1);
       expect(engine.snapshot.currentWord?.id, 1);
 
-      // 第二次遇到同词：不重复记录答案，但游标推进到下一题。
-      engine.submitAnswer(remembered: false);
-      expect(engine.snapshot.answeredCount, 1);
-      expect(engine.snapshot.answers.single.remembered, isTrue);
+      // 第二次遇到同词是合法的新题位，不得按 wordId 去重。
+      engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: false,
+      );
+      expect(engine.snapshot.answeredCount, 2);
+      expect(engine.snapshot.answers.first.remembered, isTrue);
+      expect(engine.snapshot.answers.last.remembered, isFalse);
       expect(engine.snapshot.currentWord?.id, 2);
     });
 
@@ -111,13 +130,19 @@ void main() {
       engine.pause();
       expect(engine.snapshot.status, PracticeSessionStatus.paused);
 
-      final blocked = engine.submitAnswer(remembered: true);
+      final blocked = engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: true,
+      );
       expect(blocked.answeredCount, 0);
 
       engine.resume();
       expect(engine.snapshot.status, PracticeSessionStatus.active);
 
-      engine.submitAnswer(remembered: true);
+      engine.submitAnswer(
+        question: engine.snapshot.currentQuestion!,
+        remembered: true,
+      );
       expect(engine.snapshot.answeredCount, 1);
     });
 
@@ -127,9 +152,13 @@ void main() {
         words: <WordEntry>[_word(1)],
       );
 
-      engine.submitAnswer(remembered: true);
+      final question = engine.snapshot.currentQuestion!;
+      engine.submitAnswer(question: question, remembered: true);
       final completed = engine.snapshot;
-      final ignored = engine.submitAnswer(remembered: false);
+      final ignored = engine.submitAnswer(
+        question: question,
+        remembered: false,
+      );
 
       expect(identical(completed, ignored), isTrue);
       expect(completed.answeredCount, 1);
@@ -142,7 +171,10 @@ void main() {
         sessionId: 's-6',
         words: words,
       );
-      original.submitAnswer(remembered: false);
+      original.submitAnswer(
+        question: original.snapshot.currentQuestion!,
+        remembered: false,
+      );
       original.pause();
 
       final restored = DefaultPracticeSessionEngine.restore(original.snapshot);
@@ -152,7 +184,10 @@ void main() {
       expect(restored.snapshot.currentWord?.id, 2);
 
       restored.resume();
-      restored.submitAnswer(remembered: true);
+      restored.submitAnswer(
+        question: restored.snapshot.currentQuestion!,
+        remembered: true,
+      );
       expect(restored.snapshot.answeredCount, 2);
     });
   });
