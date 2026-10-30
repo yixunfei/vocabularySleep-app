@@ -29,6 +29,8 @@
 
 **接入边界**：PLAN_467–469 已接目标持久化及向导 UI，PLAN_481 固定旧答题基线，PLAN_482 接入内存会话引擎；未替换 SM-2 或迁移数据库。质量四档和错因建议仍未接答题流；磁盘会话恢复须先统一统计/记忆事件/快照的事务与幂等边界，不能仅靠内存快照恢复测试验收。
 
+PLAN_483 新增显式 SQLite 试验仓库 `SqlitePracticeCommitTrial` 与不可变 `PracticeAnswerCommit`：只在测试库验证原子提交/重放，未接 AppDatabaseService、AppState 或页面。20 项测试包含 DELETE/WAL 独立进程退出；不能据此认定真实词书删除、dashboard 完整持久化或应用重启恢复已完成。后续接线边界见 [PLAN_483](../../plans/PLAN_483_会话原子提交测试库闭环.md)。
+
 ## 使用指南
 - 入口来自底部导航 `practice` tab。
 - 依赖词本可见范围与练习设置，支持错题本联动。

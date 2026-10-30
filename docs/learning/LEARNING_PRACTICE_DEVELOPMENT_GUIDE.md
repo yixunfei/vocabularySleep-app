@@ -40,6 +40,8 @@ PLAN_481 已固定实际答题基线，PLAN_482 已对齐引擎：按会话 ID +
 
 ### 已确认的主要债务
 
+PLAN_483 的 `SqlitePracticeCommitTrial` 仅用于独立测试库，显式初始化，不接应用启动 schema。原子提交包含题位答案、词级投影/事件、每日计数、checkpoint 和末题历史；支持相同草案重放及陈旧词级 revision 拒绝。新增 20 项回归含 DELETE/WAL 进程退出，不等同于运行时恢复接线。下一步需真实 dashboard 集合与任务同步草案、事务后发布、异步写入及完整恢复格式；真实词书删除与页面退出/重启另验，禁止把试验计数表当作完整 dashboard 替代。
+
 - `WordEntry` 同时承载旧字段、新动态字段、原始恢复字段和兼容序列化，数据职责过重。
 - 单词内容在原始 JSON、兼容列、`word_fields` 子表、`extension_json` 和 `entry_json` 之间存在重复保存。
 - 完整查询仍有 `SELECT *` 和 `100000` 默认限制；详情 hydrate 会解析历史 JSON。
