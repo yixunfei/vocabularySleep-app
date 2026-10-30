@@ -80,7 +80,9 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 
 当前发行工具链：Flutter **3.44.1**、Dart **3.12.1**；Dart SDK 约束为 `^3.12.0`。
 
-- Android：Android SDK、Command-line Tools、JDK；本次 compile / target SDK 为 36，最低 API 24，主机构建工具为 Build Tools 37、Java 21。
+继续开发时先读 [PLAN_453 当前进度](plans/PLAN_453_学习与练习深入优化执行计划.md)，再查 [开发指南](docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)。重装复核与本轮验证见 [PLAN_479](plans/PLAN_479_重装后复核与练习生命周期收尾.md)；本机路径见 [.codex/LOCAL_ENVIRONMENT.md](.codex/LOCAL_ENVIRONMENT.md)。历史发布测试数不代表当前工作区验收结果。
+
+- Android：Android SDK、Command-line Tools、JDK；当前 compile / target SDK 为 36，最低 API 24。本机重装后检查为 Build Tools 36.0.0、Java 21；具体路径通过本机环境解析。
 - Windows：Visual Studio 2022 的 C++ 桌面开发工作负载、Windows SDK、CMake、NuGet。
 - 高级计算器 FJS / QuickJS 的 Windows 主机构建需要 x64 `libclang.dll` 和 Rust stable / Cargo；Android 还需要 `armv7-linux-androideabi`、`aarch64-linux-android` Rust targets。项目脚本检查 libclang，必要时通过 NuGet 引导到 `.tooling/libclang`；Android 构建会临时使用当前 NDK 的 Clang 标准头文件。
 

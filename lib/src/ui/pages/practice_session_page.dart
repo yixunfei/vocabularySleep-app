@@ -154,7 +154,16 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
   @override
   void dispose() {
-    _appState?.refreshPracticeViews();
+    // [风险] 不能同步调用 refreshPracticeViews()：dispose 发生在
+    // finalizeTree（lockState）期间，同步 bump revision 会让仍在树上、
+    // 尚未 unmount 的 ValueListenableBuilder 触发 markNeedsBuild，
+    // 抛出 "widget tree was locked"。推迟到锁释放后再通知。
+    if (_appState != null) {
+      final appState = _appState!;
+      scheduleMicrotask(() {
+        appState.refreshPracticeViews();
+      });
+    }
     _spellingController.dispose();
     _spellingFocusNode.dispose();
     super.dispose();

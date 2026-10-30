@@ -2,13 +2,15 @@
 
 ## 文档版本
 - **版本**: v1.0.2
-- **更新日期**: 2026-09-23
+- **更新日期**: 2026-10-30
 - **代码版本**: 1.0.2+3
 - **状态**: 当前范围已核对；历史模块记录保留
 
 ---
 
 > 当前功能、工具链和构建入口以 [README](README.md) 为准。本文后续保留历史领域记录；尚未填写的模板段落不作为实现依据。
+
+当前开发进度统一见 [PLAN_453](plans/PLAN_453_学习与练习深入优化执行计划.md) 的日期摘要。2026-10-30 重装复核及练习生命周期收尾见 [PLAN_479](plans/PLAN_479_重装后复核与练习生命周期收尾.md)；产品范围、数据格式和版本仍为 1.0.2+3。目标卡片与持久化已接入；会话引擎快照、回答质量四档仍需接入实际答题流程，不把服务层测试当作重启恢复验收。
 
 ## 项目基本信息
 
@@ -229,9 +231,9 @@ const apiTimeout = Duration(seconds: 30);
 - 当前词本数据库承载已经支持 `wordbooks.schema_version / metadata_json` 以及 `words.entry_uid / primary_gloss / schema_version / source_payload_json / sort_index`，并配套 `word_fields / word_field_tags / word_field_media` 子表承载灵活扩展字段。
 - 内置词本目录现已恢复，可从本地 asset 目录发现并建立懒加载占位；真实导入时支持从本地文件或字节流解析，后续可平滑切换到 S3/远端词本源。
 - 大词本运行态继续采用“轻量列表 + 按需详情 + 懒加载 built-in”的策略，避免在移动端启动时无条件把整本词典一次性加载进 UI 内存。
-- 学习与练习优化执行见 [`PLAN_453`](plans/PLAN_453_学习与练习深入优化执行计划.md)；阶段 0 已为仓库内 15k 词库建立只读静态画像，报告见 [`LEARNING_PRACTICE_BASELINE_20260927`](docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md)。50k、SQLite 和真机数据仍待采集，静态画像不代表性能改善。
-- 阶段 1 已完成只读 canonical 映射统计，报告见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)；候选结构将空数组和词性重复释义压缩为最小投影，但尚未获得稳定用户进度映射或数据库迁移授权。
-- 阶段 2-5 已由 PLAN_457-462 落地服务层与首屏 UI 基线：词库查询显式列与分页、练习事件队列 O(1)、hydrate 缓存 LRU、`lib/src/services/ai/` AI 辅助接口层（默认关闭、离线降级）、`lib/src/services/learning/` 学习闭环服务层（调度/会话引擎/题型/质量四档/错因建议/目标/进度聚合）以及练习首屏信息层级重排。上述服务层能力均未接 `AppState`/持久化/UI，接入需另建切片并先固定旧练习行为回归。
+- 学习与练习优化执行见 [`PLAN_453`](plans/PLAN_453_学习与练习深入优化执行计划.md)；已完成 [15k 静态画像](docs/learning/LEARNING_PRACTICE_BASELINE_20260927.md) 和 PLAN_476 桌面 SQLite/Stopwatch 基线。50k 真实样本与真机数据仍待采集，静态画像和桌面数据不代表移动端性能改善。
+- canonical v2 已完成 [映射统计](docs/learning/LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)、字段/映射规则、UID 离线验证和临时库最小闭环；尚未验证真实用户进度的完整迁移，ADR_473 仍为提议，不访问真实用户库实施迁移。
+- PLAN_457–462 已落地查询/缓存优化、学习与 AI 服务层和练习首屏基线；PLAN_467–469 已接入进度/调度派生数据、目标持久化与向导 UI，PLAN_470–471 已接 AI provider/DI（默认关闭、本地降级）。实际会话页尚未接会话引擎快照、质量四档及错因建议；下一切片先固定旧练习行为回归，再验证真实退出/重启恢复。
 
 ---
 

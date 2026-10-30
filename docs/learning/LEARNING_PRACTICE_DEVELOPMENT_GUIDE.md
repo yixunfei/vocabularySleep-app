@@ -8,7 +8,7 @@
 - **配套计划**：[`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md)
 - **上游设计**：[`PLAN_452`](../../plans/PLAN_452_学习与练习模块专业化扩展设计方案.md)
 
-这份文档是后续新会话的执行基线。新会话开始时先阅读本文件、`AGENTS.md`、`PROJECT_DOMAIN.md`、`PLAN_452` 和 `PLAN_453`，再决定本轮切片范围。本文不授权直接重建数据或改变现有学习语义；每个切片仍需在对应计划和变更日志中留下证据。
+这份文档是开发约束基线；当前进度以 `PLAN_453` 顶部日期摘要为准。新会话先读 `AGENTS.md`、`PLAN_453` 和本机 `.codex/LOCAL_ENVIRONMENT.md`，按切片读取本指南相关章节与 `PROJECT_DOMAIN.md`；仅在需要追溯设计时读取 `PLAN_452`。本文不授权直接重建数据或改变现有学习语义；每个切片仍需在对应计划和变更日志中留下证据。
 
 阶段 0 的首份静态画像见 [`LEARNING_PRACTICE_BASELINE_20260927`](./LEARNING_PRACTICE_BASELINE_20260927.md)，执行切片见 [`PLAN_454`](../../plans/PLAN_454_学习练习阶段0基线与数据画像.md)。该报告只覆盖仓库内 15k 词库，不替代 50k、SQLite 或真机测量。
 
@@ -22,18 +22,19 @@
 - 学习侧已有词本浏览、搜索、词条详情、TTS 连续播放、字段播放配置和跟读评分。
 - 练习侧已有 flashcard、释义选择、拼写、mixed，会话、错题本、统计、历史和词级 SM-2 记忆进度。
 - 练习域已有 `PracticeRepository`，高频答题状态使用独立 revision，部分页面使用 Riverpod selector 降低无关重建。
-- 应用遵循本地优先；当前没有 LLM chat-completion 运行时接入，AI 只能先预留接口和离线占位。
+- 应用遵循本地优先；PLAN_470/471 已实现 OpenAI 兼容 provider 和 DI，默认关闭。尚无授权设置 UI 或实际答题上下文入口，学习与判题不依赖 AI。
 
-### 学习闭环服务层（PLAN_457-462 已落地，未接 AppState/UI）
+### 学习闭环接入状态（2026-10-30 核对）
 
 - `lib/src/services/learning/`：`LearningScheduler`（到期/逾期队列、新词配额、每日上限、7 日到期分桶）、`PracticeSessionEngine`（会话快照、暂停/恢复、快照恢复、同词幂等）、`QuestionGenerator`（弱因→题型 + 轮换）、`WeakReasonAdvisor`（错因规则建议）、`LearningProgressService`（词道分布、连续天数、今日复习、目标 mastered）。
 - `lib/src/models/answer_quality.dart`：again/hard/good/easy 四档与 SM-2 quality 1/3/4/5 映射，旧 `remembered ? 4 : 1` 双向解释。
 - `lib/src/models/learning_goal.dart`：目标词数/期限/每日配额模型与 `dailyNewTarget`/`isAchievable`。
-- `lib/src/services/ai/`：`AiAssistantGateway`/`AiAssistantProvider`/`AiCapability`/降级链 `AiAssistantService`；默认 `NoopAiProvider`，离线 `LocalTemplateAiProvider`；无网络依赖，未接 DI/UI。
+- `lib/src/services/ai/`：gateway/provider/取消/降级链已具备，`AppDependencies.aiAssistantGateway` 已接远程 provider 与本地模板；开关默认 false，key 从 secure storage 惰性读取。此能力尚未接授权 UI，不能把构造 provider 视为用户授权。
+- PLAN_467–469 已将进度/调度只读派生 getter、`learning_goal_v1` settings 持久化和目标卡片/三步向导接入 AppState/UI；会话引擎快照、质量四档与错因建议尚未接入实际答题流程。
 - 查询/内存性能：词库热路径显式列、默认 limit 100、`_inflateWordEntry` 去重、慢查询日志；练习事件队列 O(1)；hydrate 缓存 LinkedHashMap LRU。
 - 练习首屏已按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排（PLAN_462）。
 
-**接入约束**：以上服务层均未修改 SM-2、`AppState`、数据库 schema 或 i18n；接入前须另建切片并先固定旧练习行为 golden test。
+**接入约束**：已有目标接入修改了 AppState 与 i18n（23 key），未迁移数据库 schema 或替换 SM-2。后续答题流接入须另建切片并先固定旧练习行为回归；纯逻辑快照测试不能替代应用退出/重启恢复验收。
 
 ### 已确认的主要债务
 

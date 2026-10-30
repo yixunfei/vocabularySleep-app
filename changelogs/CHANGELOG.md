@@ -1,5 +1,57 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_479-RECOVERY] - 2026-10-30
+
+### 原因
+
+- 系统重装后需要复核本机开发链路，并收尾 10-09 未提交的练习修复；当前文档仍夹杂早期“运行时代码未修改”“未接 AppState/DI”的陈旧摘要。
+
+### 修改与修复
+
+- 保留并复核练习页自动加载、会话退出延迟通知修复。自动加载增加模块启用、帧后词书身份和状态存活检查；按页面生命周期记忆实际尝试过的词书，取消回调不消耗机会，失败后手动加载仍可用。
+- 新增 5 项练习生命周期回归，单独放入 `test/ui_smoke/practice_lifecycle_cases.dart` 复用现有测试夹具；修复前其中 4 项可复现失败，修复后练习相关 19 项通过。
+- 全量复验发现搜索测试清理临时目录与异步日志写入竞争（Windows errno 145，残留内容为 logs）。沿用项目既有测试协议，在 teardown 中 flush/reset 日志，再清理 mock 和目录；3 项搜索测试通过。
+- 将 PLAN_453 作为唯一当前进度入口，更新 README、领域说明、开发指南与本机环境。历史验收记录保留原文并追加日期澄清；会话快照服务测试不再被表述为真实退出/重启恢复验收。
+- 旧 L: Windows CMake 缓存原样保留到 `build/recovery-20261030/windows-before-rebuild`；在 K: 重建，不清理其他缓存、词库和未跟踪工作材料。
+
+### 验证
+
+- 环境与本轮最终测试/构建结果见 [PLAN_479](../plans/PLAN_479_重装后复核与练习生命周期收尾.md)；日志在 `build/recovery-20261030/`。
+- 最终 Flutter 全量 **1055 项通过**；Windows Release 在当前 K: 工作区构建通过（退出 0，`build/windows/x64/runner/Release/xianyushengxi.exe`）。首次原生构建失败后，定向备份并重建了缺失链接元数据的 Brotli/Zstd 缓存；未改依赖，不将旧 `dist/windows` 当作本轮产物。
+- Node 脚本测试 24/24；i18n audit missing/mismatch/missingParams 均为 0，维护报告 fatal 均为 0；新增 key 0、退休 key 0。既有 3505 潜在未引用 key、417 旧 source 本轮不清理；旧 helper 与 catalog Dart 插值扫描均无匹配。
+- 全量静态分析 0 error、4 warning（原有未跟踪 `tool/list_s3_wordbooks.dart`）、132 info，退出码 1，明确不是全绿；练习目标文件分析退出 0（30 条既有 info）。
+
+### 风险与边界
+
+- 不改产品版本、数据库 schema、判题/SM-2、依赖锁定或 Android 签名，不发布。真实数据迁移、AI 授权设置与低端 Android 真机性能仍待后续切片。
+- 现存 ARM64 debug APK 校验与跨项目恢复记录一致，但构建早于本轮代码变更，不能用它验收新代码。
+
+## 2026-10-30 本机环境文档维护
+
+- 补充本机环境入口和会话恢复说明；不改变当前产品计划或业务行为。
+- 临时日志按引用核查后归档，可依据本轮清单回退；不清空素材、业务数据或原生缓存。
+
+## [Unreleased-PRACTICE-FIXES] - 2026-10-09
+
+### 原因
+
+- 用户报告练习模块两个问题：1) 练习会话页关闭时抛出 "setState() or markNeedsBuild() called when widget tree was locked" 框架错误；2) 练习页不自动加载学习中的大词书（>1500 词，启动按设计延迟加载），必须手动点"加载"。
+
+### 修复
+
+- `lib/src/ui/pages/practice_session_page.dart`：`dispose()` 中的 `refreshPracticeViews()` 改为 `scheduleMicrotask` 延迟执行。原实现同步 bump `PracticeStore.revision`，而 dispose 发生在 `finalizeTree`（lockState）期间，仍挂在树上的 `PracticePage` 的 `ValueListenableBuilder` 触发 `markNeedsBuild` 即崩溃。推迟到锁释放后通知，语义不变（仍每会话刷新一次仪表盘）。
+- `lib/src/ui/pages/practice_page.dart`：`PracticePage` 从 `ConsumerWidget` 转为 `ConsumerStatefulWidget`，tab 激活且 `studyWordbookNeedsExplicitLoad` 为真时，经 `addPostFrameCallback` 自动调用一次 `loadSelectedWordbook()`。按词书 id 记忆（切换另一本大词书仍可自动加载），失败不自动重试、保留手动加载入口；post-frame 回调避免 build 期同步 `notifyListeners` 命中 Riverpod 的 "modify provider while building" 保护。
+
+### 修改
+
+- `test/ui_smoke_test.dart`：新增回归测试 "practice session dispose does not notify during tree lock"（复现原始崩溃条件：PracticePage 的 VLB 挂载时 pop 会话路由；已验证回退修复时该测试确实崩溃）；原 "offers explicit loading for deferred wordbook" 更新为 "auto-loads deferred wordbook on activation"，另加失败路径测试（auto load 失败保留手动入口）；`_FakeAppState` 增加 `loadSelectedWordbookResult`（模拟加载失败）与 `practiceRevisionValue`。
+
+### 验证
+
+- `flutter test --no-pub test/ui_smoke_test.dart --plain-name "practice"`：14 项全部通过（含 2 项新增 + 1 项更新）。
+- 回归有效性验证：临时回退 dispose 修复后，新回归测试复现 "setState() or markNeedsBuild() called when widget tree was locked" 崩溃；恢复修复后通过。
+- `flutter analyze --no-pub`：0 error（136 info/warning 均为既有项与用户未跟踪的临时工具文件）。
+
 ## [Unreleased-PLAN_453-ACCEPTANCE-EVIDENCE] - 2026-10-07
 
 ### 原因

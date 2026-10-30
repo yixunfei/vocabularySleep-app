@@ -84,10 +84,54 @@ import 'package:vocabulary_sleep_app/src/ui/widgets/focus_lock_overlay.dart';
 import 'package:vocabulary_sleep_app/src/ui/widgets/setting_tile.dart';
 import 'package:vocabulary_sleep_app/src/ui/widgets/word_card.dart';
 
+part 'ui_smoke/practice_lifecycle_cases.dart';
+
+/// Hosts a PracticePage under a session route so popping the session runs the
+/// session page's dispose while the dashboard's ValueListenableBuilder is
+/// still mounted (the original "widget tree was locked" crash condition).
+class PracticeSessionPageLauncher extends StatelessWidget {
+  const PracticeSessionPageLauncher({super.key, required this.words});
+
+  final List<WordEntry> words;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: <Widget>[
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                // Same watch pattern as the real PracticePage: rebuilding on
+                // practice revision while the session route sits on top.
+                return const PracticePage(isActive: true);
+              },
+            ),
+          ),
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        PracticeSessionPage(title: 'Session', words: words),
+                  ),
+                );
+              },
+              child: const Text('Open session'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('UI smoke', () {
+    _registerPracticeLifecycleCases();
     testWidgets('voice settings shows TTS provider controls', (tester) async {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const VoiceSettingsPage());
@@ -6136,7 +6180,49 @@ void main() {
       expect(find.text('Practice needs a wordbook'), findsNothing);
     });
 
-    testWidgets('practice page offers explicit loading for deferred wordbook', (
+    testWidgets('practice session dispose does not notify during tree lock', (
+      tester,
+    ) async {
+      final state = _FakeAppState.sample(uiLanguage: 'en');
+      const words = <WordEntry>[
+        WordEntry(wordbookId: 1, word: 'alpha', fields: <WordFieldItem>[]),
+      ];
+
+      // PracticePage 内的 ValueListenableBuilder 监听 practiceRevision，
+      // 会话页 pop 时的 dispose 通知若发生在 finalizeTree 锁内会直接崩溃
+      // （setState() called when widget tree was locked）。
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: <Override>[appStateProvider.overrideWith((ref) => state)],
+          child: ChangeNotifierProvider<AppState>.value(
+            value: state,
+            child: MaterialApp(
+              supportedLocales: AppI18n.supportedLanguages
+                  .map((code) => Locale(code))
+                  .toList(growable: false),
+              localizationsDelegates: const <LocalizationsDelegate<Object>>[
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              theme: buildAppTheme(state.config.appearance),
+              home: PracticeSessionPageLauncher(words: words),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Open session'));
+      await tester.pumpAndSettle();
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // dispose 后的延迟通知让底下的 PracticePage 仪表盘刷新一次。
+      expect(state.practiceRevisionValue, 1);
+    });
+
+    testWidgets('practice page auto-loads deferred wordbook on activation', (
       tester,
     ) async {
       final largeBook = Wordbook(
@@ -6157,16 +6243,40 @@ void main() {
 
       await _pumpPage(tester, state: state, child: const PracticePage());
 
-      expect(find.text('Load the current wordbook first'), findsOneWidget);
-      expect(find.textContaining('Large Pack'), findsWidgets);
-      expect(find.text('Load current wordbook'), findsOneWidget);
-      expect(find.text('Switch wordbook'), findsOneWidget);
-
-      await tester.tap(find.text('Load current wordbook'));
-      await tester.pumpAndSettle();
-
+      // Practice tab 主动入口：激活即自动补拉当前词书，无需手动点击。
       expect(state.loadSelectedWordbookCalls, 1);
+      // 自动加载已把 fake 置为 loaded，页面进入正常内容态。
+      expect(find.text('Load the current wordbook first'), findsNothing);
     });
+
+    testWidgets(
+      'practice page keeps manual load entry after failed auto load',
+      (tester) async {
+        final largeBook = Wordbook(
+          id: 7,
+          name: 'Large Pack',
+          path: 'custom:large-pack',
+          wordCount: 2500,
+          createdAt: DateTime(2026, 6, 21),
+        );
+        final state = _FakeAppState.sample(
+          uiLanguage: 'en',
+          words: const <WordEntry>[],
+          selectedWordbook: largeBook,
+          wordbooks: <Wordbook>[largeBook],
+          selectedWordbookLoaded: false,
+          selectedWordbookRequiresOnDemandLoad: true,
+        );
+        state.loadSelectedWordbookResult = false;
+
+        await _pumpPage(tester, state: state, child: const PracticePage());
+
+        // 自动加载失败不重试、不清手动入口，用户仍可手动点"加载"。
+        expect(state.loadSelectedWordbookCalls, 1);
+        expect(find.text('Load the current wordbook first'), findsOneWidget);
+        expect(find.text('Load current wordbook'), findsOneWidget);
+      },
+    );
 
     testWidgets('practice page shows clean Chinese labels', (tester) async {
       final state = _FakeAppState.sample(uiLanguage: 'zh');
@@ -7139,6 +7249,7 @@ class _FakeAppState extends ChangeNotifier
   bool _isPlaying = false;
   bool _isPaused = false;
   int loadSelectedWordbookCalls = 0;
+  bool loadSelectedWordbookResult = true;
   int visibleWordsReadCount = 0;
   int visibleWordsPageReadCount = 0;
   int _currentUnit = 0;
@@ -7687,6 +7798,8 @@ class _FakeAppState extends ChangeNotifier
     _practiceRevision.value += 1;
   }
 
+  int get practiceRevisionValue => _practiceRevision.value;
+
   @override
   List<String> practiceWeakReasonsForWord(WordEntry entry) {
     return List<String>.unmodifiable(
@@ -8035,6 +8148,9 @@ class _FakeAppState extends ChangeNotifier
   @override
   Future<bool> loadSelectedWordbook() async {
     loadSelectedWordbookCalls += 1;
+    if (!loadSelectedWordbookResult) {
+      return false;
+    }
     _selectedWordbookLoaded = _selectedWordbook != null;
     _selectedWordbookRequiresOnDemandLoad = false;
     notifyListeners();

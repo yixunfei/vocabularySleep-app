@@ -8,6 +8,7 @@ import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/word_field.dart';
 import 'package:vocabulary_sleep_app/src/models/wordbook.dart';
 import 'package:vocabulary_sleep_app/src/repositories/wordbook_repository.dart';
+import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
@@ -100,6 +101,7 @@ void main() {
     tempDirectory = await Directory.systemTemp.createTemp(
       'wordbook_search_state_test_',
     );
+    AppLogService.instance.resetForTest();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           pathProviderChannel,
@@ -127,6 +129,9 @@ void main() {
       state.dispose();
     }
     database.dispose();
+    // 等待异步日志写完，避免 Windows 删除目录时日志又创建 logs 子目录。
+    await AppLogService.instance.flushForTest();
+    AppLogService.instance.resetForTest();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(pathProviderChannel, null);
     await tempDirectory.delete(recursive: true);

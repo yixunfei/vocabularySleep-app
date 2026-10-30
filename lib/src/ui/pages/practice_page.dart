@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,6 +10,7 @@ import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
+import '../../services/app_log_service.dart';
 import '../module/module_access.dart';
 import '../wordbook_localization.dart';
 import '../widgets/empty_state_view.dart';
@@ -26,19 +29,73 @@ import 'review_session_page.dart';
 part 'practice_page_helpers.dart';
 part 'practice_page_sections.dart';
 
-class PracticePage extends ConsumerWidget {
+class PracticePage extends ConsumerStatefulWidget {
   const PracticePage({super.key, this.isActive = true});
 
   final bool isActive;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PracticePage> createState() => _PracticePageState();
+}
+
+class _PracticePageState extends ConsumerState<PracticePage> {
+  final Set<int> _autoLoadAttemptedWordbookIds = <int>{};
+
+  // 大词书（>1500 词）启动时按设计延迟加载，练习页此前需手动点"加载"。
+  // 练习 tab 是主动学习入口，激活时自动补拉当前词书，免去手动点击。
+  // 当前页面生命周期内每本词书只自动尝试一次；失败保留手动加载入口。
+  // [风险] 必须推迟到帧结束后再调用 loadSelectedWordbook：它会同步
+  // notifyListeners（busy 遮罩），build 期间触发会命中 Riverpod 的
+  // "modify provider while building" 保护。
+  void _maybeAutoLoadWordbook(AppState state) {
+    if (!widget.isActive ||
+        !state.isModuleEnabled(ModuleIds.practice) ||
+        !studyWordbookNeedsExplicitLoad(state)) {
+      return;
+    }
+    final wordbookId = state.selectedWordbook!.id;
+    if (_autoLoadAttemptedWordbookIds.contains(wordbookId)) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !widget.isActive) {
+        return;
+      }
+      final currentState = ref.read(appStateProvider);
+      // 帧后词书或模块可能已变化；取消的回调不消耗尝试机会。
+      if (!identical(currentState, state) ||
+          currentState.isDisposed ||
+          currentState.selectedWordbook?.id != wordbookId ||
+          !currentState.isModuleEnabled(ModuleIds.practice) ||
+          !studyWordbookNeedsExplicitLoad(currentState) ||
+          !_autoLoadAttemptedWordbookIds.add(wordbookId)) {
+        return;
+      }
+      unawaited(
+        currentState.loadSelectedWordbook().then((_) {}).catchError((
+          Object error,
+          StackTrace stackTrace,
+        ) {
+          AppLogService.instance.e(
+            'practice',
+            'practice auto wordbook load failed',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.read(appStateProvider);
     // AppShell keeps tabs alive. An inactive practice tab must not subscribe to
     // either the global AppState channel or the practice dashboard revision.
-    if (!isActive) {
+    if (!widget.isActive) {
       return const SizedBox.shrink();
     }
+    _maybeAutoLoadWordbook(state);
     ref.watch(appStateProvider.select(_PracticePageRebuildToken.fromState));
     return ValueListenableBuilder<int>(
       valueListenable: state.practiceRevisionListenable,
