@@ -6,6 +6,48 @@ import 'package:vocabulary_sleep_app/src/services/learning/practice_session_engi
 WordEntry _word(int id) => WordEntry(id: id, wordbookId: 1, word: 'word_$id');
 
 void main() {
+  test('empty session is already completed', () {
+    final engine = DefaultPracticeSessionEngine.start(
+      sessionId: 'empty',
+      words: [],
+    );
+    expect(engine.snapshot.isCompleted, isTrue);
+    engine.pause();
+    expect(engine.snapshot.isCompleted, isTrue);
+  });
+
+  test('restored session owns its lists and answer reasons', () {
+    final words = [_word(1), _word(2)];
+    final reasons = ['meaning'];
+    final answers = [
+      PracticeAnswerRecord(
+        wordId: 1,
+        remembered: false,
+        weakReasonIds: reasons,
+      ),
+    ];
+    final engine = DefaultPracticeSessionEngine.restore(
+      PracticeSessionSnapshot(
+        sessionId: 'restored',
+        words: words,
+        currentIndex: 1,
+        answers: answers,
+        status: PracticeSessionStatus.paused,
+      ),
+    );
+    words.clear();
+    answers.clear();
+    reasons.clear();
+    expect(engine.snapshot.currentWord?.id, 2);
+    expect(engine.snapshot.answers.single.weakReasonIds, ['meaning']);
+    expect(() => engine.snapshot.words.clear(), throwsUnsupportedError);
+    expect(() => engine.snapshot.answers.clear(), throwsUnsupportedError);
+    expect(
+      () => engine.snapshot.answers.single.weakReasonIds.clear(),
+      throwsUnsupportedError,
+    );
+  });
+
   final words = <WordEntry>[_word(1), _word(2), _word(3)];
 
   group('DefaultPracticeSessionEngine lifecycle', () {

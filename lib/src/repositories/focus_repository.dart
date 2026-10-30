@@ -33,6 +33,7 @@ abstract class FocusRepository {
 
   void reorderNotes(List<int> orderedIds);
 
+  /// Returns at most [limit] records, ordered by start time newest first.
   List<TomatoTimerRecord> getTimerRecords({int limit = 30});
 }
 

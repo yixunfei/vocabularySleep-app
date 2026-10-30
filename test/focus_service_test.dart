@@ -334,6 +334,49 @@ FocusService _createService(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'disposing during initialization does not publish to dead notifiers',
+    () async {
+      final service = _createService(
+        _MemoryFocusRepository(),
+        _MemorySettingsStoreRepository(),
+      );
+      final initializing = service.init();
+      service.dispose();
+      await initializing;
+      expect(service.initialized, isFalse);
+    },
+  );
+
+  test('today statistics include more than 100 sessions', () async {
+    final now = DateTime(2026, 10, 30, 12);
+    final repository = _MemoryFocusRepository();
+    repository.records.addAll(
+      List.generate(
+        125,
+        (index) => TomatoTimerRecord(
+          startTime: now.subtract(Duration(minutes: index)),
+          durationMinutes: 1,
+          focusDurationMinutes: 1,
+          breakDurationMinutes: 0,
+          roundsCompleted: 1,
+          focusMinutes: 1,
+          breakMinutes: 0,
+        ),
+      ),
+    );
+    final service = _createService(
+      repository,
+      _MemorySettingsStoreRepository(),
+      now: () => now,
+    );
+    addTearDown(service.dispose);
+    await service.init();
+    expect(service.getTodayFocusMinutes(), 125);
+    expect(service.getTodaySessionMinutes(), 125);
+    expect(service.getTodayRoundsCompleted(), 125);
+  });
+
   const audioChannel = MethodChannel('xyz.luan/audioplayers');
   const audioGlobalChannel = MethodChannel('xyz.luan/audioplayers.global');
   const audioEventsChannel = MethodChannel('xyz.luan/audioplayers/events');

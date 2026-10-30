@@ -134,7 +134,8 @@ class Sm2LearningScheduler implements LearningScheduler {
     DateTime? now,
   }) {
     final referenceTime = now ?? DateTime.now();
-    final dayStart = DateTime(
+    // Calendar-day arithmetic must not lose a day across DST transitions.
+    final dayStart = DateTime.utc(
       referenceTime.year,
       referenceTime.month,
       referenceTime.day,
@@ -146,13 +147,13 @@ class Sm2LearningScheduler implements LearningScheduler {
         continue;
       }
       final nextReview = progress.nextReview;
-      if (nextReview == null) {
-        // 已跟踪但无下次复习时间：视为今天到期。
+      if (_isDue(progress, referenceTime)) {
+        // 恢复词即使保留了未来复习日期，也必须与当日队列一致。
         counts[0] += 1;
         continue;
       }
-      final reviewDay = DateTime(
-        nextReview.year,
+      final reviewDay = DateTime.utc(
+        nextReview!.year,
         nextReview.month,
         nextReview.day,
       );

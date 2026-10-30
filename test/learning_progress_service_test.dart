@@ -13,6 +13,8 @@ WordMemoryProgress _progress({
   return WordMemoryProgress(
     wordId: wordId,
     timesPlayed: timesPlayed,
+    timesCorrect: 1,
+    consecutiveCorrect: 1,
     memoryState: memoryState,
     nextReview: nextReview,
   );
@@ -28,6 +30,25 @@ PracticeSessionRecord _session(DateTime at, {int total = 10}) {
 }
 
 void main() {
+  test('recovery words are counted today despite a future review date', () {
+    final now = DateTime(2026, 10, 30);
+    final report = const DefaultLearningProgressService().buildReport(
+      scopeWordIds: [1],
+      progressByWordId: {
+        1: WordMemoryProgress(
+          wordId: 1,
+          timesPlayed: 1,
+          timesCorrect: 1,
+          consecutiveCorrect: 0,
+          nextReview: now.add(const Duration(days: 2)),
+        ),
+      },
+      sessionHistory: [],
+      now: now,
+    );
+    expect(report.dueNext7Days, [1, 0, 0, 0, 0, 0, 0]);
+  });
+
   final now = DateTime(2026, 10, 7, 12); // 周三中午
   const service = DefaultLearningProgressService();
 

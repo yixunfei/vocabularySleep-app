@@ -23,6 +23,28 @@ WordMemoryProgress _progress({
 }
 
 void main() {
+  test('recovery words with future review dates count as due today', () {
+    final now = DateTime(2026, 10, 30, 12);
+    final schedule = const Sm2LearningScheduler().buildDailySchedule(
+      scope: [_word(1), _word(2)],
+      progressByWordId: {
+        1: _progress(
+          wordId: 1,
+          consecutiveCorrect: 0,
+          nextReview: now.add(const Duration(days: 2)),
+        ),
+        2: _progress(
+          wordId: 2,
+          timesCorrect: 0,
+          nextReview: now.add(const Duration(days: 3)),
+        ),
+      },
+      now: now,
+    );
+    expect(schedule.dueEntries, hasLength(2));
+    expect(schedule.dueNext7Days, [2, 0, 0, 0, 0, 0, 0]);
+  });
+
   final now = DateTime(2026, 10, 7, 12);
 
   group('Sm2LearningScheduler.buildDailySchedule', () {

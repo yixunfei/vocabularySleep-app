@@ -163,7 +163,10 @@ class FocusService extends ChangeNotifier {
   }
 
   Future<void> init() async {
-    _timerConfig = await _loadConfig();
+    if (_disposed) return;
+    final config = await _loadConfig();
+    if (_disposed) return;
+    _timerConfig = config;
     _initialized = true;
     _timerStateNotifier.value = _timerState;
     _bumpViewRevision();
@@ -1205,7 +1208,16 @@ class FocusService extends ChangeNotifier {
     if (cached != null && cached.dayKey == dayKey) {
       return cached;
     }
-    final records = getTimerRecords(limit: 100);
+    // Records are newest-first. Expand only while today's rows can still be
+    // truncated; the cached aggregate avoids repeating this work per rebuild.
+    var limit = 100;
+    var records = getTimerRecords(limit: limit);
+    final dayStart = DateTime(today.year, today.month, today.day);
+    while (records.length == limit &&
+        !records.last.startTime.isBefore(dayStart)) {
+      limit *= 2;
+      records = getTimerRecords(limit: limit);
+    }
     var focusMinutes = 0;
     var sessionMinutes = 0;
     var roundsCompleted = 0;

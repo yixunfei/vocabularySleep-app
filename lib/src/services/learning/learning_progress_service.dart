@@ -87,7 +87,8 @@ class DefaultLearningProgressService implements LearningProgressService {
     DateTime? now,
   }) {
     final referenceTime = now ?? DateTime.now();
-    final dayStart = DateTime(
+    // Encode calendar dates in UTC to keep day arithmetic independent of DST.
+    final dayStart = DateTime.utc(
       referenceTime.year,
       referenceTime.month,
       referenceTime.day,
@@ -158,11 +159,13 @@ class DefaultLearningProgressService implements LearningProgressService {
         continue;
       }
       final nextReview = progress.nextReview;
-      if (nextReview == null) {
+      if (nextReview == null ||
+          progress.timesCorrect <= 0 ||
+          progress.consecutiveCorrect <= 0) {
         counts[0] += 1;
         continue;
       }
-      final reviewDay = DateTime(
+      final reviewDay = DateTime.utc(
         nextReview.year,
         nextReview.month,
         nextReview.day,
@@ -188,7 +191,7 @@ class DefaultLearningProgressService implements LearningProgressService {
       if (record.total <= 0) {
         continue; // 空会话不算学习日。
       }
-      practicedDays.add(DateTime(at.year, at.month, at.day));
+      practicedDays.add(DateTime.utc(at.year, at.month, at.day));
     }
     if (practicedDays.isEmpty) {
       return 0;
@@ -216,7 +219,7 @@ class DefaultLearningProgressService implements LearningProgressService {
     var reviewed = 0;
     for (final record in sessionHistory) {
       final at = record.practicedAt;
-      final day = DateTime(at.year, at.month, at.day);
+      final day = DateTime.utc(at.year, at.month, at.day);
       if (day == dayStart) {
         reviewed += record.total < 0 ? 0 : record.total;
       }

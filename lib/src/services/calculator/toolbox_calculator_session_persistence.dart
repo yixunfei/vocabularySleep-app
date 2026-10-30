@@ -12,7 +12,8 @@ class ToolboxCalculatorSessionPersistence {
 
   void schedule(ToolboxCalculatorSessionSnapshot snapshot) {
     _pendingSnapshot = snapshot;
-    _saveWorker ??= _drain();
+    // Assign the worker before a store can throw synchronously and finish drain.
+    _saveWorker ??= Future<void>.microtask(_drain);
   }
 
   Future<void> flush(ToolboxCalculatorSessionSnapshot snapshot) async {
@@ -39,7 +40,9 @@ class ToolboxCalculatorSessionPersistence {
       }
     } finally {
       _saveWorker = null;
-      if (_pendingSnapshot != null) _saveWorker = _drain();
+      if (_pendingSnapshot != null) {
+        _saveWorker = Future<void>.microtask(_drain);
+      }
     }
   }
 }

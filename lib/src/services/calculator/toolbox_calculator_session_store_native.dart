@@ -43,14 +43,15 @@ class FileToolboxCalculatorSessionStore
   }
 
   Future<ToolboxCalculatorSessionSnapshot?> _loadFile(File file) async {
-    if (!await file.exists()) return null;
-    final length = await file.length();
-    if (length <= 0 || length > _maxSessionBytes) return null;
-    final raw = await file.readAsString();
-    if (utf8.encode(raw).length > _maxSessionBytes) return null;
     try {
+      if (!await file.exists()) return null;
+      final length = await file.length();
+      if (length <= 0 || length > _maxSessionBytes) return null;
+      final raw = await file.readAsString();
+      if (utf8.encode(raw).length > _maxSessionBytes) return null;
       return ToolboxCalculatorSessionSnapshot.fromJsonValue(jsonDecode(raw));
     } on Object {
+      // A read/decoding failure must still allow load() to try the backup.
       return null;
     }
   }

@@ -39,6 +39,14 @@ void main() {
       expect(await File('${file.path}.tmp').exists(), isFalse);
     });
 
+    test('recovers backup when primary file contains invalid UTF-8', () async {
+      await store.save(_snapshot('9'));
+      final file = _sessionFile(supportDirectory);
+      await file.rename('${file.path}.bak');
+      await file.writeAsBytes([0xff, 0xfe, 0x80], flush: true);
+      expect((await store.load())?.answerExpression, '9');
+    });
+
     test(
       'recovers the last valid snapshot from an interrupted backup',
       () async {

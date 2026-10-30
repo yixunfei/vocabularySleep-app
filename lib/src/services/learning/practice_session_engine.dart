@@ -104,7 +104,9 @@ class DefaultPracticeSessionEngine implements PracticeSessionEngine {
         words: List<WordEntry>.unmodifiable(words),
         currentIndex: 0,
         answers: const <PracticeAnswerRecord>[],
-        status: PracticeSessionStatus.active,
+        status: words.isEmpty
+            ? PracticeSessionStatus.completed
+            : PracticeSessionStatus.active,
       ),
     );
   }
@@ -113,7 +115,25 @@ class DefaultPracticeSessionEngine implements PracticeSessionEngine {
   factory DefaultPracticeSessionEngine.restore(
     PracticeSessionSnapshot snapshot,
   ) {
-    return DefaultPracticeSessionEngine._(snapshot);
+    return DefaultPracticeSessionEngine._(
+      PracticeSessionSnapshot(
+        sessionId: snapshot.sessionId,
+        words: List<WordEntry>.unmodifiable(snapshot.words),
+        currentIndex: snapshot.currentIndex,
+        answers: List<PracticeAnswerRecord>.unmodifiable(
+          snapshot.answers.map(
+            (answer) => PracticeAnswerRecord(
+              wordId: answer.wordId,
+              remembered: answer.remembered,
+              weakReasonIds: List<String>.unmodifiable(answer.weakReasonIds),
+            ),
+          ),
+        ),
+        status: snapshot.words.isEmpty
+            ? PracticeSessionStatus.completed
+            : snapshot.status,
+      ),
+    );
   }
 
   PracticeSessionSnapshot _snapshot;
