@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_485-RUNTIME-ANSWER-DRAFT] - 2026-10-30
+
+### 修改与修复
+- 真实 AppState 答题接入纯状态草案：统一日期/计数、remembered/weak 最近列表、错因、tracked entries、全局 remembered 与既有 SM-2 计算，保留同词多题位和无 ID 词行为。草案不执行存储/任务或推进页面引擎。
+- 固定答题时间，延迟事件重试沿用原入队时间，避免 flush 时重生成事件时间；现有先发布内存再延迟写入暂未改变。
+- 新增真实15k AppState采样 harness 与原实现对照；发现并减少重复 tracked 转换，草案仍有成本（答案 p50/p95 428/932µs，原实现187/715µs），不宣传性能改善。见 [基线报告](../docs/learning/LEARNING_RUNTIME_BASELINE_20261030.md)。
+
+### 验证与边界
+- 新增6项草案回归（含250题位旧列表/计数/错因/进度对照）和1项实际延迟事件时间回归；目标19项与opt-in真实15k采样联合7项均通过。
+- Flutter全量1115项通过，1项opt-in性能采样默认跳过（已显式运行通过）；收尾证据见 [PLAN_485](../plans/PLAN_485_真实答题草案与链路基线.md)。目标分析0 error/warning，保留AppState既有5条info；7个Dart文件格式0 changed，差异检查通过。
+- 这是484-A最小采样与484-B草案子切片；生产结构复制库迁移/事务、单一异步执行器、提交后发布、任务outbox和实际退出/重启恢复仍未实现。484-C–H继续待实施/验收，不把本切片当整轮完成。
+- i18n新增/退休key均0，未触达文案/catalog/AppI18n调用，未运行无关文案审计，不处理历史债务。不迁移真实用户库，不改产品版本/依赖，不推送或发布。
+
 ## [Unreleased-PLAN_484-LEARNING-ROADMAP] - 2026-10-30
 
 ### 原因与规划

@@ -222,79 +222,51 @@ extension _AppStatePractice on AppState {
     String? sessionTitle,
   }) {
     final writeWatch = Stopwatch()..start();
-    _ensurePracticeDate();
-    _practiceStore.todayReviewed += 1;
-    _practiceStore.totalReviewed += 1;
-    if (remembered) {
-      _practiceStore.todayRemembered += 1;
-      _practiceStore.totalRemembered += 1;
+    final draft = PracticeAnswerDraft.prepare(
+      before: _practiceDashboardSnapshot(includeTrackedEntries: false),
+      trackedEntriesByWord: _practiceStore.trackedEntriesByWord,
+      rememberedWords: _rememberedWords,
+      entry: entry,
+      remembered: remembered,
+      addToWrongNotebook: addToWrongNotebook,
+      weakReasonIds: weakReasonIds,
+      previousProgress: _practiceStore.wordMemoryProgressByWordId[entry.id],
+      now: DateTime.now(),
+    );
+    // Legacy publication order retained until the atomic executor is connected.
+    final next = draft.dashboard;
+    _practiceStore.dateKey = next.date;
+    _practiceStore.todaySessions = next.todaySessions;
+    _practiceStore.todayReviewed = next.todayReviewed;
+    _practiceStore.todayRemembered = next.todayRemembered;
+    _practiceStore.totalReviewed = next.totalReviewed;
+    _practiceStore.totalRemembered = next.totalRemembered;
+    _practiceStore.rememberedWords = next.rememberedWords;
+    _practiceStore.weakWords = next.weakWords;
+    _practiceStore.weakWordReasons = Map.of(next.weakReasonIdsByWord);
+    _practiceStore.trackedEntriesByWord
+      ..clear()
+      ..addAll(draft.trackedEntriesByWord);
+    if (!setEquals(_rememberedWords, draft.rememberedWords)) {
+      _rememberedWords = Set.of(draft.rememberedWords);
+      _settings.saveRememberedWords(_rememberedWords);
     }
-
-    final normalizedWord = _practiceTrackingKeyForEntry(entry);
-    final rememberedWords = remembered
-        ? <String>[normalizedWord]
-        : const <String>[];
-    final sanitizedWeakReasons = _sanitizePracticeWeakReasons(weakReasonIds);
-
-    if (remembered) {
-      _practiceStore.rememberedWords = _mergePracticeWords(
-        primary: rememberedWords,
-        existing: _practiceStore.rememberedWords,
-      );
-      _practiceStore.weakWords = _practiceStore.weakWords
-          .where((word) => _normalizeTrackedWord(word) != normalizedWord)
-          .toList(growable: false);
-      if (normalizedWord.isNotEmpty) {
-        _practiceStore.weakWordReasons.remove(normalizedWord);
-      }
-    } else {
-      _practiceStore.rememberedWords = _practiceStore.rememberedWords
-          .where((word) => _normalizeTrackedWord(word) != normalizedWord)
-          .toList(growable: false);
-      if (addToWrongNotebook) {
-        _practiceStore.weakWords = _mergePracticeWords(
-          primary: <String>[normalizedWord],
-          existing: _practiceStore.weakWords,
-        );
-        if (normalizedWord.isNotEmpty) {
-          _practiceStore.weakWordReasons[normalizedWord] = List<String>.from(
-            sanitizedWeakReasons,
-            growable: false,
-          );
-        }
-      } else {
-        _practiceStore.weakWords = _practiceStore.weakWords
-            .where((word) => _normalizeTrackedWord(word) != normalizedWord)
-            .toList(growable: false);
-        if (normalizedWord.isNotEmpty) {
-          _practiceStore.weakWordReasons.remove(normalizedWord);
-        }
-      }
+    final progress = draft.progress;
+    if (progress != null) {
+      _queuePracticeMemoryProgress(progress);
+      _practiceStore.wordMemoryProgressByWordId[progress.wordId] = progress;
+      _rememberMemoryProgressIndex(progress.wordId, progress);
+      _practiceStore.markWordMemoryProgressChanged();
     }
-
-    _updateRememberedWordsStatus(
-      rememberedWords: rememberedWords,
-      weakWords: remembered ? const <String>[] : <String>[normalizedWord],
-    );
-    _cachePracticeTrackedEntries(
-      rememberedEntries: remembered ? <WordEntry>[entry] : const <WordEntry>[],
-      weakEntries: !remembered && addToWrongNotebook
-          ? <WordEntry>[entry]
-          : const <WordEntry>[],
-    );
-    _updateWordMemoryProgress(
-      rememberedEntries: remembered ? <WordEntry>[entry] : const <WordEntry>[],
-      weakEntries: !remembered ? <WordEntry>[entry] : const <WordEntry>[],
-      immediate: false,
-    );
     final wordId = entry.id;
     if (wordId != null && wordId > 0) {
       _queuePracticeMemoryEvent(
         wordId: wordId,
         eventKind: remembered ? 'remembered' : 'weak',
         quality: remembered ? 4 : 1,
-        weakReasonIds: remembered ? const <String>[] : sanitizedWeakReasons,
+        weakReasonIds: remembered ? const <String>[] : draft.weakReasonIds,
         sessionTitle: sessionTitle ?? _practiceStore.lastSessionTitle,
+        createdAt: draft.createdAt,
       );
     }
     _prunePracticeTrackedEntries();

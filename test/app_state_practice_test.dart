@@ -65,6 +65,7 @@ class _PracticeMemoryEventRecord {
     required this.quality,
     required this.weakReasonIds,
     required this.sessionTitle,
+    required this.createdAt,
   });
 
   final int wordId;
@@ -72,6 +73,7 @@ class _PracticeMemoryEventRecord {
   final int quality;
   final List<String> weakReasonIds;
   final String? sessionTitle;
+  final DateTime? createdAt;
 }
 
 class _MemoryPracticeRepository implements PracticeRepository {
@@ -130,6 +132,7 @@ class _MemoryPracticeRepository implements PracticeRepository {
         quality: quality,
         weakReasonIds: List<String>.from(weakReasonIds, growable: false),
         sessionTitle: sessionTitle,
+        createdAt: createdAt,
       ),
     );
   }
@@ -163,6 +166,29 @@ void main() {
       _MapSettingsStoreRepository(database._settings),
     );
   }
+
+  test('memory event retains answer time across deferred flush', () async {
+    final database = _MemoryDatabaseService();
+    final settings = settingsFor(database);
+    final repository = _MemoryPracticeRepository(database);
+    final state = AppState(
+      database: database,
+      settings: settings,
+      playback: TrackingPlaybackService(),
+      ambient: StubAmbientService(),
+      asr: StubAsrService(),
+      focusService: StubFocusService(database, settings: settings),
+      practiceRepository: repository,
+    );
+    addTearDown(state.dispose);
+    state.recordPracticeAnswer(entry: _word('alpha', id: 1), remembered: true);
+    final answerTime = state
+        .memoryProgressForWordEntry(_word('alpha', id: 1))!
+        .lastPlayed;
+    await Future<void>.delayed(const Duration(milliseconds: 15));
+    state.flushPendingPersistence();
+    expect(repository.memoryEvents.single.createdAt, answerTime);
+  });
 
   test('recordPracticeSession keeps practice lists writable-safe', () {
     final database = _MemoryDatabaseService();

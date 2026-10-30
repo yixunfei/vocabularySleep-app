@@ -30,6 +30,7 @@ class MemoryAlgorithm {
     required double previousEaseFactor,
     required int previousInterval,
     required int consecutiveCorrect,
+    DateTime? now,
   }) {
     final q = quality.clamp(0, 5);
     var ef = previousEaseFactor;
@@ -57,8 +58,7 @@ class MemoryAlgorithm {
     ef = math.max(1.3, ef);
     interval = math.max(1, interval);
 
-    final now = DateTime.now();
-    final nextDate = now.add(Duration(days: interval));
+    final nextDate = (now ?? DateTime.now()).add(Duration(days: interval));
     final nextReview = nextDate.toUtc().toIso8601String();
 
     final familiarity = _computeFamiliarity(streak, interval, ef);

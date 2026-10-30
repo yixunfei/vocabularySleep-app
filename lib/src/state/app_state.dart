@@ -51,6 +51,7 @@ import '../services/sleep/sleep_sound_player.dart';
 import '../services/memory_lane_selector.dart';
 import '../services/learning/learning_progress_service.dart';
 import '../services/learning/learning_scheduler.dart';
+import '../services/learning/practice_answer_draft.dart';
 import '../models/learning_goal.dart';
 import '../services/online_ambient_catalog_service.dart';
 import '../services/playback_service.dart';
@@ -98,6 +99,7 @@ class _PendingPracticeMemoryEvent {
     required this.quality,
     required this.weakReasonIds,
     required this.sessionTitle,
+    required this.createdAt,
   });
 
   final int wordId;
@@ -105,6 +107,7 @@ class _PendingPracticeMemoryEvent {
   final int quality;
   final List<String> weakReasonIds;
   final String sessionTitle;
+  final DateTime createdAt;
 }
 
 class AppState extends ChangeNotifier with WidgetsBindingObserver {
@@ -3350,37 +3353,45 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  PracticeDashboardState _practiceDashboardSnapshot({
+    bool includeTrackedEntries = true,
+  }) {
+    final trackedEntries = !includeTrackedEntries
+        ? const <PracticeTrackedEntrySnapshot>[]
+        : _practiceStore.trackedEntriesByWord.values
+              .map(PracticeTrackedEntrySnapshot.fromWordEntry)
+              .toList(growable: false);
+    return PracticeDashboardState(
+      date: _practiceStore.dateKey,
+      todaySessions: _practiceStore.todaySessions,
+      todayReviewed: _practiceStore.todayReviewed,
+      todayRemembered: _practiceStore.todayRemembered,
+      totalSessions: _practiceStore.totalSessions,
+      totalReviewed: _practiceStore.totalReviewed,
+      totalRemembered: _practiceStore.totalRemembered,
+      lastSessionTitle: _practiceStore.lastSessionTitle,
+      rememberedWords: _practiceStore.rememberedWords,
+      weakWords: _practiceStore.weakWords,
+      weakReasonIdsByWord: _practiceStore.weakWordReasons,
+      history: _practiceStore.sessionHistory,
+      sessionPrefs: PracticeSessionPreferences(
+        autoAddWeakWordsToTask: _practiceStore.autoAddWeakWordsToTask,
+        autoPlayPronunciation: _practiceStore.autoPlayPronunciation,
+        showHintsByDefault: _practiceStore.showHintsByDefault,
+        showAnswerFeedbackDialog: _practiceStore.showAnswerFeedbackDialog,
+        defaultQuestionType: _practiceStore.defaultQuestionType,
+      ),
+      roundSettings: _practiceStore.roundSettings,
+      launchCursors: _practiceStore.launchCursors,
+      trackedEntries: trackedEntries,
+    );
+  }
+
   void _persistPracticeDashboardNow() {
     final watch = Stopwatch()..start();
-    final trackedEntries = _practiceStore.trackedEntriesByWord.values
-        .map(PracticeTrackedEntrySnapshot.fromWordEntry)
-        .toList(growable: false);
-    _settings.savePracticeDashboard(
-      PracticeDashboardState(
-        date: _practiceStore.dateKey,
-        todaySessions: _practiceStore.todaySessions,
-        todayReviewed: _practiceStore.todayReviewed,
-        todayRemembered: _practiceStore.todayRemembered,
-        totalSessions: _practiceStore.totalSessions,
-        totalReviewed: _practiceStore.totalReviewed,
-        totalRemembered: _practiceStore.totalRemembered,
-        lastSessionTitle: _practiceStore.lastSessionTitle,
-        rememberedWords: _practiceStore.rememberedWords,
-        weakWords: _practiceStore.weakWords,
-        weakReasonIdsByWord: _practiceStore.weakWordReasons,
-        history: _practiceStore.sessionHistory,
-        sessionPrefs: PracticeSessionPreferences(
-          autoAddWeakWordsToTask: _practiceStore.autoAddWeakWordsToTask,
-          autoPlayPronunciation: _practiceStore.autoPlayPronunciation,
-          showHintsByDefault: _practiceStore.showHintsByDefault,
-          showAnswerFeedbackDialog: _practiceStore.showAnswerFeedbackDialog,
-          defaultQuestionType: _practiceStore.defaultQuestionType,
-        ),
-        roundSettings: _practiceStore.roundSettings,
-        launchCursors: _practiceStore.launchCursors,
-        trackedEntries: trackedEntries,
-      ),
-    );
+    final snapshot = _practiceDashboardSnapshot();
+    final trackedEntries = snapshot.trackedEntries;
+    _settings.savePracticeDashboard(snapshot);
     if (watch.elapsedMilliseconds >= _practiceDashboardPersistWarnThresholdMs) {
       _log.w(
         'practice',
@@ -3407,6 +3418,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     required int quality,
     required List<String> weakReasonIds,
     required String sessionTitle,
+    DateTime? createdAt,
   }) {
     _pendingPracticeMemoryEvents.add(
       _PendingPracticeMemoryEvent(
@@ -3415,6 +3427,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         quality: quality,
         weakReasonIds: List<String>.from(weakReasonIds, growable: false),
         sessionTitle: sessionTitle,
+        createdAt: createdAt ?? DateTime.now(),
       ),
     );
     _schedulePracticeAnswerPersistence();
@@ -3463,6 +3476,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           quality: event.quality,
           weakReasonIds: event.weakReasonIds,
           sessionTitle: event.sessionTitle,
+          createdAt: event.createdAt,
         );
         _pendingPracticeMemoryEvents.removeFirst();
         persistedEvents += 1;
