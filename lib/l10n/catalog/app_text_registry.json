@@ -371818,8 +371818,103 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.session.save.saving",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "正在保存…",
+        "en": "Saving…",
+        "ja": "保存中…",
+        "de": "Wird gespeichert…",
+        "fr": "Enregistrement…",
+        "es": "Guardando…",
+        "ru": "Сохранение…"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_save_feedback.dart",
+          "line": 1,
+          "context": "practice answer persistence feedback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.session.save.failed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "无法确认保存结果",
+        "en": "Save could not be confirmed",
+        "ja": "保存結果を確認できません",
+        "de": "Speicherung konnte nicht bestätigt werden",
+        "fr": "Enregistrement non confirmé",
+        "es": "No se pudo confirmar el guardado",
+        "ru": "Не удалось подтвердить сохранение"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_save_feedback.dart",
+          "line": 1,
+          "context": "practice answer persistence feedback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.session.save.retry_hint",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "重试会核对原答案，避免重复计次。",
+        "en": "Retry checks the original answer to prevent duplicate counts.",
+        "ja": "再試行では元の回答を確認し、重複記録を防ぎます。",
+        "de": "Beim erneuten Versuch wird die ursprüngliche Antwort geprüft, um doppelte Zählungen zu vermeiden.",
+        "fr": "Réessayez : la réponse initiale sera vérifiée pour éviter un double comptage.",
+        "es": "Al reintentar se comprueba la respuesta original para evitar contarla dos veces.",
+        "ru": "При повторе проверяется исходный ответ, чтобы избежать двойного учёта."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_save_feedback.dart",
+          "line": 1,
+          "context": "practice answer persistence feedback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.session.save.retry",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "重试保存",
+        "en": "Retry save",
+        "ja": "保存を再試行",
+        "de": "Erneut speichern",
+        "fr": "Réessayer",
+        "es": "Reintentar",
+        "ru": "Повторить"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_save_feedback.dart",
+          "line": 1,
+          "context": "practice answer persistence feedback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
-
   ],
   "lastPlan424HistoryPeriodic": {
     "date": "2026-08-29",
@@ -371864,5 +371959,10 @@
     "addedCatalogKeys": 2,
     "retiredCatalogKeys": 0,
     "source": "PLAN_435 sleep support continuity and integration"
+  },
+  "lastPlan488PracticeSave": {
+    "date": "2026-10-30",
+    "addedCatalogKeys": 4,
+    "retiredCatalogKeys": 0
   }
 }

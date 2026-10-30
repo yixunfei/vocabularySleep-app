@@ -1,0 +1,282 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
+import 'package:provider/provider.dart' show ChangeNotifierProvider;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_session_snapshot.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
+import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
+import 'package:vocabulary_sleep_app/src/services/database_service.dart';
+import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
+import 'package:vocabulary_sleep_app/src/state/app_state.dart';
+import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
+import 'package:vocabulary_sleep_app/src/ui/theme/app_theme.dart';
+import 'test_support/app_state_test_doubles.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('plugins.flutter.io/path_provider');
+  late Directory temp;
+  late AppDatabaseService database;
+  late AppState state;
+  late Database sql;
+  late List<WordEntry> words;
+  PracticeSessionSubmission answer(int index) => PracticeSessionSubmission(
+    question: PracticeQuestionIdentity(sessionId: 'durable', index: index),
+    entry: words.first,
+    remembered: true,
+    createdAt: DateTime.now(),
+  );
+  Future<void> commit(PracticeSessionSubmission input) =>
+      state.commitPracticeSessionAnswer(
+        submission: input,
+        title: 'Durable',
+        words: words,
+      );
+
+  setUp(() async {
+    temp = await Directory.systemTemp.createTemp('appstate-durable-');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (_) async => temp.path);
+    AppLogService.instance.resetForTest();
+    database = AppDatabaseService(WordbookImportService());
+    await database.init();
+    await database.importWordbook(
+      sourcePath: 'custom:durable',
+      name: 'durable',
+      entries: const [
+        WordEntryPayload(word: 'alpha', fields: []),
+        WordEntryPayload(word: 'beta', fields: []),
+      ],
+    );
+    final book = database.getWordbooks().firstWhere(
+      (book) => book.path == 'custom:durable',
+    );
+    words = database.getWords(book.id);
+    words = [words.first, words.first];
+    final settings = SettingsService(database);
+    state = AppState(
+      database: database,
+      settings: settings,
+      playback: TrackingPlaybackService(),
+      ambient: StubAmbientService(),
+      asr: StubAsrService(),
+      focusService: StubFocusService(database, settings: settings),
+    );
+    sql = sqlite3.open(database.dbPath);
+  });
+  tearDown(() async {
+    await state.closePracticePersistence();
+    state.dispose();
+    sql.dispose();
+    database.dispose();
+    await AppLogService.instance.flushForTest();
+    AppLogService.instance.resetForTest();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+    await temp.delete(recursive: true);
+  });
+
+  test(
+    'actual AppState publishes only committed counters and memory progress',
+    () async {
+      final input = answer(0);
+      final future = commit(input);
+      expect(state.practiceTodayReviewed, 0);
+      expect(state.memoryProgressForWordEntry(words.first), isNull);
+      await future;
+      expect(state.practiceTodayReviewed, 1);
+      expect(state.practiceTodaySessions, 1);
+      expect(state.memoryProgressForWordEntry(words.first)!.timesPlayed, 1);
+      expect(database.hasActivePracticeWriter, false);
+      await commit(input);
+      expect(state.practiceTodayReviewed, 1);
+      await commit(answer(1));
+      expect(state.practiceTodayReviewed, 2);
+      expect(state.practiceSessionHistory.single.total, 2);
+    },
+  );
+
+  test(
+    'actual failure leaves UI unchanged and original retry commits once',
+    () async {
+      sql.execute(
+        "CREATE TRIGGER fail_durable BEFORE INSERT ON word_memory_events BEGIN SELECT RAISE(ABORT,'injected'); END",
+      );
+      final input = answer(0);
+      await expectLater(commit(input), throwsA(isA<Exception>()));
+      expect(state.practiceTodayReviewed, 0);
+      expect(state.practiceTodaySessions, 0);
+      expect(sql.select('SELECT * FROM practice_answer_receipts'), isEmpty);
+      expect(database.hasActivePracticeWriter, false);
+      sql.execute('DROP TRIGGER fail_durable');
+      await commit(input);
+      await commit(input);
+      expect(state.practiceTodayReviewed, 1);
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+    },
+  );
+
+  test(
+    'settings wait for submission and cannot overwrite committed counters',
+    () async {
+      final saved = commit(answer(0));
+      state.updatePracticeSessionPreferences(showHintsByDefault: true);
+      state.updatePracticeRoundSettings(roundSize: 13);
+      expect(state.practiceShowHintsByDefault, false);
+      expect(
+        () => state.recordPracticeAnswer(entry: words.first, remembered: true),
+        throwsStateError,
+      );
+      await saved;
+      expect(state.practiceShowHintsByDefault, true);
+      final settings = SettingsService(database);
+      expect(
+        settings.loadPracticeDashboard().sessionPrefs.showHintsByDefault,
+        true,
+      );
+      expect(settings.loadPracticeDashboard().totalReviewed, 1);
+      expect(settings.loadPracticeDashboard().roundSettings.roundSize, 13);
+      await commit(answer(1));
+      expect(settings.loadPracticeDashboard().totalReviewed, 2);
+      expect(
+        settings.loadPracticeDashboard().sessionPrefs.showHintsByDefault,
+        true,
+      );
+    },
+  );
+
+  test(
+    'close waits for accepted answer and a new writer can resume ownership',
+    () async {
+      final input = answer(0);
+      final saved = commit(input);
+      final closed = state.closePracticePersistence();
+      await saved;
+      await closed;
+      expect(database.hasActivePracticeWriter, false);
+      await commit(input);
+      expect(state.practiceTodayReviewed, 1);
+    },
+  );
+
+  test(
+    'AppState disposal drains accepted submission before closing primary DB',
+    () async {
+      final saved = commit(answer(0));
+      state.dispose();
+      await saved;
+      await state.closePracticePersistence();
+      expect(
+        sql.select('SELECT * FROM practice_answer_receipts'),
+        hasLength(1),
+      );
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+    },
+  );
+  testWidgets(
+    'real page commits through SQLite and retries a rolled back answer',
+    (tester) async {
+      state.setUiLanguage('en');
+      state.updatePracticeSessionPreferences(showAnswerFeedbackDialog: false);
+      sql.execute(
+        "CREATE TRIGGER fail_page BEFORE INSERT ON word_memory_events BEGIN SELECT RAISE(ABORT,'injected'); END",
+      );
+      await tester.pumpWidget(
+        riverpod.ProviderScope(
+          overrides: [appStateProvider.overrideWith((_) => state)],
+          child: ChangeNotifierProvider<AppState>.value(
+            value: state,
+            child: MaterialApp(
+              theme: buildAppTheme(state.config.appearance),
+              home: PracticeSessionPage(title: 'Actual save', words: words),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final remember = find.widgetWithText(FilledButton, 'Remembered');
+      await tester.scrollUntilVisible(
+        remember,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final submit = tester.widget<FilledButton>(remember).onPressed!;
+      await tester.runAsync(() async {
+        submit();
+        await state.waitForPracticeSubmission();
+      });
+      await tester.pumpAndSettle();
+      expect(state.practiceTodayReviewed, 0);
+      expect(find.text('Save could not be confirmed'), findsOneWidget);
+      expect(sql.select('SELECT * FROM practice_answer_receipts'), isEmpty);
+      sql.execute('DROP TRIGGER fail_page');
+      final retry = tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Retry save'))
+          .onPressed!;
+      await tester.runAsync(() async {
+        retry();
+        await state.waitForPracticeSubmission();
+      });
+      await tester.pumpAndSettle();
+      expect(state.practiceTodayReviewed, 1);
+      expect(state.practiceTodaySessions, 1);
+      expect(find.text('Save could not be confirmed'), findsNothing);
+      expect(
+        sql.select('SELECT * FROM practice_answer_receipts'),
+        hasLength(1),
+      );
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+      expect(tester.takeException(), isNull);
+      await tester.runAsync(() => state.closePracticePersistence());
+    },
+  );
+  test(
+    'concurrent accepted positions serialize without duplicate session counts',
+    () async {
+      final first = commit(answer(0));
+      final second = commit(answer(1));
+      await Future.wait([first, second]);
+      expect(state.practiceTodayReviewed, 2);
+      expect(state.practiceTodaySessions, 1);
+      expect(state.practiceSessionHistory, hasLength(1));
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(2));
+    },
+  );
+
+  test('reused identity cannot change its registered title or queue', () async {
+    await commit(answer(0));
+    await expectLater(
+      state.commitPracticeSessionAnswer(
+        submission: answer(1),
+        title: 'Changed',
+        words: words,
+      ),
+      throwsStateError,
+    );
+    expect(state.practiceTodayReviewed, 1);
+    expect(sql.select('SELECT * FROM practice_answer_receipts'), hasLength(1));
+    await commit(answer(1));
+    expect(state.practiceTodayReviewed, 2);
+  });
+  test(
+    'handover drains legacy answers before opening the async writer',
+    () async {
+      final other = database.getWords(words.first.wordbookId).last;
+      state.recordPracticeAnswer(entry: other, remembered: false);
+      expect(sql.select('SELECT * FROM word_memory_events'), isEmpty);
+      await commit(answer(0));
+      expect(state.practiceTodayReviewed, 2);
+      expect(state.practiceTodaySessions, 1);
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(2));
+      expect(state.memoryProgressForWordEntry(other)!.timesPlayed, 1);
+      expect(state.memoryProgressForWordEntry(words.first)!.timesPlayed, 1);
+    },
+  );
+}

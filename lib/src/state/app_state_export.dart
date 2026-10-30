@@ -133,6 +133,7 @@ extension AppStateExportDomain on AppState {
   }
 
   Future<void> _createSafetyBackup({required String reason}) async {
+    await closePracticePersistence();
     try {
       _lastBackupPath = await _maintenanceRepository.createSafetyBackup(
         reason: reason,

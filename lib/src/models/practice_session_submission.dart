@@ -14,7 +14,8 @@ final class PracticeSessionSubmission {
     bool addToWrongNotebook = true,
     bool addToTask = false,
     List<String> weakReasonIds = const [],
-  }) : sessionId = question.sessionId,
+  }) : wordId = entry.id,
+       sessionId = question.sessionId,
        questionIndex = question.index,
        payload = jsonEncode({
          'entry': PracticeTrackedEntrySnapshot.fromWordEntry(entry).toJsonMap(),
@@ -35,6 +36,7 @@ final class PracticeSessionSubmission {
   }
 
   final String sessionId;
+  final int? wordId;
   final int questionIndex;
   final String payload;
 }

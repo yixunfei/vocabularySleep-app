@@ -57,28 +57,7 @@ final class NativePracticeSessionLedger {
         db.execute('INSERT INTO practice_writer_lease(id,owner) VALUES(1,?)', [
           owner,
         ]);
-        // On handover the legacy dashboard is authoritative for its own day.
-        final raw = db.select(
-          "SELECT value FROM settings WHERE key='practiceDashboard'",
-        );
-        if (raw.isNotEmpty) {
-          final value = jsonDecode(raw.single['value'] as String);
-          if (value is! Map) {
-            throw const FormatException('Invalid practice dashboard');
-          }
-          final before = PracticeDashboardState.fromJsonValue(value);
-          if (before.date.isNotEmpty) {
-            db.execute(
-              'INSERT INTO practice_daily_totals VALUES(?,?,?,?) ON CONFLICT(date_key) DO UPDATE SET reviewed=excluded.reviewed,remembered=excluded.remembered,sessions=excluded.sessions',
-              [
-                before.date,
-                before.todayReviewed,
-                before.todayRemembered,
-                before.todaySessions,
-              ],
-            );
-          }
-        }
+        _seedDailyTotals(db);
         db.execute('COMMIT');
       } catch (_) {
         db.execute('ROLLBACK');
@@ -89,6 +68,46 @@ final class NativePracticeSessionLedger {
       db.dispose();
       rethrow;
     }
+  }
+
+  static void _seedDailyTotals(Database db) {
+    final raw = db.select(
+      "SELECT value FROM settings WHERE key='practiceDashboard'",
+    );
+    if (raw.isNotEmpty) {
+      final value = jsonDecode(raw.single['value'] as String);
+      if (value is! Map) {
+        throw const FormatException('Invalid practice dashboard');
+      }
+      final before = PracticeDashboardState.fromJsonValue(value);
+      if (before.date.isNotEmpty) {
+        db.execute(
+          'INSERT INTO practice_daily_totals VALUES(?,?,?,?) ON CONFLICT(date_key) DO UPDATE SET reviewed=excluded.reviewed,remembered=excluded.remembered,sessions=excluded.sessions',
+          [
+            before.date,
+            before.todayReviewed,
+            before.todayRemembered,
+            before.todaySessions,
+          ],
+        );
+      }
+    }
+  }
+
+  void acquire() => projections.runPracticeWriterTransaction(() {
+    final existing = db.select('SELECT owner FROM practice_writer_lease');
+    if (existing.isNotEmpty) {
+      if (existing.single['owner'] == owner) return;
+      throw StateError('Practice writer already acquired');
+    }
+    db.execute('INSERT INTO practice_writer_lease(id,owner) VALUES(1,?)', [
+      owner,
+    ]);
+    _seedDailyTotals(db);
+  });
+
+  void release() {
+    db.execute('DELETE FROM practice_writer_lease WHERE owner=?', [owner]);
   }
 
   T _owned<T>(T Function() action) =>

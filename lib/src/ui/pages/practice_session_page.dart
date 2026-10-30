@@ -9,6 +9,7 @@ import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/practice_session_snapshot.dart';
+import '../../models/practice_session_submission.dart';
 import '../../models/settings_dto.dart';
 import '../../models/word_entry.dart';
 import '../../services/app_log_service.dart';
@@ -19,6 +20,7 @@ import '../module/module_access.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/section_header.dart';
 import '../widgets/word_card.dart';
+import '../widgets/practice_save_feedback.dart';
 import 'practice_support.dart';
 
 part 'practice_session_page_models.dart';
@@ -102,8 +104,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   int get _remembered => _sessionEngine.snapshot.rememberedCount;
   bool _revealed = false;
   bool _hintRevealed = false;
-  bool _reported = false;
-  bool _sessionStarted = false;
+  bool _savingAnswer = false;
+  _PracticeSaveAttempt? _saveAttempt;
   bool _sessionSettingsExpanded = false;
   bool _autoAddWeakWordsToTask = false;
   bool _autoPlayPronunciation = false;
@@ -208,13 +210,38 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final total = _sessionWords.length;
     final progress = total == 0 ? 0.0 : (_index / total).clamp(0.0, 1.0);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: _isCompleted || current == null
-            ? _buildResult(context, i18n)
-            : _buildSession(context, state, i18n, current, total, progress),
+    return PopScope(
+      canPop: !_savingAnswer,
+      child: Scaffold(
+        appBar: AppBar(title: Text(widget.title)),
+        body: Column(
+          children: [
+            if (_saveAttempt != null)
+              PracticeSaveFeedback(
+                i18n: i18n,
+                saving: _savingAnswer,
+                onRetry: () => _persistAnswerAttempt(state),
+              ),
+            Expanded(
+              child: IgnorePointer(
+                ignoring: _saveAttempt != null,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                  children: _isCompleted || current == null
+                      ? _buildResult(context, i18n)
+                      : _buildSession(
+                          context,
+                          state,
+                          i18n,
+                          current,
+                          total,
+                          progress,
+                        ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -949,6 +976,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
   bool _isCurrentFeedback(_PendingPracticeAnswerFeedback feedback) =>
       mounted &&
+      _saveAttempt == null &&
       feedback.question == _sessionEngine.snapshot.currentQuestion &&
       identical(
         feedback.confirmationToken,
@@ -1331,6 +1359,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final current = _currentWord;
     final question = _sessionEngine.snapshot.currentQuestion;
     if (current == null ||
+        _saveAttempt != null ||
         question == null ||
         !mounted ||
         questionRevision != _questionRevision ||
@@ -1405,13 +1434,83 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     required bool addToWrongNotebook,
   }) {
     if (!mounted ||
+        _saveAttempt != null ||
         question != _sessionEngine.snapshot.currentQuestion ||
-        !identical(current, _currentWord) ||
         !state.isModuleEnabled(ModuleIds.practice)) {
       return;
     }
+    _saveAttempt = _PracticeSaveAttempt(
+      question: question,
+      current: current,
+      remembered: remembered,
+      weakReasonIds: weakReasonIds,
+      addToWrongNotebook: addToWrongNotebook,
+      addToTask:
+          !remembered && _autoAddWeakWordsToTask && !state.isTaskEntry(current),
+      title: widget.title,
+      words: _sessionWords,
+    );
+    unawaited(_persistAnswerAttempt(state));
+  }
+
+  Future<void> _persistAnswerAttempt(AppState state) async {
+    final attempt = _saveAttempt;
+    if (!mounted || _savingAnswer || attempt == null) return;
+    setState(() => _savingAnswer = true);
     final transitionWatch = Stopwatch()..start();
-    var stateWriteElapsedMs = 0;
+    try {
+      attempt.submission ??= PracticeSessionSubmission(
+        question: attempt.question,
+        entry: attempt.current,
+        remembered: attempt.remembered,
+        createdAt: attempt.createdAt,
+        weakReasonIds: attempt.weakReasonIds,
+        addToWrongNotebook: attempt.addToWrongNotebook,
+        addToTask: attempt.addToTask,
+      );
+      await state.commitPracticeSessionAnswer(
+        submission: attempt.submission!,
+        title: attempt.title,
+        words: attempt.words,
+      );
+      if (!mounted) return;
+      _publishCommittedAnswer(
+        state,
+        transitionWatch: transitionWatch,
+        question: attempt.question,
+        current: attempt.current,
+        remembered: attempt.remembered,
+        weakReasonIds: attempt.weakReasonIds,
+        addToWrongNotebook: attempt.addToWrongNotebook,
+      );
+      setState(() => _saveAttempt = null);
+    } catch (error, stack) {
+      _log.e(
+        'practice',
+        'practice answer save failed',
+        error: error,
+        stackTrace: stack,
+      );
+    } finally {
+      if (mounted) setState(() => _savingAnswer = false);
+    }
+  }
+
+  void _publishCommittedAnswer(
+    AppState state, {
+    required Stopwatch transitionWatch,
+    required PracticeQuestionIdentity question,
+    required WordEntry current,
+    required bool remembered,
+    required List<String> weakReasonIds,
+    required bool addToWrongNotebook,
+  }) {
+    if (!mounted ||
+        question != _sessionEngine.snapshot.currentQuestion ||
+        !identical(current, _currentWord)) {
+      return;
+    }
+    final stateWriteElapsedMs = transitionWatch.elapsedMilliseconds;
     var prepareElapsedMs = 0;
     final nextRememberedWords = List<WordEntry>.from(_rememberedWords);
     final nextWeakWords = List<WordEntry>.from(_weakWords);
@@ -1434,27 +1533,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                 : List<String>.from(_selectedWeakReasons, growable: false));
     }
 
-    if (!_sessionStarted) {
-      _sessionStarted = true;
-      state.startPracticeSession(title: widget.title);
-    }
-    final stateWriteWatch = Stopwatch()..start();
-    state.recordPracticeAnswer(
-      entry: current,
-      remembered: remembered,
-      weakReasonIds: weakReasonIds,
-      addToWrongNotebook: addToWrongNotebook,
-      sessionTitle: widget.title,
-    );
-    stateWriteElapsedMs = stateWriteWatch.elapsedMilliseconds;
-
     final nextSnapshot = _sessionEngine.submitAnswer(
       question: question,
       remembered: remembered,
       weakReasonIds: remembered ? const [] : weakReasonIds,
     );
     final nextIndex = nextSnapshot.currentIndex;
-    final nextRemembered = nextSnapshot.rememberedCount;
     setState(() {
       _questionRevision += 1;
       _rememberedWords
@@ -1473,13 +1557,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
 
     if (nextIndex >= _sessionWords.length) {
-      _reportSession(
-        total: _sessionWords.length,
-        remembered: nextRemembered,
-        weakReasonIdsByWord: Map<String, List<String>>.from(
-          _weakReasonIdsByWord,
-        ),
-      );
       _logAnswerTransitionIfSlow(
         current: current,
         remembered: remembered,
@@ -1550,8 +1627,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       _weakReasonIdsByWord.clear();
       _revealed = false;
       _hintRevealed = ref.read(appStateProvider).practiceShowHintsByDefault;
-      _reported = false;
-      _sessionStarted = false;
       _pendingAnswerFeedback = null;
     });
     _prepareCurrentQuestion();
@@ -1600,25 +1675,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       return i18n.t('inline.ui.pages.practice_session_page.new_round_d12512');
     }
     return i18n.t('inline.ui.pages.practice_session_page.restart_8b7fcc');
-  }
-
-  void _reportSession({
-    required int total,
-    required int remembered,
-    required Map<String, List<String>> weakReasonIdsByWord,
-  }) {
-    if (_reported) {
-      return;
-    }
-    _reported = true;
-    ref
-        .read(appStateProvider)
-        .finishPracticeSession(
-          title: widget.title,
-          total: total,
-          remembered: remembered,
-          weakReasonIdsByWord: weakReasonIdsByWord,
-        );
   }
 
   Future<_PracticeAnswerDecision?> _showAnswerFeedbackDialog(

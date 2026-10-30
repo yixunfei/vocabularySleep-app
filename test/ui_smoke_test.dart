@@ -23,6 +23,7 @@ import 'package:vocabulary_sleep_app/src/models/play_config.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_export_format.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_question_type.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_record.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/sleep_daily_log.dart';
 import 'package:vocabulary_sleep_app/src/models/sleep_plan.dart';
@@ -87,6 +88,7 @@ import 'package:vocabulary_sleep_app/src/ui/widgets/word_card.dart';
 part 'ui_smoke/practice_lifecycle_cases.dart';
 part 'ui_smoke/practice_answer_cases.dart';
 part 'ui_smoke/practice_engine_cases.dart';
+part 'ui_smoke/practice_save_cases.dart';
 
 /// Hosts a PracticePage under a session route so popping the session runs the
 /// session page's dispose while the dashboard's ValueListenableBuilder is
@@ -136,6 +138,7 @@ void main() {
     _registerPracticeLifecycleCases();
     _registerPracticeAnswerCases();
     _registerPracticeEngineCases();
+    _registerPracticeSaveCases();
     testWidgets('voice settings shows TTS provider controls', (tester) async {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const VoiceSettingsPage());
@@ -6881,6 +6884,7 @@ Future<void> _pumpPage(
   required Widget child,
   Locale? locale,
   bool settle = true,
+  bool wrapInScaffold = true,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -6898,7 +6902,7 @@ Future<void> _pumpPage(
             GlobalCupertinoLocalizations.delegate,
           ],
           theme: buildAppTheme(state.config.appearance),
-          home: Scaffold(body: child),
+          home: wrapInScaffold ? Scaffold(body: child) : child,
         ),
       ),
     ),
@@ -9127,6 +9131,74 @@ class _FakeAppState extends ChangeNotifier
       ..._practiceSessionHistory,
     ];
     notifyListeners();
+  }
+
+  Completer<void>? practiceCommitGate;
+  bool failNextPracticeCommit = false;
+  final Map<String, String> _practiceCommitReceipts = {};
+  final Map<String, int> _practiceCommittedRemembered = {};
+  final Map<String, Map<String, List<String>>> _practiceCommittedReasons = {};
+  final List<PracticeSessionSubmission> practiceCommitAttempts = [];
+
+  @override
+  Future<void> waitForPracticeSubmission() async {}
+  @override
+  Future<void> closePracticePersistence() async {}
+  @override
+  Future<void> commitPracticeSessionAnswer({
+    required PracticeSessionSubmission submission,
+    required String title,
+    required List<WordEntry> words,
+  }) async {
+    practiceCommitAttempts.add(submission);
+    await practiceCommitGate?.future;
+    if (failNextPracticeCommit) {
+      failNextPracticeCommit = false;
+      throw StateError('Injected save failure');
+    }
+    final key = '${submission.sessionId}:${submission.questionIndex}';
+    if (_practiceCommitReceipts.containsKey(key)) {
+      if (_practiceCommitReceipts[key] != submission.payload) {
+        throw StateError('Conflicting replay');
+      }
+      return;
+    }
+    final input = jsonDecode(submission.payload) as Map;
+    final entry = WordEntry.fromJsonMap(
+      (input['entry'] as Map).cast<String, Object?>(),
+    );
+    final remembered = input['remembered'] as bool;
+    final reasons = (input['weakReasonIds'] as List).cast<String>();
+    if (submission.questionIndex == 0) startPracticeSession(title: title);
+    recordPracticeAnswer(
+      entry: entry,
+      remembered: remembered,
+      weakReasonIds: reasons,
+      addToWrongNotebook: input['addToWrongNotebook'] as bool,
+      sessionTitle: title,
+    );
+    _practiceCommitReceipts[key] = submission.payload;
+    final count =
+        (_practiceCommittedRemembered[submission.sessionId] ?? 0) +
+        (remembered ? 1 : 0);
+    _practiceCommittedRemembered[submission.sessionId] = count;
+    final byWord = _practiceCommittedReasons.putIfAbsent(
+      submission.sessionId,
+      () => {},
+    );
+    if (remembered) {
+      byWord.remove(_reasonKey(entry));
+    } else {
+      byWord[_reasonKey(entry)] = reasons.isEmpty ? ['recall'] : reasons;
+    }
+    if (submission.questionIndex + 1 == words.length) {
+      finishPracticeSession(
+        title: title,
+        total: words.length,
+        remembered: count,
+        weakReasonIdsByWord: byWord,
+      );
+    }
   }
 
   @override

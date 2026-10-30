@@ -1,5 +1,29 @@
 part of 'practice_session_page.dart';
 
+class _PracticeSaveAttempt {
+  _PracticeSaveAttempt({
+    required this.question,
+    required this.current,
+    required this.remembered,
+    required this.addToWrongNotebook,
+    required List<String> weakReasonIds,
+    required this.addToTask,
+    required this.title,
+    required this.words,
+  }) : weakReasonIds = List.unmodifiable(weakReasonIds),
+       createdAt = DateTime.now();
+  final PracticeQuestionIdentity question;
+  final WordEntry current;
+  final bool remembered;
+  final bool addToWrongNotebook;
+  final List<String> weakReasonIds;
+  final bool addToTask;
+  final String title;
+  final List<WordEntry> words;
+  final DateTime createdAt;
+  PracticeSessionSubmission? submission;
+}
+
 class _PracticeAnswerDecision {
   const _PracticeAnswerDecision({
     this.addToWrongNotebook = true,

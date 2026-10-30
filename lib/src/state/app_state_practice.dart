@@ -11,6 +11,17 @@ extension _AppStatePractice on AppState {
     bool? showAnswerFeedbackDialog,
     PracticeQuestionType? defaultQuestionType,
   }) {
+    if (_deferPracticeMutation(
+      () => _updatePracticeSessionPreferencesImpl(
+        autoAddWeakWordsToTask: autoAddWeakWordsToTask,
+        autoPlayPronunciation: autoPlayPronunciation,
+        showHintsByDefault: showHintsByDefault,
+        showAnswerFeedbackDialog: showAnswerFeedbackDialog,
+        defaultQuestionType: defaultQuestionType,
+      ),
+    )) {
+      return;
+    }
     final nextAutoAdd =
         autoAddWeakWordsToTask ?? _practiceStore.autoAddWeakWordsToTask;
     final nextAutoPlay =
@@ -49,6 +60,7 @@ extension _AppStatePractice on AppState {
   }
 
   int _dismissPracticeWeakWordsImpl(Iterable<WordEntry> entries) {
+    _requirePracticeWriteIdle();
     final keys = entries
         .map(_practiceTrackingKeyForEntry)
         .where((item) => item.isNotEmpty)
@@ -132,6 +144,7 @@ extension _AppStatePractice on AppState {
     Map<String, List<String>> weakReasonIdsByWord =
         const <String, List<String>>{},
   }) {
+    _requirePracticeWriteIdle();
     final safeTotal = total < 0 ? 0 : total;
     final safeRemembered = remembered.clamp(0, safeTotal).toInt();
     if (safeTotal <= 0) return;
@@ -207,6 +220,7 @@ extension _AppStatePractice on AppState {
   }
 
   void _startPracticeSessionImpl({required String title}) {
+    _requirePracticeWriteIdle();
     _ensurePracticeDate();
     _practiceStore.todaySessions += 1;
     _practiceStore.totalSessions += 1;
@@ -221,6 +235,7 @@ extension _AppStatePractice on AppState {
     bool addToWrongNotebook = true,
     String? sessionTitle,
   }) {
+    _requirePracticeWriteIdle();
     final writeWatch = Stopwatch()..start();
     final draft = PracticeAnswerDraft.prepare(
       before: _practiceDashboardSnapshot(includeTrackedEntries: false),
@@ -301,6 +316,7 @@ extension _AppStatePractice on AppState {
     Map<String, List<String>> weakReasonIdsByWord =
         const <String, List<String>>{},
   }) {
+    _requirePracticeWriteIdle();
     final safeTotal = total < 0 ? 0 : total;
     if (safeTotal <= 0) {
       return;
@@ -327,6 +343,17 @@ extension _AppStatePractice on AppState {
     bool? shuffle,
     bool? collapsed,
   }) {
+    if (_deferPracticeMutation(
+      () => _updatePracticeRoundSettingsImpl(
+        source: source,
+        startMode: startMode,
+        roundSize: roundSize,
+        shuffle: shuffle,
+        collapsed: collapsed,
+      ),
+    )) {
+      return;
+    }
     final nextSettings = _practiceStore.roundSettings.copyWith(
       source: source,
       startMode: startMode,
@@ -378,6 +405,7 @@ extension _AppStatePractice on AppState {
     WordEntry? anchorWord,
     int? cursorAdvance,
   }) {
+    _requirePracticeWriteIdle();
     if (sourceWords.isEmpty || batchSize <= 0) {
       return const <WordEntry>[];
     }
@@ -671,6 +699,7 @@ extension _AppStatePractice on AppState {
 
   void _loadPracticeDashboard() {
     final data = _settings.loadPracticeDashboard();
+    _practiceDashboardLoaded = true;
     _practiceStore.trackedEntriesByWord.clear();
     _practiceStore.dateKey = data.date.trim();
     _practiceStore.todaySessions = data.todaySessions;

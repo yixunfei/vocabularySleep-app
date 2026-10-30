@@ -38,6 +38,7 @@ class DatabasePracticeRepository
   DatabasePracticeRepository(this._database);
 
   final AppDatabaseService _database;
+  String get databasePath => _database.dbPath;
 
   @override
   bool get supportsAtomicPracticePersistence =>

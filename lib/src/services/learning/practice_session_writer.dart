@@ -15,7 +15,7 @@ final class PracticeWriterException implements Exception {
 }
 
 /// One isolate owns SQLite. Callers retain submissions until acknowledged.
-/// This explicit capability is not enabled by the legacy page/startup path.
+/// AppState acquires ownership only during a durable answer submission.
 final class PracticeSessionWriter {
   PracticeSessionWriter._(this.path, this.maxPending) {
     // The startup/close callers still receive these errors; avoid an unobserved
@@ -39,6 +39,7 @@ final class PracticeSessionWriter {
   bool _closing = false;
   bool _dead = false;
   Future<void>? _closeFuture;
+  bool get isClosed => _dead || _closing;
 
   static Future<PracticeSessionWriter> open({
     required String path,
@@ -69,6 +70,14 @@ final class PracticeSessionWriter {
       writer._errors.close();
       rethrow;
     }
+  }
+
+  Future<void> acquire() async {
+    await _request('acquire', null);
+  }
+
+  Future<void> release() async {
+    await _request('release', null);
   }
 
   Future<void> startSession({
@@ -193,6 +202,10 @@ void _practiceWriterMain(List<Object?> args) {
         final arguments = command[2] as List?;
         Object? result;
         switch (command[1]) {
+          case 'acquire':
+            ledger!.acquire();
+          case 'release':
+            ledger!.release();
           case 'start':
             ledger!.startSession(
               arguments![0] as String,

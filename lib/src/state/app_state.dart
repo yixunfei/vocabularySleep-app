@@ -21,6 +21,7 @@ import '../models/practice_export_format.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/practice_question_type.dart';
 import '../models/practice_session_record.dart';
+import '../models/practice_session_submission.dart';
 import '../models/settings_dto.dart';
 import '../models/sleep_daily_log.dart';
 import '../models/sleep_plan.dart';
@@ -53,6 +54,7 @@ import '../services/memory_lane_selector.dart';
 import '../services/learning/learning_progress_service.dart';
 import '../services/learning/learning_scheduler.dart';
 import '../services/learning/practice_answer_draft.dart';
+import '../services/learning/practice_session_writer.dart';
 import '../models/learning_goal.dart';
 import '../services/online_ambient_catalog_service.dart';
 import '../services/playback_service.dart';
@@ -71,6 +73,7 @@ import '../utils/search_text_normalizer.dart' as search_text;
 
 part 'app_state_practice.dart';
 part 'app_state_practice_persistence.dart';
+part 'app_state_practice_commit.dart';
 part 'app_state_playback.dart';
 part 'app_state_startup.dart';
 part 'app_state_sleep.dart';
@@ -218,6 +221,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   final OnlineAmbientCatalogService _onlineAmbientCatalogService =
       OnlineAmbientCatalogService();
   final Uuid _uuid = const Uuid();
+  PracticeSessionWriter? _practiceWriter;
+  Completer<void>? _practiceSubmissionBarrier;
+  final List<VoidCallback> _deferredPracticeMutations = [];
+  final Map<String, String> _registeredPracticeSessions = {};
+  bool _practiceDashboardLoaded = false;
   late final WeatherStore _weatherStore;
   late final bool _ownsWeatherStore;
   late final TestModeStore _testModeStore;
@@ -1612,6 +1620,26 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   void startPracticeSession({required String title}) =>
       _startPracticeSessionImpl(title: title);
 
+  Future<void> commitPracticeSessionAnswer({
+    required PracticeSessionSubmission submission,
+    required String title,
+    required List<WordEntry> words,
+  }) => _commitDurablePracticeAnswer(submission, title, words);
+
+  Future<void> waitForPracticeSubmission() async {
+    while (_practiceSubmissionBarrier != null) {
+      await _practiceSubmissionBarrier!.future;
+    }
+  }
+
+  Future<void> closePracticePersistence() =>
+      _withPracticeSubmissionBarrier(() async {
+        final writer = _practiceWriter;
+        await writer?.close();
+        _practiceWriter = null;
+        _registeredPracticeSessions.clear();
+      });
+
   void recordPracticeAnswer({
     required WordEntry entry,
     required bool remembered,
@@ -2076,6 +2104,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> toggleTaskWord(WordEntry word) async {
+    while (_practiceSubmissionBarrier != null) {
+      await _practiceSubmissionBarrier!.future;
+    }
+    if (_disposed) return;
     final taskBook = _wordbooks
         .where((item) => item.path == 'builtin:task')
         .cast<Wordbook?>()
@@ -2978,6 +3010,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _syncSpecialWordbooks() async {
+    while (_practiceSubmissionBarrier != null) {
+      await _practiceSubmissionBarrier!.future;
+    }
+    if (_disposed) return;
     final favoritesBook = _wordbooks
         .where((item) => item.path == 'builtin:favorites')
         .cast<Wordbook?>()
@@ -3315,6 +3351,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _persistPracticeDashboard({bool immediate = true}) {
+    if (_practiceSubmissionBarrier != null) {
+      _practiceDashboardPersistPending = true;
+      return;
+    }
     if (immediate || _disposed) {
       _practiceDashboardPersistTimer?.cancel();
       _practiceDashboardPersistTimer = null;
@@ -3396,6 +3436,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _persistPracticeDashboardNow() {
+    if (_practiceSubmissionBarrier != null) {
+      _practiceDashboardPersistPending = true;
+      return;
+    }
     final repository = _practiceRepository;
     if (_supportsAtomicPracticePersistence) {
       _persistAtomicPracticeBatch(repository as AtomicPracticePersistence);
@@ -3456,6 +3500,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _flushPracticeAnswerPersistence() {
+    if (_practiceSubmissionBarrier != null) return;
     _practiceAnswerPersistTimer?.cancel();
     _practiceAnswerPersistTimer = null;
     if (_pendingPracticeProgressByWordId.isEmpty &&
@@ -3907,7 +3952,24 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _wordbookImportStore.dispose();
     _wordbookLoadStore.dispose();
     _onlineAmbientCatalogService.dispose();
-    _maintenanceRepository.dispose();
+    if (_practiceSubmissionBarrier != null || _practiceWriter != null) {
+      unawaited(
+        closePracticePersistence()
+            .then((_) {
+              _maintenanceRepository.dispose();
+            })
+            .catchError((Object error, StackTrace stack) {
+              _log.e(
+                'practice',
+                'practice writer close failed',
+                error: error,
+                stackTrace: stack,
+              );
+            }),
+      );
+    } else {
+      _maintenanceRepository.dispose();
+    }
     super.dispose();
   }
 }

@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_488-DURABLE-ANSWER-UI] - 2026-10-30
+
+### 修改与修复
+- 实际答题页默认通过AppState提交到原生isolate账本，成功或同回执重放后才推进题位；移除页面重复start/finish写入，首题计数和末题历史沿用同事务协议。
+- AppState增加短暂提交屏障：排空旧队列，偏好/轮次变更延后，任务/特殊词书同步等待，冲突同步旧写入口拒绝；读取已提交投影后再放行旧写入。writer连接复用，提交后释放lease，备份/恢复/销毁前协调关闭。只增量发布当前词的记忆缓存。
+- 保存中、失败和重试独立展示；重复确认/正常返回在保存期间禁用，原命令保留身份/时间/选择供重试。375dp加键盘场景下失败反馈改为纵向布局，避免文字被横向按钮挤出；页面或AppState销毁不撤销已接受提交。
+
+### 验证与边界
+- 新增9项真实AppState/SQLite测试及3项Widget测试；包含真实页面故障回滚→原命令重试→单次持久化，原有答题行为定向回归通过。见[PLAN_488](../plans/PLAN_488_实际答题提交后发布与保存反馈.md)。Flutter全量1160项通过、1项opt-in采样跳过，退出0；目标分析0 error/warning、35条既有info；14个Dart文件格式0 changed，差异检查通过，7份文档88个本地链接有效。
+- i18n新增4 key、退休0；七语言CSV/registry同步，audit missing/mismatch/missingParams均0，维护报告fatal均0；旧helper/catalog插值无匹配。3505潜在未引用key、417旧source不处理。
+- 完整应用重启续练、孤儿lease恢复、任务outbox持久消费和完整UI恢复格式仍未完成；当前自动加任务只在保存成功后执行。未做设备性能、原生构建或真实用户库验收，不新增提速结论。
+
 ## [Unreleased-PLAN_487-ASYNC-LEDGER] - 2026-10-30
 
 ### 新增与修复
