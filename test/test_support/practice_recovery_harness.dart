@@ -284,6 +284,11 @@ class PracticeRecoveryHarness {
       await Future<void>.delayed(Duration.zero);
       await state.waitForPracticeSubmission();
       await tester.pump();
+      // Route visibility/revision listeners can start a follow-up native read
+      // at the end of that frame. Drain it before entering fake-async settling.
+      await Future<void>.delayed(Duration.zero);
+      await state.waitForPracticeSubmission();
+      await tester.pump();
     });
     if (settle) await tester.pumpAndSettle();
   }

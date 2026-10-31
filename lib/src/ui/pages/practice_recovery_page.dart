@@ -26,6 +26,8 @@ class _PracticeRecoveryPageState extends ConsumerState<PracticeRecoveryPage> {
   bool _working = false;
   bool _hasMore = false;
   int _offset = 0;
+  int? _listedRevision;
+  bool _refreshScheduled = false;
   String? _errorKey;
   String? _failedSessionId;
 
@@ -33,6 +35,7 @@ class _PracticeRecoveryPageState extends ConsumerState<PracticeRecoveryPage> {
     if (_working || (_loading && more)) return;
     final state = ref.read(appStateProvider);
     if (state.isDisposed || !state.isModuleEnabled(ModuleIds.practice)) return;
+    final revision = state.practiceRevisionListenable.value;
     _requested = true;
     setState(() => _loading = true);
     try {
@@ -50,6 +53,7 @@ class _PracticeRecoveryPageState extends ConsumerState<PracticeRecoveryPage> {
         _rows.addAll(rows.where((r) => ids.add(r['session_id'])));
         _offset += rows.length;
         _hasMore = rows.length == 50;
+        _listedRevision = revision;
         _errorKey = null;
         _failedSessionId = null;
       });
@@ -174,14 +178,47 @@ class _PracticeRecoveryPageState extends ConsumerState<PracticeRecoveryPage> {
       ),
     );
     final i18n = AppI18n(shell.$1);
-    if (shell.$2 && !_requested) {
+    final state = ref.read(appStateProvider);
+    return ValueListenableBuilder<int>(
+      valueListenable: state.practiceRevisionListenable,
+      builder: (context, revision, _) =>
+          _buildContent(context, i18n, shell.$2, revision),
+    );
+  }
+
+  void _queueVisibleRefresh(BuildContext context, bool enabled, int revision) {
+    // A result can replace its route for another round, completing _resume's
+    // wait early. Track committed changes and reload when this list is visible.
+    final current = ModalRoute.isCurrentOf(context) ?? true;
+    if (enabled &&
+        current &&
+        !_working &&
+        !_refreshScheduled &&
+        (!_requested ||
+            (!_loading && _errorKey == null && _listedRevision != revision))) {
+      _refreshScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && !_requested) unawaited(_load());
+        _refreshScheduled = false;
+        if (mounted &&
+            (ModalRoute.isCurrentOf(context) ?? true) &&
+            !_working &&
+            (!_loading || !_requested)) {
+          unawaited(_load());
+        }
       });
     }
+  }
+
+  Widget _buildContent(
+    BuildContext context,
+    AppI18n i18n,
+    bool enabled,
+    int revision,
+  ) {
+    _queueVisibleRefresh(context, enabled, revision);
     return Scaffold(
       appBar: AppBar(title: Text(i18n.t('practice.recovery.title'))),
-      body: !shell.$2
+      body: !enabled
           ? ModuleDisabledView(i18n: i18n, moduleId: ModuleIds.practice)
           : Center(
               child: ConstrainedBox(
