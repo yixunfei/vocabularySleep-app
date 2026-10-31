@@ -1,0 +1,114 @@
+{
+  "sourceSha256": "38fb7fdc1aea419a9f18bdba3cab97748f308240f0f0b96fb2823c01670870ca",
+  "sourceBytes": 32480966,
+  "wordCount": 15000,
+  "initialTrackedProgress": 1500,
+  "platform": "windows",
+  "dart": "3.12.1 (stable) (Tue May 26 01:02:21 2026 -0700) on \"windows_x64\"",
+  "build": "flutter-test debug JIT",
+  "temperature": "5 warmups; 25 hot samples",
+  "errors": 0,
+  "cancellations": 0,
+  "rssBytesEnd": 422608896,
+  "workerCycleRssBytes": [
+    418070528,
+    418037760,
+    418639872,
+    418480128,
+    418422784,
+    418856960,
+    418951168,
+    419262464,
+    419319808,
+    419475456,
+    420466688,
+    420442112,
+    420290560,
+    420003840,
+    420069376,
+    420208640,
+    420749312,
+    421097472,
+    421175296,
+    421474304,
+    421388288,
+    421388288,
+    421462016,
+    421883904,
+    421224448
+  ],
+  "integrity": {
+    "integrityCheck": "ok",
+    "receiptCount": 80
+  },
+  "operations": {
+    "learningProgressReport": {
+      "count": 25,
+      "minMicros": 893,
+      "p50Micros": 962,
+      "p95Micros": 1238,
+      "maxMicros": 1334
+    },
+    "learningDailySchedule": {
+      "count": 25,
+      "minMicros": 448,
+      "p50Micros": 499,
+      "p95Micros": 1418,
+      "maxMicros": 1425
+    },
+    "learningTodayPlan": {
+      "count": 25,
+      "minMicros": 3712,
+      "p50Micros": 3989,
+      "p95Micros": 4521,
+      "maxMicros": 4873
+    },
+    "search_contains_first_window": {
+      "count": 25,
+      "minMicros": 1441,
+      "p50Micros": 1511,
+      "p95Micros": 1799,
+      "maxMicros": 1843
+    },
+    "first_worker_backup_prepare": {
+      "count": 1,
+      "minMicros": 361810,
+      "p50Micros": 361810,
+      "p95Micros": 361810,
+      "maxMicros": 361810
+    },
+    "durable_answer_through_published_state": {
+      "count": 25,
+      "minMicros": 9467,
+      "p50Micros": 10670,
+      "p95Micros": 13608,
+      "maxMicros": 14082
+    },
+    "recovery_list": {
+      "count": 25,
+      "minMicros": 1671,
+      "p50Micros": 1877,
+      "p95Micros": 2120,
+      "maxMicros": 2395
+    },
+    "recovery_read_60_words_30_receipts": {
+      "count": 25,
+      "minMicros": 23941,
+      "p50Micros": 25256,
+      "p95Micros": 26352,
+      "maxMicros": 26626
+    },
+    "worker_reopen_backup_prepare": {
+      "count": 25,
+      "minMicros": 341185,
+      "p50Micros": 359920,
+      "p95Micros": 407238,
+      "maxMicros": 426522
+    }
+  },
+  "limitations": [
+    "No Widget frames, UI confirmation-to-interactive, TTS, cold start or device memory conclusions.",
+    "Commit includes preparation, barrier, worker, outbox and AppState publication; no Widget frame.",
+    "Cold first sample N=1; reopen N=25 with warm OS cache; RSS is process observation, not retained heap."
+  ]
+}

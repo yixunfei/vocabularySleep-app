@@ -84,6 +84,51 @@ void main() {
   });
 
   test(
+    'ownership handoff normalizes daily counters without rewriting dashboard',
+    () async {
+      final original = jsonEncode({
+        'date': ' 2026-10-31 ',
+        'todayReviewed': 9.8,
+        'todayRemembered': -2,
+        'todaySessions': 3,
+        'trackedEntries': words.map((w) => w.toJsonMap()).toList(),
+        'customExtension': {'preserve': true},
+      });
+      database.setSetting('practiceDashboard', original);
+      await open();
+      expect(
+        sql
+            .select(
+              'SELECT reviewed,remembered,sessions FROM practice_daily_totals',
+            )
+            .single
+            .values
+            .toList(),
+        [9, 0, 3],
+      );
+      await writer!.release();
+      final updated = jsonEncode({
+        ...jsonDecode(original) as Map<String, dynamic>,
+        'todayReviewed': 12,
+        'todayRemembered': 8,
+      });
+      database.setSetting('practiceDashboard', updated);
+      await writer!.acquire();
+      expect(
+        sql
+            .select(
+              'SELECT reviewed,remembered,sessions FROM practice_daily_totals',
+            )
+            .single
+            .values
+            .toList(),
+        [12, 8, 3],
+      );
+      expect(database.getSetting('practiceDashboard'), updated);
+    },
+  );
+
+  test(
     'task membership and acknowledgement roll back together then replay safely',
     () async {
       await open();

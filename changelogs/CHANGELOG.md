@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_498-DURABLE-PROFILE] - 2026-10-31
+
+### 新增与验证
+- 新增显式启用的真实15k持久链路采样：派生/今日计划、包含搜索、冷worker及备份、热答题到AppState发布、恢复列表/读取、25轮worker重开与连续短会话。完整保留min/p50/p95/max和RSS；80回执/25历史、完整性ok、lease/outbox为空。
+- 新增每日计数所有权交接回归，保护旧数值规范化、释放后设置更新与原始dashboard不被重写。目标提交/恢复61项通过；新采样最终显式通过。
+- 租约每日计数的局部DTO精简经前后测量未显示稳定收益，已撤回；本轮无运行时改动，不宣称性能改善。原始数据和边界见[性能报告](../docs/learning/LEARNING_DURABLE_RUNTIME_BASELINE_20261031.md)。
+- 最终Flutter全量1290项通过、2项opt-in跳过（退出0）；触达测试分析0 error/warning、1条既有info，格式0 changed；67个本地文档链接有效、三份证据JSON可解析、diff检查通过。
+- i18n新增/退休0，未触达AppI18n或文案，不运行无关文案维护；不清理历史债务。无产品/依赖/平台代码改动，不重建原生包，不以旧构建充作本轮证据。G1页面帧/交互/内存与H1跨端门槛继续待验。
+
 ## [Unreleased-PLAN_497-ACTIONABLE-RESULTS] - 2026-10-31
 
 ### 修改与修复
