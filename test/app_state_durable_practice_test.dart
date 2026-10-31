@@ -83,6 +83,116 @@ void main() {
     await temp.delete(recursive: true);
   });
 
+  PracticeSessionSubmission taskAnswer() => PracticeSessionSubmission(
+    question: const PracticeQuestionIdentity(sessionId: 'durable', index: 0),
+    entry: words.first,
+    remembered: false,
+    addToTask: true,
+    createdAt: DateTime.now(),
+  );
+
+  test(
+    'committed task is visible and manual removal survives exact answer replay',
+    () async {
+      await state.init();
+      final input = taskAnswer();
+      final taskBook = database.getWordbooks().firstWhere(
+        (b) => b.path == 'builtin:task',
+      );
+      await state.selectWordbook(taskBook);
+      await commit(input);
+      expect(state.isTaskEntry(words.first), true);
+      expect(state.selectedWordbook!.wordCount, 1);
+      expect(state.words, hasLength(1));
+      expect(database.getWords(taskBook.id), hasLength(1));
+      await state.toggleTaskWord(words.first);
+      expect(state.isTaskEntry(words.first), false);
+      await commit(input);
+      expect(state.isTaskEntry(words.first), false);
+      expect(database.getWords(taskBook.id), isEmpty);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+    },
+  );
+
+  test(
+    'startup consumes retained task after a successful answer with failed side effect',
+    () async {
+      sql.execute(
+        "CREATE TRIGGER fail_tasks BEFORE INSERT ON words WHEN NEW.wordbook_id=(SELECT id FROM wordbooks WHERE path='builtin:task') BEGIN SELECT RAISE(ABORT,'task failure'); END",
+      );
+      await commit(taskAnswer());
+      expect(state.practiceTodayReviewed, 1);
+      expect(state.isTaskEntry(words.first), false);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), hasLength(1));
+      await state.closePracticePersistence();
+      state.dispose();
+      sql.execute('DROP TRIGGER fail_tasks');
+      database = AppDatabaseService(WordbookImportService());
+      await database.init();
+      final settings = SettingsService(database);
+      state = AppState(
+        database: database,
+        settings: settings,
+        playback: TrackingPlaybackService(),
+        ambient: StubAmbientService(),
+        asr: StubAsrService(),
+        focusService: StubFocusService(database, settings: settings),
+      );
+      await state.init();
+      expect(state.isTaskEntry(words.first), true);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+      expect(state.practiceTodayReviewed, 1);
+    },
+  );
+
+  test(
+    'manual clear drains earlier intents before removing membership',
+    () async {
+      await state.init();
+      sql.execute(
+        "CREATE TRIGGER fail_tasks BEFORE INSERT ON words WHEN NEW.wordbook_id=(SELECT id FROM wordbooks WHERE path='builtin:task') BEGIN SELECT RAISE(ABORT,'task failure'); END",
+      );
+      final input = taskAnswer();
+      await commit(input);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), hasLength(1));
+      sql.execute('DROP TRIGGER fail_tasks');
+      await state.clearTaskWordbook();
+      await commit(input);
+      expect(state.isTaskEntry(words.first), false);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+    },
+  );
+
+  test(
+    'manual task change waits for accepted answer and failed drain prevents deletion',
+    () async {
+      await state.init();
+      final input = taskAnswer();
+      final saved = commit(input);
+      final removed = state.toggleTaskWord(words.first);
+      await Future.wait([saved, removed]);
+      expect(state.isTaskEntry(words.first), false);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+      final second = PracticeSessionSubmission(
+        question: const PracticeQuestionIdentity(
+          sessionId: 'durable',
+          index: 1,
+        ),
+        entry: words.first,
+        remembered: false,
+        addToTask: true,
+        createdAt: DateTime.now(),
+      );
+      sql.execute(
+        "CREATE TRIGGER fail_tasks BEFORE INSERT ON words WHEN NEW.wordbook_id=(SELECT id FROM wordbooks WHERE path='builtin:task') BEGIN SELECT RAISE(ABORT,'task failure'); END",
+      );
+      await commit(second);
+      await state.toggleTaskWord(words.first);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), hasLength(1));
+      expect(state.practiceTodayReviewed, 2);
+    },
+  );
+
   test(
     'actual AppState publishes only committed counters and memory progress',
     () async {
@@ -180,6 +290,62 @@ void main() {
       expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
     },
   );
+  testWidgets(
+    'leaving the real page during save still commits its task intent',
+    (tester) async {
+      final showPage = ValueNotifier(true);
+      addTearDown(showPage.dispose);
+      state.setUiLanguage('en');
+      state.updatePracticeSessionPreferences(
+        showAnswerFeedbackDialog: false,
+        autoAddWeakWordsToTask: true,
+      );
+      await tester.pumpWidget(
+        riverpod.ProviderScope(
+          overrides: [appStateProvider.overrideWith((_) => state)],
+          child: ChangeNotifierProvider<AppState>.value(
+            value: state,
+            child: MaterialApp(
+              theme: buildAppTheme(state.config.appearance),
+              home: ValueListenableBuilder<bool>(
+                valueListenable: showPage,
+                builder: (_, visible, _) => visible
+                    ? PracticeSessionPage(
+                        title: 'Leave during save',
+                        words: words,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final missed = find.widgetWithText(OutlinedButton, 'Not yet');
+      await tester.scrollUntilVisible(
+        missed,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final submit = tester.widget<OutlinedButton>(missed).onPressed!;
+      await tester.runAsync(() async {
+        submit();
+        showPage.value = false;
+        await tester.pump();
+        await state.waitForPracticeSubmission();
+      });
+      expect(state.practiceTodayReviewed, 1);
+      expect(state.isTaskEntry(words.first), true);
+      final taskBook = database.getWordbooks().firstWhere(
+        (b) => b.path == 'builtin:task',
+      );
+      expect(database.getWords(taskBook.id), hasLength(1));
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+      expect(tester.takeException(), isNull);
+      await tester.runAsync(() => state.closePracticePersistence());
+    },
+  );
+
   testWidgets(
     'real page commits through SQLite and retries a rolled back answer',
     (tester) async {

@@ -55,19 +55,7 @@ extension _AppStatePracticeCommit on AppState {
       _flushLegacyPracticeBeforeCommit();
       PracticeSessionWriter? writer;
       try {
-        writer = _practiceWriter;
-        if (writer == null) {
-          final backup = await _maintenanceRepository.createSafetyBackup(
-            reason: 'before_practice_ledger',
-          );
-          writer = await PracticeSessionWriter.open(
-            path: _practiceRepository.databasePath,
-            backupPath: backup,
-          );
-          _practiceWriter = writer;
-        } else {
-          await writer.acquire();
-        }
+        writer = await _acquirePracticeWriter();
         final signature = jsonEncode([title.trim(), ids]);
         final registered = _registeredPracticeSessions[submission.sessionId];
         if (registered != null && registered != signature) {
@@ -85,6 +73,16 @@ extension _AppStatePracticeCommit on AppState {
           _registeredPracticeSessions[submission.sessionId] = signature;
         }
         await writer.submit(submission);
+        try {
+          await _drainPracticeTasks(writer);
+        } catch (error, stack) {
+          _log.e(
+            'practice',
+            'Task outbox retained for retry',
+            error: error,
+            stackTrace: stack,
+          );
+        }
       } finally {
         try {
           await writer?.release();
@@ -96,9 +94,91 @@ extension _AppStatePracticeCommit on AppState {
           // Read committed storage even after an acknowledgement error, before
           // a queued settings change may serialize a dashboard snapshot.
           if (writer != null) {
+            _reloadCommittedTaskProjection();
             _reloadCommittedPracticeProjection(submission.wordId);
           }
         }
+      }
+    });
+  }
+
+  Future<PracticeSessionWriter> _acquirePracticeWriter() async {
+    final existing = _practiceWriter;
+    if (existing != null) {
+      await existing.acquire();
+      return existing;
+    }
+    final backup = await _maintenanceRepository.createSafetyBackup(
+      reason: 'before_practice_ledger',
+    );
+    final writer = await PracticeSessionWriter.open(
+      path: (_practiceRepository as DatabasePracticeRepository).databasePath,
+      backupPath: backup,
+    );
+    _practiceWriter = writer;
+    return writer;
+  }
+
+  Future<void> _drainPracticeTasks(PracticeSessionWriter writer) async {
+    while (await writer.consumeTaskOutbox() == 64) {
+      // Yield between bounded transactions; the AppState barrier remains held.
+    }
+  }
+
+  void _reloadCommittedTaskProjection() {
+    final next = _settings.loadStringSet('taskWords');
+    final changed = !setEquals(next, _taskWords);
+    _taskWords = next;
+    if (_disposed) return;
+    final books = _wordbookRepository.getWordbooks();
+    final task = books.where((book) => book.path == 'builtin:task').firstOrNull;
+    if (task != null) {
+      if (_selectedWordbook?.id == task.id) _selectedWordbook = task;
+      _wordbooks = _wordbooks
+          .map((book) => book.id == task.id ? task : book)
+          .toList();
+      if (changed) _refreshSelectedSpecialWordbook(task);
+    }
+    _notifyStateChanged();
+  }
+
+  bool get _taskMutationNeedsRetry =>
+      _practiceSubmissionBarrier != null ||
+      (_practiceRepository is DatabasePracticeRepository &&
+          _practiceRepository.hasPendingPracticeTasks);
+
+  Future<bool> _prepareTaskMutation() async {
+    try {
+      await _recoverPracticeTasks();
+      await waitForPracticeSubmission();
+      return !_disposed;
+    } catch (error, stack) {
+      _log.e(
+        'practice',
+        'Task mutation blocked by pending intents',
+        error: error,
+        stackTrace: stack,
+      );
+      _setMessage('errorTaskOperationFailed', params: {'error': error});
+      _notifyStateChanged();
+      return false;
+    }
+  }
+
+  Future<void> _recoverPracticeTasks() async {
+    await _withPracticeSubmissionBarrier(() async {
+      if (_practiceRepository is! DatabasePracticeRepository ||
+          !_practiceRepository.hasPendingPracticeTasks) {
+        return;
+      }
+      _flushLegacyPracticeBeforeCommit();
+      PracticeSessionWriter? writer;
+      try {
+        writer = await _acquirePracticeWriter();
+        await _drainPracticeTasks(writer);
+      } finally {
+        await writer?.release();
+        if (writer != null) _reloadCommittedTaskProjection();
       }
     });
   }

@@ -39,6 +39,7 @@ class DatabasePracticeRepository
 
   final AppDatabaseService _database;
   String get databasePath => _database.dbPath;
+  bool get hasPendingPracticeTasks => _database.hasPendingPracticeTasks;
 
   @override
   bool get supportsAtomicPracticePersistence =>

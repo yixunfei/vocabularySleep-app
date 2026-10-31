@@ -84,6 +84,98 @@ void main() {
   });
 
   test(
+    'task membership and acknowledgement roll back together then replay safely',
+    () async {
+      await open();
+      await start([words.first.id, words.first.id]);
+      final input = answer(0, remembered: false, task: true);
+      await writer!.submit(input);
+      final taskBook = database.getWordbooks().firstWhere(
+        (b) => b.path == 'builtin:task',
+      );
+      sql.execute(
+        "CREATE TRIGGER fail_task_ack BEFORE DELETE ON practice_task_outbox BEGIN SELECT RAISE(ABORT,'ack failure'); END",
+      );
+      await expectLater(
+        writer!.consumeTaskOutbox(),
+        throwsA(isA<PracticeWriterException>()),
+      );
+      expect(database.getWords(taskBook.id), isEmpty);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), hasLength(1));
+      sql.execute('DROP TRIGGER fail_task_ack');
+      await writer!.close();
+      await open();
+      expect(await writer!.consumeTaskOutbox(), 1);
+      expect(database.getWords(taskBook.id), hasLength(1));
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+      await writer!.close();
+      await open();
+      expect(await writer!.consumeTaskOutbox(), 0);
+      await writer!.submit(input);
+      await writer!.submit(answer(1, remembered: false, task: true));
+      expect(
+        await Future.wait([
+          writer!.consumeTaskOutbox(),
+          writer!.consumeTaskOutbox(),
+        ]),
+        [1, 0],
+      );
+      expect(database.getWords(taskBook.id), hasLength(1));
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(2));
+      await writer!.release();
+      database.deleteWordByEntryIdentity(taskBook.id, words.first);
+      database.setSetting('taskWords', '[]');
+      await writer!.acquire();
+      await writer!.submit(input);
+      expect(await writer!.consumeTaskOutbox(), 0);
+      expect(database.getWords(taskBook.id), isEmpty);
+    },
+  );
+
+  test(
+    'task batch is bounded and handles temporary and deleted source words',
+    () async {
+      await open();
+      await start([words.first.id]);
+      await writer!.submit(answer(0, remembered: false, task: true));
+      sql.execute('DELETE FROM words WHERE id=?', [words.first.id]);
+      expect(await writer!.consumeTaskOutbox(), 1);
+      final taskBook = database.getWordbooks().firstWhere(
+        (b) => b.path == 'builtin:task',
+      );
+      expect(database.getWords(taskBook.id), isEmpty);
+      const temporary = WordEntry(
+        word: 'temporary',
+        wordbookId: 0,
+        fields: const [],
+      );
+      await start([null], id: 'temporary');
+      await writer!.submit(
+        answer(
+          0,
+          id: 'temporary',
+          entry: temporary,
+          remembered: false,
+          task: true,
+        ),
+      );
+      final raw = jsonEncode(temporary.toJsonMap());
+      for (var i = 0; i < 65; i++) {
+        sql.execute('INSERT INTO practice_task_outbox VALUES(?,?,?)', [
+          'batch',
+          i,
+          raw,
+        ]);
+      }
+      expect(await writer!.consumeTaskOutbox(), 64);
+      expect(sql.select('SELECT * FROM practice_task_outbox'), hasLength(2));
+      expect(await writer!.consumeTaskOutbox(), 2);
+      expect(database.getWords(taskBook.id), hasLength(1));
+      expect(await writer!.consumeTaskOutbox(), 0);
+    },
+  );
+
+  test(
     'worker commits actual projections and exact replay only once',
     () async {
       await open();

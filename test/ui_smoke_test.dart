@@ -9177,6 +9177,9 @@ class _FakeAppState extends ChangeNotifier
       addToWrongNotebook: input['addToWrongNotebook'] as bool,
       sessionTitle: title,
     );
+    if (!remembered && input['addToTask'] == true) {
+      _taskWords.add(entry.collectionReferenceKey);
+    }
     _practiceCommitReceipts[key] = submission.payload;
     final count =
         (_practiceCommittedRemembered[submission.sessionId] ?? 0) +

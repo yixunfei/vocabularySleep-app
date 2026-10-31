@@ -18,6 +18,7 @@ class AppDatabaseService {
   bool _initialized = false;
 
   String get dbPath => 'web://vocabulary-sleep';
+  bool get hasPendingPracticeTasks => false;
   bool get initialized => _initialized;
 
   Future<void> init() async {

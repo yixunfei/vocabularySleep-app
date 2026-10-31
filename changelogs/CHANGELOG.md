@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_489-TASK-OUTBOX] - 2026-10-31
+
+### 修改与修复
+- 原生writer每批最多64条，以同库事务写入任务词书/任务集合并删除待办作为确认；消费失败整批回滚，答案不回滚。相同答案回执重放不重建已确认意图。
+- 提交后、启动及人工任务增删/清空前补消费，移除页面post-frame toggle；人工操作先处理旧意图，失败显示现有错误提示并保留待办。发布真实任务词书计数/选中内容，不逐题hydrate全库。
+- 删除/替换源词的旧意图确认丢弃；临时词使用受限答案内容，不恢复已删除源词。保留孤儿lease，完整恢复由C1–C3继续。
+
+### 验证与边界
+- 新增7项SQLite/AppState/真实页面回归；全量1167项通过、1项opt-in采样跳过；最终49项目标通过，目标分析0 error/warning、39条既有info；Windows Release构建通过。完整命令及最终全量结果见[PLAN_489](../plans/PLAN_489_练习任务待办幂等消费与确认.md)。
+- i18n新增0 key、退休0；audit missing/mismatch/missingParams均0，维护fatal均0，旧helper/catalog插值无匹配（rg退出1表示无匹配）；3505潜在未引用与417旧source保留。
+- 未验证整应用进程异常重启、Android真机或50k真实性能；不新增提速结论、不改版本、不访问用户数据库。
+
 ## [Unreleased-LEARNING-HANDOFF] - 2026-10-31
 
 ### 文档

@@ -9,6 +9,7 @@ extension _AppStateStartup on AppState {
 
     try {
       await _maintenanceRepository.init();
+      await _recoverPracticeTasks();
       _moduleToggleState = _settings.loadModuleToggleState();
       _toolboxLayoutState = _settings.loadToolboxLayoutState().normalizedFor(
         ModuleIds.toolboxModules,

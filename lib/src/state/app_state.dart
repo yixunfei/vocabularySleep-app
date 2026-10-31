@@ -2030,6 +2030,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> deleteWord(WordEntry word) async {
     final selected = _selectedWordbook;
     if (selected == null) return;
+    if (selected.path == 'builtin:task') {
+      do {
+        if (!await _prepareTaskMutation()) return;
+      } while (_taskMutationNeedsRetry);
+    }
     _setBusy(true);
     try {
       _wordbookRepository.deleteWord(selected.id, word.word);
@@ -2104,9 +2109,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> toggleTaskWord(WordEntry word) async {
-    while (_practiceSubmissionBarrier != null) {
-      await _practiceSubmissionBarrier!.future;
-    }
+    do {
+      if (!await _prepareTaskMutation()) return;
+    } while (_taskMutationNeedsRetry);
     if (_disposed) return;
     final taskBook = _wordbooks
         .where((item) => item.path == 'builtin:task')
@@ -2165,6 +2170,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> clearTaskWordbook() async {
+    do {
+      if (!await _prepareTaskMutation()) return;
+    } while (_taskMutationNeedsRetry);
     final taskBook = _wordbooks
         .where((item) => item.path == 'builtin:task')
         .cast<Wordbook?>()

@@ -26,7 +26,6 @@ import 'practice_support.dart';
 part 'practice_session_page_models.dart';
 
 const int _practiceAnswerTransitionWarnThresholdMs = 120;
-const int _practiceTaskWordSyncWarnThresholdMs = 120;
 
 class _PracticeSessionShell {
   const _PracticeSessionShell({
@@ -1514,8 +1513,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     var prepareElapsedMs = 0;
     final nextRememberedWords = List<WordEntry>.from(_rememberedWords);
     final nextWeakWords = List<WordEntry>.from(_weakWords);
-    final shouldAddToTask =
-        !remembered && _autoAddWeakWordsToTask && !state.isTaskEntry(current);
 
     if (remembered) {
       if (nextRememberedWords.every((item) => !_isSameWord(item, current))) {
@@ -1551,10 +1548,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       _hintRevealed = state.practiceShowHintsByDefault;
       _pendingAnswerFeedback = null;
     });
-
-    if (shouldAddToTask) {
-      _scheduleTaskWordAutoAdd(state, current);
-    }
 
     if (nextIndex >= _sessionWords.length) {
       _logAnswerTransitionIfSlow(
@@ -2021,42 +2014,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   String _practiceMeaningForEntry(WordEntry entry) {
     return _sessionMeaningByEntryKey[_entryKey(entry)] ??
         practiceMeaningText(entry);
-  }
-
-  void _scheduleTaskWordAutoAdd(AppState state, WordEntry current) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) {
-        return;
-      }
-      final watch = Stopwatch()..start();
-      final future = state.toggleTaskWord(current);
-      unawaited(
-        future
-            .then((_) {
-              if (watch.elapsedMilliseconds <
-                  _practiceTaskWordSyncWarnThresholdMs) {
-                return;
-              }
-              _log.w(
-                'practice',
-                'practice auto-add task word slow',
-                data: <String, Object?>{
-                  'word': current.word,
-                  'elapsedMs': watch.elapsedMilliseconds,
-                },
-              );
-            })
-            .catchError((Object error, StackTrace stackTrace) {
-              _log.e(
-                'practice',
-                'practice auto-add task word failed',
-                error: error,
-                stackTrace: stackTrace,
-                data: <String, Object?>{'word': current.word},
-              );
-            }),
-      );
-    });
   }
 
   void _logAnswerTransitionIfSlow({

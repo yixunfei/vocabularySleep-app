@@ -12,8 +12,10 @@ import '../services/database_service_native.dart';
 import '../services/learning/practice_answer_draft.dart';
 import 'practice_session_ledger_schema.dart';
 
-/// Explicitly acquired writer for an existing application database. Not enabled
-/// by app startup: callers must first drain and hand over legacy writes.
+part 'practice_task_outbox_consumer.dart';
+
+/// Explicitly acquired writer for an existing application database.
+/// Callers must first drain and coordinate legacy writes, including startup recovery.
 final class NativePracticeSessionLedger {
   NativePracticeSessionLedger._(this.db, this.owner, String path)
     : projections = AppDatabaseService.forPracticeWriter(db, path);

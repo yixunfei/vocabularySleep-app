@@ -1,6 +1,14 @@
 part of 'database_service_native.dart';
 
 extension AppDatabasePracticePersistence on AppDatabaseService {
+  bool get hasPendingPracticeTasks =>
+      _db
+          .select(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='practice_task_outbox'",
+          )
+          .isNotEmpty &&
+      _db.select('SELECT 1 FROM practice_task_outbox LIMIT 1').isNotEmpty;
+
   bool get hasActivePracticeWriter =>
       _db
           .select(

@@ -80,6 +80,9 @@ final class PracticeSessionWriter {
     await _request('release', null);
   }
 
+  Future<int> consumeTaskOutbox() async =>
+      (await _request('consumeTasks', null)) as int;
+
   Future<void> startSession({
     required String sessionId,
     required String title,
@@ -206,6 +209,8 @@ void _practiceWriterMain(List<Object?> args) {
             ledger!.acquire();
           case 'release':
             ledger!.release();
+          case 'consumeTasks':
+            result = ledger!.consumeTaskOutbox();
           case 'start':
             ledger!.startSession(
               arguments![0] as String,
