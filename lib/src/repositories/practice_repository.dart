@@ -39,6 +39,8 @@ class DatabasePracticeRepository
 
   final AppDatabaseService _database;
   String get databasePath => _database.dbPath;
+  Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) =>
+      _database.learningTodayAnswerCounts(wordbookId, now);
   void recoverIdlePracticeOwnership() =>
       _database.recoverIdlePracticeOwnership();
   bool get hasPendingPracticeTasks => _database.hasPendingPracticeTasks;

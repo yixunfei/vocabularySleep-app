@@ -372397,6 +372397,228 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.today.title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "今日计划",
+        "en": "Today’s plan",
+        "ja": "今日のプラン",
+        "de": "Heutiger Plan",
+        "fr": "Programme du jour",
+        "es": "Plan de hoy",
+        "ru": "План на сегодня"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.today.scope",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "词书：{book}",
+        "en": "Wordbook: {book}",
+        "ja": "単語帳：{book}",
+        "de": "Wortbuch: {book}",
+        "fr": "Lexique : {book}",
+        "es": "Vocabulario: {book}",
+        "ru": "Словарь: {book}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_page.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "book"
+      ]
+    },
+    {
+      "id": "practice.today.summary",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "复习 {review} · 新词 {new} · 待安排 {later}",
+        "en": "Review {review} · New {new} · Deferred {later}",
+        "ja": "復習 {review} · 新規 {new} · 繰越 {later}",
+        "de": "Wiederholen {review} · Neu {new} · Später {later}",
+        "fr": "Révision {review} · Nouveaux {new} · Reportés {later}",
+        "es": "Repaso {review} · Nuevas {new} · Pendientes {later}",
+        "ru": "Повторить {review} · Новых {new} · Отложено {later}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "review",
+        "new",
+        "later"
+      ]
+    },
+    {
+      "id": "practice.today.done",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "今日计划已完成，可自由练习或稍后查看到期词。",
+        "en": "Today’s plan is complete. Practise freely or check due words later.",
+        "ja": "今日のプランは完了です。自由練習や後の復習もできます。",
+        "de": "Der heutige Plan ist erledigt. Freies Üben bleibt verfügbar.",
+        "fr": "Le programme est terminé. Vous pouvez continuer librement.",
+        "es": "El plan está completo. Puedes practicar libremente.",
+        "ru": "План выполнен. Можно продолжить свободную практику."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.today.start",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "开始今日计划",
+        "en": "Start today’s plan",
+        "ja": "今日のプランを開始",
+        "de": "Heutigen Plan starten",
+        "fr": "Commencer le programme",
+        "es": "Iniciar el plan de hoy",
+        "ru": "Начать план на сегодня"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.today.mismatch",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标属于其他词书，请切换到目标词书或修改目标。",
+        "en": "This goal belongs to another wordbook. Switch books or edit the goal.",
+        "ja": "目標は別の単語帳です。単語帳か目標を変更してください。",
+        "de": "Das Ziel gilt für ein anderes Wortbuch. Wortbuch oder Ziel ändern.",
+        "fr": "Cet objectif concerne un autre lexique. Changez de lexique ou modifiez l’objectif.",
+        "es": "La meta es de otro vocabulario. Cambia de libro o edita la meta.",
+        "ru": "Цель относится к другому словарю. Смените словарь или измените цель."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.today.changed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "计划已更新，请核对后再次开始。",
+        "en": "The plan changed. Review it and start again.",
+        "ja": "プランが更新されました。確認して開始してください。",
+        "de": "Plan aktualisiert. Bitte prüfen und erneut starten.",
+        "fr": "Le programme a changé. Vérifiez puis recommencez.",
+        "es": "El plan cambió. Revísalo y vuelve a iniciar.",
+        "ru": "План обновлён. Проверьте и начните снова."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.today.scope_hint",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "按完整当前词书安排，不受搜索筛选影响；已完成的唯一词不重复扣额。",
+        "en": "Uses the whole current wordbook, ignoring search filters. Each completed word counts once.",
+        "ja": "現在の単語帳全体が対象です。検索条件は適用せず、各単語は1回のみ数えます。",
+        "de": "Das ganze aktuelle Wortbuch zählt, ohne Suchfilter. Jedes erledigte Wort zählt einmal.",
+        "fr": "Tout le lexique actuel est inclus, sans filtre de recherche. Chaque mot terminé compte une fois.",
+        "es": "Incluye todo el vocabulario actual sin filtros. Cada palabra completada cuenta una vez.",
+        "ru": "Весь текущий словарь без фильтра поиска. Каждое завершённое слово учитывается один раз."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan preview and launch"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.today.load_failed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "暂时无法读取今日计划，请重试。",
+        "en": "Today’s plan could not be loaded. Please retry.",
+        "ja": "今日のプランを読み込めません。再試行してください。",
+        "de": "Der heutige Plan konnte nicht geladen werden. Bitte erneut versuchen.",
+        "fr": "Le programme du jour est indisponible. Réessayez.",
+        "es": "No se pudo cargar el plan de hoy. Reinténtalo.",
+        "ru": "Не удалось загрузить план. Повторите попытку."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_today_plan_card.dart",
+          "line": 1,
+          "context": "today plan read failure"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
   ],
   "lastPlan424HistoryPeriodic": {

@@ -22,6 +22,7 @@ class AppDatabaseService {
       throw UnsupportedError('Native practice storage required');
   bool get hasPendingPracticeTasks => false;
   bool get initialized => _initialized;
+  Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) => {};
 
   Future<void> init() async {
     _initialized = true;

@@ -20,6 +20,7 @@ import '../widgets/study_wordbook_status.dart';
 import '../widgets/study_search_loading_view.dart';
 import 'follow_along_page.dart';
 import 'practice_learning_goal_card.dart';
+import 'practice_today_plan_card.dart';
 import 'practice_notebook_page.dart';
 import 'practice_review_page.dart';
 import 'practice_support.dart';
@@ -139,7 +140,9 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     if (state.wordbookSearchInProgress) {
       return StudySearchLoadingView(label: i18n.t('processing'));
     }
-    final current = state.currentWord;
+    final current =
+        state.currentWord ??
+        (state.words.isNotEmpty ? state.words.first : null);
     if (state.selectedWordbook == null || current == null) {
       final selectedWordbook = state.selectedWordbook;
       if (selectedWordbook != null && studyWordbookNeedsExplicitLoad(state)) {
@@ -184,11 +187,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     final recoveryWords = _mergeWordCollections(weakWords, taskWords);
     final todayAccuracy = (state.practiceTodayAccuracy * 100).round();
     final totalAccuracy = (state.practiceTotalAccuracy * 100).round();
-    final hasWeakWords = weakWords.isNotEmpty;
     final hasStableWords = stableWords.isNotEmpty;
-    final noPracticeToday = state.practiceTodaySessions == 0;
-    final needsReinforce =
-        !hasWeakWords && !noPracticeToday && state.practiceTodayAccuracy < 0.75;
     final warmupWords = buckets.warmupWords;
     final currentSprintSourceWords = buckets.currentSprintSourceWords;
     final recentHistory = state.practiceSessionHistory;
@@ -221,17 +220,21 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           onLoadCurrent: state.loadSelectedWordbook,
         ),
         const SizedBox(height: 16),
-        _buildNextPracticeCard(
-          context,
-          i18n: i18n,
+        PracticeTodayPlanCard(
           state: state,
-          current: current,
-          hasWeakWords: hasWeakWords,
-          weakWords: weakWords,
-          noPracticeToday: noPracticeToday,
-          needsReinforce: needsReinforce,
-          scopedWords: scopedWords,
-          wordbookWords: wordbookWords,
+          i18n: i18n,
+          onStart: (plan) => _openPracticeSession(
+            context,
+            title: i18n.t('practice.today.title'),
+            subtitle: i18n.t(
+              'practice.today.scope',
+              params: {
+                'book': localizedWordbookName(i18n, state.selectedWordbook),
+              },
+            ),
+            words: plan.queue,
+            shuffle: false,
+          ),
         ),
         const SizedBox(height: 16),
         Card(
@@ -381,12 +384,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           i18n: i18n,
           goal: state.learningGoal,
           report: state.learningProgressReport,
-          dailyNewTarget: state.learningGoal == null
-              ? 0
-              : state.learningGoal!.dailyNewTarget(
-                  DateTime.now(),
-                  state.learningProgressReport.masteredTowardGoal,
-                ),
+          dailyNewTarget: state.learningGoal?.dailyNewQuota ?? 10,
           onSaveGoal: state.saveLearningGoal,
           onClearGoal: state.clearLearningGoal,
         ),
@@ -725,160 +723,6 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           ),
         ],
       ],
-    );
-  }
-
-  Widget _buildNextPracticeCard(
-    BuildContext context, {
-    required AppI18n i18n,
-    required AppState state,
-    required WordEntry current,
-    required bool hasWeakWords,
-    required List<WordEntry> weakWords,
-    required bool noPracticeToday,
-    required bool needsReinforce,
-    required List<WordEntry> scopedWords,
-    required List<WordEntry> wordbookWords,
-  }) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              i18n.t('study.practice.next.title'),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 10),
-            Text(
-              hasWeakWords
-                  ? i18n.t(
-                      'inline.ui.pages.practice_page.review_recent_weak_words_first_then_do_a_full_wordbook_s_42b4a4',
-                    )
-                  : noPracticeToday
-                  ? i18n.t(
-                      'inline.ui.pages.practice_page.no_practice_yet_today_start_with_current_scope_session_38aa01',
-                    )
-                  : needsReinforce
-                  ? i18n.t(
-                      'inline.ui.pages.practice_page.today_accuracy_is_lower_than_expected_try_full_wordbook_4d82e3',
-                    )
-                  : i18n.t(
-                      'inline.ui.pages.practice_page.you_are_doing_well_today_continue_with_follow_along_for_edd637',
-                    ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: <Widget>[
-                if (hasWeakWords)
-                  FilledButton.icon(
-                    onPressed: () => _openReviewSession(
-                      context,
-                      i18n,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page_helpers.recent_weak_words_9759a1',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.weakwords_length_weak_words_26454f',
-                        params: <String, Object?>{
-                          'weakWords': weakWords.length,
-                        },
-                      ),
-                      words: weakWords,
-                    ),
-                    icon: const Icon(Icons.psychology_alt_outlined),
-                    label: Text(
-                      i18n.t(
-                        'inline.ui.pages.practice_page.start_weak_word_review_23a89b',
-                      ),
-                    ),
-                  )
-                else if (noPracticeToday)
-                  FilledButton.icon(
-                    onPressed: () => _openPracticeSession(
-                      context,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page_sections.current_scope_session_a26a55',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.scopedwords_length_words_33fa4f',
-                        params: <String, Object?>{'scope': scopedWords.length},
-                      ),
-                      words: scopedWords,
-                      shuffle: false,
-                      rotationKey: _buildPracticeScopeRotationKey(
-                        state,
-                        slot: 'scope-session',
-                      ),
-                      rotationSource: PracticeRoundSource.currentScope,
-                      rotationSourceCount: scopedWords.length,
-                      rotationBatchSize: state.practiceRoundSettings.roundSize,
-                      rotationCursorAdvance:
-                          state.practiceRoundSettings.roundSize,
-                    ),
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(
-                      i18n.t(
-                        'inline.ui.pages.practice_page_sections.start_now_c4829b',
-                      ),
-                    ),
-                  )
-                else if (needsReinforce)
-                  FilledButton.icon(
-                    onPressed: () => _openPracticeSession(
-                      context,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.whole_wordbook_session_43154c',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.wordbookwords_length_words_320caa',
-                        params: <String, Object?>{
-                          'wordbookWords': wordbookWords.length,
-                        },
-                      ),
-                      words: wordbookWords,
-                      shuffle: true,
-                      rotationKey: _buildPracticeRoundRotationKey(
-                        state,
-                        source: PracticeRoundSource.wholeWordbook,
-                      ),
-                      rotationSource: PracticeRoundSource.wholeWordbook,
-                      rotationSourceCount: wordbookWords.length,
-                      rotationBatchSize: state.practiceRoundSettings.roundSize,
-                      rotationCursorAdvance:
-                          state.practiceRoundSettings.roundSize,
-                    ),
-                    icon: const Icon(Icons.library_books_rounded),
-                    label: Text(
-                      i18n.t(
-                        'inline.ui.pages.practice_page.start_reinforcement_1b31b4',
-                      ),
-                    ),
-                  )
-                else
-                  FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => FollowAlongPage(word: current),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.mic_external_on_rounded),
-                    label: Text(
-                      i18n.t(
-                        'inline.ui.pages.practice_page.go_follow_along_3af418',
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

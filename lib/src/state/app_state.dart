@@ -55,6 +55,7 @@ import '../services/sleep/sleep_sound_player.dart';
 import '../services/memory_lane_selector.dart';
 import '../services/learning/learning_progress_service.dart';
 import '../services/learning/learning_scheduler.dart';
+import '../services/learning/learning_today_plan.dart';
 import '../services/learning/practice_answer_draft.dart';
 import '../services/learning/practice_session_writer.dart';
 import '../models/learning_goal.dart';
@@ -664,6 +665,41 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       progressByWordId: _practiceStore.wordMemoryProgressByWordId,
       dailyReviewLimit: dailyReviewLimit,
       newWordQuota: newWordQuota,
+    );
+  }
+
+  /// Current whole book only. Caller keeps this immutable result for launch.
+  LearningTodayPlan? learningTodayPlan({DateTime? now}) {
+    final book = selectedWordbook;
+    if (book == null ||
+        !selectedWordbookLoaded ||
+        busy ||
+        wordbookImportActive ||
+        _practiceSubmissionBarrier != null) {
+      return null;
+    }
+    final time = now ?? DateTime.now();
+    final repository = _practiceRepository;
+    final counts = repository is DatabasePracticeRepository
+        ? repository.learningTodayAnswerCounts(book.id, time)
+        : <int, int>{};
+    // Old synchronous answer APIs may still have pending events in memory.
+    for (final event in _pendingPracticeMemoryEvents) {
+      final day = event.createdAt.toLocal();
+      if (day.year == time.year &&
+          day.month == time.month &&
+          day.day == time.day) {
+        counts.update(event.wordId, (count) => count + 1, ifAbsent: () => 1);
+      }
+    }
+    return buildLearningTodayPlan(
+      wordbookId: book.id,
+      scope: _words,
+      progress: _practiceStore.wordMemoryProgressByWordId,
+      todayAnswerCounts: counts,
+      now: time,
+      revision: practiceRevisionListenable.value,
+      goal: learningGoal,
     );
   }
 

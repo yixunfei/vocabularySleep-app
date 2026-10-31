@@ -12,6 +12,8 @@ import 'package:vocabulary_sleep_app/src/models/practice_recovery_context.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/models/learning_goal.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_page.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
@@ -85,6 +87,136 @@ void main() {
         .setMockMethodCallHandler(channel, null);
     await temp.delete(recursive: true);
   });
+
+  test(
+    'today quota survives duplicate positions and database reopen',
+    () async {
+      await state.init();
+      final book = database.getWordbooks().firstWhere(
+        (b) => b.path == 'custom:durable',
+      );
+      await state.selectWordbook(book);
+      state.saveLearningGoal(
+        LearningGoal(
+          targetWordCount: 10,
+          createdAt: DateTime.now(),
+          deadline: DateTime.now().add(const Duration(days: 10)),
+          dailyNewQuota: 1,
+        ),
+      );
+      expect(state.learningTodayPlan()!.fresh.length, 1);
+      await commit(answer(0));
+      await commit(answer(1));
+      expect(database.learningTodayAnswerCounts(book.id, DateTime.now()), {
+        words.first.id!: 2,
+      });
+      expect(state.learningTodayPlan()!.newCompleted, 1);
+      expect(state.learningTodayPlan()!.fresh, isEmpty);
+      await state.closePracticePersistence();
+      state.dispose();
+      database.dispose();
+      database = AppDatabaseService(WordbookImportService());
+      await database.init();
+      final settings = SettingsService(database);
+      state = AppState(
+        database: database,
+        settings: settings,
+        playback: TrackingPlaybackService(),
+        ambient: StubAmbientService(),
+        asr: StubAsrService(),
+        focusService: StubFocusService(database, settings: settings),
+      );
+      await state.init();
+      await state.selectWordbook(book);
+      expect(state.learningTodayPlan()!.newCompleted, 1);
+      expect(state.learningTodayPlan()!.fresh, isEmpty);
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      expect(state.learningTodayPlan(now: tomorrow)!.fresh.length, 1);
+    },
+  );
+
+  test('failed transaction does not consume a today quota', () async {
+    await state.init();
+    final book = database.getWordbooks().firstWhere(
+      (b) => b.path == 'custom:durable',
+    );
+    await state.selectWordbook(book);
+    final before = state.learningTodayPlan()!;
+    sql.execute(
+      "CREATE TRIGGER fail_today BEFORE INSERT ON word_memory_events BEGIN SELECT RAISE(ABORT,'injected'); END",
+    );
+    await expectLater(commit(answer(0)), throwsA(isA<Exception>()));
+    expect(
+      state.learningTodayPlan()!.queue.map((e) => e.id),
+      before.queue.map((e) => e.id),
+    );
+    expect(
+      database.learningTodayAnswerCounts(book.id, DateTime.now()),
+      isEmpty,
+    );
+  });
+
+  testWidgets(
+    'actual hub launches the displayed today queue and saves it before first answer',
+    (tester) async {
+      await tester.runAsync(() async {
+        await state.init().timeout(const Duration(seconds: 10));
+        final book = database.getWordbooks().firstWhere(
+          (b) => b.path == 'custom:durable',
+        );
+        await state.selectWordbook(book).timeout(const Duration(seconds: 10));
+      });
+      state.setUiLanguage('en');
+      final preview = state.learningTodayPlan()!;
+      await tester.pumpWidget(
+        riverpod.ProviderScope(
+          overrides: [appStateProvider.overrideWith((_) => state)],
+          child: ChangeNotifierProvider<AppState>.value(
+            value: state,
+            child: MaterialApp(
+              theme: buildAppTheme(state.config.appearance),
+              home: const Scaffold(body: PracticePage()),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final button = find.byKey(const ValueKey('practice-today-start'));
+      await tester.ensureVisible(button);
+      final launch = tester.widget<FilledButton>(button).onPressed!;
+      await tester.runAsync(() async {
+        launch();
+        await tester.pump();
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+        await state.waitForPracticeSubmission().timeout(
+          const Duration(seconds: 10),
+        );
+      });
+      await tester.pumpAndSettle();
+      final session = tester.widget<PracticeSessionPage>(
+        find.byType(PracticeSessionPage),
+      );
+      expect(session.words.map((e) => e.id), preview.queue.map((e) => e.id));
+      expect(session.shuffle, false);
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await state.waitForPracticeSubmission().timeout(
+          const Duration(seconds: 10),
+        );
+      });
+      expect(
+        sql.select('SELECT * FROM practice_session_recovery'),
+        hasLength(1),
+      );
+      expect(sql.select('SELECT * FROM word_memory_events'), isEmpty);
+      await tester.runAsync(() async {
+        await tester.pumpWidget(const SizedBox());
+        await Future<void>.delayed(Duration.zero);
+        await state.closePracticePersistence();
+      });
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   PracticeSessionSubmission taskAnswer() => PracticeSessionSubmission(
     question: const PracticeQuestionIdentity(sessionId: 'durable', index: 0),

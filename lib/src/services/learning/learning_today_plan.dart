@@ -1,0 +1,101 @@
+import 'dart:math' as math;
+
+import '../../models/learning_goal.dart';
+import '../../models/word_entry.dart';
+import '../../models/word_memory_progress.dart';
+import 'learning_scheduler.dart';
+
+/// One immutable preview is also the launch payload. Search filters never enter
+/// this contract; quotas count unique committed words, not question positions.
+class LearningTodayPlan {
+  LearningTodayPlan({
+    required this.wordbookId,
+    required this.generatedAt,
+    required this.revision,
+    required this.newCompleted,
+    required this.reviewCompleted,
+    required this.overflowCount,
+    required List<WordEntry> due,
+    required List<WordEntry> fresh,
+    required this.goalScopeMismatch,
+  }) : due = List.unmodifiable(due),
+       fresh = List.unmodifiable(fresh),
+       queue = List.unmodifiable([...due, ...fresh]);
+
+  final int wordbookId;
+  final DateTime generatedAt;
+  final int revision;
+  final int newCompleted;
+  final int reviewCompleted;
+  final int overflowCount;
+  final bool goalScopeMismatch;
+  final List<WordEntry> due;
+  final List<WordEntry> fresh;
+  final List<WordEntry> queue;
+}
+
+LearningTodayPlan buildLearningTodayPlan({
+  required int wordbookId,
+  required List<WordEntry> scope,
+  required Map<int, WordMemoryProgress> progress,
+  required Map<int, int> todayAnswerCounts,
+  required DateTime now,
+  required int revision,
+  LearningGoal? goal,
+}) {
+  final unique = <int, WordEntry>{
+    for (final entry in scope)
+      if (entry.id != null && entry.id! > 0) entry.id!: entry,
+  };
+  var newCompleted = 0;
+  var reviewCompleted = 0;
+  final completedIds = <int>{};
+  for (final id in unique.keys) {
+    final count = todayAnswerCounts[id] ?? 0;
+    final lastPlayed = progress[id]?.lastPlayed?.toLocal();
+    final legacyCompleted =
+        lastPlayed != null &&
+        lastPlayed.year == now.year &&
+        lastPlayed.month == now.month &&
+        lastPlayed.day == now.day &&
+        (progress[id]?.isTracked ?? false);
+    if (count <= 0 && !legacyCompleted) continue;
+    completedIds.add(id);
+    final total = progress[id]?.timesPlayed ?? 0;
+    if (count > 0 && total > 0 && total <= count) {
+      newCompleted++;
+    } else {
+      reviewCompleted++;
+    }
+  }
+  final mismatch =
+      goal?.scopeWordbookId != null && goal!.scopeWordbookId != wordbookId;
+  final newQuota = math.max(0, (goal?.dailyNewQuota ?? 10) - newCompleted);
+  final limit = goal?.dailyReviewLimit ?? 100;
+  final remaining = math.max(0, limit - reviewCompleted);
+  final schedule = const Sm2LearningScheduler().buildDailySchedule(
+    scope: mismatch
+        ? []
+        : unique.values
+              .where((entry) => !completedIds.contains(entry.id))
+              .toList(growable: false),
+    progressByWordId: progress,
+    // Scheduler's zero means unlimited; handle exhausted quotas below.
+    dailyReviewLimit: remaining,
+    newWordQuota: newQuota,
+    now: now,
+  );
+  final exhausted = limit > 0 && remaining == 0;
+  return LearningTodayPlan(
+    wordbookId: wordbookId,
+    generatedAt: now,
+    revision: revision,
+    newCompleted: newCompleted,
+    reviewCompleted: reviewCompleted,
+    overflowCount:
+        schedule.overflowCount + (exhausted ? schedule.dueEntries.length : 0),
+    due: exhausted ? [] : schedule.dueEntries,
+    fresh: schedule.newEntries,
+    goalScopeMismatch: mismatch,
+  );
+}

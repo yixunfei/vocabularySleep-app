@@ -298065,6 +298065,54 @@
       "owner": "ZCode",
       "cleanupAfter": "2026-09-13",
       "appliedAt": "2026-09-12"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.go_follow_along_3af418",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.no_practice_yet_today_start_with_current_scope_session_38aa01",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.review_recent_weak_words_first_then_do_a_full_wordbook_s_42b4a4",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.start_reinforcement_1b31b4",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.start_weak_word_review_23a89b",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.today_accuracy_is_lower_than_expected_try_full_wordbook_4d82e3",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page.you_are_doing_well_today_continue_with_follow_along_for_edd637",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "study.practice.next.title",
+      "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
     }
   ],
   "duplicateKeys": []

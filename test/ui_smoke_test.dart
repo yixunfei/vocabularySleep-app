@@ -47,6 +47,7 @@ import 'package:vocabulary_sleep_app/src/services/cstcloud_resource_cache_servic
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_progress_service.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_scheduler.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/learning_today_plan.dart';
 import 'package:vocabulary_sleep_app/src/services/focus_service.dart';
 import 'package:vocabulary_sleep_app/src/services/online_ambient_catalog_service.dart';
 import 'package:vocabulary_sleep_app/src/services/todo_reminder_service.dart';
@@ -7775,6 +7776,22 @@ class _FakeAppState extends ChangeNotifier
       dueNext7Days: const <int>[0, 0, 0, 0, 0, 0, 0],
       reviewedToday: _practiceTodayReviewed,
       masteredTowardGoal: 0,
+    );
+  }
+
+  @override
+  LearningTodayPlan? learningTodayPlan({DateTime? now}) {
+    if (selectedWordbook == null || !selectedWordbookLoaded || busy) {
+      return null;
+    }
+    return buildLearningTodayPlan(
+      wordbookId: selectedWordbook!.id,
+      scope: words,
+      progress: const {},
+      todayAnswerCounts: const {},
+      now: now ?? DateTime.now(),
+      revision: practiceRevisionListenable.value,
+      goal: learningGoal,
     );
   }
 
