@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_501-PRACTICE-ACCESSIBILITY] - 2026-11-01
+
+### 修复
+- 答案保存/失败待重试期间，旧题列表增加键盘焦点隔离，避免仅屏蔽指针后仍能操作旧题控件；重试沿用原答案，成功后恢复正常操作。
+- 保存反馈区改为有界可滚动布局，修复812×375、软键盘160、2倍字体时底部溢出119px，重试可触达。
+
+### 验证与边界
+- 新增32项：七语言×Windows内嵌/Android弹窗×横竖屏共28组2倍字体实际页面→SQLite→结果；2组Tab/Enter完成流程及默认字体48dp关键热区；保存中/失败焦点隔离和横屏键盘重试2项。
+- 最终全量1328项通过、2项opt-in跳过；联合271项通过，最终增强的可访问性30项通过。Windows Release构建通过（133.8秒）；4文件分析无问题、格式0 changed。全量及最终增强回归见[PLAN_501](../plans/PLAN_501_练习跨端布局与键盘可访问性验收.md)。预览fixture补齐chip字体，截图为Widget布局证据。
+- i18n新增/退休0；16403 key审计missing/placeholder/params均0，维护3519潜在未引用/417旧source/14 ready、fatal0/blocked0，旧helper及catalog插值无命中、JSON可解析。不清理历史、不改范围/版本。
+- H1本轮仅自动化子项：系统读屏、Android真机、跨平台持久能力和完整新构建人工流程继续待验；G1安全备份/其他性能、50k真实样本不销账。未推送发布。
+
 ## [Unreleased-PLAN_500-LEARNING-TRACE] - 2026-11-01
 
 ### 修复与新增

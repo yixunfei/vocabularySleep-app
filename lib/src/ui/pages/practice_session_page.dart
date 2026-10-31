@@ -286,26 +286,33 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         body: Column(
           children: [
             if (_saveAttempt != null)
-              PracticeSaveFeedback(
-                i18n: i18n,
-                saving: _savingAnswer,
-                onRetry: () => _persistAnswerAttempt(state),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: PracticeSaveFeedback(
+                    i18n: i18n,
+                    saving: _savingAnswer,
+                    onRetry: () => _persistAnswerAttempt(state),
+                  ),
+                ),
               ),
             Expanded(
-              child: IgnorePointer(
-                ignoring: _saveAttempt != null,
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  children: _isCompleted || current == null
-                      ? _buildResult(context, i18n)
-                      : _buildSession(
-                          context,
-                          state,
-                          i18n,
-                          current,
-                          total,
-                          progress,
-                        ),
+              child: ExcludeFocus(
+                excluding: _saveAttempt != null,
+                child: IgnorePointer(
+                  ignoring: _saveAttempt != null,
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                    children: _isCompleted || current == null
+                        ? _buildResult(context, i18n)
+                        : _buildSession(
+                            context,
+                            state,
+                            i18n,
+                            current,
+                            total,
+                            progress,
+                          ),
+                  ),
                 ),
               ),
             ),

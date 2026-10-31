@@ -191,6 +191,14 @@ class PracticeRecoveryHarness {
     if (!previewFont) return theme;
     return theme.copyWith(
       textTheme: theme.textTheme.apply(fontFamily: 'RecoveryPreview'),
+      chipTheme: theme.chipTheme.copyWith(
+        labelStyle: theme.chipTheme.labelStyle?.copyWith(
+          fontFamily: 'RecoveryPreview',
+        ),
+        secondaryLabelStyle: theme.chipTheme.secondaryLabelStyle?.copyWith(
+          fontFamily: 'RecoveryPreview',
+        ),
+      ),
       primaryTextTheme: theme.primaryTextTheme.apply(
         fontFamily: 'RecoveryPreview',
       ),
