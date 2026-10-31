@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_499-NATIVE-PAGE-PROFILE] - 2026-10-31
+
+### 新增与验证
+- 新增隔离Windows原生页面采样，生产入口/状态/练习页、真实15k及1500进度，30轮进入→两题答题→完成→返回，5预热/25热采样；同时记录FrameTiming和内存观察。
+- Windows Debug用例与构建通过；零练习页面State残留，worker循环复用1个、关闭后0。Profile构建与driver用例通过：页面进入p95 107.312ms、下一题可交互p95 99.482ms、帧构建p95 16.372ms/max75.769ms。两模式各60回执/30历史、空lease/outbox、integrity_check=ok。单次高配置桌面采样不等于全面性能达标。
+- 定位并修正采样夹具的Finder缓存/VM对象抓取污染；未修改应用运行时代码。Profile安装DLL复制权限失败经核对同源哈希及单文件复制恢复，保留原生plugin未检测告警及完整验证边界。
+- 三个Dart文件分析无问题，格式0 changed；未触达UI文案，i18n新增/退休0，不清理历史债务。报告与复现命令见[原生页面基线](../docs/learning/LEARNING_NATIVE_PAGE_BASELINE_20261031.md)。G1冷启动/事务分段与慢帧归因、H1及Android等独立门槛继续待验；未重跑全量测试、不将测试目标当发布包。
+
 ## [Unreleased-PLAN_498-DURABLE-PROFILE] - 2026-10-31
 
 ### 新增与验证
