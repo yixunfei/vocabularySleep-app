@@ -149,7 +149,7 @@ PLAN_497已补可行动结果与内容策略：逐题位统计和唯一词/最�
 
 首轮建议使用 15,000 条和 50,000 条两档数据；低端 Android 设备优先于桌面验证。
 
-PLAN_500提供默认关闭的`LEARNING_PERFORMANCE_TRACE`编译开关（Release恒关闭）。使用原生Profile采样时配合`--endless-trace-buffer`和`learning_trace_driver.dart`，再用`scripts/summarize_learning_trace.py`核实60事务/30轮等覆盖；截断样本不得用于结论。分段范围、静态标签隐私边界与前后证据见[追踪报告](LEARNING_TRACE_ANALYSIS_20261031.md)。普通答题只在任务成员/词书元数据实际变化时发布全局通知，练习revision仍按提交后真实投影发布。
+PLAN_500提供默认关闭的`LEARNING_PERFORMANCE_TRACE`编译开关（Release恒关闭）。使用原生Profile采样时配合`--endless-trace-buffer`和`learning_trace_driver.dart`，再用`scripts/summarize_learning_trace.py`核实60事务/30轮等覆盖；截断样本不得用于结论。分段范围、静态标签隐私边界与前后证据见[追踪报告](LEARNING_TRACE_ANALYSIS_20261031.md)。普通答题只在任务成员/词书元数据实际变化时发布全局通知，练习revision仍按提交后真实投影发布。 消费学习进度的统计、预览排序和下一轮启动队列必须监听`practiceRevisionListenable`，不能依赖全局通知或页面返回碰巧触发重建；[PLAN_504](../../plans/PLAN_504_复习预览与答题进度同步.md)补齐复习预览接线及真实SQLite回归。
 
 ## 六、AI 实装规则（PLAN_503）
 

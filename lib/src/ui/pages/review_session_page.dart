@@ -38,6 +38,13 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(appStateProvider);
+    return ValueListenableBuilder<int>(
+      valueListenable: state.practiceRevisionListenable,
+      builder: (context, revision, child) => _buildContent(context, state),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, AppState state) {
     final i18n = AppI18n(state.uiLanguage);
     if (!state.isModuleEnabled(ModuleIds.practice)) {
       return Scaffold(
