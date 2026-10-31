@@ -23,6 +23,10 @@ class AppDatabaseService {
   bool get hasPendingPracticeTasks => false;
   bool get initialized => _initialized;
   Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) => {};
+  List<Map<String, Object?>> getWordMemoryEvents(
+    int wordId, {
+    int limit = 50,
+  }) => [];
 
   Future<void> init() async {
     _initialized = true;

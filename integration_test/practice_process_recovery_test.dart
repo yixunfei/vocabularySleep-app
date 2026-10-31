@@ -25,10 +25,15 @@ import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
 
 import 'support/practice_process_sandbox.dart';
+part 'practice_quality_process_cases.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final phase = Platform.environment['PRACTICE_PROCESS_TEST_PHASE'];
+  if (Platform.environment['PRACTICE_PROCESS_TEST_QUALITY'] == '1') {
+    _registerQualityProcessCase(phase);
+    return;
+  }
   testWidgets(
     'actual app restarts with its saved practice',
     (tester) async {
@@ -57,6 +62,10 @@ void main() {
           (b) => b.path == 'custom:process-test',
         );
         await state.selectWordbook(book);
+        await _tapVisible(
+          tester,
+          find.byKey(const ValueKey('practice-free-entry')),
+        );
         await _until(
           tester,
           () => find.text('7-word warmup').evaluate().isNotEmpty,
@@ -189,19 +198,40 @@ Future<void> _createFixture(PracticeProcessSandbox sandbox) async {
     settings.saveRemoteResourcePrewarmCompleted(true);
     settings.saveWeatherEnabled(false);
     settings.savePracticeDashboard(
-      const PracticeDashboardState(
+      PracticeDashboardState(
         sessionPrefs: PracticeSessionPreferences(
           autoAddWeakWordsToTask: true,
-          showAnswerFeedbackDialog: false,
+          showAnswerFeedbackDialog:
+              Platform.environment['PRACTICE_PROCESS_TEST_QUALITY'] == '1',
         ),
       ),
     );
     await database.importWordbook(
       sourcePath: 'custom:process-test',
       name: 'Process test',
-      entries: const [
-        WordEntryPayload(word: 'alpha', primaryGloss: 'first', fields: []),
-        WordEntryPayload(word: 'beta', primaryGloss: 'second', fields: []),
+      entries: [
+        const WordEntryPayload(
+          word: 'alpha',
+          primaryGloss: 'first',
+          fields: [],
+        ),
+        const WordEntryPayload(
+          word: 'beta',
+          primaryGloss: 'second',
+          fields: [],
+        ),
+        if (Platform.environment['PRACTICE_PROCESS_TEST_QUALITY'] == '1') ...[
+          const WordEntryPayload(
+            word: 'gamma',
+            primaryGloss: 'third',
+            fields: [],
+          ),
+          const WordEntryPayload(
+            word: 'delta',
+            primaryGloss: 'fourth',
+            fields: [],
+          ),
+        ],
       ],
     );
   } finally {

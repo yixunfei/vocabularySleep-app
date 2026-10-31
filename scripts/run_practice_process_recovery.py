@@ -302,8 +302,12 @@ def main():
     scenarios = parser.add_mutually_exclusive_group()
     scenarios.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed', 'final'])
     scenarios.add_argument('--scenario', choices=['lock', 'backup', 'ownership'])
+    scenarios.add_argument('--quality', action='store_true', help='Verify four quality ratings across app processes')
     args = parser.parse_args()
     os.environ.pop('PRACTICE_PROCESS_TEST_SCENARIO', None)
+    os.environ.pop('PRACTICE_PROCESS_TEST_QUALITY', None)
+    if args.quality:
+        os.environ['PRACTICE_PROCESS_TEST_QUALITY'] = '1'
     if args.scenario:
         os.environ['PRACTICE_PROCESS_TEST_SCENARIO'] = args.scenario
     if not BASE.is_relative_to((REPO / 'build').resolve()):

@@ -372693,6 +372693,503 @@
       "placeholders": [
         "quota"
       ]
+    },
+    {
+      "id": "practice.feedback.quality_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回忆质量",
+        "en": "Recall quality",
+        "ja": "想起の質",
+        "de": "Erinnerungsqualität",
+        "fr": "Qualité du rappel",
+        "es": "Calidad del recuerdo",
+        "ru": "Качество вспоминания"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_controls.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.again",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "再学",
+        "en": "Again",
+        "ja": "もう一度",
+        "de": "Noch einmal",
+        "fr": "À revoir",
+        "es": "Repetir",
+        "ru": "Повторить"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.hard",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "困难",
+        "en": "Hard",
+        "ja": "難しい",
+        "de": "Schwer",
+        "fr": "Difficile",
+        "es": "Difícil",
+        "ru": "Трудно"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.good",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "良好",
+        "en": "Good",
+        "ja": "良い",
+        "de": "Gut",
+        "fr": "Bien",
+        "es": "Bien",
+        "ru": "Хорошо"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.easy",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "轻松",
+        "en": "Easy",
+        "ja": "簡単",
+        "de": "Leicht",
+        "fr": "Facile",
+        "es": "Fácil",
+        "ru": "Легко"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.wrong_again",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本题答错，本次按「再学」安排；重练时再评估回忆质量。",
+        "en": "This answer was incorrect. Review it again; reassess recall on the next attempt.",
+        "ja": "今回は不正解のため「もう一度」です。次の練習で再評価してください。",
+        "de": "Diese Antwort war falsch. Beim nächsten Versuch erneut bewerten.",
+        "fr": "Cette réponse est incorrecte. Revoyez-la au prochain essai.",
+        "es": "Respuesta incorrecta. Repasa y evalúa en el siguiente intento.",
+        "ru": "Ответ неверный. Повторите и оцените в следующий раз."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_controls.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.suggest_history",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "最近的该词记录提示关注「{reason}」。建议不会自动选中。",
+        "en": "Recent records for this word suggest {reason}. Suggestions are not selected automatically.",
+        "ja": "この単語の最近の記録から「{reason}」を提案します。自動選択はしません。",
+        "de": "Die letzten Einträge dieses Wortes weisen auf {reason} hin. Keine automatische Auswahl.",
+        "fr": "Les derniers résultats de ce mot suggèrent {reason}. Aucune sélection automatique.",
+        "es": "El historial de esta palabra sugiere {reason}. No se selecciona automáticamente.",
+        "ru": "История этого слова указывает на {reason}. Автоматического выбора нет."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_controls.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "reason"
+      ]
+    },
+    {
+      "id": "practice.feedback.suggest_question",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "根据本题类型，可检查「{reason}」；你可以修改或忽略。",
+        "en": "Based on this question type, consider {reason}. You may change or ignore it.",
+        "ja": "今回の出題形式から「{reason}」を確認できます。変更や無視も可能です。",
+        "de": "Bei diesem Fragetyp kann {reason} helfen. Ändern oder ignorieren ist möglich.",
+        "fr": "Pour ce type de question, vérifiez {reason}. Vous pouvez modifier ou ignorer.",
+        "es": "Según este tipo de pregunta, considera {reason}. Puedes cambiarlo o ignorarlo.",
+        "ru": "Для этого типа задания проверьте {reason}. Подсказку можно изменить или пропустить."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_controls.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "reason"
+      ]
+    },
+    {
+      "id": "practice.feedback.adopt",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "采纳建议",
+        "en": "Use suggestion",
+        "ja": "提案を採用",
+        "de": "Vorschlag nutzen",
+        "fr": "Utiliser la suggestion",
+        "es": "Usar sugerencia",
+        "ru": "Принять подсказку"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_controls.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.ignore",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "忽略建议",
+        "en": "Ignore suggestion",
+        "ja": "提案を無視",
+        "de": "Vorschlag ignorieren",
+        "fr": "Ignorer la suggestion",
+        "es": "Ignorar sugerencia",
+        "ru": "Пропустить подсказку"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_controls.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.advice_accepted",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已采纳建议；仍可调整标签。",
+        "en": "Suggestion accepted; you can still edit the tags.",
+        "ja": "提案を採用しました。タグは変更できます。",
+        "de": "Vorschlag übernommen; Tags bleiben bearbeitbar.",
+        "fr": "Suggestion acceptée ; les étiquettes restent modifiables.",
+        "es": "Sugerencia aceptada; puedes editar las etiquetas.",
+        "ru": "Подсказка принята. Метки можно изменить."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.advice_modified",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已使用你调整后的标签。",
+        "en": "Your edited tags will be used.",
+        "ja": "変更したタグを使用します。",
+        "de": "Deine geänderten Tags werden verwendet.",
+        "fr": "Vos étiquettes modifiées seront utilisées.",
+        "es": "Se usarán tus etiquetas modificadas.",
+        "ru": "Будут использованы изменённые вами метки."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.advice_ignored",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已忽略建议；保留当前手动选择的标签。",
+        "en": "Suggestion ignored; your current manual tags are retained.",
+        "ja": "提案を無視し、現在の手動タグを保持します。",
+        "de": "Vorschlag ignoriert; deine manuell gewählten Tags bleiben.",
+        "fr": "Suggestion ignorée ; vos étiquettes manuelles sont conservées.",
+        "es": "Sugerencia ignorada; se mantienen tus etiquetas manuales.",
+        "ru": "Подсказка пропущена. Ручные метки сохранены."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_copy.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.stats_note",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回忆统计按质量记录；客观题对错单独统计。",
+        "en": "Recall statistics use quality ratings; objective correctness is counted separately.",
+        "ja": "想起の統計は評価に基づき、客観問題の正誤は別に集計します。",
+        "de": "Erinnerungswerte beruhen auf Bewertungen; objektive Richtigkeit wird getrennt gezählt.",
+        "fr": "Le rappel est mesuré par les évaluations ; les réponses objectives sont comptées séparément.",
+        "es": "El recuerdo se mide por valoraciones; los aciertos objetivos se cuentan por separado.",
+        "ru": "Статистика вспоминания основана на оценках. Правильность ответов учитывается отдельно."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_summary.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.quality_count",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "{quality}：{count}",
+        "en": "{quality}: {count}",
+        "ja": "{quality}：{count}",
+        "de": "{quality}: {count}",
+        "fr": "{quality} : {count}",
+        "es": "{quality}: {count}",
+        "ru": "{quality}: {count}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_summary.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "quality",
+        "count"
+      ]
+    },
+    {
+      "id": "practice.feedback.objective_count",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "客观题正确：{correct}/{total}",
+        "en": "Objective answers correct: {correct}/{total}",
+        "ja": "客観問題の正解：{correct}/{total}",
+        "de": "Objektiv richtig: {correct}/{total}",
+        "fr": "Réponses objectives correctes : {correct}/{total}",
+        "es": "Aciertos objetivos: {correct}/{total}",
+        "ru": "Верных объективных ответов: {correct}/{total}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_quality_summary.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "correct",
+        "total"
+      ]
+    },
+    {
+      "id": "practice.feedback.quick_defaults",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "开启后可选择四档质量；关闭时快速提交默认「良好/再学」。",
+        "en": "Enable four quality ratings; when off, quick answers default to Good/Again.",
+        "ja": "有効時は4段階で評価します。無効時は「良い／もう一度」で即時保存します。",
+        "de": "Aktiv: vier Bewertungen. Sonst Schnellantworten als Gut/Noch einmal.",
+        "fr": "Activez les quatre évaluations ; sinon, les réponses rapides utilisent Bien/À revoir.",
+        "es": "Activa cuatro valoraciones; si se desactiva, se usa Bien/Repetir.",
+        "ru": "Включите четыре оценки. Иначе быстрые ответы: Хорошо/Повторить."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "answer quality and explicit local reason advice"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.recall_rate",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回忆达成率：{accuracy}%",
+        "en": "Recall rate: {accuracy}%",
+        "ja": "想起達成率：{accuracy}%",
+        "de": "Erinnerungsrate: {accuracy}%",
+        "fr": "Taux de rappel : {accuracy}%",
+        "es": "Tasa de recuerdo: {accuracy}%",
+        "ru": "Успешность вспоминания: {accuracy}%"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "separate recall rate from objective correctness"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "accuracy"
+      ]
+    },
+    {
+      "id": "practice.feedback.recall_metric",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回忆达成率",
+        "en": "Recall rate",
+        "ja": "想起達成率",
+        "de": "Erinnerungsrate",
+        "fr": "Taux de rappel",
+        "es": "Tasa de recuerdo",
+        "ru": "Успешность вспоминания"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_review_page.dart",
+          "line": 1,
+          "context": "separate recall rate from objective correctness"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.feedback.history_recall",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回忆达成率 {recordAccuracy}% · 已想起 {recordRemembered}/{recordTotal} · 待复习 {recordWeakCount}",
+        "en": "Recall {recordAccuracy}% · Recalled {recordRemembered}/{recordTotal} · To review {recordWeakCount}",
+        "ja": "想起 {recordAccuracy}% · 想起済み {recordRemembered}/{recordTotal} · 要復習 {recordWeakCount}",
+        "de": "Erinnerung {recordAccuracy}% · Erinnert {recordRemembered}/{recordTotal} · Wiederholen {recordWeakCount}",
+        "fr": "Rappel {recordAccuracy}% · Retenus {recordRemembered}/{recordTotal} · À revoir {recordWeakCount}",
+        "es": "Recuerdo {recordAccuracy}% · Recordadas {recordRemembered}/{recordTotal} · Por repasar {recordWeakCount}",
+        "ru": "Вспоминание {recordAccuracy}% · Вспомнили {recordRemembered}/{recordTotal} · Повторить {recordWeakCount}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_review_page.dart",
+          "line": 1,
+          "context": "separate recall rate from objective correctness"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "recordAccuracy",
+        "recordRemembered",
+        "recordTotal",
+        "recordWeakCount"
+      ]
     }
   ],
   "lastPlan424HistoryPeriodic": {

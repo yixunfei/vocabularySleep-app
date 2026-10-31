@@ -9,6 +9,7 @@ import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state_provider.dart';
 import '../modal_helpers.dart';
+import '../widgets/practice_quality_summary.dart';
 import 'practice_support.dart';
 
 enum _PracticeReviewRange { today, last7Days, last30Days, all }
@@ -148,9 +149,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                       _StatChip(
                         icon: Icons.query_stats_rounded,
                         value: '$accuracy%',
-                        label: i18n.t(
-                          'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                        ),
+                        label: i18n.t('practice.feedback.recall_metric'),
                       ),
                       _StatChip(
                         icon: Icons.bookmarks_rounded,
@@ -667,7 +666,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
   String _trendMetricLabel(AppI18n i18n, _PracticeTrendMetric metric) {
     return switch (metric) {
       _PracticeTrendMetric.accuracy => i18n.t(
-        'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
+        'practice.feedback.recall_metric',
       ),
       _PracticeTrendMetric.reviewed => i18n.t(
         'inline.ui.pages.practice_review_page.reviewed_1ba9b3',
@@ -849,7 +848,7 @@ class _HistoryTile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             i18n.t(
-              'inline.ui.pages.practice_page_sections.accuracy_record_accuracy_100_round_record_remembered_rec_b4a3e4',
+              'practice.feedback.history_recall',
               params: <String, Object?>{
                 'recordAccuracy': (record.accuracy * 100).round(),
                 'recordRemembered': record.remembered,
@@ -858,6 +857,13 @@ class _HistoryTile extends StatelessWidget {
               },
             ),
           ),
+          if (record.qualityCounts.isNotEmpty)
+            PracticeQualitySummary(
+              i18n: i18n,
+              counts: record.qualityCounts,
+              objectiveAnswered: record.objectiveAnswered,
+              objectiveCorrect: record.objectiveCorrect,
+            ),
           if (reasonEntries.isNotEmpty) ...<Widget>[
             const SizedBox(height: 8),
             Wrap(

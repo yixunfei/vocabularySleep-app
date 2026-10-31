@@ -3,6 +3,7 @@ import '../../models/word_entry.dart';
 import '../../models/word_memory_progress.dart';
 import '../../models/practice_session_record.dart';
 import '../memory_algorithm.dart';
+import '../../models/answer_quality.dart';
 
 /// Pure next-state calculation. Constructing a draft never writes or publishes.
 /// Session start/history and task effects remain separate until atomic wiring.
@@ -14,6 +15,7 @@ final class PracticeAnswerDraft {
     this.weakReasonIds,
     this.createdAt,
     this.trackedEntriesByWord,
+    this.quality,
   );
 
   final PracticeDashboardState dashboard;
@@ -22,6 +24,7 @@ final class PracticeAnswerDraft {
   final List<String> weakReasonIds;
   final DateTime createdAt;
   final Map<String, WordEntry> trackedEntriesByWord;
+  final AnswerQuality quality;
 
   static PracticeAnswerDraft prepare({
     required PracticeDashboardState before,
@@ -33,7 +36,12 @@ final class PracticeAnswerDraft {
     required WordMemoryProgress? previousProgress,
     required DateTime now,
     Map<String, WordEntry>? trackedEntriesByWord,
+    AnswerQuality? answerQuality,
   }) {
+    final quality = answerQuality ?? AnswerQuality.fromRemembered(remembered);
+    if (quality.isRemembered != remembered) {
+      throw ArgumentError('Quality and recall disagree');
+    }
     final key = _normalize(entry.collectionReferenceKey);
     final reasons = weakReasonIds
         .map((item) => item.trim())
@@ -108,10 +116,17 @@ final class PracticeAnswerDraft {
     return PracticeAnswerDraft._(
       dashboard,
       Set.unmodifiable(global),
-      _progress(entry.id, previousProgress, remembered, now),
+      _progress(
+        entry.id,
+        previousProgress,
+        remembered,
+        now,
+        quality.toSm2Quality(),
+      ),
       sanitized,
       now,
       Map.unmodifiable(tracked),
+      quality,
     );
   }
 
@@ -127,6 +142,7 @@ final class PracticeAnswerDraft {
     WordMemoryProgress? previous,
     bool remembered,
     DateTime now,
+    int quality,
   ) {
     if (id == null || id <= 0) return null;
     if (previous != null && previous.wordId != id) {
@@ -134,7 +150,7 @@ final class PracticeAnswerDraft {
     }
     final before = previous ?? WordMemoryProgress(wordId: id);
     final result = MemoryAlgorithm.sm2(
-      quality: remembered ? 4 : 1,
+      quality: quality,
       previousEaseFactor: before.easeFactor,
       previousInterval: before.intervalDays,
       consecutiveCorrect: before.consecutiveCorrect,

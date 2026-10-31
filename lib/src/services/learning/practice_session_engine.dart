@@ -1,5 +1,6 @@
 import '../../models/practice_session_snapshot.dart';
 import '../../models/word_entry.dart';
+import '../../models/answer_quality.dart';
 
 abstract class PracticeSessionEngine {
   PracticeSessionSnapshot get snapshot;
@@ -10,6 +11,8 @@ abstract class PracticeSessionEngine {
     required PracticeQuestionIdentity question,
     required bool remembered,
     List<String> weakReasonIds = const <String>[],
+    AnswerQuality? quality,
+    bool? objectiveCorrect,
   });
 
   PracticeSessionSnapshot pause();
@@ -55,6 +58,8 @@ class DefaultPracticeSessionEngine implements PracticeSessionEngine {
     required PracticeQuestionIdentity question,
     required bool remembered,
     List<String> weakReasonIds = const <String>[],
+    AnswerQuality? quality,
+    bool? objectiveCorrect,
   }) {
     final current = _snapshot;
     if (current.status != PracticeSessionStatus.active ||
@@ -69,6 +74,8 @@ class DefaultPracticeSessionEngine implements PracticeSessionEngine {
         questionIndex: question.index,
         wordId: wordId,
         remembered: remembered,
+        quality: quality,
+        objectiveCorrect: objectiveCorrect,
         weakReasonIds: weakReasonIds,
       ),
     ];

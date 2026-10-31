@@ -8,6 +8,10 @@ import 'package:uuid/uuid.dart';
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
+import '../../models/answer_quality.dart';
+import '../../services/learning/weak_reason_advisor.dart';
+import '../widgets/practice_quality_controls.dart';
+import '../widgets/practice_quality_summary.dart';
 import '../../models/practice_session_snapshot.dart';
 import '../../models/practice_recovery_context.dart';
 import '../../models/practice_recovered_session.dart';
@@ -27,6 +31,7 @@ import 'practice_support.dart';
 
 part 'practice_session_page_models.dart';
 part 'practice_session_page_recovery.dart';
+part 'practice_session_page_feedback.dart';
 
 const int _practiceAnswerTransitionWarnThresholdMs = 120;
 
@@ -427,7 +432,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
               const SizedBox(height: 12),
               Text(
                 i18n.t(
-                  'inline.ui.pages.practice_session_page.accuracy_accuracy_5e2b02',
+                  'practice.feedback.recall_rate',
                   params: <String, Object?>{'accuracy': accuracy},
                 ),
                 style: Theme.of(context).textTheme.titleLarge,
@@ -442,6 +447,21 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                     'total': total,
                   },
                 ),
+              ),
+              PracticeQualitySummary(
+                i18n: i18n,
+                counts: {
+                  for (final quality in AnswerQuality.values)
+                    quality.storageValue: _sessionEngine.snapshot.answers
+                        .where((a) => a.quality == quality)
+                        .length,
+                },
+                objectiveAnswered: _sessionEngine.snapshot.answers
+                    .where((a) => a.objectiveCorrect != null)
+                    .length,
+                objectiveCorrect: _sessionEngine.snapshot.answers
+                    .where((a) => a.objectiveCorrect == true)
+                    .length,
               ),
               if (_rememberedWords.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 12),
@@ -825,11 +845,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                     'inline.ui.pages.practice_session_page.show_answer_popup_ea92f3',
                   ),
                 ),
-                subtitle: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.show_the_encouraging_answer_popup_and_let_you_decide_whe_aacd6b',
-                  ),
-                ),
+                subtitle: Text(i18n.t('practice.feedback.quick_defaults')),
                 value: _answerFeedbackDialogEnabled,
                 onChanged: (value) {
                   setState(() {
@@ -1053,191 +1069,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         _pendingAnswerFeedback?.confirmationToken,
       );
 
-  Widget _buildInlineAnswerFeedbackCard(
-    BuildContext context, {
-    required AppState state,
-    required AppI18n i18n,
-    required _PendingPracticeAnswerFeedback feedback,
-  }) {
-    final theme = Theme.of(context);
-    final meaning = _practiceMeaningForEntry(feedback.current);
-    final isLastItem = _index + 1 >= _sessionWords.length;
-    final selectedReasons = feedback.weakReasonIds.toSet();
-
-    return Semantics(
-      container: true,
-      child: Card(
-        key: const ValueKey<String>('practice-answer-feedback-card'),
-        color: theme.colorScheme.surfaceContainerLow,
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                feedback.remembered
-                    ? i18n.t(
-                        'inline.ui.pages.practice_session_page.nice_work_02e5d7',
-                      )
-                    : i18n.t(
-                        'inline.ui.pages.practice_session_page.keep_going_0195da',
-                      ),
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                feedback.remembered
-                    ? i18n.t(
-                        'inline.ui.pages.practice_session_page.you_have_this_one_keep_the_momentum_going_0b3817',
-                      )
-                    : i18n.t(
-                        'inline.ui.pages.practice_session_page.tag_the_blocker_and_the_next_round_will_be_more_focused_69a2af',
-                      ),
-              ),
-              const SizedBox(height: 12),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surface,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      feedback.current.word,
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    if (meaning.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 4),
-                      Text(meaning),
-                    ],
-                  ],
-                ),
-              ),
-              if (!feedback.remembered) ...<Widget>[
-                const SizedBox(height: 12),
-                SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    i18n.t(
-                      'inline.ui.pages.practice_session_page.add_to_wrong_notebook_9e04fa',
-                    ),
-                  ),
-                  subtitle: Text(
-                    i18n.t(
-                      'inline.ui.pages.practice_session_page.this_will_persist_to_the_wrong_notebook_and_memory_lanes_54f971',
-                    ),
-                  ),
-                  value: feedback.addToWrongNotebook,
-                  onChanged: (value) {
-                    if (!_isCurrentFeedback(feedback)) return;
-                    setState(() {
-                      _pendingAnswerFeedback = feedback.copyWith(
-                        addToWrongNotebook: value,
-                      );
-                    });
-                  },
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.main_blocker_600ac9',
-                  ),
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: practiceWeakReasonIds
-                      .map(
-                        (reasonId) => FilterChip(
-                          selected: selectedReasons.contains(reasonId),
-                          avatar: Icon(
-                            practiceWeakReasonIcon(reasonId),
-                            size: 16,
-                          ),
-                          label: Text(practiceWeakReasonLabel(i18n, reasonId)),
-                          onSelected: (selected) {
-                            if (!_isCurrentFeedback(feedback)) return;
-                            final nextReasons = Set<String>.from(
-                              feedback.weakReasonIds,
-                            );
-                            if (selected) {
-                              nextReasons.add(reasonId);
-                            } else {
-                              nextReasons.remove(reasonId);
-                            }
-                            setState(() {
-                              _pendingAnswerFeedback = feedback.copyWith(
-                                weakReasonIds: nextReasons.toList(
-                                  growable: false,
-                                ),
-                              );
-                            });
-                          },
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
-                if (_autoAddWeakWordsToTask &&
-                    !state.isTaskEntry(feedback.current)) ...<Widget>[
-                  const SizedBox(height: 12),
-                  Text(
-                    i18n.t(
-                      'inline.ui.pages.practice_session_page.this_word_will_also_be_added_to_your_task_list_for_follo_12a6c7',
-                    ),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ],
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      if (!_isCurrentFeedback(feedback)) return;
-                      setState(() {
-                        _pendingAnswerFeedback = null;
-                      });
-                    },
-                    child: Text(
-                      i18n.t(
-                        'inline.ui.pages.practice_session_page.back_1b5005',
-                      ),
-                    ),
-                  ),
-                  FilledButton.icon(
-                    onPressed: () =>
-                        _commitInlineAnswerFeedback(state, feedback),
-                    icon: Icon(
-                      isLastItem
-                          ? Icons.flag_rounded
-                          : Icons.navigate_next_rounded,
-                    ),
-                    label: Text(
-                      isLastItem
-                          ? i18n.t(
-                              'inline.ui.pages.practice_session_page.finish_round_231443',
-                            )
-                          : i18n.t(
-                              'inline.ui.pages.practice_session_page.next_word_21fddc',
-                            ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildMeaningChoiceBody(
     BuildContext context,
     AppState state,
@@ -1420,6 +1251,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     );
   }
 
+  void _updateAnswerFeedback(VoidCallback change) {
+    if (mounted) setState(change);
+  }
+
   Future<void> _markResult(
     AppState state,
     bool remembered, {
@@ -1438,6 +1273,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         !state.isModuleEnabled(ModuleIds.practice)) {
       return;
     }
+    final objectiveCorrect =
+        _resolvedQuestionType == PracticeQuestionType.flashcard
+        ? null
+        : (_objectiveAnswered ? _objectiveCorrect : null);
     final resolvedWeakReasonIds = remembered
         ? const <String>[]
         : (weakReasonIds.isNotEmpty
@@ -1451,11 +1290,13 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         question: question,
         current: current,
         remembered: remembered,
+        objectiveCorrect: objectiveCorrect,
         weakReasonIds: resolvedWeakReasonIds,
         addToWrongNotebook: !remembered,
       );
       return;
     }
+    final suggestion = _reasonSuggestion(state, current);
     if (_usesInlineAnswerFeedback) {
       setState(() {
         _pendingAnswerFeedback = _PendingPracticeAnswerFeedback(
@@ -1463,6 +1304,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
           confirmationToken: Object(),
           current: current,
           remembered: remembered,
+          objectiveCorrect: objectiveCorrect,
+          suggestedReason: suggestion.$1,
+          fromHistory: suggestion.$2,
           addToWrongNotebook: !remembered,
           weakReasonIds: resolvedWeakReasonIds,
         );
@@ -1478,6 +1322,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         current: current,
         remembered: remembered,
         weakReasonIds: resolvedWeakReasonIds,
+        objectiveCorrect: objectiveCorrect,
+        suggestedReason: suggestion.$1,
+        fromHistory: suggestion.$2,
       );
     } finally {
       _answerConfirmationPending = false;
@@ -1489,9 +1336,16 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       state,
       question: question,
       current: current,
-      remembered: remembered,
+      remembered: (decision.quality ?? AnswerQuality.fromRemembered(remembered))
+          .isRemembered,
+      quality: decision.quality,
+      objectiveCorrect: objectiveCorrect,
+      adviceDecision: decision.adviceDecision,
+      suggestedReason: decision.suggestedReason,
       weakReasonIds: decision.weakReasonIds,
-      addToWrongNotebook: remembered ? false : decision.addToWrongNotebook,
+      addToWrongNotebook: decision.quality?.isRemembered == true
+          ? false
+          : decision.addToWrongNotebook,
     );
   }
 
@@ -1500,6 +1354,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     required PracticeQuestionIdentity question,
     required WordEntry current,
     required bool remembered,
+    AnswerQuality? quality,
+    bool? objectiveCorrect,
+    String adviceDecision = 'none',
+    String? suggestedReason,
     required List<String> weakReasonIds,
     required bool addToWrongNotebook,
   }) {
@@ -1513,6 +1371,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       question: question,
       current: current,
       remembered: remembered,
+      quality: quality ?? AnswerQuality.fromRemembered(remembered),
+      objectiveCorrect: objectiveCorrect,
+      adviceDecision: remembered ? 'none' : adviceDecision,
+      suggestedReason: suggestedReason,
       weakReasonIds: weakReasonIds,
       addToWrongNotebook: addToWrongNotebook,
       addToTask:
@@ -1533,6 +1395,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         question: attempt.question,
         entry: attempt.current,
         remembered: attempt.remembered,
+        quality: attempt.quality,
+        objectiveCorrect: attempt.objectiveCorrect,
+        adviceDecision: attempt.adviceDecision,
+        suggestedReason: attempt.suggestedReason,
         createdAt: attempt.createdAt,
         weakReasonIds: attempt.weakReasonIds,
         addToWrongNotebook: attempt.addToWrongNotebook,
@@ -1553,6 +1419,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         question: attempt.question,
         current: attempt.current,
         remembered: attempt.remembered,
+        quality: attempt.quality,
+        objectiveCorrect: attempt.objectiveCorrect,
         weakReasonIds: attempt.weakReasonIds,
         addToWrongNotebook: attempt.addToWrongNotebook,
       );
@@ -1575,6 +1443,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     required PracticeQuestionIdentity question,
     required WordEntry current,
     required bool remembered,
+    AnswerQuality? quality,
+    bool? objectiveCorrect,
     required List<String> weakReasonIds,
     required bool addToWrongNotebook,
   }) {
@@ -1607,6 +1477,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final nextSnapshot = _sessionEngine.submitAnswer(
       question: question,
       remembered: remembered,
+      quality: quality,
+      objectiveCorrect: objectiveCorrect,
       weakReasonIds: remembered ? const [] : weakReasonIds,
     );
     final nextIndex = nextSnapshot.currentIndex;
@@ -1748,190 +1620,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     return i18n.t('inline.ui.pages.practice_session_page.restart_8b7fcc');
   }
 
-  Future<_PracticeAnswerDecision?> _showAnswerFeedbackDialog(
-    AppState state, {
-    required WordEntry current,
-    required bool remembered,
-    List<String> weakReasonIds = const <String>[],
-  }) {
-    final i18n = AppI18n(state.uiLanguage);
-    final meaning = _practiceMeaningForEntry(current);
-    final isLastItem = _index + 1 >= _sessionWords.length;
-    final initialReasons = weakReasonIds.isNotEmpty
-        ? weakReasonIds
-        : (_selectedWeakReasons.isEmpty
-              ? const <String>['recall']
-              : _selectedWeakReasons.toList(growable: false));
-    var addToWrongNotebook = !remembered;
-    final selectedReasons = Set<String>.from(initialReasons);
-
-    return showDialog<_PracticeAnswerDecision>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (dialogContext, setDialogState) {
-            return AlertDialog(
-              title: Text(
-                remembered
-                    ? i18n.t(
-                        'inline.ui.pages.practice_session_page.nice_work_02e5d7',
-                      )
-                    : i18n.t(
-                        'inline.ui.pages.practice_session_page.keep_going_0195da',
-                      ),
-              ),
-              content: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      remembered
-                          ? i18n.t(
-                              'inline.ui.pages.practice_session_page.you_have_this_one_keep_the_momentum_going_0b3817',
-                            )
-                          : i18n.t(
-                              'inline.ui.pages.practice_session_page.tag_the_blocker_and_the_next_round_will_be_more_focused_69a2af',
-                            ),
-                    ),
-                    const SizedBox(height: 12),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            current.word,
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                          if (meaning.isNotEmpty) ...<Widget>[
-                            const SizedBox(height: 4),
-                            Text(meaning),
-                          ],
-                        ],
-                      ),
-                    ),
-                    if (!remembered) ...<Widget>[
-                      const SizedBox(height: 12),
-                      SwitchListTile.adaptive(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(
-                          i18n.t(
-                            'inline.ui.pages.practice_session_page.add_to_wrong_notebook_9e04fa',
-                          ),
-                        ),
-                        subtitle: Text(
-                          i18n.t(
-                            'inline.ui.pages.practice_session_page.this_will_persist_to_the_wrong_notebook_and_memory_lanes_54f971',
-                          ),
-                        ),
-                        value: addToWrongNotebook,
-                        onChanged: (value) {
-                          setDialogState(() {
-                            addToWrongNotebook = value;
-                          });
-                        },
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        i18n.t(
-                          'inline.ui.pages.practice_session_page.main_blocker_600ac9',
-                        ),
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: practiceWeakReasonIds
-                            .map(
-                              (reasonId) => FilterChip(
-                                selected: selectedReasons.contains(reasonId),
-                                avatar: Icon(
-                                  practiceWeakReasonIcon(reasonId),
-                                  size: 16,
-                                ),
-                                label: Text(
-                                  practiceWeakReasonLabel(i18n, reasonId),
-                                ),
-                                onSelected: (selected) {
-                                  setDialogState(() {
-                                    if (selected) {
-                                      selectedReasons.add(reasonId);
-                                    } else {
-                                      selectedReasons.remove(reasonId);
-                                    }
-                                  });
-                                },
-                              ),
-                            )
-                            .toList(growable: false),
-                      ),
-                      if (_autoAddWeakWordsToTask &&
-                          !state.isTaskEntry(current)) ...<Widget>[
-                        const SizedBox(height: 12),
-                        Text(
-                          i18n.t(
-                            'inline.ui.pages.practice_session_page.this_word_will_also_be_added_to_your_task_list_for_follo_12a6c7',
-                          ),
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ],
-                  ],
-                ),
-              ),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(
-                    i18n.t('inline.ui.pages.practice_session_page.back_1b5005'),
-                  ),
-                ),
-                FilledButton.icon(
-                  onPressed: () {
-                    Navigator.of(dialogContext).pop(
-                      _PracticeAnswerDecision(
-                        addToWrongNotebook: addToWrongNotebook,
-                        weakReasonIds: remembered
-                            ? const <String>[]
-                            : (selectedReasons.isEmpty
-                                  ? const <String>['recall']
-                                  : selectedReasons.toList(growable: false)),
-                      ),
-                    );
-                  },
-                  icon: Icon(
-                    isLastItem
-                        ? Icons.flag_rounded
-                        : Icons.navigate_next_rounded,
-                  ),
-                  label: Text(
-                    isLastItem
-                        ? i18n.t(
-                            'inline.ui.pages.practice_session_page.finish_round_231443',
-                          )
-                        : i18n.t(
-                            'inline.ui.pages.practice_session_page.next_word_21fddc',
-                          ),
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
-
   void _prepareCurrentQuestion() {
     _questionRevision += 1;
     final current = _currentWord;
@@ -2011,30 +1699,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
           normalizePracticeAnswer(current.word);
       _objectiveSubmittedAnswer = _spellingController.text.trim();
     });
-  }
-
-  void _commitInlineAnswerFeedback(
-    AppState state,
-    _PendingPracticeAnswerFeedback source,
-  ) {
-    final feedback = _pendingAnswerFeedback;
-    if (feedback == null || !_isCurrentFeedback(source)) {
-      return;
-    }
-    _applyAnswerResult(
-      state,
-      question: feedback.question,
-      current: feedback.current,
-      remembered: feedback.remembered,
-      weakReasonIds: feedback.remembered
-          ? const <String>[]
-          : (feedback.weakReasonIds.isEmpty
-                ? const <String>['recall']
-                : feedback.weakReasonIds),
-      addToWrongNotebook: feedback.remembered
-          ? false
-          : feedback.addToWrongNotebook,
-    );
   }
 
   void _maybeAutoPlayCurrentWord(AppState state, {bool force = false}) {

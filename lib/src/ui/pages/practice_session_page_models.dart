@@ -5,6 +5,10 @@ class _PracticeSaveAttempt {
     required this.question,
     required this.current,
     required this.remembered,
+    required this.quality,
+    required this.objectiveCorrect,
+    this.adviceDecision = 'none',
+    this.suggestedReason,
     required this.addToWrongNotebook,
     required List<String> weakReasonIds,
     required this.addToTask,
@@ -15,6 +19,10 @@ class _PracticeSaveAttempt {
   final PracticeQuestionIdentity question;
   final WordEntry current;
   final bool remembered;
+  final AnswerQuality quality;
+  final bool? objectiveCorrect;
+  final String adviceDecision;
+  final String? suggestedReason;
   final bool addToWrongNotebook;
   final List<String> weakReasonIds;
   final bool addToTask;
@@ -26,12 +34,18 @@ class _PracticeSaveAttempt {
 
 class _PracticeAnswerDecision {
   const _PracticeAnswerDecision({
+    this.quality,
+    this.adviceDecision = 'none',
+    this.suggestedReason,
     this.addToWrongNotebook = true,
     this.weakReasonIds = const <String>[],
   });
 
   final bool addToWrongNotebook;
   final List<String> weakReasonIds;
+  final AnswerQuality? quality;
+  final String adviceDecision;
+  final String? suggestedReason;
 }
 
 class _PendingPracticeAnswerFeedback {
@@ -40,6 +54,11 @@ class _PendingPracticeAnswerFeedback {
     required this.confirmationToken,
     required this.current,
     required this.remembered,
+    this.quality,
+    this.objectiveCorrect,
+    this.suggestedReason = 'recall',
+    this.fromHistory = false,
+    this.adviceDecision = 'none',
     required this.addToWrongNotebook,
     required this.weakReasonIds,
   });
@@ -48,10 +67,19 @@ class _PendingPracticeAnswerFeedback {
   final Object confirmationToken;
   final WordEntry current;
   final bool remembered;
+  final AnswerQuality? quality;
+  AnswerQuality get resolvedQuality =>
+      quality ?? AnswerQuality.fromRemembered(remembered);
+  final bool? objectiveCorrect;
+  final String suggestedReason;
+  final bool fromHistory;
+  final String adviceDecision;
   final bool addToWrongNotebook;
   final List<String> weakReasonIds;
 
   _PendingPracticeAnswerFeedback copyWith({
+    AnswerQuality? quality,
+    String? adviceDecision,
     bool? addToWrongNotebook,
     List<String>? weakReasonIds,
   }) {
@@ -59,7 +87,12 @@ class _PendingPracticeAnswerFeedback {
       question: question,
       confirmationToken: confirmationToken,
       current: current,
-      remembered: remembered,
+      remembered: quality?.isRemembered ?? remembered,
+      quality: quality ?? this.quality,
+      objectiveCorrect: objectiveCorrect,
+      suggestedReason: suggestedReason,
+      fromHistory: fromHistory,
+      adviceDecision: adviceDecision ?? this.adviceDecision,
       addToWrongNotebook: addToWrongNotebook ?? this.addToWrongNotebook,
       weakReasonIds: weakReasonIds ?? this.weakReasonIds,
     );

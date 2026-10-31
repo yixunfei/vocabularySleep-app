@@ -6792,7 +6792,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Trend card'), findsOneWidget);
-      expect(find.text('Accuracy'), findsWidgets);
+      expect(find.text('Recall rate'), findsWidgets);
       expect(find.text('Reviewed'), findsWidgets);
       expect(find.text('Weak'), findsWidgets);
       expect(find.text('Weekly'), findsOneWidget);
@@ -7808,6 +7808,11 @@ class _FakeAppState extends ChangeNotifier
   }
 
   int todayPlanReadCount = 0;
+  Map<String, int> qualityReasonEvidence = {};
+
+  @override
+  Map<String, int> practiceWeakReasonHistoryCounts(WordEntry entry) =>
+      qualityReasonEvidence;
 
   @override
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {

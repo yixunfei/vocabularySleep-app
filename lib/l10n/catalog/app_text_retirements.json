@@ -298113,6 +298113,24 @@
       "reason": "PLAN_494 replaces heuristic next-practice card with executable today plan. Catalog retained until explicit maintenance.",
       "retiredAt": "2026-10-31",
       "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_session_page.show_the_encouraging_answer_popup_and_let_you_decide_whe_aacd6b",
+      "reason": "PLAN_496 replaces popup-only description with quality and quick-mode semantics. Catalog retained.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_session_page.accuracy_accuracy_5e2b02",
+      "reason": "PLAN_496 labels recall and objective statistics separately. Catalog retained.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_page_sections.accuracy_record_accuracy_100_round_record_remembered_rec_b4a3e4",
+      "reason": "PLAN_496 labels recall and objective statistics separately. Catalog retained.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
     }
   ],
   "duplicateKeys": []

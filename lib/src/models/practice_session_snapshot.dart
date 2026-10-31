@@ -1,4 +1,5 @@
 import 'word_entry.dart';
+import 'answer_quality.dart';
 
 /// 一次会话中的题位身份；词 ID 不能区分同词的多次练习。
 final class PracticeQuestionIdentity {
@@ -26,12 +27,22 @@ final class PracticeAnswerRecord {
     required this.wordId,
     required this.remembered,
     List<String> weakReasonIds = const [],
-  }) : weakReasonIds = List.unmodifiable(weakReasonIds);
+    AnswerQuality? quality,
+    this.objectiveCorrect,
+  }) : quality = quality ?? AnswerQuality.fromRemembered(remembered),
+       weakReasonIds = List.unmodifiable(weakReasonIds) {
+    if (this.quality.isRemembered != remembered ||
+        (objectiveCorrect == false && this.quality != AnswerQuality.again)) {
+      throw ArgumentError('Inconsistent answer snapshot');
+    }
+  }
 
   final int questionIndex;
   // 临时词也可作答；有效数据库 ID 过滤由记忆事件写入层负责。
   final int? wordId;
   final bool remembered;
+  final AnswerQuality quality;
+  final bool? objectiveCorrect;
   final List<String> weakReasonIds;
 }
 

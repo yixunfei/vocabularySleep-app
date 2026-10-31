@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'practice_session_snapshot.dart';
 import 'settings_dto.dart';
 import 'word_entry.dart';
+import 'answer_quality.dart';
+import 'practice_answer_evaluation.dart';
 
 /// Captures identity, local day and input once. Retry this same immutable payload.
 final class PracticeSessionSubmission {
@@ -16,13 +18,22 @@ final class PracticeSessionSubmission {
     List<String> weakReasonIds = const [],
     Map<String, Object?>? recoveryView,
     String? questionType,
+    AnswerQuality? quality,
+    bool? objectiveCorrect,
+    String adviceDecision = 'none',
+    String? suggestedReason,
   }) : wordId = entry.id,
        sessionId = question.sessionId,
        questionIndex = question.index,
        payload = jsonEncode({
          'entry': PracticeTrackedEntrySnapshot.fromWordEntry(entry).toJsonMap(),
          'remembered': remembered,
-         'quality': remembered ? 4 : 1,
+         'answerVersion': 2,
+         'quality': (quality ?? AnswerQuality.fromRemembered(remembered))
+             .toSm2Quality(),
+         'objectiveCorrect': objectiveCorrect,
+         'adviceDecision': adviceDecision,
+         'suggestedReason': suggestedReason,
          if (questionType != null) 'questionType': questionType,
          if (recoveryView != null) 'recoveryView': recoveryView,
          'createdAt': createdAt.toUtc().toIso8601String(),
@@ -32,6 +43,7 @@ final class PracticeSessionSubmission {
          'addToTask': addToTask,
          'weakReasonIds': weakReasonIds,
        }) {
+    PracticeAnswerEvaluation.fromPayload(jsonDecode(payload) as Map);
     if (sessionId.trim().isEmpty ||
         questionIndex < 0 ||
         weakReasonIds.length > 32 ||

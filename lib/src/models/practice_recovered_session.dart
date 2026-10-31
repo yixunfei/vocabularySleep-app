@@ -4,6 +4,8 @@ import 'practice_recovery_context.dart';
 import 'practice_question_type.dart';
 import 'practice_session_snapshot.dart';
 import 'word_entry.dart';
+import 'practice_answer_evaluation.dart';
+import 'answer_quality.dart';
 
 final class PracticeRecoveredAnswer {
   PracticeRecoveredAnswer(this.index, this.payload) {
@@ -31,15 +33,21 @@ final class PracticeRecoveredAnswer {
     }
     final remembered = input['remembered'] as bool;
     final quality = input['quality'] ?? (remembered ? 4 : 1);
-    if (quality is! int || quality != (remembered ? 4 : 1)) {
-      throw const FormatException('Unsupported committed quality');
-    }
+    final evaluation = PracticeAnswerEvaluation.fromPayload(input);
     DateTime.parse(input['createdAt'] as String);
     if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(input['dateKey'] as String)) {
       throw const FormatException('Invalid committed answer date');
     }
-    data = (_freezeRecoveryValue({...input, 'quality': quality}) as Map)
-        .cast<String, Object?>();
+    data =
+        (_freezeRecoveryValue({
+                  ...input,
+                  'quality': quality,
+                  'objectiveCorrect': evaluation.objectiveCorrect,
+                  'adviceDecision': evaluation.adviceDecision,
+                  'suggestedReason': evaluation.suggestedReason,
+                })
+                as Map)
+            .cast<String, Object?>();
   }
   final int index;
   final String payload;
@@ -47,6 +55,7 @@ final class PracticeRecoveredAnswer {
   int? get wordId => (data['entry'] as Map)['id'] as int?;
   bool get remembered => data['remembered'] as bool;
   int get quality => data['quality'] as int;
+  bool? get objectiveCorrect => data['objectiveCorrect'] as bool?;
   List<String> get weakReasonIds =>
       List.unmodifiable((data['weakReasonIds'] as List).cast<String>());
 }
@@ -120,6 +129,8 @@ final class PracticeRecoveredSession {
               questionIndex: a.index,
               wordId: a.wordId,
               remembered: a.remembered,
+              quality: AnswerQuality.fromSm2Quality(a.quality),
+              objectiveCorrect: a.objectiveCorrect,
               weakReasonIds: a.weakReasonIds,
             ),
           )

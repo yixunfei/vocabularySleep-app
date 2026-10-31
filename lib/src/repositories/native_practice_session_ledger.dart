@@ -9,6 +9,7 @@ import '../models/practice_recovered_session.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/practice_session_record.dart';
 import '../models/settings_dto.dart';
+import '../models/practice_answer_evaluation.dart';
 import '../models/word_entry.dart';
 import '../services/database_service_native.dart';
 import '../services/learning/practice_answer_draft.dart';
@@ -214,6 +215,7 @@ final class NativePracticeSessionLedger {
       throw StateError('Answer does not match current position');
     }
     final input = (jsonDecode(payload) as Map).cast<String, Object?>();
+    final evaluation = PracticeAnswerEvaluation.fromPayload(input);
     final entry = WordEntry.fromJsonMap(
       (input['entry'] as Map).cast<String, Object?>(),
     );
@@ -255,6 +257,7 @@ final class NativePracticeSessionLedger {
       rememberedWords: _remembered(),
       entry: entry,
       remembered: input['remembered'] as bool,
+      answerQuality: evaluation.quality,
       addToWrongNotebook: input['addToWrongNotebook'] as bool,
       weakReasonIds: (input['weakReasonIds'] as List).cast<String>(),
       previousProgress: wordId == null
@@ -341,7 +344,7 @@ final class NativePracticeSessionLedger {
             PracticeMemoryEventWrite(
               wordId: draft.progress!.wordId,
               eventKind: remembered ? 'remembered' : 'weak',
-              quality: remembered ? 4 : 1,
+              quality: draft.quality.toSm2Quality(),
               weakReasonIds: remembered ? const [] : draft.weakReasonIds,
               sessionTitle: title,
               createdAt: draft.createdAt,
@@ -376,11 +379,24 @@ final class NativePracticeSessionLedger {
     DateTime now,
   ) {
     final reasons = <String, List<String>>{};
+    final qualityCounts = <String, int>{};
+    var objectiveAnswered = 0;
+    var objectiveCorrect = 0;
     for (final row in db.select(
       'SELECT payload FROM practice_answer_receipts WHERE session_id=? ORDER BY question_index',
       [id],
     )) {
       final answer = jsonDecode(row['payload'] as String) as Map;
+      final evaluation = PracticeAnswerEvaluation.fromPayload(answer);
+      qualityCounts.update(
+        evaluation.quality.storageValue,
+        (n) => n + 1,
+        ifAbsent: () => 1,
+      );
+      if (evaluation.objectiveCorrect != null) {
+        objectiveAnswered++;
+        if (evaluation.objectiveCorrect == true) objectiveCorrect++;
+      }
       final word = WordEntry.fromJsonMap(
         (answer['entry'] as Map).cast<String, Object?>(),
       );
@@ -412,6 +428,9 @@ final class NativePracticeSessionLedger {
       total: total,
       remembered: remembered,
       weakReasonCounts: counts,
+      qualityCounts: qualityCounts,
+      objectiveAnswered: objectiveAnswered,
+      objectiveCorrect: objectiveCorrect,
     ).toMap();
   }
 

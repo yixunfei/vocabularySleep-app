@@ -817,6 +817,32 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     return List<String>.unmodifiable(reasons);
   }
 
+  /// Bounded word-specific evidence. Never substitutes global label counts.
+  Map<String, int> practiceWeakReasonHistoryCounts(WordEntry entry) {
+    final repository = _practiceRepository;
+    if (entry.id == null || repository is! DatabasePracticeRepository) {
+      return {};
+    }
+    final counts = <String, int>{};
+    for (final row in repository.recentMemoryEvents(entry.id!)) {
+      if (row['event_kind'] != 'weak' || row['weak_reasons_json'] == null) {
+        continue;
+      }
+      try {
+        final reasons = jsonDecode(row['weak_reasons_json'] as String);
+        if (reasons is! List) continue;
+        for (final reason in reasons.toSet().where(
+          practiceWeakReasonIds.contains,
+        )) {
+          counts.update(reason as String, (n) => n + 1, ifAbsent: () => 1);
+        }
+      } on FormatException {
+        // Corrupt historical evidence is ignored, never converted into advice.
+      }
+    }
+    return Map.unmodifiable(counts);
+  }
+
   void updatePracticeSessionPreferences({
     bool? autoAddWeakWordsToTask,
     bool? autoPlayPronunciation,

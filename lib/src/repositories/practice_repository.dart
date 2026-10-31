@@ -39,6 +39,8 @@ class DatabasePracticeRepository
 
   final AppDatabaseService _database;
   String get databasePath => _database.dbPath;
+  List<Map<String, Object?>> recentMemoryEvents(int wordId) =>
+      _database.getWordMemoryEvents(wordId, limit: 50);
   Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) =>
       _database.learningTodayAnswerCounts(wordbookId, now);
   void recoverIdlePracticeOwnership() =>

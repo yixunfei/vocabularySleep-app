@@ -1,12 +1,12 @@
 /// 回答质量四档模型：Again/Hard/Good/Easy。
 ///
 /// [风险] 本模型只定义「用户感知的回答质量」与 SM-2 quality(0-5)、
-/// 旧 `remembered`(bool) 之间的映射，不修改任何调用点。
+/// 旧 `remembered`(bool) 之间的映射；实际提交/恢复接线见 PLAN_496。
 /// 映射与现有 `remembered ? 4 : 1` 完全对齐：
 /// - remembered=true  ↔ quality 4 ↔ Good
 /// - remembered=false ↔ quality 1 ↔ Again
 /// Hard/Easy 是新增档位，分别映射到 3 和 5；旧记录中不存在这两档，
-/// 解释旧事件时 quality<=2 → Again、quality==3 → Hard、quality>=4 → Good，
+/// 解释事件时 quality<=2 → Again、quality==3 → Hard、quality==4 → Good、quality>=5 → Easy，
 /// 保证历史数据语义不变。
 library;
 

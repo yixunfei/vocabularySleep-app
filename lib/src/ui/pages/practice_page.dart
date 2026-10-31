@@ -17,6 +17,7 @@ import '../wordbook_localization.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/page_header.dart';
 import '../widgets/setting_tile.dart';
+import '../widgets/practice_quality_summary.dart';
 import '../widgets/study_wordbook_status.dart';
 import '../widgets/study_search_loading_view.dart';
 import 'follow_along_page.dart';

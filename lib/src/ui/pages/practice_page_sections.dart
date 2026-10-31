@@ -761,7 +761,7 @@ Widget _buildRecentHistoryCard(
                     const SizedBox(height: 8),
                     Text(
                       i18n.t(
-                        'inline.ui.pages.practice_page_sections.accuracy_record_accuracy_100_round_record_remembered_rec_b4a3e4',
+                        'practice.feedback.history_recall',
                         params: <String, Object?>{
                           'recordAccuracy': (record.accuracy * 100).round(),
                           'recordRemembered': record.remembered,
@@ -771,6 +771,13 @@ Widget _buildRecentHistoryCard(
                       ),
                       style: theme.textTheme.bodyMedium,
                     ),
+                    if (record.qualityCounts.isNotEmpty)
+                      PracticeQualitySummary(
+                        i18n: i18n,
+                        counts: record.qualityCounts,
+                        objectiveAnswered: record.objectiveAnswered,
+                        objectiveCorrect: record.objectiveCorrect,
+                      ),
                     if (reasonBadges.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 8),
                       Wrap(
