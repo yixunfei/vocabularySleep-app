@@ -65,9 +65,15 @@ extension AppDatabaseServiceCore on AppDatabaseService {
 
   void _openDatabase() {
     _db = sqlite3.open(dbPath);
-    _db.execute('PRAGMA foreign_keys = ON;');
-    _db.execute('PRAGMA journal_mode = WAL;');
-    _db.execute('PRAGMA synchronous = NORMAL;');
+    try {
+      recoverPracticeWriterOwnership(_db, dbPath);
+      _db.execute('PRAGMA foreign_keys = ON;');
+      _db.execute('PRAGMA journal_mode = WAL;');
+      _db.execute('PRAGMA synchronous = NORMAL;');
+    } catch (_) {
+      _db.dispose();
+      rethrow;
+    }
   }
 
   Future<void> _prepareDatabase() async {

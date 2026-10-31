@@ -3,20 +3,20 @@
 ## 基本信息
 - 创建日期：2026-10-30
 - 交接更新：2026-10-31（后续新会话按本文“新会话接手步骤”直接实施）
-- 状态：实施中（PLAN_485–489 已交付提交接线及B1任务消费）
+- 状态：实施中（PLAN_485–490 已交付提交、B1任务消费及C1所有权子切片）
 - 负责人：Codex
 - 当前进度入口：[PLAN_453](PLAN_453_学习与练习深入优化执行计划.md)
-- 最近交付：[PLAN_489](PLAN_489_练习任务待办幂等消费与确认.md)，484-B1任务消费完成；下一项C1
+- 最近交付：[PLAN_490](PLAN_490_练习写入所有权与孤儿租约恢复.md)，C1所有权子切片完成；下一项C1完整快照/迁移/读取API
 - 依据：[开发指南](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)、[会话接线边界](PLAN_482_会话题位身份与实际答题接线.md)、当前源码与验证记录
 
 本文件是下一轮任务队列，不替代 PLAN_453 的当前进度入口。下列为整轮验收目标；实施状态见下方最新摘要，执行时核实最新编号，为选定切片建立实施计划，完成后回写此队列与 PLAN_453。任务排序依据用户提出的体系化、实用性和性能要求。
 
-## 实施摘要（2026-10-31，PLAN_485–489）
+## 实施摘要（2026-10-31，PLAN_485–490）
 - [PLAN_485](PLAN_485_真实答题草案与链路基线.md)已将纯答案草案接入实际 AppState，并完成真实15k内容上的AppState派生/答案/flush最小采样；没有扩展trial表。
 - 484-A **部分完成**：已有上述最小采样，完整页面首屏/帧、确认至可交互、搜索/TTS、恢复与设备采样未完成。
 - 484-B **部分完成**：真实草案与存储归属已固定；[PLAN_486](PLAN_486_练习批量保存与备份恢复加固.md)已将实际原生答案延迟flush合并为真实表事务并加固备份恢复，故障回滚/重试已验。PLAN_487 已补真实表持久题位回执、显式备份后模块准备、isolate执行器及任务outbox意图；PLAN_488 已补实际页面提交屏障及保存后发布，偏好延后/任务等待/旧入口隔离已接；PLAN_489已完成任务outbox幂等消费与确认；跨进程故障/所有权仍由C1–C3验收，B整体保持部分完成。
-- 484-C–F仍未完成；G记录了草案成本并增量发布当前词缓存，仍不能宣称性能提升；H已有375dp＋键盘保存反馈自动化，设备验收仍待。
-- 下一切片实施C1完整恢复元数据/孤儿lease核实，再实施C2/C3真实退出重启续练；不直接把现有ID队列当作完整UI快照。底部“本轮规划验证”保留规划时的原始事实。
+- 484-C **部分完成**：PLAN_490已补新owner互斥/启动核实，完整快照、迁移与读取API、页面继续及应用进程验收仍待；D–F仍未完成；G记录了草案成本并增量发布当前词缓存，仍不能宣称性能提升；H已有375dp＋键盘保存反馈自动化，设备验收仍待。
+- 下一切片实施C1剩余完整恢复元数据、迁移/读取API与保留生命周期，再实施C2/C3真实退出重启续练；不直接把现有ID队列当作完整UI快照。底部“本轮规划验证”保留规划时的原始事实。
 
 ## 目标：形成可持续使用的学习闭环
 
@@ -127,7 +127,7 @@ PLAN_482 全量 1088 项通过；PLAN_483 的 28 项联合目标测试通过，�
 1. 工作目录为 `K:/workspace/vocabularySleep-app`。先读根目录 `AGENTS.md`、本机 [LOCAL_ENVIRONMENT](../.codex/LOCAL_ENVIRONMENT.md)、[PLAN_453](PLAN_453_学习与练习深入优化执行计划.md) 顶部当前进度、本节和下一任务卡，再按需读源码；无需重载长聊天及全部历史计划。
 2. 执行 `git status --short`、`git log -6 --oneline`。本次文档整理前运行时基线为 `abf2a825`，分支 `zn/learning-session-20261030`；新会话若已有后续提交，以现有源码/计划为准。已有备份分支 `zn/backup-before-learning-20261030`、备份提交 `94f3f2b7`，不覆盖它。
 3. 保留工作区原有未跟踪词库、脚本及恢复资料；只暂存本切片明确文件，禁止 `git add .`。`plans/` 新文件可能被忽略，核对后按确切路径 `git add -f -- ...`。每个切片先核实编号占用，再建立 `PLAN_{下一可用编号}_...`，不预占编号。
-4. **下一项直接执行 484-C1：版本化完整恢复契约与所有权恢复**。B1已由PLAN_489交付，先读其数据与故障边界；不要重复实现任务消费者或PLAN_488保存反馈。实现期间发现的边界写入对应计划，可逆实现自行推进。
+4. **下一项直接执行 484-C1：版本化完整恢复契约与所有权恢复**。B1已由PLAN_489交付，PLAN_490已完成新协议孤儿lease核实；先读两者数据与故障边界，继续C1完整快照/迁移/读取API；不要重复实现任务消费者或PLAN_488保存反馈。实现期间发现的边界写入对应计划，可逆实现自行推进。
 5. 依次推进 C1 → C2 → C3 → D1 → E1 → F1；A/G/H随每切片执行，最后用 G1/H1集中验收。每轮至少交付一项实际运行时能力，不能只堆未接页面的服务。若一轮无法完成，记录已通过项、未通过项、具体下一步，不把阶段整体标为完成。
 6. 单会话开发；当前未启用双模型或多代理。不自行创建新聊天、启动其他代理、推送远端或发布。后续新会话由用户开启后按文末提示词接手。
 
@@ -137,11 +137,11 @@ PLAN_482 全量 1088 项通过；PLAN_483 的 28 项联合目标测试通过，�
 | --- | --- |
 | 运行时保存 | PLAN_485纯草案、486旧队列原子flush、487原生isolate账本、488实际页面提交后发布已交付；保留旧入口隔离，不回退到内存先成功再异步补写 |
 | 幂等身份 | 会话UUID＋题位；相同词不同题位分别计次。重试复用原payload/日期/选择，不能生成新UUID或按词去重 |
-| worker与lease | AppState提交窗口获取/释放lease，连接空闲复用；旧设置/任务写入受屏障协调，备份/恢复/销毁前排空关闭。worker退出后相同owner清理已做，整进程崩溃后的孤儿lease核实未做 |
-| 任务待办 | PLAN_489已实现同库事务确保加入任务并删除待办确认，每批64条；提交/启动/人工任务操作补消费，页面旧toggle已移除。孤儿lease仍阻止安全补消费，不能宣称全部进程恢复 |
+| worker与lease | AppState提交窗口获取/释放lease，连接空闲复用；旧设置/任务写入受屏障协调，备份/恢复/销毁前排空关闭。worker退出后相同owner清理已做，PLAN_490已补新协议互斥/启动核实，legacy owner仍保留拒绝；协议进程退出已验，真实应用续练未验 |
+| 任务待办 | PLAN_489已实现同库事务确保加入任务并删除待办确认，每批64条；提交/启动/人工任务操作补消费，页面旧toggle已移除。PLAN_490已使新协议孤儿lease可安全核实，legacy仍失败保留；不能宣称全部进程恢复 |
 | 恢复格式 | 账本v1只存标题、ID队列、游标、回执等，尚非完整页面快照；内存engine restore、数据库重开和完整应用重启是三种不同验收 |
 | 平台 | 当前durable接口要求原生SQLite原子仓库；不支持的存储明确失败。新会话核实实际支持平台，若补Web等能力须独立任务与持久语义验收，不加假成功fallback |
-| 最近测试 | PLAN_489全量1167项通过、1项opt-in采样跳过；最终49项目标通过，目标分析0 error/warning、39条既有info；Windows Release通过。日志在 `build/learning-489-*.log`（不随Git），长期结论见PLAN_489 |
+| 最近测试 | PLAN_490全量1176项通过、1项opt-in采样跳过；联合58项与最终9项所有权/重试回归通过，7文件分析无问题；Windows Release通过。日志在 `build/learning-490-*.log`（不随Git），长期结论见PLAN_490 |
 | 性能与设备 | 真实15k桌面最小基线已采样，尚无本轮冷/热页面延迟、50k真实样本或低端Android验收；首次worker含备份/校验/isolate冷启动，不能将热态连接复用直接宣传为提速 |
 | 文案 | PLAN_488新增4 key、退休0，七语言CSV/registry审计通过；当时维护报告3505潜在未引用、417旧source，作为历史债务保留。仓库runtime由CSV加载，registry含七语言texts，不创建未被运行时使用的平行locale文件 |
 
@@ -155,13 +155,14 @@ PLAN_482 全量 1088 项通过；PLAN_483 的 28 项联合目标测试通过，�
 | 提交屏障/旧写入 | `lib/src/state/app_state_practice_commit.dart`；`app_state.dart`的commit/close/toggleTaskWord；`app_state_practice.dart`、`app_state_export.dart` | `test/app_state_durable_practice_test.dart`、`app_state_practice_test.dart` |
 | 账本/模块schema | `lib/src/repositories/native_practice_session_ledger.dart`、`practice_session_ledger_schema.dart`；`lib/src/models/practice_session_submission.dart` | `test/practice_session_writer_test.dart`、`practice_atomic_persistence_test.dart` |
 | worker/事务 | `lib/src/services/learning/practice_session_writer.dart`、`practice_answer_draft.dart`；`lib/src/services/database_service_native.dart`及其事务实现 | writer/atomic测试、`test/practice_answer_draft_test.dart`；trial只作协议参考 |
+| writer所有权 | `lib/src/repositories/practice_writer_ownership.dart`、`database_service_core.dart`的`_openDatabase`、writer启动/退出 | `test/practice_writer_ownership_test.dart`（独立协议进程，非完整应用续练） |
 | 引擎/恢复 | `lib/src/services/learning/practice_session_engine.dart`；`lib/src/models/practice_session_snapshot.dart` | `test/practice_session_identity_test.dart`、`practice_session_engine_test.dart` |
 | 今日计划/质量/报告 | `app_state.dart`的`learningDailySchedule`/`learningProgressReport`；`lib/src/services/learning/`内scheduler、progress、question_generator、weak_reason_advisor；`lib/src/models/answer_quality.dart`；目标卡片/设置页 | `test/learning_scheduler_test.dart`、`app_state_learning_derived_test.dart`、`app_state_learning_goal_test.dart`、`question_generator_test.dart`、`weak_reason_advisor_test.dart` |
 | 性能与环境 | `scripts/profile_learning_operations.dart`；[真实运行时最小基线](../docs/learning/LEARNING_RUNTIME_BASELINE_20261030.md)；本机环境文档 | `test/profile_learning_runtime_test.dart`、`profile_learning_operations_test.dart`；运行前读文件确定opt-in参数 |
 
 ## 后续实施任务卡与退出标准
 
-以下卡片细化上文A–H，不创建第二个进度入口。B1已由PLAN_489完成，其余卡片均为**待实施**；实施计划、commit和验证结果完成后回填本表/摘要。前项完成后才能把后项依赖标为满足。
+以下卡片细化上文A–H，不创建第二个进度入口。B1已由PLAN_489完成；C1由PLAN_490部分完成，其余卡片均为**待实施**；实施计划、commit和验证结果完成后回填本表/摘要。前项完成后才能把后项依赖标为满足。
 
 ### 484-B1 / P0：任务outbox幂等消费与确认（已完成，PLAN_489）
 
@@ -172,7 +173,9 @@ PLAN_482 全量 1088 项通过；PLAN_483 的 28 项联合目标测试通过，�
 - 回归：答案回滚无任务；已有任务；重复/并发消费；副作用前失败、写后确认前中断、确认后重放；页面离开；AppState重建；人工增删与消费竞争；已删除词及临时词策略。故障重放后任务/答案计数各自正确，队列不丢、不无限增长。
 - 退出标准：真实答题→待办→任务集合/任务词书可见→确认全链通过。若启动发现孤儿lease，保留并明确交给C1处理，不偷删lease；B1不得宣称全部进程恢复完成。
 
-### 484-C1 / P0：版本化完整恢复契约与所有权恢复（下一项）
+### 484-C1 / P0：版本化完整恢复契约与所有权恢复（部分完成，下一项继续）
+
+- 已交付：PLAN_490的新owner互斥/启动核实子切片；legacy owner保留拒绝。以下完整元数据/迁移/读取API和生命周期仍待实施，C1不满足整体退出标准。
 
 - 入口：schema、worker启动/退出协议、session submission/snapshot、AppState初始化/维护屏障。先列schema版本、旧v1会话可恢复字段与缺失字段，形成最小迁移/失败保护方案；不得从ID队列臆造缺失上下文。
 - 补充恢复契约：词书/来源范围、原队列及稳定词身份、题型/模式/轮换上下文、已确认质量/错因/收录选择、游标/状态、标题及完成标记；临时词仅存受限必要内容。未确认输入/弹窗默认不作为已提交答案，其他选择在实施计划说明。明确首题前初始快照的保存时机及会话状态转换，保存队列不应提前增加已练会话计数。
@@ -253,7 +256,7 @@ git diff --check
 
 ## 可直接复制给新会话的接手提示
 
-> 请在 K:/workspace/vocabularySleep-app 继续学习/练习模块开发。先读AGENTS.md、.codex/LOCAL_ENVIRONMENT.md、PLAN_453顶部与PLAN_484任务卡，核实Git差异。PLAN_489已完成B1任务outbox消费：任务词书/任务集合/确认同库事务，提交及启动补消费，人工任务修改先排空旧意图，页面toggle已移除。直接建立下一可用编号实施计划执行484-C1完整恢复契约与所有权恢复，再C2页面继续、C3实际进程恢复、D1今日计划、E1四档/错因、F1报告再练，A/G/H贯穿。保留未跟踪资料和用户改动，完成相称验证、文案审计、changelog/进度与本地提交；不启用多代理、外部AI，不推送发布，不将AppState重建冒充整应用进程恢复或真机验收。
+> 请在 K:/workspace/vocabularySleep-app 继续学习/练习模块开发。先读AGENTS.md、.codex/LOCAL_ENVIRONMENT.md、PLAN_453顶部与PLAN_484任务卡，核实Git差异。PLAN_489已完成B1任务outbox消费：任务词书/任务集合/确认同库事务，提交及启动补消费，人工任务修改先排空旧意图，页面toggle已移除。PLAN_490已交付C1所有权子切片：互斥验证新协议孤儿lease、启动旧写入前回收，legacy保留拒绝；独立协议进程不代表真实App续练。直接建立下一可用编号实施计划执行C1剩余完整快照/安全迁移/读取API与保留生命周期，再C2页面继续、C3实际进程恢复、D1今日计划、E1四档/错因、F1报告再练，A/G/H贯穿。保留未跟踪资料和用户改动，完成相称验证、文案审计、changelog/进度与本地提交；不启用多代理、外部AI，不推送发布，不将AppState重建冒充整应用进程恢复或真机验收。
 
 ## 明确不处理
 - 不把 AI、账号/云同步、排行榜或新学习算法作为本轮依赖。

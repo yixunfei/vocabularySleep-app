@@ -11,6 +11,7 @@ import '../models/word_entry.dart';
 import '../services/database_service_native.dart';
 import '../services/learning/practice_answer_draft.dart';
 import 'practice_session_ledger_schema.dart';
+import 'practice_writer_ownership.dart';
 
 part 'practice_task_outbox_consumer.dart';
 
@@ -48,6 +49,11 @@ final class NativePracticeSessionLedger {
     final db = sqlite3.open(path, mode: OpenMode.readWrite);
     try {
       db.execute('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=250;');
+      if (!PracticeWriterOwnership.isRecoverableOwner(owner)) {
+        throw ArgumentError('Writer requires the mutex ownership protocol');
+      }
+      // The parent holds the path mutex until this worker has certainly exited.
+      recoverGuardedPracticeLease(db);
       db.execute('BEGIN IMMEDIATE');
       try {
         preparePracticeSessionLedger(db);

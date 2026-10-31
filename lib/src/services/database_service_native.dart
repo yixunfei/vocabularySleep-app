@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+import '../repositories/practice_writer_ownership.dart';
 import '../models/todo_item.dart';
 import '../models/practice_persistence_batch.dart';
 import '../utils/play_config_api_key_persistence.dart';
@@ -186,6 +187,7 @@ class AppDatabaseService {
   ) => AppDatabaseService(WordbookImportService())
     .._db = connection
     ..dbPath = path
+    .._databasePathResolved = true
     .._initialized = true;
 
   AppDatabaseService(
@@ -202,6 +204,7 @@ class AppDatabaseService {
 
   late Database _db;
   late final String dbPath;
+  bool _databasePathResolved = false;
   bool _initialized = false;
 
   bool get supportsAtomicPracticePersistence => _initialized;
@@ -240,7 +243,10 @@ class AppDatabaseService {
       if (!await supportDir.exists()) {
         await supportDir.create(recursive: true);
       }
-      dbPath = p.join(supportDir.path, 'vocabulary.db');
+      if (!_databasePathResolved) {
+        dbPath = p.join(supportDir.path, 'vocabulary.db');
+        _databasePathResolved = true;
+      }
       _openDatabase();
       await _prepareDatabase();
       _initialized = true;

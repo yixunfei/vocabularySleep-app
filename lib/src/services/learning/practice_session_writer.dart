@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../models/practice_session_submission.dart';
 import '../../repositories/native_practice_session_ledger.dart';
+import '../../repositories/practice_writer_ownership.dart';
 
 final class PracticeWriterException implements Exception {
   const PracticeWriterException(this.message);
@@ -26,7 +27,9 @@ final class PracticeSessionWriter {
 
   final String path;
   final int maxPending;
-  final String _owner = const Uuid().v4();
+  final String _owner =
+      '${PracticeWriterOwnership.ownerPrefix}${const Uuid().v4()}';
+  PracticeWriterOwnership? _ownership;
   final ReceivePort _replies = ReceivePort();
   final ReceivePort _exits = ReceivePort();
   final ReceivePort _errors = ReceivePort();
@@ -53,7 +56,9 @@ final class PracticeSessionWriter {
     writer._replies.listen(writer._onReply);
     writer._exits.listen((_) => writer._onExit());
     writer._errors.listen((error) => writer._fail('$error'));
+    var spawned = false;
     try {
+      writer._ownership = PracticeWriterOwnership.acquire(path);
       writer._isolate = await Isolate.spawn(
         _practiceWriterMain,
         [writer._replies.sendPort, path, backupPath, writer._owner],
@@ -61,14 +66,28 @@ final class PracticeSessionWriter {
         onError: writer._errors.sendPort,
         errorsAreFatal: true,
       );
+      spawned = true;
       await writer._ready.future;
       return writer;
-    } catch (_) {
-      // Spawn failure has no worker/lease; startup failure exits its own worker.
-      writer._replies.close();
-      writer._exits.close();
-      writer._errors.close();
-      rethrow;
+    } catch (error, stack) {
+      if (spawned) {
+        // Do not close the exit port before the exact worker has exited.
+        // Its termination path releases the mutex even if lease cleanup fails.
+        try {
+          await writer._terminated.future;
+        } catch (_) {}
+      } else {
+        writer._ownership?.close();
+        writer._replies.close();
+        writer._exits.close();
+        writer._errors.close();
+      }
+      Error.throwWithStackTrace(
+        error is PracticeWriterException
+            ? error
+            : PracticeWriterException('$error'),
+        stack,
+      );
     }
   }
 
@@ -157,9 +176,16 @@ final class PracticeSessionWriter {
     try {
       final connection = sqlite3.open(path, mode: OpenMode.readWrite);
       try {
-        connection.execute('DELETE FROM practice_writer_lease WHERE owner=?', [
-          _owner,
-        ]);
+        if (connection
+            .select(
+              "SELECT 1 FROM sqlite_master WHERE type='table' AND name='practice_writer_lease'",
+            )
+            .isNotEmpty) {
+          connection.execute(
+            'DELETE FROM practice_writer_lease WHERE owner=?',
+            [_owner],
+          );
+        }
       } finally {
         connection.dispose();
       }
@@ -167,6 +193,8 @@ final class PracticeSessionWriter {
     } catch (error, stack) {
       if (!_terminated.isCompleted) _terminated.completeError(error, stack);
     }
+    _ownership?.close();
+    _ownership = null;
     _replies.close();
     _exits.close();
     _errors.close();

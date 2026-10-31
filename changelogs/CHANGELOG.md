@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_490-WRITER-OWNERSHIP] - 2026-10-31
+
+### 修改与修复
+- writer父isolate持有独立SQLite旁路库的EXCLUSIVE事务锁，直到确切worker退出才释放；lease使用版本化owner标记。正常lease释放后仍保留互斥锁，拒绝另一个writer接管空闲连接。
+- 原生数据库启动在schema/旧投影写入前，先获得相同互斥锁、事务验证后仅回收新协议孤儿lease；旧owner、损坏标记或过新账本保留原记录并失败。writer侧业务库核实在worker执行。
+- 启动失败等待worker退出后清理资源，避免关闭exit port过早丢失清理；数据库打开失败关闭连接，锁冲突解除后允许同一实例重新init。
+
+### 验证与边界
+- 新增9项所有权回归，其中4项为DELETE/WAL独立协议进程存活/强制退出（含事务中断）与实际原生数据库启动重试；全量1176项通过、1项opt-in采样跳过；联合目标58项通过，最终9项重试回归通过，7个文件分析无问题，Windows Release构建通过。完整结果见[PLAN_490](../plans/PLAN_490_练习写入所有权与孤儿租约恢复.md)。
+- i18n新增/退休均0；audit通过，maintain fatal均0，旧helper及catalog Dart插值无匹配；3505潜在未引用key/417旧source为原有债务。
+- 本轮仅完成484-C1所有权子切片。完整快照契约/迁移/读取API和生命周期仍待；未接继续入口，不将独立协议进程测试表述为真实应用进程续练或Android真机验收。旁路锁库禁止在应用运行期间删除/替换；此协议不宣称全应用所有多实例词库编辑已串行化。
+
 ## [Unreleased-PLAN_489-TASK-OUTBOX] - 2026-10-31
 
 ### 修改与修复
