@@ -34,6 +34,7 @@ import '../widgets/empty_state_view.dart';
 import '../widgets/section_header.dart';
 import '../widgets/word_card.dart';
 import '../widgets/practice_save_feedback.dart';
+import '../widgets/practice_session_preparation_view.dart';
 import 'practice_support.dart';
 
 part 'practice_session_page_models.dart';
@@ -129,6 +130,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   AppState? _appState;
   PracticeRecoveryContext? _recoveryContext;
   Future<void>? _initialRecoverySave;
+  PracticePreparationStatus _preparationStatus =
+      PracticePreparationStatus.loading;
+  bool _preparingSession = false;
   late PracticeSessionEngine _sessionEngine;
   List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
   late PracticeContentPolicy _contentPolicy;
@@ -211,7 +215,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     _questionType =
         preferences?.defaultQuestionType ?? state.practiceDefaultQuestionType;
     _sessionPreferencesLoaded = true;
-    _prepareCurrentQuestion();
     _queueInitialRecoverySave();
   }
 
@@ -227,18 +230,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       scheduleMicrotask(() {
         if (appState.isDisposed) return;
         appState.refreshPracticeViews();
-        if (_recoveryContext != null) {
-          unawaited(
-            appState.setPracticeRecoveryStatus(sessionId, 'paused').catchError((
-              Object error,
-            ) {
-              _log.e(
-                'practice',
-                'Session pause was not persisted',
-                error: error,
-              );
-            }),
-          );
+        final preparation = _initialRecoverySave;
+        if (preparation != null) {
+          unawaited(_pausePreparedSession(appState, sessionId, preparation));
         }
       });
     }
@@ -275,6 +269,23 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       );
     }
 
+    if (!_isCompleted &&
+        _preparationStatus != PracticePreparationStatus.ready) {
+      // A route may stay mounted while its module is disabled, then re-enabled.
+      if (_preparationStatus == PracticePreparationStatus.loading &&
+          !_preparingSession) {
+        _queueInitialRecoverySave();
+      }
+      return Scaffold(
+        appBar: AppBar(title: Text(widget.title)),
+        body: PracticeSessionPreparationView(
+          status: _preparationStatus,
+          i18n: i18n,
+          onRetry: () => unawaited(_prepareSession()),
+          onBack: () => Navigator.of(context).maybePop(),
+        ),
+      );
+    }
     final current = _currentWord;
     final total = _sessionWords.length;
     final progress = total == 0 ? 0.0 : (_index / total).clamp(0.0, 1.0);
@@ -1079,6 +1090,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final current = _currentWord;
     final question = _sessionEngine.snapshot.currentQuestion;
     if (current == null ||
+        _preparationStatus != PracticePreparationStatus.ready ||
         _saveAttempt != null ||
         question == null ||
         !mounted ||
@@ -1177,6 +1189,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     required bool addToWrongNotebook,
   }) {
     if (!mounted ||
+        _preparationStatus != PracticePreparationStatus.ready ||
         _saveAttempt != null ||
         question != _sessionEngine.snapshot.currentQuestion ||
         !state.isModuleEnabled(ModuleIds.practice)) {
@@ -1353,12 +1366,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       _startSessionEngine(words, shuffle: shuffle);
       _recoveryContext = null;
       _initialRecoverySave = null;
+      _preparationStatus = PracticePreparationStatus.loading;
       _rebuildSessionDerivedCaches();
       _revealed = false;
       _hintRevealed = _showHintsByDefault;
       _pendingAnswerFeedback = null;
     });
-    _prepareCurrentQuestion();
     _queueInitialRecoverySave();
   }
 
@@ -1405,6 +1418,13 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       return i18n.t('inline.ui.pages.practice_session_page.new_round_d12512');
     }
     return i18n.t('inline.ui.pages.practice_session_page.restart_8b7fcc');
+  }
+
+  void _updatePreparationStatus(PracticePreparationStatus status) {
+    setState(() {
+      _preparationStatus = status;
+      if (status == PracticePreparationStatus.ready) _prepareCurrentQuestion();
+    });
   }
 
   void _prepareCurrentQuestion() {

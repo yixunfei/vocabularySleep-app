@@ -42,22 +42,67 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
   }
 
   void _queueInitialRecoverySave() {
-    // Persist before any answer, without counting a reviewed session. A failed
-    // initial save is retried by the existing answer-save error/retry flow.
-    scheduleMicrotask(() {
-      if (!mounted || _sessionWords.isEmpty) return;
-      final state = ref.read(appStateProvider);
-      if (!state.isModuleEnabled(ModuleIds.practice)) return;
-      unawaited(
-        _ensureInitialRecoverySave(state).catchError((Object error) {
-          _log.e(
-            'practice',
-            'Initial session snapshot not confirmed',
-            error: error,
-          );
-        }),
+    scheduleMicrotask(() => unawaited(_prepareSession()));
+  }
+
+  Future<void> _prepareSession() async {
+    if (!mounted ||
+        _preparingSession ||
+        _sessionWords.isEmpty ||
+        _isCompleted ||
+        _preparationStatus == PracticePreparationStatus.ready) {
+      return;
+    }
+    final state = ref.read(appStateProvider);
+    if (!state.isModuleEnabled(ModuleIds.practice)) return;
+    final sessionId = _sessionEngine.snapshot.sessionId;
+    _preparingSession = true;
+    _updatePreparationStatus(PracticePreparationStatus.loading);
+    try {
+      await _ensureInitialRecoverySave(state);
+      if (!mounted ||
+          state.isDisposed ||
+          !state.isModuleEnabled(ModuleIds.practice) ||
+          sessionId != _sessionEngine.snapshot.sessionId) {
+        return;
+      }
+      _updatePreparationStatus(PracticePreparationStatus.ready);
+    } catch (error, stack) {
+      _log.e(
+        'practice',
+        'Initial session snapshot not confirmed',
+        error: error,
+        stackTrace: stack,
       );
-    });
+      if (!mounted || sessionId != _sessionEngine.snapshot.sessionId) return;
+      _updatePreparationStatus(
+        error is UnsupportedError
+            ? PracticePreparationStatus.unsupported
+            : PracticePreparationStatus.failed,
+      );
+    } finally {
+      _preparingSession = false;
+    }
+  }
+
+  Future<void> _pausePreparedSession(
+    AppState state,
+    String sessionId,
+    Future<void> preparation,
+  ) async {
+    // A route can leave while its first snapshot is still being saved. Pause
+    // only after it exists; a rejected preparation must not open a writer again.
+    try {
+      await preparation;
+    } catch (_) {
+      return;
+    }
+    if (state.isDisposed) return;
+    try {
+      await state.setPracticeRecoveryStatus(sessionId, 'paused');
+    } catch (error) {
+      _log.e('practice', 'Session pause was not persisted', error: error);
+    }
   }
 
   void _queueRecoveryViewSave(AppState state) {

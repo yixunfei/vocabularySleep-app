@@ -31,6 +31,30 @@ class RecoveryUiState extends AppState {
     required super.asr,
     required super.focusService,
   });
+  int pronunciationRequests = 0;
+  @override
+  Future<void> previewPronunciation(String word) async {
+    pronunciationRequests++;
+    await super.previewPronunciation(word);
+  }
+
+  Completer<void>? prepareGate;
+  Object? prepareError;
+  final List<String> preparationIds = [];
+  @override
+  Future<void> preparePracticeRecovery(
+    PracticeRecoveryContext context,
+    Map<String, Object?> view,
+  ) async {
+    preparationIds.add(context.sessionId);
+    await prepareGate?.future;
+    if (prepareError case final error?) {
+      prepareError = null;
+      throw error;
+    }
+    await super.preparePracticeRecovery(context, view);
+  }
+
   Completer<void>? readGate;
   bool failList = false;
   bool unsupported = false;
@@ -120,6 +144,9 @@ class PracticeRecoveryHarness {
   }
 
   Future<void> tearDown() async {
+    if (state.prepareGate case final gate?) {
+      if (!gate.isCompleted) gate.complete();
+    }
     if (state.readGate case final gate?) {
       if (!gate.isCompleted) gate.complete();
     }
@@ -214,6 +241,7 @@ class PracticeRecoveryHarness {
     WidgetTester tester,
     Widget page, {
     double textScale = 1,
+    bool settle = true,
   }) async {
     await drive(
       tester,
@@ -238,6 +266,7 @@ class PracticeRecoveryHarness {
           ),
         ),
       ),
+      settle: settle,
     );
   }
 

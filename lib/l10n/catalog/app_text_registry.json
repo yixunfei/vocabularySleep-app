@@ -373482,6 +373482,102 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.session.prepare.loading",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "正在准备练习…",
+        "en": "Preparing practice…",
+        "ja": "練習を準備しています…",
+        "de": "Übung wird vorbereitet…",
+        "fr": "Préparation de l’exercice…",
+        "es": "Preparando la práctica…",
+        "ru": "Подготовка практики…"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_session_preparation_view.dart",
+          "line": 1,
+          "context": "practice preparation status and retry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.session.prepare.failed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "练习暂时无法开始",
+        "en": "Practice cannot start yet",
+        "ja": "まだ練習を開始できません",
+        "de": "Die Übung kann noch nicht starten",
+        "fr": "L’exercice ne peut pas encore commencer",
+        "es": "La práctica aún no puede comenzar",
+        "ru": "Пока не удалось начать практику"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_session_preparation_view.dart",
+          "line": 1,
+          "context": "practice preparation status and retry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.session.prepare.retry_hint",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本轮练习尚未准备好，请重试或返回。已保存的进度不会改变。",
+        "en": "This round is not ready. Retry or go back. Your saved progress is unchanged.",
+        "ja": "この練習はまだ準備できていません。再試行するか戻ってください。保存済みの進捗は変わりません。",
+        "de": "Diese Runde ist noch nicht bereit. Versuche es erneut oder gehe zurück. Dein gespeicherter Fortschritt bleibt unverändert.",
+        "fr": "Cette série n’est pas prête. Réessayez ou revenez en arrière. Votre progression enregistrée reste inchangée.",
+        "es": "Esta ronda aún no está lista. Reinténtalo o vuelve atrás. Tu progreso guardado no cambia.",
+        "ru": "Раунд ещё не готов. Повторите попытку или вернитесь назад. Сохранённый прогресс не изменён."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_session_preparation_view.dart",
+          "line": 1,
+          "context": "practice preparation status and retry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.session.prepare.unsupported",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "当前环境无法保存练习进度，暂不能开始答题。",
+        "en": "This environment cannot save practice progress, so answering is unavailable.",
+        "ja": "この環境では練習の進捗を保存できないため、回答を開始できません。",
+        "de": "In dieser Umgebung kann der Lernfortschritt nicht gespeichert werden. Daher können keine Antworten abgegeben werden.",
+        "fr": "Cet environnement ne permet pas d’enregistrer la progression. Vous ne pouvez donc pas commencer à répondre.",
+        "es": "Este entorno no permite guardar el progreso de la práctica, por lo que no puedes empezar a responder.",
+        "ru": "В этой среде нельзя сохранить прогресс практики, поэтому ответы недоступны."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/widgets/practice_session_preparation_view.dart",
+          "line": 1,
+          "context": "practice preparation status and retry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
   ],
   "lastPlan424HistoryPeriodic": {
