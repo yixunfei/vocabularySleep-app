@@ -23,6 +23,8 @@ import 'package:vocabulary_sleep_app/src/models/play_config.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_export_format.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_question_type.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_record.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_recovery_context.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_recovered_session.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/sleep_daily_log.dart';
@@ -9141,6 +9143,27 @@ class _FakeAppState extends ChangeNotifier
   final List<PracticeSessionSubmission> practiceCommitAttempts = [];
 
   @override
+  Future<void> preparePracticeRecovery(
+    PracticeRecoveryContext context,
+    Map<String, Object?> view,
+  ) async {}
+  @override
+  Future<void> updatePracticeRecoveryView(
+    String id,
+    int cursor,
+    Map<String, Object?> view,
+  ) async {}
+  @override
+  Future<void> setPracticeRecoveryStatus(String id, String status) async {}
+  @override
+  Future<List<Map<String, Object?>>> listPracticeRecovery({
+    int limit = 50,
+    int offset = 0,
+  }) async => [];
+  @override
+  Future<PracticeRecoveredSession> readPracticeRecovery(String id) async =>
+      throw StateError('No test recovery');
+  @override
   Future<void> waitForPracticeSubmission() async {}
   @override
   Future<void> closePracticePersistence() async {}
@@ -9149,6 +9172,7 @@ class _FakeAppState extends ChangeNotifier
     required PracticeSessionSubmission submission,
     required String title,
     required List<WordEntry> words,
+    PracticeRecoveryContext? recoveryContext,
   }) async {
     practiceCommitAttempts.add(submission);
     await practiceCommitGate?.future;

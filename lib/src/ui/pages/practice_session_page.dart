@@ -9,6 +9,7 @@ import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/practice_session_snapshot.dart';
+import '../../models/practice_recovery_context.dart';
 import '../../models/practice_session_submission.dart';
 import '../../models/settings_dto.dart';
 import '../../models/word_entry.dart';
@@ -24,6 +25,7 @@ import '../widgets/practice_save_feedback.dart';
 import 'practice_support.dart';
 
 part 'practice_session_page_models.dart';
+part 'practice_session_page_recovery.dart';
 
 const int _practiceAnswerTransitionWarnThresholdMs = 120;
 
@@ -86,6 +88,8 @@ class PracticeSessionPage extends ConsumerStatefulWidget {
 class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   final AppLogService _log = AppLogService.instance;
   AppState? _appState;
+  PracticeRecoveryContext? _recoveryContext;
+  Future<void>? _initialRecoverySave;
   late PracticeSessionEngine _sessionEngine;
   List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
   Map<String, String> _sessionMeaningByEntryKey = <String, String>{};
@@ -103,6 +107,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   int get _remembered => _sessionEngine.snapshot.rememberedCount;
   bool _revealed = false;
   bool _hintRevealed = false;
+  bool _showHintsByDefault = false;
   bool _savingAnswer = false;
   _PracticeSaveAttempt? _saveAttempt;
   bool _sessionSettingsExpanded = false;
@@ -154,10 +159,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     _autoAddWeakWordsToTask = state.practiceAutoAddWeakWordsToTask;
     _autoPlayPronunciation = state.practiceAutoPlayPronunciation;
     _hintRevealed = state.practiceShowHintsByDefault;
+    _showHintsByDefault = state.practiceShowHintsByDefault;
     _answerFeedbackDialogEnabled = state.practiceShowAnswerFeedbackDialog;
     _questionType = state.practiceDefaultQuestionType;
     _sessionPreferencesLoaded = true;
     _prepareCurrentQuestion();
+    _queueInitialRecoverySave();
   }
 
   @override
@@ -168,8 +175,23 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     // 抛出 "widget tree was locked"。推迟到锁释放后再通知。
     if (_appState != null) {
       final appState = _appState!;
+      final sessionId = _sessionEngine.snapshot.sessionId;
       scheduleMicrotask(() {
+        if (appState.isDisposed) return;
         appState.refreshPracticeViews();
+        if (_recoveryContext != null) {
+          unawaited(
+            appState.setPracticeRecoveryStatus(sessionId, 'paused').catchError((
+              Object error,
+            ) {
+              _log.e(
+                'practice',
+                'Session pause was not persisted',
+                error: error,
+              );
+            }),
+          );
+        }
       });
     }
     _spellingController.dispose();
@@ -663,6 +685,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                           state.updatePracticeSessionPreferences(
                             defaultQuestionType: type,
                           );
+                          _queueRecoveryViewSave(state);
                           _prepareCurrentQuestion();
                         },
                       ),
@@ -692,6 +715,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                   state.updatePracticeSessionPreferences(
                     autoAddWeakWordsToTask: value,
                   );
+                  _queueRecoveryViewSave(state);
                 },
               ),
               SwitchListTile.adaptive(
@@ -717,6 +741,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                   state.updatePracticeSessionPreferences(
                     autoPlayPronunciation: value,
                   );
+                  _queueRecoveryViewSave(state);
                   if (value) {
                     _maybeAutoPlayCurrentWord(state, force: true);
                   }
@@ -740,10 +765,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                 onChanged: (value) {
                   setState(() {
                     _hintRevealed = value;
+                    _showHintsByDefault = value;
                   });
                   state.updatePracticeSessionPreferences(
                     showHintsByDefault: value,
                   );
+                  _queueRecoveryViewSave(state);
                 },
               ),
               SwitchListTile.adaptive(
@@ -768,6 +795,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                   state.updatePracticeSessionPreferences(
                     showAnswerFeedbackDialog: value,
                   );
+                  _queueRecoveryViewSave(state);
                 },
               ),
             ],
@@ -1466,11 +1494,14 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         weakReasonIds: attempt.weakReasonIds,
         addToWrongNotebook: attempt.addToWrongNotebook,
         addToTask: attempt.addToTask,
+        recoveryView: _recoveryView(),
+        questionType: _resolvedQuestionType.storageValue,
       );
       await state.commitPracticeSessionAnswer(
         submission: attempt.submission!,
         title: attempt.title,
         words: attempt.words,
+        recoveryContext: _currentRecoveryContext(),
       );
       if (!mounted) return;
       _publishCommittedAnswer(
@@ -1614,6 +1645,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
     setState(() {
       _startSessionEngine(words, shuffle: shuffle);
+      _recoveryContext = null;
+      _initialRecoverySave = null;
       _rebuildSessionDerivedCaches();
       _rememberedWords.clear();
       _weakWords.clear();
@@ -1623,6 +1656,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       _pendingAnswerFeedback = null;
     });
     _prepareCurrentQuestion();
+    _queueInitialRecoverySave();
   }
 
   void _restartFromNextBatch(AppState state) {

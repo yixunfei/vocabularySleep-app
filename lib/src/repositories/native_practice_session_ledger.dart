@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
+import '../models/practice_recovery_context.dart';
+import '../models/practice_recovered_session.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/practice_session_record.dart';
 import '../models/settings_dto.dart';
@@ -14,6 +16,7 @@ import 'practice_session_ledger_schema.dart';
 import 'practice_writer_ownership.dart';
 
 part 'practice_task_outbox_consumer.dart';
+part 'practice_session_recovery_store.dart';
 
 /// Explicitly acquired writer for an existing application database.
 /// Callers must first drain and coordinate legacy writes, including startup recovery.
@@ -120,12 +123,17 @@ final class NativePracticeSessionLedger {
 
   T _owned<T>(T Function() action) =>
       projections.runPracticeWriterTransaction(() {
+        final previousWriting = db.select(
+          'SELECT writing FROM practice_writer_lease WHERE owner=?',
+          [owner],
+        ).single['writing'];
         db.execute('UPDATE practice_writer_lease SET writing=1 WHERE owner=?', [
           owner,
         ]);
         if (db.updatedRows != 1) throw StateError('Practice ownership lost');
         final result = action();
-        db.execute('UPDATE practice_writer_lease SET writing=0 WHERE owner=?', [
+        db.execute('UPDATE practice_writer_lease SET writing=? WHERE owner=?', [
+          previousWriting,
           owner,
         ]);
         return result;
@@ -194,6 +202,13 @@ final class NativePracticeSessionLedger {
       'SELECT title,cursor,remembered,total FROM practice_sessions WHERE session_id=?',
       [id],
     ).single;
+    final recovery = db.select(
+      'SELECT status FROM practice_session_recovery WHERE session_id=?',
+      [id],
+    );
+    if (recovery.isNotEmpty && recovery.single['status'] == 'abandoned') {
+      throw StateError('Practice session was abandoned');
+    }
     final total = row['total'] as int;
     if (index != row['cursor'] || index >= total) {
       throw StateError('Answer does not match current position');
@@ -217,6 +232,13 @@ final class NativePracticeSessionLedger {
       if (words.isEmpty || words.single['wordbook_id'] != entry.wordbookId) {
         throw StateError('Answer content was deleted or replaced');
       }
+    }
+    if (input['recoveryView'] != null) {
+      updateRecoveryView(
+        id,
+        index,
+        (input['recoveryView'] as Map).cast<String, Object?>(),
+      );
     }
     final now = DateTime.parse(input['createdAt'] as String).toLocal();
     final date = input['dateKey'] as String;
@@ -251,6 +273,14 @@ final class NativePracticeSessionLedger {
     db.execute(
       'UPDATE practice_sessions SET cursor=cursor+1,remembered=remembered+? WHERE session_id=?',
       [remembered ? 1 : 0, id],
+    );
+    db.execute(
+      'UPDATE practice_session_recovery SET status=?,updated_at=? WHERE session_id=?',
+      [
+        index + 1 == total ? 'completed' : 'active',
+        DateTime.now().toUtc().toIso8601String(),
+        id,
+      ],
     );
     if (index + 1 == total) {
       next['history'] = [

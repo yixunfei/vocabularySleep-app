@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import 'package:provider/provider.dart' show ChangeNotifierProvider;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_snapshot.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_recovery_context.dart';
+import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
@@ -89,6 +92,76 @@ void main() {
     remembered: false,
     addToTask: true,
     createdAt: DateTime.now(),
+  );
+
+  test(
+    'actual AppState reads full recovery after reconstruction without recounting',
+    () async {
+      final context = PracticeRecoveryContext(
+        sessionId: 'durable',
+        title: 'Durable',
+        words: words,
+      );
+      await state.preparePracticeRecovery(
+        context,
+        PracticeSessionPreferences.defaults.toJsonMap(),
+      );
+      expect(state.practiceTodaySessions, 0);
+      expect(
+        (await state.listPracticeRecovery()).single['recoverability'],
+        'complete',
+      );
+      await commit(answer(0));
+      await state.closePracticePersistence();
+      state.dispose();
+      database = AppDatabaseService(WordbookImportService());
+      await database.init();
+      final settings = SettingsService(database);
+      state = AppState(
+        database: database,
+        settings: settings,
+        playback: TrackingPlaybackService(),
+        ambient: StubAmbientService(),
+        asr: StubAsrService(),
+        focusService: StubFocusService(database, settings: settings),
+      );
+      final restored = await state.readPracticeRecovery('durable');
+      expect(restored.cursor, 1);
+      expect(restored.answers.single.quality, 4);
+      expect(state.practiceTodayReviewed, 1);
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+      await state.setPracticeRecoveryStatus('durable', 'abandoned');
+      expect((await state.readPracticeRecovery('durable')).status, 'abandoned');
+    },
+  );
+
+  test(
+    'failed worker lease cleanup recovers in the same app before a fresh backup',
+    () async {
+      await state.preparePracticeRecovery(
+        PracticeRecoveryContext(
+          sessionId: 'durable',
+          title: 'Durable',
+          words: words,
+        ),
+        PracticeSessionPreferences.defaults.toJsonMap(),
+      );
+      sql.execute(
+        "CREATE TRIGGER fail_lease_cleanup BEFORE DELETE ON practice_writer_lease BEGIN SELECT RAISE(ABORT,'cleanup failure'); END",
+      );
+      await expectLater(commit(answer(0)), throwsA(isA<Exception>()));
+      expect(state.practiceTodayReviewed, 1);
+      await expectLater(
+        state.closePracticePersistence(),
+        throwsA(isA<Exception>()),
+      );
+      expect(sql.select('SELECT * FROM practice_writer_lease'), hasLength(1));
+      sql.execute('DROP TRIGGER fail_lease_cleanup');
+      final restored = await state.readPracticeRecovery('durable');
+      expect(restored.cursor, 1);
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+      expect(database.hasActivePracticeWriter, false);
+    },
   );
 
   test(
@@ -300,27 +373,69 @@ void main() {
         showAnswerFeedbackDialog: false,
         autoAddWeakWordsToTask: true,
       );
-      await tester.pumpWidget(
-        riverpod.ProviderScope(
-          overrides: [appStateProvider.overrideWith((_) => state)],
-          child: ChangeNotifierProvider<AppState>.value(
-            value: state,
-            child: MaterialApp(
-              theme: buildAppTheme(state.config.appearance),
-              home: ValueListenableBuilder<bool>(
-                valueListenable: showPage,
-                builder: (_, visible, _) => visible
-                    ? PracticeSessionPage(
-                        title: 'Leave during save',
-                        words: words,
-                      )
-                    : const SizedBox.shrink(),
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          riverpod.ProviderScope(
+            overrides: [appStateProvider.overrideWith((_) => state)],
+            child: ChangeNotifierProvider<AppState>.value(
+              value: state,
+              child: MaterialApp(
+                theme: buildAppTheme(state.config.appearance),
+                home: ValueListenableBuilder<bool>(
+                  valueListenable: showPage,
+                  builder: (_, visible, _) => visible
+                      ? PracticeSessionPage(
+                          title: 'Leave during save',
+                          words: words,
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
-        ),
+        );
+        await Future<void>.delayed(Duration.zero);
+        await state.waitForPracticeSubmission();
+      });
+      await tester.pumpAndSettle();
+      expect(
+        sql.select('SELECT * FROM practice_session_recovery'),
+        hasLength(1),
+      );
+      expect(
+        sql.select('SELECT cursor FROM practice_sessions').single['cursor'],
+        0,
+      );
+      expect(state.practiceTodaySessions, 0);
+      await tester.tap(
+        find.byKey(const ValueKey<String>('practice-session-settings-toggle')),
       );
       await tester.pumpAndSettle();
+      final hintSwitch = find.byKey(
+        const ValueKey<String>('practice-hint-default-switch'),
+      );
+      await tester.scrollUntilVisible(
+        hintSwitch,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final changeHint = tester.widget<SwitchListTile>(hintSwitch).onChanged!;
+      await tester.runAsync(() async {
+        changeHint(true);
+        await Future<void>.delayed(Duration.zero);
+        await state.waitForPracticeSubmission();
+      });
+      final storedView =
+          jsonDecode(
+                sql
+                        .select(
+                          'SELECT view_json FROM practice_session_recovery',
+                        )
+                        .single['view_json']
+                    as String,
+              )
+              as Map;
+      expect(storedView['showHintsByDefault'], true);
       final missed = find.widgetWithText(OutlinedButton, 'Not yet');
       await tester.scrollUntilVisible(
         missed,
@@ -354,18 +469,22 @@ void main() {
       sql.execute(
         "CREATE TRIGGER fail_page BEFORE INSERT ON word_memory_events BEGIN SELECT RAISE(ABORT,'injected'); END",
       );
-      await tester.pumpWidget(
-        riverpod.ProviderScope(
-          overrides: [appStateProvider.overrideWith((_) => state)],
-          child: ChangeNotifierProvider<AppState>.value(
-            value: state,
-            child: MaterialApp(
-              theme: buildAppTheme(state.config.appearance),
-              home: PracticeSessionPage(title: 'Actual save', words: words),
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          riverpod.ProviderScope(
+            overrides: [appStateProvider.overrideWith((_) => state)],
+            child: ChangeNotifierProvider<AppState>.value(
+              value: state,
+              child: MaterialApp(
+                theme: buildAppTheme(state.config.appearance),
+                home: PracticeSessionPage(title: 'Actual save', words: words),
+              ),
             ),
           ),
-        ),
-      );
+        );
+        await Future<void>.delayed(Duration.zero);
+        await state.waitForPracticeSubmission();
+      });
       await tester.pumpAndSettle();
       final remember = find.widgetWithText(FilledButton, 'Remembered');
       await tester.scrollUntilVisible(

@@ -14,12 +14,17 @@ final class PracticeSessionSubmission {
     bool addToWrongNotebook = true,
     bool addToTask = false,
     List<String> weakReasonIds = const [],
+    Map<String, Object?>? recoveryView,
+    String? questionType,
   }) : wordId = entry.id,
        sessionId = question.sessionId,
        questionIndex = question.index,
        payload = jsonEncode({
          'entry': PracticeTrackedEntrySnapshot.fromWordEntry(entry).toJsonMap(),
          'remembered': remembered,
+         'quality': remembered ? 4 : 1,
+         if (questionType != null) 'questionType': questionType,
+         if (recoveryView != null) 'recoveryView': recoveryView,
          'createdAt': createdAt.toUtc().toIso8601String(),
          'dateKey':
              '${createdAt.year}-${createdAt.month.toString().padLeft(2, '0')}-${createdAt.day.toString().padLeft(2, '0')}',

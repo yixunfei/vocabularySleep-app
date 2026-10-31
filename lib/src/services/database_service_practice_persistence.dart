@@ -1,6 +1,9 @@
 part of 'database_service_native.dart';
 
 extension AppDatabasePracticePersistence on AppDatabaseService {
+  void recoverIdlePracticeOwnership() =>
+      recoverPracticeWriterOwnership(_db, dbPath);
+
   bool get hasPendingPracticeTasks =>
       _db
           .select(

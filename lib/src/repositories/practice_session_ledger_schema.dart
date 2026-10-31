@@ -24,16 +24,23 @@ void preparePracticeSessionLedger(Database db) {
     CREATE TABLE IF NOT EXISTS practice_task_outbox(
       session_id TEXT NOT NULL, question_index INTEGER NOT NULL,
       entry_json TEXT NOT NULL, PRIMARY KEY(session_id, question_index));
+    CREATE TABLE IF NOT EXISTS practice_session_recovery(
+      session_id TEXT PRIMARY KEY, format_version INTEGER NOT NULL,
+      definition_json TEXT NOT NULL, view_json TEXT NOT NULL,
+      status TEXT NOT NULL CHECK(status IN ('active','paused','completed','abandoned')),
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS practice_daily_totals(
       date_key TEXT PRIMARY KEY, reviewed INTEGER NOT NULL,
       remembered INTEGER NOT NULL, sessions INTEGER NOT NULL);
   ''');
   final versions = db.select('SELECT version FROM practice_ledger_version');
   if (versions.isEmpty) {
-    db.execute('INSERT INTO practice_ledger_version VALUES (1)');
-  } else if (versions.length != 1 || versions.single['version'] != 1) {
+    db.execute('INSERT INTO practice_ledger_version VALUES (2)');
+  } else if (versions.length != 1 ||
+      ![1, 2].contains(versions.single['version'])) {
     throw StateError('Unsupported practice ledger version');
   }
+  db.execute('UPDATE practice_ledger_version SET version=2');
   for (final table in ['settings', 'progress', 'word_memory_events']) {
     for (final operation in ['INSERT', 'UPDATE', 'DELETE']) {
       const keys = "('practiceDashboard','rememberedWords','taskWords')";

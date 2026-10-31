@@ -5,6 +5,9 @@ import 'package:sqlite3/sqlite3.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../models/practice_session_submission.dart';
+import '../../models/practice_recovery_context.dart';
+import '../../models/practice_recovered_session.dart';
+import '../../models/word_entry.dart';
 import '../../repositories/native_practice_session_ledger.dart';
 import '../../repositories/practice_writer_ownership.dart';
 
@@ -101,6 +104,53 @@ final class PracticeSessionWriter {
 
   Future<int> consumeTaskOutbox() async =>
       (await _request('consumeTasks', null)) as int;
+
+  Future<void> registerRecovery(
+    PracticeRecoveryContext context,
+    Map<String, Object?> view,
+  ) async {
+    await _request('registerRecovery', [context.definition, view]);
+  }
+
+  Future<void> updateRecoveryView(
+    String id,
+    int cursor,
+    Map<String, Object?> view,
+  ) async {
+    await _request('recoveryView', [id, cursor, view]);
+  }
+
+  Future<void> setRecoveryStatus(String id, String status) async {
+    await _request('recoveryStatus', [id, status]);
+  }
+
+  Future<List<Map<String, Object?>>> listRecovery({
+    int limit = 50,
+    int offset = 0,
+  }) async => (await _request('listRecovery', [limit, offset]) as List)
+      .map((r) => (r as Map).cast<String, Object?>())
+      .toList();
+  Future<PracticeRecoveredSession> readRecovery(String id) async {
+    final data = (await _request('readRecovery', [id]) as Map)
+        .cast<String, Object?>();
+    return PracticeRecoveredSession(
+      definition: data['definition'] as String,
+      view: data['view'] as Map,
+      status: data['status'] as String,
+      cursor: data['cursor'] as int,
+      words: (data['words'] as List)
+          .map((w) => WordEntry.fromJsonMap((w as Map).cast<String, Object?>()))
+          .toList(),
+      answers: (data['answers'] as List)
+          .map(
+            (a) => PracticeRecoveredAnswer(
+              (a as Map)['index'] as int,
+              a['payload'] as String,
+            ),
+          )
+          .toList(),
+    );
+  }
 
   Future<void> startSession({
     required String sessionId,
@@ -245,6 +295,29 @@ void _practiceWriterMain(List<Object?> args) {
               arguments[1] as String,
               (arguments[2] as List).cast<int?>(),
             );
+          case 'registerRecovery':
+            ledger!.registerRecovery(
+              arguments![0] as String,
+              (arguments[1] as Map).cast<String, Object?>(),
+            );
+          case 'recoveryView':
+            ledger!.updateRecoveryView(
+              arguments![0] as String,
+              arguments[1] as int,
+              (arguments[2] as Map).cast<String, Object?>(),
+            );
+          case 'recoveryStatus':
+            ledger!.setRecoveryStatus(
+              arguments![0] as String,
+              arguments[1] as String,
+            );
+          case 'listRecovery':
+            result = ledger!.listRecovery(
+              arguments![0] as int,
+              arguments[1] as int,
+            );
+          case 'readRecovery':
+            result = ledger!.readRecovery(arguments![0] as String);
           case 'submit':
             result = ledger!.commit(
               arguments![0] as String,

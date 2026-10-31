@@ -18,6 +18,8 @@ class AppDatabaseService {
   bool _initialized = false;
 
   String get dbPath => 'web://vocabulary-sleep';
+  void recoverIdlePracticeOwnership() =>
+      throw UnsupportedError('Native practice storage required');
   bool get hasPendingPracticeTasks => false;
   bool get initialized => _initialized;
 

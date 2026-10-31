@@ -38,6 +38,7 @@ extension _AppStatePracticeCommit on AppState {
     PracticeSessionSubmission submission,
     String title,
     List<WordEntry> words,
+    PracticeRecoveryContext? recoveryContext,
   ) async {
     if (_disposed) throw StateError('AppState is disposed');
     final ids = words.map((entry) => entry.id).toList(growable: false);
@@ -56,6 +57,17 @@ extension _AppStatePracticeCommit on AppState {
       PracticeSessionWriter? writer;
       try {
         writer = await _acquirePracticeWriter();
+        if (recoveryContext != null) {
+          if (recoveryContext.sessionId != submission.sessionId) {
+            throw StateError('Recovery/answer session mismatch');
+          }
+          final input = jsonDecode(submission.payload) as Map;
+          await _registerRecoveryContext(
+            writer,
+            recoveryContext,
+            (input['recoveryView'] as Map).cast<String, Object?>(),
+          );
+        }
         final signature = jsonEncode([title.trim(), ids]);
         final registered = _registeredPracticeSessions[submission.sessionId];
         if (registered != null && registered != signature) {
@@ -69,6 +81,7 @@ extension _AppStatePracticeCommit on AppState {
           );
           if (_registeredPracticeSessions.length >= 128) {
             _registeredPracticeSessions.clear();
+            _registeredRecoveryContext = null;
           }
           _registeredPracticeSessions[submission.sessionId] = signature;
         }
@@ -90,6 +103,7 @@ extension _AppStatePracticeCommit on AppState {
           if (writer?.isClosed == true) {
             _practiceWriter = null;
             _registeredPracticeSessions.clear();
+            _registeredRecoveryContext = null;
           }
           // Read committed storage even after an acknowledgement error, before
           // a queued settings change may serialize a dashboard snapshot.
@@ -104,15 +118,31 @@ extension _AppStatePracticeCommit on AppState {
 
   Future<PracticeSessionWriter> _acquirePracticeWriter() async {
     final existing = _practiceWriter;
-    if (existing != null) {
+    if (existing != null && !existing.isClosed) {
       await existing.acquire();
       return existing;
     }
+    if (existing != null) {
+      try {
+        await existing.close();
+      } catch (error) {
+        _log.e(
+          'practice',
+          'Previous worker cleanup requires verified recovery',
+          error: error,
+        );
+      }
+      _practiceWriter = null;
+      _registeredPracticeSessions.clear();
+      _registeredRecoveryContext = null;
+    }
+    (_practiceRepository as DatabasePracticeRepository)
+        .recoverIdlePracticeOwnership();
     final backup = await _maintenanceRepository.createSafetyBackup(
       reason: 'before_practice_ledger',
     );
     final writer = await PracticeSessionWriter.open(
-      path: (_practiceRepository as DatabasePracticeRepository).databasePath,
+      path: _practiceRepository.databasePath,
       backupPath: backup,
     );
     _practiceWriter = writer;

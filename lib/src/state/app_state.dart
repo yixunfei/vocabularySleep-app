@@ -21,6 +21,8 @@ import '../models/practice_export_format.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/practice_question_type.dart';
 import '../models/practice_session_record.dart';
+import '../models/practice_recovery_context.dart';
+import '../models/practice_recovered_session.dart';
 import '../models/practice_session_submission.dart';
 import '../models/settings_dto.dart';
 import '../models/sleep_daily_log.dart';
@@ -74,6 +76,7 @@ import '../utils/search_text_normalizer.dart' as search_text;
 part 'app_state_practice.dart';
 part 'app_state_practice_persistence.dart';
 part 'app_state_practice_commit.dart';
+part 'app_state_practice_recovery.dart';
 part 'app_state_playback.dart';
 part 'app_state_startup.dart';
 part 'app_state_sleep.dart';
@@ -225,6 +228,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Completer<void>? _practiceSubmissionBarrier;
   final List<VoidCallback> _deferredPracticeMutations = [];
   final Map<String, String> _registeredPracticeSessions = {};
+  PracticeRecoveryContext? _registeredRecoveryContext;
   bool _practiceDashboardLoaded = false;
   late final WeatherStore _weatherStore;
   late final bool _ownsWeatherStore;
@@ -1624,7 +1628,32 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     required PracticeSessionSubmission submission,
     required String title,
     required List<WordEntry> words,
-  }) => _commitDurablePracticeAnswer(submission, title, words);
+    PracticeRecoveryContext? recoveryContext,
+  }) => _commitDurablePracticeAnswer(submission, title, words, recoveryContext);
+
+  Future<void> preparePracticeRecovery(
+    PracticeRecoveryContext context,
+    Map<String, Object?> view,
+  ) => _withRecoveryWriter(
+    (writer) => _registerRecoveryContext(writer, context, view),
+  );
+  Future<void> updatePracticeRecoveryView(
+    String id,
+    int cursor,
+    Map<String, Object?> view,
+  ) => _withRecoveryWriter(
+    (writer) => writer.updateRecoveryView(id, cursor, view),
+  );
+  Future<void> setPracticeRecoveryStatus(String id, String status) =>
+      _withRecoveryWriter((writer) => writer.setRecoveryStatus(id, status));
+  Future<List<Map<String, Object?>>> listPracticeRecovery({
+    int limit = 50,
+    int offset = 0,
+  }) => _withRecoveryWriter(
+    (writer) => writer.listRecovery(limit: limit, offset: offset),
+  );
+  Future<PracticeRecoveredSession> readPracticeRecovery(String id) =>
+      _withRecoveryWriter((writer) => writer.readRecovery(id));
 
   Future<void> waitForPracticeSubmission() async {
     while (_practiceSubmissionBarrier != null) {
@@ -1638,6 +1667,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         await writer?.close();
         _practiceWriter = null;
         _registeredPracticeSessions.clear();
+        _registeredRecoveryContext = null;
       });
 
   void recordPracticeAnswer({

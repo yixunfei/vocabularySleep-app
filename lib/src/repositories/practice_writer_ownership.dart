@@ -70,7 +70,7 @@ void recoverGuardedPracticeLease(Database database) {
           'SELECT version FROM practice_ledger_version',
         );
         if (versions.length != 1 ||
-            versions.single['version'] != 1 ||
+            ![1, 2].contains(versions.single['version']) ||
             rows.length != 1 ||
             rows.single['id'] != 1 ||
             ![0, 1].contains(rows.single['writing']) ||

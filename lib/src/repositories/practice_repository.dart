@@ -39,6 +39,8 @@ class DatabasePracticeRepository
 
   final AppDatabaseService _database;
   String get databasePath => _database.dbPath;
+  void recoverIdlePracticeOwnership() =>
+      _database.recoverIdlePracticeOwnership();
   bool get hasPendingPracticeTasks => _database.hasPendingPracticeTasks;
 
   @override
