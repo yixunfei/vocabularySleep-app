@@ -371914,6 +371914,489 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.recovery.entry",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "继续已保存练习",
+        "en": "Continue saved practice",
+        "ja": "保存した練習を続ける",
+        "de": "Gespeicherte Übung fortsetzen",
+        "fr": "Reprendre un exercice enregistré",
+        "es": "Continuar práctica guardada",
+        "ru": "Продолжить сохранённую практику"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已保存的练习",
+        "en": "Saved practice",
+        "ja": "保存した練習",
+        "de": "Gespeicherte Übungen",
+        "fr": "Exercices enregistrés",
+        "es": "Prácticas guardadas",
+        "ru": "Сохранённая практика"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.hint",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "继续使用原词单，未完成练习优先显示。更换范围请返回练习页新开一轮。",
+        "en": "Continue the original word list. Unfinished sessions appear first. Start a new session from Practice to change the scope.",
+        "ja": "元の単語リストを続けます。未完了の練習が先に表示されます。範囲を変えるには練習画面から新しく開始してください。",
+        "de": "Die ursprüngliche Wortliste wird fortgesetzt. Offene Übungen stehen zuerst. Für einen anderen Umfang starte eine neue Übung.",
+        "fr": "Reprenez la liste de mots d’origine. Les exercices inachevés sont affichés en premier. Pour changer le périmètre, démarrez un nouvel exercice.",
+        "es": "Continúa la lista original. Las sesiones pendientes aparecen primero. Inicia otra sesión desde Práctica para cambiar el alcance.",
+        "ru": "Продолжается исходный список слов. Незавершённые занятия показаны первыми. Для смены набора начните новое занятие."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.empty",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "还没有已保存的练习。",
+        "en": "No saved practice yet.",
+        "ja": "保存した練習はありません。",
+        "de": "Noch keine gespeicherten Übungen.",
+        "fr": "Aucun exercice enregistré.",
+        "es": "Aún no hay prácticas guardadas.",
+        "ru": "Сохранённых занятий пока нет."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.load_failed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "暂时无法加载已保存练习，请重试。已提交答案会保留。",
+        "en": "Saved practice could not be loaded. Try again. Submitted answers are retained.",
+        "ja": "保存した練習を読み込めませんでした。再試行してください。確定済みの回答は保持されます。",
+        "de": "Gespeicherte Übungen konnten nicht geladen werden. Versuche es erneut. Bestätigte Antworten bleiben erhalten.",
+        "fr": "Impossible de charger les exercices. Réessayez. Les réponses validées sont conservées.",
+        "es": "No se pudieron cargar las prácticas. Reinténtalo. Se conservan las respuestas enviadas.",
+        "ru": "Не удалось загрузить занятия. Повторите попытку. Подтверждённые ответы сохранены."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.resume_failed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "无法继续本轮。内容可能已删除、身份已变化或恢复数据不可用；已提交答案保留，可重试或结束本轮。",
+        "en": "This session cannot be continued. Content may have been deleted or changed, or recovery data is unavailable. Submitted answers remain; retry or end the session.",
+        "ja": "この練習を続けられません。内容の削除・変更、または復元データの問題が考えられます。確定済みの回答は保持されます。再試行するか練習を終了してください。",
+        "de": "Diese Übung kann nicht fortgesetzt werden. Inhalte wurden möglicherweise gelöscht oder geändert, oder Wiederherstellungsdaten fehlen. Antworten bleiben erhalten; erneut versuchen oder Übung beenden.",
+        "fr": "Impossible de reprendre cet exercice. Le contenu a pu être supprimé ou modifié, ou les données de reprise sont indisponibles. Les réponses restent enregistrées ; réessayez ou terminez l’exercice.",
+        "es": "No se puede continuar esta sesión. El contenido pudo borrarse o cambiar, o los datos de recuperación no están disponibles. Las respuestas se conservan; reintenta o finaliza la sesión.",
+        "ru": "Продолжить нельзя: содержимое могло быть удалено или изменено либо данные восстановления недоступны. Ответы сохранены; повторите попытку или завершите занятие."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.progress",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已答 {answered} / {total} 题",
+        "en": "Answered {answered} / {total}",
+        "ja": "回答済み {answered} / {total} 問",
+        "de": "Beantwortet: {answered} / {total}",
+        "fr": "Réponses : {answered} / {total}",
+        "es": "Respondidas: {answered} / {total}",
+        "ru": "Отвечено: {answered} / {total}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "answered",
+        "total"
+      ]
+    },
+    {
+      "id": "practice.recovery.continue",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "继续练习",
+        "en": "Continue practice",
+        "ja": "練習を続ける",
+        "de": "Übung fortsetzen",
+        "fr": "Reprendre",
+        "es": "Continuar",
+        "ru": "Продолжить"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.results",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "查看结果",
+        "en": "View results",
+        "ja": "結果を見る",
+        "de": "Ergebnis ansehen",
+        "fr": "Voir les résultats",
+        "es": "Ver resultados",
+        "ru": "Посмотреть результат"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.end",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "结束本轮",
+        "en": "End session",
+        "ja": "この練習を終了",
+        "de": "Übung beenden",
+        "fr": "Terminer l’exercice",
+        "es": "Finalizar sesión",
+        "ru": "Завершить занятие"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.end_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "结束这轮练习？",
+        "en": "End this session?",
+        "ja": "この練習を終了しますか？",
+        "de": "Diese Übung beenden?",
+        "fr": "Terminer cet exercice ?",
+        "es": "¿Finalizar esta sesión?",
+        "ru": "Завершить это занятие?"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.end_hint",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已提交的答案和学习记录会保留，本轮不再续练。之后可开始新的一轮。",
+        "en": "Submitted answers and learning records will be kept. This session can no longer be continued. You can start a new one.",
+        "ja": "確定済みの回答と学習記録は保持されます。この練習は再開できなくなりますが、新しい練習を開始できます。",
+        "de": "Bestätigte Antworten und Lerndaten bleiben erhalten. Diese Übung kann danach nicht fortgesetzt werden. Du kannst eine neue starten.",
+        "fr": "Les réponses validées et les données d’apprentissage seront conservées. Cet exercice ne pourra plus être repris. Vous pourrez en démarrer un nouveau.",
+        "es": "Se conservarán las respuestas y los registros de aprendizaje. Esta sesión no se podrá continuar. Podrás iniciar otra.",
+        "ru": "Ответы и записи обучения сохранятся. Продолжить это занятие будет нельзя, но можно начать новое."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.more",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "加载更多",
+        "en": "Load more",
+        "ja": "さらに読み込む",
+        "de": "Mehr laden",
+        "fr": "Charger plus",
+        "es": "Cargar más",
+        "ru": "Загрузить ещё"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.active",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "进行中",
+        "en": "In progress",
+        "ja": "進行中",
+        "de": "In Bearbeitung",
+        "fr": "En cours",
+        "es": "En curso",
+        "ru": "В процессе"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.paused",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已暂停",
+        "en": "Paused",
+        "ja": "一時停止",
+        "de": "Pausiert",
+        "fr": "En pause",
+        "es": "En pausa",
+        "ru": "Приостановлено"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.completed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已完成",
+        "en": "Completed",
+        "ja": "完了",
+        "de": "Abgeschlossen",
+        "fr": "Terminé",
+        "es": "Completada",
+        "ru": "Завершено"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.abandoned",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已结束",
+        "en": "Ended",
+        "ja": "終了済み",
+        "de": "Beendet",
+        "fr": "Clos",
+        "es": "Finalizada",
+        "ru": "Закрыто"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.unavailable",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "这条记录缺少完整恢复信息或格式不受支持，无法续练；已提交答案保留。",
+        "en": "This record lacks complete recovery data or uses an unsupported format. It cannot be continued; submitted answers are retained.",
+        "ja": "完全な復元情報がないか、未対応の形式です。再開できませんが、確定済みの回答は保持されます。",
+        "de": "Vollständige Wiederherstellungsdaten fehlen oder das Format wird nicht unterstützt. Fortsetzen ist nicht möglich; Antworten bleiben erhalten.",
+        "fr": "Les données de reprise sont incomplètes ou le format n’est pas pris en charge. La reprise est impossible ; les réponses sont conservées.",
+        "es": "Los datos de recuperación están incompletos o el formato no es compatible. No se puede continuar; las respuestas se conservan.",
+        "ru": "Данные восстановления неполны или формат не поддерживается. Продолжение недоступно; ответы сохранены."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.retry",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "重试",
+        "en": "Retry",
+        "ja": "再試行",
+        "de": "Erneut versuchen",
+        "fr": "Réessayer",
+        "es": "Reintentar",
+        "ru": "Повторить"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_widgets.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.recovery.unsupported",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "当前平台暂不支持继续已保存练习。",
+        "en": "Continuing saved practice is not supported on this platform.",
+        "ja": "この環境では保存した練習の再開に対応していません。",
+        "de": "Gespeicherte Übungen können auf dieser Plattform nicht fortgesetzt werden.",
+        "fr": "La reprise des exercices enregistrés n’est pas prise en charge sur cette plateforme.",
+        "es": "Esta plataforma no permite continuar prácticas guardadas.",
+        "ru": "На этой платформе нельзя продолжить сохранённую практику."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_recovery_page.dart",
+          "line": 1,
+          "context": "saved practice continuation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
   ],
   "lastPlan424HistoryPeriodic": {

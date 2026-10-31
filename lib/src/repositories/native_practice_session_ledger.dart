@@ -226,10 +226,14 @@ final class NativePracticeSessionLedger {
     }
     final wordId = entry.id;
     if (wordId != null && wordId > 0) {
-      final words = db.select('SELECT wordbook_id FROM words WHERE id=?', [
-        wordId,
-      ]);
-      if (words.isEmpty || words.single['wordbook_id'] != entry.wordbookId) {
+      final words = db.select(
+        'SELECT wordbook_id,word,entry_uid FROM words WHERE id=?',
+        [wordId],
+      );
+      if (words.isEmpty ||
+          words.single['wordbook_id'] != entry.wordbookId ||
+          words.single['word'] != entry.word ||
+          (words.single['entry_uid'] ?? '') != (entry.entryUid ?? '')) {
         throw StateError('Answer content was deleted or replaced');
       }
     }

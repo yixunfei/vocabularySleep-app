@@ -10,6 +10,7 @@ import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/practice_session_snapshot.dart';
 import '../../models/practice_recovery_context.dart';
+import '../../models/practice_recovered_session.dart';
 import '../../models/practice_session_submission.dart';
 import '../../models/settings_dto.dart';
 import '../../models/word_entry.dart';
@@ -68,7 +69,32 @@ class PracticeSessionPage extends ConsumerStatefulWidget {
     this.rotationSourceCount,
     this.rotationBatchSize,
     this.rotationCursorAdvance,
+    this.recoveredSession,
   });
+
+  factory PracticeSessionPage.recovered(PracticeRecoveredSession saved) {
+    if (saved.status == 'abandoned') {
+      throw StateError('Abandoned practice cannot resume');
+    }
+    final definition = saved.recoveryContext;
+    return PracticeSessionPage(
+      title: definition.title,
+      words: saved.words,
+      subtitle: definition.subtitle,
+      shuffle: definition.shuffled,
+      rotationKey: definition.rotationKey,
+      rotationSource: definition.rotationSource == null
+          ? null
+          : PracticeRoundSource.values.firstWhere(
+              (s) => s.name == definition.rotationSource,
+            ),
+      rotationSourceCount: definition.rotationSourceCount,
+      rotationBatchSize: definition.rotationBatchSize,
+      rotationCursorAdvance: definition.rotationCursorAdvance,
+      recoveredSession: saved,
+    );
+  }
+  final PracticeRecoveredSession? recoveredSession;
 
   final String title;
   final List<WordEntry> words;
@@ -144,7 +170,11 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   @override
   void initState() {
     super.initState();
-    _startSessionEngine(widget.words, shuffle: widget.shuffle);
+    if (widget.recoveredSession case final saved?) {
+      _restoreSavedSession(saved);
+    } else {
+      _startSessionEngine(widget.words, shuffle: widget.shuffle);
+    }
     _rebuildSessionDerivedCaches();
   }
 
@@ -156,12 +186,24 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
     final state = ref.read(appStateProvider);
     _appState = state;
-    _autoAddWeakWordsToTask = state.practiceAutoAddWeakWordsToTask;
-    _autoPlayPronunciation = state.practiceAutoPlayPronunciation;
-    _hintRevealed = state.practiceShowHintsByDefault;
-    _showHintsByDefault = state.practiceShowHintsByDefault;
-    _answerFeedbackDialogEnabled = state.practiceShowAnswerFeedbackDialog;
-    _questionType = state.practiceDefaultQuestionType;
+    final saved = widget.recoveredSession;
+    final preferences = saved == null
+        ? null
+        : PracticeSessionPreferences.fromJsonValue(saved.view);
+    _autoAddWeakWordsToTask =
+        preferences?.autoAddWeakWordsToTask ??
+        state.practiceAutoAddWeakWordsToTask;
+    _autoPlayPronunciation =
+        preferences?.autoPlayPronunciation ??
+        state.practiceAutoPlayPronunciation;
+    _showHintsByDefault =
+        preferences?.showHintsByDefault ?? state.practiceShowHintsByDefault;
+    _hintRevealed = _showHintsByDefault;
+    _answerFeedbackDialogEnabled =
+        preferences?.showAnswerFeedbackDialog ??
+        state.practiceShowAnswerFeedbackDialog;
+    _questionType =
+        preferences?.defaultQuestionType ?? state.practiceDefaultQuestionType;
     _sessionPreferencesLoaded = true;
     _prepareCurrentQuestion();
     _queueInitialRecoverySave();
@@ -368,6 +410,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
     return <Widget>[
       Card(
+        key: const ValueKey('practice-session-result'),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Column(
@@ -1576,7 +1619,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         ..clear()
         ..addAll(nextWeakWords);
       _revealed = false;
-      _hintRevealed = state.practiceShowHintsByDefault;
+      _hintRevealed = _showHintsByDefault;
       _pendingAnswerFeedback = null;
     });
 
@@ -1625,6 +1668,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   }
 
   bool get _supportsNextBatch =>
+      widget.recoveredSession == null &&
       widget.rotationKey != null &&
       widget.rotationSource != null &&
       widget.rotationSourceCount != null &&
@@ -1652,7 +1696,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       _weakWords.clear();
       _weakReasonIdsByWord.clear();
       _revealed = false;
-      _hintRevealed = ref.read(appStateProvider).practiceShowHintsByDefault;
+      _hintRevealed = _showHintsByDefault;
       _pendingAnswerFeedback = null;
     });
     _prepareCurrentQuestion();

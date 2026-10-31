@@ -377,6 +377,11 @@ void main() {
           sql.select('SELECT * FROM practice_session_recovery'),
           hasLength(1),
         );
+        await expectLater(
+          writer!.submit(answer(0)),
+          throwsA(isA<PracticeWriterException>()),
+        );
+        expect(sql.select('SELECT * FROM practice_answer_receipts'), isEmpty);
       },
     );
   }

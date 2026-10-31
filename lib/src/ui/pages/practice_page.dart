@@ -24,6 +24,7 @@ import 'practice_notebook_page.dart';
 import 'practice_review_page.dart';
 import 'practice_support.dart';
 import 'practice_session_page.dart';
+import 'practice_recovery_page.dart';
 import 'review_session_page.dart';
 
 part 'practice_page_helpers.dart';
@@ -99,7 +100,34 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     ref.watch(appStateProvider.select(_PracticePageRebuildToken.fromState));
     return ValueListenableBuilder<int>(
       valueListenable: state.practiceRevisionListenable,
-      builder: (context, revision, child) => _buildContent(context, ref, state),
+      builder: (context, revision, child) => Column(
+        children: [
+          if (state.isModuleEnabled(ModuleIds.practice))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.tonalIcon(
+                  key: const ValueKey('practice-recovery-entry'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                  ),
+                  icon: const Icon(Icons.history_rounded),
+                  onPressed: () => pushModuleRoute<void>(
+                    context,
+                    state: state,
+                    moduleId: ModuleIds.practice,
+                    builder: (_) => const PracticeRecoveryPage(),
+                  ),
+                  label: Text(
+                    AppI18n(state.uiLanguage).t('practice.recovery.entry'),
+                  ),
+                ),
+              ),
+            ),
+          Expanded(child: _buildContent(context, ref, state)),
+        ],
+      ),
     );
   }
 

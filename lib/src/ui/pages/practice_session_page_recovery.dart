@@ -1,6 +1,24 @@
 part of 'practice_session_page.dart';
 
 extension _PracticePageRecovery on _PracticeSessionPageState {
+  void _restoreSavedSession(PracticeRecoveredSession saved) {
+    _sessionEngine = DefaultPracticeSessionEngine.restore(saved.engineSnapshot);
+    _sessionEngine.resume();
+    _recoveryContext = saved.recoveryContext;
+    for (final answer in saved.answers) {
+      final word = saved.words[answer.index];
+      final bucket = answer.remembered ? _rememberedWords : _weakWords;
+      if (bucket.every((entry) => !_isSameWord(entry, word))) bucket.add(word);
+      if (answer.remembered) {
+        _weakReasonIdsByWord.remove(_reasonKey(word));
+      } else {
+        _weakReasonIdsByWord[_reasonKey(word)] = answer.weakReasonIds.isEmpty
+            ? const ['recall']
+            : answer.weakReasonIds;
+      }
+    }
+  }
+
   Map<String, Object?> _recoveryView() => PracticeSessionPreferences(
     defaultQuestionType: _questionType,
     autoAddWeakWordsToTask: _autoAddWeakWordsToTask,

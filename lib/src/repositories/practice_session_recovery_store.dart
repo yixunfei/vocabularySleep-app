@@ -85,7 +85,8 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
       COALESCE(r.status,CASE WHEN s.cursor=s.total THEN 'completed' ELSE 'paused' END) AS status,
       r.created_at,r.updated_at FROM practice_sessions s
       LEFT JOIN practice_session_recovery r USING(session_id)
-      ORDER BY COALESCE(r.updated_at,'') DESC,s.rowid DESC LIMIT ? OFFSET ?''',
+      ORDER BY CASE WHEN r.status IN ('active','paused') THEN 0 WHEN r.status='completed' THEN 1 ELSE 2 END,
+      COALESCE(r.updated_at,'') DESC,s.rowid DESC LIMIT ? OFFSET ?''',
           [limit, offset],
         )
         .map(
