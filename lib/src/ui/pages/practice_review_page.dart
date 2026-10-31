@@ -8,6 +8,10 @@ import '../../models/practice_export_format.dart';
 import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state_provider.dart';
+import '../../state/app_state.dart';
+import '../../core/module_system/module_id.dart';
+import '../module/module_access.dart';
+import 'practice_notebook_page.dart';
 import '../modal_helpers.dart';
 import '../widgets/practice_quality_summary.dart';
 import 'practice_support.dart';
@@ -37,13 +41,17 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(appStateProvider);
+    return ValueListenableBuilder<int>(
+      valueListenable: state.practiceRevisionListenable,
+      builder: (context, revision, child) => _buildContent(context, state),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, AppState state) {
     final i18n = AppI18n(state.uiLanguage);
     final now = DateTime.now();
     final filteredHistory = _filterHistory(state.practiceSessionHistory, now);
-    final filteredNotebook = _filterNotebook(
-      state.practiceWrongNotebookEntries,
-      filteredHistory,
-    );
+    final filteredNotebook = state.practiceWrongNotebookEntries;
     final trendBuckets = _buildTrendBuckets(filteredHistory);
     final reasonCounts = <String, int>{};
     for (final record in filteredHistory) {
@@ -112,6 +120,20 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            key: const ValueKey('practice-report-review'),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => pushModuleRoute<void>(
+              context,
+              state: state,
+              moduleId: ModuleIds.practice,
+              builder: (_) => const PracticeNotebookPage(),
+            ),
+            icon: const Icon(Icons.fitness_center_rounded),
+            label: Text(i18n.t('practice.result.open_notebook')),
+          ),
+          Text(i18n.t('practice.result.notebook_scope')),
           const SizedBox(height: 16),
           _buildTrendCard(context, i18n, trendBuckets),
           const SizedBox(height: 16),
@@ -142,9 +164,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                       _StatChip(
                         icon: Icons.menu_book_rounded,
                         value: '$reviewed',
-                        label: i18n.t(
-                          'inline.ui.pages.practice_review_page.reviewed_1ba9b3',
-                        ),
+                        label: i18n.t('practice.result.attempts_label'),
                       ),
                       _StatChip(
                         icon: Icons.query_stats_rounded,
@@ -245,7 +265,18 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                                     right.value.compareTo(left.value),
                               ))
                               .map(
-                                (entry) => Chip(
+                                (entry) => ActionChip(
+                                  key: ValueKey(
+                                    'practice-report-reason-${entry.key}',
+                                  ),
+                                  onPressed: () => pushModuleRoute<void>(
+                                    context,
+                                    state: state,
+                                    moduleId: ModuleIds.practice,
+                                    builder: (_) => PracticeNotebookPage(
+                                      initialReason: entry.key,
+                                    ),
+                                  ),
                                   avatar: Icon(
                                     practiceWeakReasonIcon(entry.key),
                                     size: 16,
@@ -315,20 +346,6 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
     return source
         .where((record) => !record.practicedAt.toLocal().isBefore(rangeStart))
         .toList(growable: false);
-  }
-
-  List<WordEntry> _filterNotebook(
-    List<WordEntry> notebook,
-    List<PracticeSessionRecord> history,
-  ) {
-    if (_range == _PracticeReviewRange.all || history.isEmpty) {
-      return notebook;
-    }
-    final relevantTitles = history.map((record) => record.title).toSet();
-    if (relevantTitles.isEmpty) {
-      return const <WordEntry>[];
-    }
-    return notebook;
   }
 
   Widget _buildTrendCard(
@@ -506,9 +523,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                           value: '${selectedBucket?.sessionCount ?? 0}',
                         ),
                         _MiniBadge(
-                          label: i18n.t(
-                            'inline.ui.pages.practice_review_page.reviewed_1ba9b3',
-                          ),
+                          label: i18n.t('practice.result.attempts_label'),
                           value: '${selectedBucket?.total ?? 0}',
                         ),
                         _MiniBadge(
@@ -668,9 +683,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
       _PracticeTrendMetric.accuracy => i18n.t(
         'practice.feedback.recall_metric',
       ),
-      _PracticeTrendMetric.reviewed => i18n.t(
-        'inline.ui.pages.practice_review_page.reviewed_1ba9b3',
-      ),
+      _PracticeTrendMetric.reviewed => i18n.t('practice.result.attempts_label'),
       _PracticeTrendMetric.weak => i18n.t(
         'inline.ui.pages.practice_review_page.weak_19dbb1',
       ),

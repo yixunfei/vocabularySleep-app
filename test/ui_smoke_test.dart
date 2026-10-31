@@ -6793,7 +6793,7 @@ void main() {
       );
       expect(find.text('Trend card'), findsOneWidget);
       expect(find.text('Recall rate'), findsWidgets);
-      expect(find.text('Reviewed'), findsWidgets);
+      expect(find.text('Answers'), findsWidgets);
       expect(find.text('Weak'), findsWidgets);
       expect(find.text('Weekly'), findsOneWidget);
       expect(find.text('Monthly'), findsOneWidget);
@@ -9041,6 +9041,9 @@ class _FakeAppState extends ChangeNotifier
     }
     notifyListeners();
   }
+
+  @override
+  WordEntry wordDetailsForEntry(WordEntry entry) => entry;
 
   @override
   Future<void> selectWordEntry(WordEntry entry) async {

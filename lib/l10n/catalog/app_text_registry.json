@@ -373168,13 +373168,13 @@
       "status": "runtime_wired",
       "sourceSystem": "AppI18n.t",
       "texts": {
-        "zh": "回忆达成率 {recordAccuracy}% · 已想起 {recordRemembered}/{recordTotal} · 待复习 {recordWeakCount}",
-        "en": "Recall {recordAccuracy}% · Recalled {recordRemembered}/{recordTotal} · To review {recordWeakCount}",
-        "ja": "想起 {recordAccuracy}% · 想起済み {recordRemembered}/{recordTotal} · 要復習 {recordWeakCount}",
-        "de": "Erinnerung {recordAccuracy}% · Erinnert {recordRemembered}/{recordTotal} · Wiederholen {recordWeakCount}",
-        "fr": "Rappel {recordAccuracy}% · Retenus {recordRemembered}/{recordTotal} · À revoir {recordWeakCount}",
-        "es": "Recuerdo {recordAccuracy}% · Recordadas {recordRemembered}/{recordTotal} · Por repasar {recordWeakCount}",
-        "ru": "Вспоминание {recordAccuracy}% · Вспомнили {recordRemembered}/{recordTotal} · Повторить {recordWeakCount}"
+        "zh": "回忆达成率 {recordAccuracy}% · 回答 {recordTotal} 次，想起 {recordRemembered} 次、未想起 {recordWeakCount} 次",
+        "en": "Recall {recordAccuracy}% · {recordTotal} answers: {recordRemembered} recalled, {recordWeakCount} not recalled",
+        "ja": "想起率 {recordAccuracy}% · 回答 {recordTotal} 回：想起 {recordRemembered} 回、未想起 {recordWeakCount} 回",
+        "de": "Erinnerung {recordAccuracy}% · {recordTotal} Antworten: {recordRemembered} erinnert, {recordWeakCount} nicht erinnert",
+        "fr": "Rappel {recordAccuracy}% · {recordTotal} réponses : {recordRemembered} retenues, {recordWeakCount} non retenues",
+        "es": "Recuerdo {recordAccuracy}% · {recordTotal} respuestas: {recordRemembered} recordadas, {recordWeakCount} no recordadas",
+        "ru": "Вспоминание {recordAccuracy}% · {recordTotal} ответов: {recordRemembered} вспомнили, {recordWeakCount} не вспомнили"
       },
       "sources": [
         {
@@ -373190,6 +373190,298 @@
         "recordTotal",
         "recordWeakCount"
       ]
+    },
+    {
+      "id": "practice.result.counts",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回答 {attempts} 次 · {unique} 个词条 · 待加强 {reinforce} 个",
+        "en": "{attempts} answers · {unique} entries · {reinforce} to strengthen",
+        "ja": "回答 {attempts} 回 · {unique} 語 · 要強化 {reinforce} 語",
+        "de": "{attempts} Antworten · {unique} Einträge · {reinforce} festigen",
+        "fr": "{attempts} réponses · {unique} entrées · {reinforce} à renforcer",
+        "es": "{attempts} respuestas · {unique} entradas · {reinforce} por reforzar",
+        "ru": "{attempts} ответов · {unique} записей · {reinforce} для закрепления"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page_result.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "attempts",
+        "reinforce",
+        "unique"
+      ]
+    },
+    {
+      "id": "practice.result.latest_rule",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "词条按本轮最后一次回答归类；再学与困难的词可加强练习。",
+        "en": "Entries use their last answer in this round. Again and Hard can be practised again.",
+        "ja": "語の分類は今回の最後の回答に基づきます。「もう一度」と「難しい」を再練習できます。",
+        "de": "Einträge zählen nach der letzten Antwort dieser Runde. „Nochmal“ und „Schwer“ lassen sich erneut üben.",
+        "fr": "Le classement suit la dernière réponse du tour. Les entrées « À revoir » et « Difficile » peuvent être retravaillées.",
+        "es": "Las entradas se clasifican por su última respuesta de la ronda. Puedes reforzar «Otra vez» y «Difícil».",
+        "ru": "Категория записи определяется последним ответом в раунде. «Снова» и «Трудно» можно повторить."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page_result.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.result.reinforce_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本轮待加强词",
+        "en": "Entries to strengthen",
+        "ja": "今回の要強化語",
+        "de": "Einträge zum Festigen",
+        "fr": "Entrées à renforcer",
+        "es": "Entradas por reforzar",
+        "ru": "Записи для закрепления"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page_result.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.result.open_notebook",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "筛选错题并复习",
+        "en": "Filter and review notebook",
+        "ja": "誤答を絞り込んで復習",
+        "de": "Fehler filtern und wiederholen",
+        "fr": "Filtrer et revoir les erreurs",
+        "es": "Filtrar y repasar errores",
+        "ru": "Отобрать и повторить ошибки"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page_result.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.result.notebook_scope",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回答次数与回忆率按题位统计；错题本显示当前词条，可按错因、词书和到期状态筛选，不受报告时间范围限制。",
+        "en": "Answers and recall rate count question positions. The notebook shows current entries, filtered by reason, book and due status, independently of the report date range.",
+        "ja": "回答数と想起率は出題位置ごとに集計します。誤答帳は現在の語を表示し、理由・単語帳・復習期限で絞り込めます。レポート期間には連動しません。",
+        "de": "Antworten und Erinnerungsrate zählen Aufgabenpositionen. Das Fehlerbuch zeigt aktuelle Einträge mit Filtern für Grund, Buch und Fälligkeit, unabhängig vom Berichtszeitraum.",
+        "fr": "Les réponses et le taux de rappel comptent les questions. Le carnet affiche les entrées actuelles, filtrables par motif, livre et échéance, indépendamment de la période du rapport.",
+        "es": "Las respuestas y la tasa de recuerdo cuentan posiciones. El cuaderno muestra entradas actuales filtrables por motivo, libro y vencimiento, sin depender del periodo del informe.",
+        "ru": "Ответы и успешность вспоминания считаются по вопросам. В тетради — текущие записи с фильтрами по причине, книге и сроку, независимо от периода отчёта."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_review_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.result.attempts_label",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "回答次数",
+        "en": "Answers",
+        "ja": "回答回数",
+        "de": "Antworten",
+        "fr": "Réponses",
+        "es": "Respuestas",
+        "ru": "Ответы"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_review_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.content.details",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "词条详情与跟读",
+        "en": "Entry details and speaking practice",
+        "ja": "語の詳細と発音練習",
+        "de": "Eintrag und Sprechübung",
+        "fr": "Détails et entraînement oral",
+        "es": "Detalles y práctica oral",
+        "ru": "Запись и практика произношения"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.content.audio_hint",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "重听使用当前语音设置；无可用语音时，仍可看词和自评。跟读由你另行启动。",
+        "en": "Replay uses your voice settings. Without available speech, you can still read and rate recall. Speaking practice starts only when you choose it.",
+        "ja": "再生には現在の音声設定を使います。音声がなくても語を見て自己評価できます。発音練習は自分で開始します。",
+        "de": "Die Wiedergabe nutzt deine Spracheinstellungen. Ohne verfügbare Stimme bleiben Lesen und Selbsteinschätzung möglich. Sprechübungen startest du selbst.",
+        "fr": "La réécoute utilise vos réglages vocaux. Sans voix disponible, lecture et autoévaluation restent possibles. Vous lancez vous-même la pratique orale.",
+        "es": "La escucha usa tus ajustes de voz. Sin voz disponible puedes leer y valorar el recuerdo. La práctica oral solo empieza si la eliges.",
+        "ru": "Повторное прослушивание использует ваши голосовые настройки. Без голоса можно читать и оценивать вспоминание. Практика речи запускается по вашему выбору."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.content.missing_meaning",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "此词条缺少可用释义，使用闪卡自评；不会生成释义或客观题答案。",
+        "en": "This entry has no usable meaning. Use flashcard self-rating; no meaning or objective answer is invented.",
+        "ja": "利用できる意味がないため、カードで自己評価します。意味や正解は生成しません。",
+        "de": "Keine nutzbare Bedeutung vorhanden. Nutze die Karte zur Selbsteinschätzung; Bedeutung und Testantwort werden nicht erfunden.",
+        "fr": "Aucun sens exploitable. Utilisez la carte et l’autoévaluation ; aucun sens ni réponse objective n’est inventé.",
+        "es": "No hay significado utilizable. Usa la tarjeta para autoevaluarte; no se inventa significado ni respuesta objetiva.",
+        "ru": "Нет пригодного значения. Используйте карточку с самооценкой; значение и ответ не выдумываются."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.content.fallback_distractors",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本轮不同释义不足，无法生成可靠选项，此题改用闪卡自评。",
+        "en": "This round lacks enough distinct meanings for reliable choices. This question uses flashcard self-rating.",
+        "ja": "選択肢に使える異なる意味が足りないため、この問題はカードの自己評価に切り替えます。",
+        "de": "Für verlässliche Optionen fehlen unterschiedliche Bedeutungen. Diese Aufgabe nutzt eine Karte zur Selbsteinschätzung.",
+        "fr": "Les sens distincts sont insuffisants pour des choix fiables. Cette question utilise une carte avec autoévaluation.",
+        "es": "Faltan significados distintos para opciones fiables. Esta pregunta usa una tarjeta con autoevaluación.",
+        "ru": "Недостаточно разных значений для надёжных вариантов. Этот вопрос заменён карточкой с самооценкой."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.content.fallback_spelling",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "此词条没有可判定的拼写，此题改用闪卡自评。",
+        "en": "This entry has no assessable spelling. This question uses flashcard self-rating.",
+        "ja": "採点できる綴りがないため、この問題はカードで自己評価します。",
+        "de": "Die Schreibweise lässt sich nicht prüfen. Diese Aufgabe nutzt eine Karte zur Selbsteinschätzung.",
+        "fr": "L’orthographe ne peut pas être évaluée. Cette question utilise une carte avec autoévaluation.",
+        "es": "No hay ortografía evaluable. Esta pregunta usa una tarjeta con autoevaluación.",
+        "ru": "Написание нельзя оценить. Этот вопрос заменён карточкой с самооценкой."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.content.mixed_reduced",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "混合练习仅使用此词条支持的题型；内容不足的选择题或拼写题已跳过。",
+        "en": "Mixed practice uses only supported types for this entry. Choice or spelling types with insufficient content are skipped.",
+        "ja": "混合練習はこの語で利用できる形式のみを使い、内容不足の選択式・綴り問題は省略します。",
+        "de": "Gemischtes Üben nutzt nur geeignete Aufgabentypen. Auswahl- oder Schreibaufgaben mit unzureichendem Inhalt werden übersprungen.",
+        "fr": "Le mode mixte utilise les types adaptés à cette entrée. Les choix et dictées sans contenu suffisant sont ignorés.",
+        "es": "La práctica mixta usa solo los tipos compatibles. Se omiten elección u ortografía con contenido insuficiente.",
+        "ru": "Смешанная практика использует подходящие типы. Выбор и написание с недостаточным содержимым пропускаются."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page.dart",
+          "line": 1,
+          "context": "PLAN_497 actionable results and content availability"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
   ],
   "lastPlan424HistoryPeriodic": {

@@ -103,7 +103,8 @@ void main() {
       );
       expect(h.state.practiceSessionHistory, hasLength(1));
       expect(h.state.practiceTodaySessions, 1);
-      final newRound = find.widgetWithText(FilledButton, 'New round');
+      final newRound = find.byKey(const ValueKey('practice-result-repeat'));
+      expect(find.widgetWithText(OutlinedButton, 'New round'), findsOneWidget);
       await tester.scrollUntilVisible(
         newRound,
         220,

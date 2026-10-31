@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/word_entry.dart';
+import '../../services/learning/practice_content_policy.dart';
 
 const List<String> practiceWeakReasonIds = <String>[
   'recall',
@@ -79,10 +80,4 @@ String practiceMeaningText(WordEntry entry) {
   return entry.displayMeaning.trim();
 }
 
-String normalizePracticeAnswer(String value) {
-  return value
-      .trim()
-      .toLowerCase()
-      .replaceAll(RegExp(r'\s+'), '')
-      .replaceAll(RegExp(r'[^a-z0-9\u4e00-\u9fff]+'), '');
-}
+String normalizePracticeAnswer(String value) => normalizePracticeText(value);

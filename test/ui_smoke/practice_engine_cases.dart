@@ -18,7 +18,13 @@ void _registerPracticeEngineCases() {
     first();
     await tester.pumpAndSettle();
     expect(state.practiceSessionHistory.single.total, 1);
-    (await _answerAction(tester, 'Restart'))();
+    final repeat = find.byKey(const ValueKey('practice-result-repeat'));
+    await tester.scrollUntilVisible(
+      repeat,
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    tester.widget<OutlinedButton>(repeat).onPressed!();
     await tester.pumpAndSettle();
     first();
     await tester.pumpAndSettle();

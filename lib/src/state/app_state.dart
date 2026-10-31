@@ -1826,6 +1826,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> selectWordEntry(WordEntry entry) => _selectWordEntryImpl(entry);
 
+  /// Read details without moving the study/playback cursor. Missing or removed
+  /// entries retain the practice snapshot rather than resolving another word.
+  WordEntry wordDetailsForEntry(WordEntry entry) =>
+      _hydrateWordEntryIfNeeded(entry);
+
   Future<void> createWordbook(String name) async {
     if (name.trim().isEmpty) return;
     _setBusy(true);

@@ -98,13 +98,3 @@ class _PendingPracticeAnswerFeedback {
     );
   }
 }
-
-class _PracticeMeaningCandidate {
-  const _PracticeMeaningCandidate({
-    required this.meaning,
-    required this.normalizedMeaning,
-  });
-
-  final String meaning;
-  final String normalizedMeaning;
-}

@@ -400,7 +400,7 @@ final class NativePracticeSessionLedger {
       final word = WordEntry.fromJsonMap(
         (answer['entry'] as Map).cast<String, Object?>(),
       );
-      final key = word.collectionReferenceKey.toLowerCase();
+      final key = word.stableIdentityKey;
       if (answer['remembered'] == true) {
         reasons.remove(key);
       } else {

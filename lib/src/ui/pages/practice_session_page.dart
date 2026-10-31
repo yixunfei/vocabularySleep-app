@@ -10,6 +10,13 @@ import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/answer_quality.dart';
 import '../../services/learning/weak_reason_advisor.dart';
+import '../../services/learning/practice_content_policy.dart';
+import '../../services/learning/practice_round_outcome.dart';
+import 'practice_today_plan_card.dart';
+import 'practice_notebook_page.dart';
+import 'practice_review_page.dart';
+import 'word_detail_page.dart';
+import '../wordbook_localization.dart';
 import '../widgets/practice_quality_controls.dart';
 import '../widgets/practice_quality_summary.dart';
 import '../../models/practice_session_snapshot.dart';
@@ -32,6 +39,7 @@ import 'practice_support.dart';
 part 'practice_session_page_models.dart';
 part 'practice_session_page_recovery.dart';
 part 'practice_session_page_feedback.dart';
+part 'practice_session_page_result.dart';
 
 const int _practiceAnswerTransitionWarnThresholdMs = 120;
 
@@ -123,19 +131,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   Future<void>? _initialRecoverySave;
   late PracticeSessionEngine _sessionEngine;
   List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
-  Map<String, String> _sessionMeaningByEntryKey = <String, String>{};
-  List<_PracticeMeaningCandidate> _sessionMeaningCandidates =
-      const <_PracticeMeaningCandidate>[];
-  final List<WordEntry> _rememberedWords = <WordEntry>[];
-  final List<WordEntry> _weakWords = <WordEntry>[];
-  final Map<String, List<String>> _weakReasonIdsByWord =
-      <String, List<String>>{};
+  late PracticeContentPolicy _contentPolicy;
   final TextEditingController _spellingController = TextEditingController();
   final FocusNode _spellingFocusNode = FocusNode();
   final Set<String> _selectedWeakReasons = <String>{};
 
   int get _index => _sessionEngine.snapshot.currentIndex;
-  int get _remembered => _sessionEngine.snapshot.rememberedCount;
   bool _revealed = false;
   bool _hintRevealed = false;
   bool _showHintsByDefault = false;
@@ -330,50 +331,12 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     return _questionType;
   }
 
-  List<PracticeQuestionType> get _sessionAvailableQuestionTypes {
-    final available = <PracticeQuestionType>{PracticeQuestionType.flashcard};
-    if (_sessionWords.any(_canBuildMeaningChoice)) {
-      available.add(PracticeQuestionType.meaningChoice);
-    }
-    if (_sessionWords.any(
-      (word) => _practiceMeaningForEntry(word).isNotEmpty,
-    )) {
-      available.add(PracticeQuestionType.spelling);
-    }
-    if (available.length >= 2) {
-      available.add(PracticeQuestionType.mixed);
-    }
-    return PracticeQuestionType.values
-        .where((type) => available.contains(type))
-        .toList(growable: false);
-  }
+  // Keep all modes selectable so an unavailable mode can explain its fallback.
+  List<PracticeQuestionType> get _sessionAvailableQuestionTypes =>
+      PracticeQuestionType.values;
 
-  List<PracticeQuestionType> _supportedQuestionTypes(WordEntry word) {
-    final supported = <PracticeQuestionType>[PracticeQuestionType.flashcard];
-    if (_canBuildMeaningChoice(word)) {
-      supported.add(PracticeQuestionType.meaningChoice);
-    }
-    if (_practiceMeaningForEntry(word).isNotEmpty) {
-      supported.add(PracticeQuestionType.spelling);
-    }
-    return supported;
-  }
-
-  bool _canBuildMeaningChoice(WordEntry word) {
-    final currentMeaning = _practiceMeaningForEntry(word);
-    if (currentMeaning.isEmpty) {
-      return false;
-    }
-    final currentNormalizedMeaning = normalizePracticeAnswer(currentMeaning);
-    final distractorCount = _sessionMeaningCandidates
-        .where(
-          (candidate) =>
-              candidate.normalizedMeaning != currentNormalizedMeaning,
-        )
-        .take(2)
-        .length;
-    return distractorCount >= 2;
-  }
+  List<PracticeQuestionType> _supportedQuestionTypes(WordEntry word) =>
+      _contentPolicy.supported(word);
 
   List<Widget> _buildSession(
     BuildContext context,
@@ -385,6 +348,14 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   ) {
     return <Widget>[
       _buildProgressCard(context, state, i18n, total, progress),
+      if (_contentNotice(current) case final notice?)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
+            i18n.t(notice),
+            key: const ValueKey('practice-content-notice'),
+          ),
+        ),
       const SizedBox(height: 16),
       ...switch (_resolvedQuestionType) {
         PracticeQuestionType.flashcard => _buildFlashcardQuestion(
@@ -397,186 +368,23 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
           _buildObjectiveQuestion(context, state, i18n, current),
         PracticeQuestionType.mixed => const <Widget>[],
       },
-    ];
-  }
-
-  List<Widget> _buildResult(BuildContext context, AppI18n i18n) {
-    final total = _sessionWords.length;
-    final weakCount = _weakWords.length;
-    final rememberedWords = _rememberedWords.length;
-    final remembered = _remembered.clamp(0, total);
-    final accuracy = total == 0 ? 0 : ((remembered / total) * 100).round();
-    final reasonCounts = <String, int>{};
-    for (final reasons in _weakReasonIdsByWord.values) {
-      for (final reason in reasons) {
-        reasonCounts.update(reason, (value) => value + 1, ifAbsent: () => 1);
-      }
-    }
-
-    return <Widget>[
-      Card(
-        key: const ValueKey('practice-session-result'),
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SectionHeader(
-                title: i18n.t(
-                  'inline.ui.pages.practice_session_page.session_completed_363753',
-                ),
-                subtitle: i18n.t(
-                  'inline.ui.pages.practice_session_page.you_have_completed_this_practice_session_1c65da',
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                i18n.t(
-                  'practice.feedback.recall_rate',
-                  params: <String, Object?>{'accuracy': accuracy},
-                ),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                i18n.t(
-                  'inline.ui.pages.practice_session_page.remembered_remembered_weak_weakcount_total_total_97ec42',
-                  params: <String, Object?>{
-                    'remembered': remembered,
-                    'weakCount': weakCount,
-                    'total': total,
-                  },
-                ),
-              ),
-              PracticeQualitySummary(
-                i18n: i18n,
-                counts: {
-                  for (final quality in AnswerQuality.values)
-                    quality.storageValue: _sessionEngine.snapshot.answers
-                        .where((a) => a.quality == quality)
-                        .length,
-                },
-                objectiveAnswered: _sessionEngine.snapshot.answers
-                    .where((a) => a.objectiveCorrect != null)
-                    .length,
-                objectiveCorrect: _sessionEngine.snapshot.answers
-                    .where((a) => a.objectiveCorrect == true)
-                    .length,
-              ),
-              if (_rememberedWords.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.remembered_words_7a959b',
-                  ),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _rememberedWords
-                      .take(8)
-                      .map(
-                        (item) => Chip(
-                          avatar: const Icon(
-                            Icons.check_circle_rounded,
-                            size: 18,
-                          ),
-                          label: Text(item.word),
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
-              ],
-              if (_weakWords.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                Text(
-                  i18n.t('inline.ui.pages.practice_page.weak_words_f19247'),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _weakWords
-                      .take(8)
-                      .map((item) => Chip(label: Text(item.word)))
-                      .toList(growable: false),
-                ),
-              ],
-              if (reasonCounts.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.main_weak_reasons_4d3507',
-                  ),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children:
-                      (reasonCounts.entries.toList(growable: false)..sort(
-                            (left, right) => right.value.compareTo(left.value),
-                          ))
-                          .map(
-                            (entry) => Chip(
-                              avatar: Icon(
-                                practiceWeakReasonIcon(entry.key),
-                                size: 16,
-                              ),
-                              label: Text(
-                                '${practiceWeakReasonLabel(i18n, entry.key)} × ${entry.value}',
-                              ),
-                            ),
-                          )
-                          .toList(growable: false),
-                ),
-              ],
-            ],
-          ),
+      const SizedBox(height: 12),
+      OutlinedButton.icon(
+        key: const ValueKey('practice-word-details'),
+        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+        onPressed: () => pushModuleRoute<void>(
+          context,
+          state: state,
+          moduleId: ModuleIds.practice,
+          builder: (_) =>
+              WordDetailPage(initialWord: current, lockToInitialEntry: true),
         ),
+        icon: const Icon(Icons.menu_book_outlined),
+        label: Text(i18n.t('practice.content.details')),
       ),
-      const SizedBox(height: 16),
-      Wrap(
-        spacing: 12,
-        runSpacing: 12,
-        children: <Widget>[
-          FilledButton.icon(
-            onPressed: () => _handlePrimaryAction(ref.read(appStateProvider)),
-            icon: Icon(_primaryActionIcon),
-            label: Text(_primaryActionLabel(i18n)),
-          ),
-          if (rememberedWords > 0)
-            OutlinedButton.icon(
-              onPressed: () => _restart(_rememberedWords, shuffle: true),
-              icon: const Icon(Icons.auto_awesome_rounded),
-              label: Text(
-                i18n.t(
-                  'inline.ui.pages.practice_page_sections.review_remembered_a87a77',
-                ),
-              ),
-            ),
-          if (_weakWords.isNotEmpty)
-            OutlinedButton.icon(
-              onPressed: () => _restart(_weakWords),
-              icon: const Icon(Icons.fitness_center_rounded),
-              label: Text(
-                i18n.t(
-                  'inline.ui.pages.practice_session_page.retry_weak_words_c930e2',
-                ),
-              ),
-            ),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.close_rounded),
-            label: Text(
-              i18n.t('inline.ui.pages.practice_session_page.finish_10bd36'),
-            ),
-          ),
-        ],
+      Text(
+        i18n.t('practice.content.audio_hint'),
+        style: Theme.of(context).textTheme.bodySmall,
       ),
     ];
   }
@@ -1455,25 +1263,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
     final stateWriteElapsedMs = transitionWatch.elapsedMilliseconds;
     var prepareElapsedMs = 0;
-    final nextRememberedWords = List<WordEntry>.from(_rememberedWords);
-    final nextWeakWords = List<WordEntry>.from(_weakWords);
-
-    if (remembered) {
-      if (nextRememberedWords.every((item) => !_isSameWord(item, current))) {
-        nextRememberedWords.add(current);
-      }
-      _weakReasonIdsByWord.remove(_reasonKey(current));
-    } else {
-      if (nextWeakWords.every((item) => !_isSameWord(item, current))) {
-        nextWeakWords.add(current);
-      }
-      _weakReasonIdsByWord[_reasonKey(current)] = weakReasonIds.isNotEmpty
-          ? List<String>.from(weakReasonIds, growable: false)
-          : (_selectedWeakReasons.isEmpty
-                ? const <String>['recall']
-                : List<String>.from(_selectedWeakReasons, growable: false));
-    }
-
     final nextSnapshot = _sessionEngine.submitAnswer(
       question: question,
       remembered: remembered,
@@ -1484,12 +1273,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final nextIndex = nextSnapshot.currentIndex;
     setState(() {
       _questionRevision += 1;
-      _rememberedWords
-        ..clear()
-        ..addAll(nextRememberedWords);
-      _weakWords
-        ..clear()
-        ..addAll(nextWeakWords);
       _revealed = false;
       _hintRevealed = _showHintsByDefault;
       _pendingAnswerFeedback = null;
@@ -1564,9 +1347,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       _recoveryContext = null;
       _initialRecoverySave = null;
       _rebuildSessionDerivedCaches();
-      _rememberedWords.clear();
-      _weakWords.clear();
-      _weakReasonIdsByWord.clear();
       _revealed = false;
       _hintRevealed = _showHintsByDefault;
       _pendingAnswerFeedback = null;
@@ -1649,22 +1429,28 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     _maybeAutoPlayCurrentWord(ref.read(appStateProvider));
   }
 
-  List<String> _buildMeaningOptions(WordEntry current) {
-    final currentMeaning = _practiceMeaningForEntry(current);
-    if (currentMeaning.isEmpty) {
-      return const <String>[];
+  List<String> _buildMeaningOptions(WordEntry current) =>
+      _contentPolicy.meaningOptions(current);
+
+  String? _contentNotice(WordEntry word) {
+    if (normalizePracticeText(word.displayMeaning).isEmpty) {
+      return 'practice.content.missing_meaning';
     }
-    final currentNormalizedMeaning = normalizePracticeAnswer(currentMeaning);
-    final distractors = _sessionMeaningCandidates
-        .where(
-          (candidate) =>
-              candidate.normalizedMeaning != currentNormalizedMeaning,
-        )
-        .map((candidate) => candidate.meaning)
-        .toList(growable: false);
-    distractors.shuffle();
-    final options = <String>[currentMeaning, ...distractors.take(3)]..shuffle();
-    return options;
+    if (normalizePracticeText(word.word).isEmpty) {
+      return 'practice.content.fallback_spelling';
+    }
+    final gap = _contentPolicy.gap(word, _questionType);
+    if (gap == PracticeContentGap.distractors) {
+      return 'practice.content.fallback_distractors';
+    }
+    if (gap == PracticeContentGap.spelling) {
+      return 'practice.content.fallback_spelling';
+    }
+    if (_questionType == PracticeQuestionType.mixed &&
+        _supportedQuestionTypes(word).length < 3) {
+      return 'practice.content.mixed_reduced';
+    }
+    return null;
   }
 
   void _submitMeaningChoice(String selectedMeaning) {
@@ -1694,9 +1480,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
     setState(() {
       _objectiveAnswered = true;
-      _objectiveCorrect =
-          normalizePracticeAnswer(_spellingController.text) ==
-          normalizePracticeAnswer(current.word);
+      _objectiveCorrect = matchesPracticeSpelling(
+        _spellingController.text,
+        current.word,
+      );
       _objectiveSubmittedAnswer = _spellingController.text.trim();
     });
   }
@@ -1724,39 +1511,14 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
   String _entryKey(WordEntry entry) => entry.stableIdentityKey;
 
-  bool _isSameWord(WordEntry a, WordEntry b) {
-    return a.sameEntryAs(b);
-  }
+  bool _isSameWord(WordEntry a, WordEntry b) => a.sameEntryAs(b);
 
   void _rebuildSessionDerivedCaches() {
-    final nextMeaningsByEntryKey = <String, String>{};
-    final nextMeaningCandidates = <_PracticeMeaningCandidate>[];
-    final seenNormalizedMeanings = <String>{};
-
-    for (final entry in _sessionWords) {
-      final meaning = practiceMeaningText(entry);
-      nextMeaningsByEntryKey[_entryKey(entry)] = meaning;
-      final normalizedMeaning = normalizePracticeAnswer(meaning);
-      if (normalizedMeaning.isEmpty ||
-          !seenNormalizedMeanings.add(normalizedMeaning)) {
-        continue;
-      }
-      nextMeaningCandidates.add(
-        _PracticeMeaningCandidate(
-          meaning: meaning,
-          normalizedMeaning: normalizedMeaning,
-        ),
-      );
-    }
-
-    _sessionMeaningByEntryKey = nextMeaningsByEntryKey;
-    _sessionMeaningCandidates = nextMeaningCandidates;
+    _contentPolicy = PracticeContentPolicy(_sessionWords);
   }
 
-  String _practiceMeaningForEntry(WordEntry entry) {
-    return _sessionMeaningByEntryKey[_entryKey(entry)] ??
-        practiceMeaningText(entry);
-  }
+  String _practiceMeaningForEntry(WordEntry entry) =>
+      practiceMeaningText(entry);
 
   void _logAnswerTransitionIfSlow({
     required WordEntry current,
@@ -1783,6 +1545,4 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       },
     );
   }
-
-  String _reasonKey(WordEntry entry) => entry.stableIdentityKey;
 }

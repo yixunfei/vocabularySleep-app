@@ -303,10 +303,14 @@ def main():
     scenarios.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed', 'final'])
     scenarios.add_argument('--scenario', choices=['lock', 'backup', 'ownership'])
     scenarios.add_argument('--quality', action='store_true', help='Verify four quality ratings across app processes')
+    scenarios.add_argument('--workflow', action='store_true', help='Verify resumed result to report, notebook review and updated report')
     args = parser.parse_args()
     os.environ.pop('PRACTICE_PROCESS_TEST_SCENARIO', None)
     os.environ.pop('PRACTICE_PROCESS_TEST_QUALITY', None)
-    if args.quality:
+    os.environ.pop('PRACTICE_PROCESS_TEST_WORKFLOW', None)
+    if args.workflow:
+        os.environ['PRACTICE_PROCESS_TEST_WORKFLOW'] = '1'
+    if args.quality or args.workflow:
         os.environ['PRACTICE_PROCESS_TEST_QUALITY'] = '1'
     if args.scenario:
         os.environ['PRACTICE_PROCESS_TEST_SCENARIO'] = args.scenario

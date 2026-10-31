@@ -794,6 +794,13 @@ extension _AppStatePractice on AppState {
     addEntries(_scopeWords);
     addEntries(_words);
     addEntries(_practiceStore.trackedEntriesByWord.values);
+    // A collection reference can be shared across books. Keep its recorded
+    // representative instead of silently substituting the current book's copy.
+    // Legacy bare-word resolution retains its existing scope-first behavior.
+    for (final entry in _practiceStore.trackedEntriesByWord.values) {
+      final key = _practiceTrackingKeyForEntry(entry);
+      if (key.isNotEmpty) byTrackingKey[key] = entry;
+    }
     if (byTrackingKey.isEmpty && byLegacyWord.isEmpty) {
       return const <WordEntry>[];
     }

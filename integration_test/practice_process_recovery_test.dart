@@ -23,9 +23,12 @@ import 'package:vocabulary_sleep_app/src/state/app_state.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
 import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_review_page.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_notebook_page.dart';
 
 import 'support/practice_process_sandbox.dart';
 part 'practice_quality_process_cases.dart';
+part 'practice_result_process_cases.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

@@ -14,9 +14,15 @@ import 'follow_along_page.dart';
 import 'word_editor_page.dart';
 
 class WordDetailPage extends ConsumerStatefulWidget {
-  const WordDetailPage({super.key, required this.initialWord});
+  const WordDetailPage({
+    super.key,
+    required this.initialWord,
+    this.lockToInitialEntry = false,
+  });
 
   final WordEntry initialWord;
+  // Practice keeps the original entry even when the study cursor changes.
+  final bool lockToInitialEntry;
 
   @override
   ConsumerState<WordDetailPage> createState() => _WordDetailPageState();
@@ -47,6 +53,12 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
   }
 
   WordEntry? _resolveWord(AppState state) {
+    if (widget.lockToInitialEntry) {
+      final detailed = state.wordDetailsForEntry(widget.initialWord);
+      return detailed.sameEntryAs(widget.initialWord)
+          ? detailed
+          : widget.initialWord;
+    }
     final current = state.currentWord;
     if (current != null &&
         current.wordbookId == widget.initialWord.wordbookId &&
@@ -93,9 +105,15 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
     AppState state,
     WordEntry word,
   ) async {
-    await state.selectWordEntry(word);
+    if (!widget.lockToInitialEntry) await state.selectWordEntry(word);
     if (!context.mounted) return;
-    final updatedWord = state.currentWord ?? word;
+    final current = state.currentWord;
+    final updatedWord =
+        !widget.lockToInitialEntry &&
+            current != null &&
+            current.sameEntryAs(word)
+        ? current
+        : word;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FollowAlongPage(word: updatedWord),
@@ -154,7 +172,9 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
     );
 
     final groupedFields = word.groupedFields;
-    final visibleWords = state.visibleWords;
+    final visibleWords = widget.lockToInitialEntry
+        ? <WordEntry>[word]
+        : state.visibleWords;
     final currentIndex = _indexOfWord(visibleWords, word);
 
     return Scaffold(
@@ -174,36 +194,37 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
             ),
             tooltip: i18n.t('showText'),
           ),
-          PopupMenuButton<String>(
-            onSelected: (value) async {
-              switch (value) {
-                case 'edit':
-                  await Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => WordEditorPage(original: word),
-                    ),
-                  );
-                case 'delete':
-                  final confirmed = await showConfirmDialog(
-                    context: context,
-                    title: i18n.t(
-                      'inline.ui.pages.word_detail_page.delete_word_5cf638',
-                    ),
-                    message: i18n.t(
-                      'inline.ui.pages.word_detail_page.this_cannot_be_undone_continue_887e94',
-                    ),
-                    danger: true,
-                  );
-                  if (!confirmed) return;
-                  await state.deleteWord(word);
-                  if (context.mounted) Navigator.of(context).pop();
-              }
-            },
-            itemBuilder: (context) => <PopupMenuEntry<String>>[
-              PopupMenuItem(value: 'edit', child: Text(i18n.t('edit'))),
-              PopupMenuItem(value: 'delete', child: Text(i18n.t('delete'))),
-            ],
-          ),
+          if (!widget.lockToInitialEntry)
+            PopupMenuButton<String>(
+              onSelected: (value) async {
+                switch (value) {
+                  case 'edit':
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => WordEditorPage(original: word),
+                      ),
+                    );
+                  case 'delete':
+                    final confirmed = await showConfirmDialog(
+                      context: context,
+                      title: i18n.t(
+                        'inline.ui.pages.word_detail_page.delete_word_5cf638',
+                      ),
+                      message: i18n.t(
+                        'inline.ui.pages.word_detail_page.this_cannot_be_undone_continue_887e94',
+                      ),
+                      danger: true,
+                    );
+                    if (!confirmed) return;
+                    await state.deleteWord(word);
+                    if (context.mounted) Navigator.of(context).pop();
+                }
+              },
+              itemBuilder: (context) => <PopupMenuEntry<String>>[
+                PopupMenuItem(value: 'edit', child: Text(i18n.t('edit'))),
+                PopupMenuItem(value: 'delete', child: Text(i18n.t('delete'))),
+              ],
+            ),
         ],
       ),
       body: Align(

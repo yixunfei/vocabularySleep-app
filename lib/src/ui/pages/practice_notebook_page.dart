@@ -24,7 +24,16 @@ enum _PracticeNotebookOrder { notebook, dueFirst, weakFirst, alphabetical }
 enum _PracticeNotebookStatusFilter { all, due, mastered }
 
 class PracticeNotebookPage extends ConsumerStatefulWidget {
-  const PracticeNotebookPage({super.key});
+  const PracticeNotebookPage({
+    super.key,
+    this.initialReason = '',
+    this.initialWordbookId,
+    this.initialDueOnly = false,
+  });
+
+  final String initialReason;
+  final int? initialWordbookId;
+  final bool initialDueOnly;
 
   @override
   ConsumerState<PracticeNotebookPage> createState() =>
@@ -43,6 +52,17 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
   final Set<String> _selectedEntryKeys = <String>{};
 
   @override
+  void initState() {
+    super.initState();
+    _reasonFilter = practiceWeakReasonIds.contains(widget.initialReason)
+        ? widget.initialReason
+        : '';
+    _wordbookFilterId = widget.initialWordbookId;
+    if (widget.initialDueOnly)
+      _statusFilter = _PracticeNotebookStatusFilter.due;
+  }
+
+  @override
   void dispose() {
     _queryController.dispose();
     super.dispose();
@@ -51,6 +71,13 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(appStateProvider);
+    return ValueListenableBuilder<int>(
+      valueListenable: state.practiceRevisionListenable,
+      builder: (context, revision, child) => _buildContent(context, state),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, AppState state) {
     final i18n = AppI18n(state.uiLanguage);
     if (!state.isModuleEnabled(ModuleIds.practice)) {
       return Scaffold(
@@ -282,6 +309,8 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                         if (notebookWordbookIds.length > 1) ...<Widget>[
                           const SizedBox(height: 12),
                           DropdownButtonFormField<int?>(
+                            key: const ValueKey('practice-notebook-book'),
+                            isExpanded: true,
                             initialValue: _wordbookFilterId,
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
@@ -410,12 +439,15 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                           runSpacing: 10,
                           children: <Widget>[
                             FilledButton.icon(
-                              onPressed: () => _openPractice(
-                                context,
-                                i18n,
-                                orderedWords,
-                                shuffle: false,
-                              ),
+                              key: const ValueKey('practice-notebook-start'),
+                              onPressed: orderedWords.isEmpty
+                                  ? null
+                                  : () => _openPractice(
+                                      context,
+                                      i18n,
+                                      orderedWords,
+                                      shuffle: false,
+                                    ),
                               icon: const Icon(Icons.play_arrow_rounded),
                               label: Text(
                                 i18n.t(
@@ -424,12 +456,14 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                               ),
                             ),
                             OutlinedButton.icon(
-                              onPressed: () => _openPractice(
-                                context,
-                                i18n,
-                                orderedWords,
-                                shuffle: true,
-                              ),
+                              onPressed: orderedWords.isEmpty
+                                  ? null
+                                  : () => _openPractice(
+                                      context,
+                                      i18n,
+                                      orderedWords,
+                                      shuffle: true,
+                                    ),
                               icon: const Icon(Icons.shuffle_rounded),
                               label: Text(
                                 i18n.t(
@@ -630,7 +664,7 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                           )
                         : Dismissible(
                             key: ValueKey<String>(
-                              'practice-notebook:${word.wordbookId}:${word.word}',
+                              'practice-notebook:${word.stableIdentityKey}',
                             ),
                             direction: DismissDirection.endToStart,
                             background: _buildDismissBackground(context, i18n),
@@ -1103,21 +1137,16 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
   }
 
   bool _isDue(WordMemoryProgress? progress, DateTime now) {
-    final nextReview = progress?.nextReview;
-    if (nextReview == null) {
+    if (progress == null ||
+        progress.timesCorrect <= 0 ||
+        progress.consecutiveCorrect <= 0) {
       return true;
     }
-    return !nextReview.isAfter(now);
+    final nextReview = progress.nextReview;
+    return nextReview == null || !nextReview.isAfter(now);
   }
 
   bool _isMastered(AppState state, WordEntry word, DateTime now) {
-    final key = word.word.trim().toLowerCase();
-    final remembered = state.practiceRememberedWords
-        .map((item) => item.trim().toLowerCase())
-        .toSet();
-    if (remembered.contains(key)) {
-      return true;
-    }
     final progress = state.memoryProgressForWordEntry(word);
     if (progress == null || !progress.isTracked) {
       return false;
@@ -1139,13 +1168,7 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
     return (progress.timesCorrect / progress.timesPlayed).clamp(0.0, 1.0);
   }
 
-  String _entryKey(WordEntry entry) {
-    final id = entry.id;
-    if (id != null && id > 0) {
-      return 'id:$id';
-    }
-    return 'wordbook:${entry.wordbookId}:${entry.word.trim().toLowerCase()}';
-  }
+  String _entryKey(WordEntry entry) => entry.stableIdentityKey;
 
   String _wordbookName(AppState state, WordEntry entry) {
     for (final wordbook in state.wordbooks) {

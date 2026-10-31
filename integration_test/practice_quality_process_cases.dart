@@ -119,6 +119,9 @@ void _registerQualityProcessCase(String? phase) {
       if (phase == 'first' || phase == 'second') {
         await _markAndWait(sandbox, phase!, row);
       } else {
+        if (Platform.environment['PRACTICE_PROCESS_TEST_WORKFLOW'] == '1') {
+          row['workflow'] = await _verifyResultWorkflow(tester, sandbox, state);
+        }
         _writeMarker(sandbox, 'verify', row);
       }
     },

@@ -91,12 +91,13 @@ class WordFieldGroupCard extends StatelessWidget {
         .map((field) => localizedFieldLabel(i18n, field))
         .toList(growable: false);
 
-    return Container(
-      decoration: BoxDecoration(
+    return Material(
+      color: colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        color: colorScheme.surfaceContainerLow,
-        border: Border.all(color: colorScheme.outlineVariant),
+        side: BorderSide(color: colorScheme.outlineVariant),
       ),
+      clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         initiallyExpanded: _initiallyExpanded,
         tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),

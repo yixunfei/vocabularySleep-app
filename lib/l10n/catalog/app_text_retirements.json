@@ -298131,6 +298131,24 @@
       "reason": "PLAN_496 labels recall and objective statistics separately. Catalog retained.",
       "retiredAt": "2026-10-31",
       "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_session_page.remembered_remembered_weak_weakcount_total_total_97ec42",
+      "reason": "PLAN_497 separates question attempts from unique entries and latest quality.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_session_page.main_weak_reasons_4d3507",
+      "reason": "PLAN_497 result/report labels replaced with explicit question-attempt and latest-entry semantics.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.practice_review_page.reviewed_1ba9b3",
+      "reason": "PLAN_497 result/report labels replaced with explicit question-attempt and latest-entry semantics.",
+      "retiredAt": "2026-10-31",
+      "owner": "Codex"
     }
   ],
   "duplicateKeys": []

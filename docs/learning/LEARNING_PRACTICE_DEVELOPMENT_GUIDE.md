@@ -54,7 +54,9 @@ PLAN_483 的 `SqlitePracticeCommitTrial` 仅用于独立测试库，显式初始
 - `AppState`、练习页、练习会话页和错题本页仍超出项目建议文件规模，应按职责拆分，而不是机械移动文本。
 - 现有 SM-2 反馈粒度较粗，尚无目标、计划、每日配额、会话恢复、诊断和长期进度中层。
 
-PLAN_496提交采用answerVersion=2：quality取1/3/4/5，remembered表示回忆成功，objectiveCorrect独立且旧记录为未知；错因建议显式采纳/修改/忽略并冻结于原命令。SQL无需改表，既有事件quality字段直接承载四档，历史answerStatsVersion=2携带质量分布/客观统计；旧回执不重写、同题位冲突不覆盖。结果与报告使用“回忆达成率”，与客观正确数分开。快速模式仍默认Good/Again，不替换SM-2。下一项F1再练与内容降级；Android和设备性能仍独立验收。
+PLAN_496提交采用answerVersion=2：quality取1/3/4/5，remembered表示回忆成功，objectiveCorrect独立且旧记录为未知；错因建议显式采纳/修改/忽略并冻结于原命令。SQL无需改表，既有事件quality字段直接承载四档，历史answerStatsVersion=2携带质量分布/客观统计；旧回执不重写、同题位冲突不覆盖。结果与报告使用“回忆达成率”，与客观正确数分开。快速模式仍默认Good/Again，不替换SM-2。F1已由下述PLAN_497交付；Android和设备性能仍独立验收。
+
+PLAN_497已补可行动结果与内容策略：逐题位统计和唯一词/最后质量再练分开，新会话不继承原批次；结果继续同一今日计划，报告→筛选错题→再练→返回更新由Windows WAL正式应用三进程验过。跨书同词的本轮身份独立，shared collection reference成员仍保持原全局语义，但代表词优先用记录快照，防当前书遮蔽。题目不足明确降级，Unicode拼写保留字母/数字/组合符及变音差异，不猜别名、不做NFC/NFKC或改词库。详情锁定该词只读hydrate，不移动学习游标，跟读显式启动；实际语音硬件待验。最终全量1289项（另1 opt-in跳过）、Windows Release通过，新增12/更新1/退休3 key；详见[PLAN_497](../../plans/PLAN_497_可行动结果与练习内容降级.md)。下一项G1完整真实15k基线与定向优化，再H1跨端最终验收。
 
 ## 二、不可破坏的产品与技术约束
 
