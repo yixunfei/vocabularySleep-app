@@ -146,12 +146,9 @@ extension _PracticeNotebookPageActions on _PracticeNotebookPageState {
     AppState state,
     WordEntry word,
   ) async {
-    await state.selectWordEntry(word);
+    final detailed = state.wordDetailsForEntry(word);
+    final resolvedWord = detailed.sameEntryAs(word) ? detailed : word;
     if (!context.mounted) return;
-    final current = state.currentWord;
-    final resolvedWord = current != null && current.sameEntryAs(word)
-        ? current
-        : word;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FollowAlongPage(word: resolvedWord),

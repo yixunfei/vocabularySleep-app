@@ -394,9 +394,10 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
     AppState state,
     WordEntry word,
   ) async {
-    await state.selectWordEntry(word);
+    // Speaking practice keeps the selected entry and the study cursor separate.
+    final detailed = state.wordDetailsForEntry(word);
+    final resolvedWord = detailed.sameEntryAs(word) ? detailed : word;
     if (!context.mounted) return;
-    final resolvedWord = state.currentWord ?? word;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FollowAlongPage(word: resolvedWord),

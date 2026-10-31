@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_506-FOLLOW-ENTRY-CONTEXT] - 2026-11-01
+
+### 原因与修复
+- 复习预览跟读先调用通用选词，再取currentWord；当前词书存在同拼写词时可能把原词条换成另一身份/释义。错题本虽已校验目标身份，仍会移动学习游标。两项问题均已用真实SQLite和实际页面复现。
+- 两种跟读入口改用wordDetailsForEntry只读解析，校验sameEntryAs后打开目标词；保留原词条快照，不改通用选词回退、学习/播放游标、判题、答案事务或语音服务。
+- 新增5项真实SQLite回归：预览/错题本各自覆盖跨书同拼写词与同书词，另覆盖预览临时词；检查身份/释义、往返后的游标/词书、答案/事件计数和原列表。
+
+### 验证与边界
+- 联合53项通过；最终全量1386项通过、2项opt-in跳过，退出码0；Windows Release141.3秒通过。4文件分析0 error/warning、1条错题本页面既有info，3文件格式0 changed，完整命令见[PLAN_506](../plans/PLAN_506_复习跟读词条身份与游标隔离.md)。
+- i18n新增0/退休0，16447 key审计missing/placeholder/params均0，registry JSON解析与旧helper/catalog插值扫描通过；维护3519潜在未引用/417旧source/14 active且ready、fatal0/blocked0，保留历史债务。
+- 不扩展独立临时词的错题本收录规则，不处理旧迁移/兼容，不启用AI或自动语音请求。产品范围及1.0.2+3版本保持；真实麦克风、Android真机、系统读屏/触控、进程恢复、设备性能、50k真实样本和真实AI服务验收各自记账，PLAN_453整体仍进行中。本地提交不推送。
+
 ## [Unreleased-PLAN_505-RECOVERY-RESULT-REFRESH] - 2026-11-01
 
 ### 原因与修复
