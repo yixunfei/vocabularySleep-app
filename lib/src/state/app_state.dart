@@ -3720,6 +3720,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
     _testModeStore.syncFromSettings();
 
+    // The backing database has changed; resolve the goal from the new snapshot.
+    _learningGoal = null;
+    _learningGoalLoaded = false;
+
     _practiceStore.dateKey = '';
     _practiceStore.todaySessions = 0;
     _practiceStore.todayReviewed = 0;
