@@ -13,6 +13,7 @@ import '../ui_copy.dart';
 import '../wordbook_localization.dart';
 import 'library_page.dart';
 import 'play_page.dart';
+import 'study_practice_entry.dart';
 
 class StudyPage extends ConsumerWidget {
   const StudyPage({
@@ -54,6 +55,7 @@ class StudyPage extends ConsumerWidget {
 
     return Column(
       children: <Widget>[
+        StudyPracticeEntry(onOpenPractice: onOpenPractice),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: LayoutBuilder(

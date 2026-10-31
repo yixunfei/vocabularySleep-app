@@ -40,23 +40,25 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            i18n.t('practice.learning.wizard_title'),
-            style: theme.textTheme.titleLarge,
-          ),
-          const SizedBox(height: 6),
-          Text(_stepTitle(), style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 18),
-          _buildStepBody(theme),
-          const SizedBox(height: 18),
-          _buildFooter(),
-        ],
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              i18n.t('practice.learning.wizard_title'),
+              style: theme.textTheme.titleLarge,
+            ),
+            const SizedBox(height: 6),
+            Text(_stepTitle(), style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 18),
+            _buildStepBody(theme),
+            const SizedBox(height: 18),
+            _buildFooter(),
+          ],
+        ),
       ),
     );
   }
@@ -120,20 +122,24 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
 
   Widget _buildFooter() {
     final isLast = _step == 2;
-    return Row(
+    return Wrap(
+      alignment: WrapAlignment.end,
+      spacing: 10,
+      runSpacing: 8,
       children: <Widget>[
         TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(i18n.t('practice.learning.wizard_cancel')),
         ),
-        const Spacer(),
         if (_step > 0)
           OutlinedButton(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
             onPressed: () => setState(() => _step -= 1),
             child: Text(i18n.t('practice.learning.wizard_back')),
           ),
-        const SizedBox(width: 10),
         FilledButton(
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
           onPressed: isLast ? _save : () => setState(() => _step += 1),
           child: Text(
             isLast

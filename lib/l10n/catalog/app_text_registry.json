@@ -372619,6 +372619,80 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.hub.free_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "自由练习与设置",
+        "en": "Free practice and settings",
+        "ja": "自由練習と設定",
+        "de": "Freies Üben und Einstellungen",
+        "fr": "Pratique libre et réglages",
+        "es": "Práctica libre y ajustes",
+        "ru": "Свободная практика и настройки"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_page_navigation.dart",
+          "line": 1,
+          "context": "practice hub subpages and goal entry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.hub.progress_title",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "进度与详情",
+        "en": "Progress and details",
+        "ja": "進捗と詳細",
+        "de": "Fortschritt und Details",
+        "fr": "Progression et détails",
+        "es": "Progreso y detalles",
+        "ru": "Прогресс и подробности"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_page_navigation.dart",
+          "line": 1,
+          "context": "practice hub subpages and goal entry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.hub.goal_quota",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "每日新词配额：{quota}",
+        "en": "Daily new-word quota: {quota}",
+        "ja": "1日の新規単語数：{quota}",
+        "de": "Tägliche neue Wörter: {quota}",
+        "fr": "Quota quotidien de nouveaux mots : {quota}",
+        "es": "Cuota diaria de palabras nuevas: {quota}",
+        "ru": "Новых слов в день: {quota}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_page_navigation.dart",
+          "line": 1,
+          "context": "practice hub subpages and goal entry"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "quota"
+      ]
     }
   ],
   "lastPlan424HistoryPeriodic": {

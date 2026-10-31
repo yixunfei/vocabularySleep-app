@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/settings_dto.dart';
+import '../../models/learning_goal.dart';
 import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state.dart';
@@ -27,14 +28,24 @@ import 'practice_support.dart';
 import 'practice_session_page.dart';
 import 'practice_recovery_page.dart';
 import 'review_session_page.dart';
+import 'learning_goal_setup_sheet.dart';
 
 part 'practice_page_helpers.dart';
 part 'practice_page_sections.dart';
+part 'practice_page_navigation.dart';
+part 'practice_page_rebuild_token.dart';
+
+enum PracticeHubSection { home, freePractice, progress }
 
 class PracticePage extends ConsumerStatefulWidget {
-  const PracticePage({super.key, this.isActive = true});
+  const PracticePage({
+    super.key,
+    this.isActive = true,
+    this.section = PracticeHubSection.home,
+  });
 
   final bool isActive;
+  final PracticeHubSection section;
 
   @override
   ConsumerState<PracticePage> createState() => _PracticePageState();
@@ -51,6 +62,8 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   // "modify provider while building" 保护。
   void _maybeAutoLoadWordbook(AppState state) {
     if (!widget.isActive ||
+        state.busy ||
+        state.wordbookImportActive ||
         !state.isModuleEnabled(ModuleIds.practice) ||
         !studyWordbookNeedsExplicitLoad(state)) {
       return;
@@ -67,6 +80,8 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       // 帧后词书或模块可能已变化；取消的回调不消耗尝试机会。
       if (!identical(currentState, state) ||
           currentState.isDisposed ||
+          currentState.busy ||
+          currentState.wordbookImportActive ||
           currentState.selectedWordbook?.id != wordbookId ||
           !currentState.isModuleEnabled(ModuleIds.practice) ||
           !studyWordbookNeedsExplicitLoad(currentState) ||
@@ -99,11 +114,12 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     }
     _maybeAutoLoadWordbook(state);
     ref.watch(appStateProvider.select(_PracticePageRebuildToken.fromState));
-    return ValueListenableBuilder<int>(
+    final body = ValueListenableBuilder<int>(
       valueListenable: state.practiceRevisionListenable,
       builder: (context, revision, child) => Column(
         children: [
-          if (state.isModuleEnabled(ModuleIds.practice))
+          if (widget.section == PracticeHubSection.home &&
+              state.isModuleEnabled(ModuleIds.practice))
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: SizedBox(
@@ -114,12 +130,14 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                     minimumSize: const Size(48, 48),
                   ),
                   icon: const Icon(Icons.history_rounded),
-                  onPressed: () => pushModuleRoute<void>(
-                    context,
-                    state: state,
-                    moduleId: ModuleIds.practice,
-                    builder: (_) => const PracticeRecoveryPage(),
-                  ),
+                  onPressed: state.busy || state.wordbookImportActive
+                      ? null
+                      : () => pushModuleRoute<void>(
+                          context,
+                          state: state,
+                          moduleId: ModuleIds.practice,
+                          builder: (_) => const PracticeRecoveryPage(),
+                        ),
                   label: Text(
                     AppI18n(state.uiLanguage).t('practice.recovery.entry'),
                   ),
@@ -130,6 +148,20 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         ],
       ),
     );
+    return widget.section == PracticeHubSection.home
+        ? body
+        : Scaffold(
+            appBar: AppBar(
+              title: Text(
+                AppI18n(state.uiLanguage).t(
+                  widget.section == PracticeHubSection.freePractice
+                      ? 'practice.hub.free_title'
+                      : 'practice.hub.progress_title',
+                ),
+              ),
+            ),
+            body: body,
+          );
   }
 
   Widget _buildContent(BuildContext context, WidgetRef ref, AppState state) {
@@ -137,7 +169,9 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     if (!state.isModuleEnabled(ModuleIds.practice)) {
       return ModuleDisabledView(i18n: i18n, moduleId: ModuleIds.practice);
     }
-    if (state.wordbookSearchInProgress) {
+    if (state.wordbookSearchInProgress ||
+        state.busy ||
+        state.wordbookImportActive) {
       return StudySearchLoadingView(label: i18n.t('processing'));
     }
     final current =
@@ -165,6 +199,9 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       );
     }
 
+    if (widget.section == PracticeHubSection.home) {
+      return _buildPracticeHome(context, state, i18n);
+    }
     final wordbookWords = state.words;
     final scopedWords = state.visibleWords;
     final buckets = _PracticeWordBuckets.build(
@@ -220,327 +257,321 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           onLoadCurrent: state.loadSelectedWordbook,
         ),
         const SizedBox(height: 16),
-        PracticeTodayPlanCard(
-          state: state,
-          i18n: i18n,
-          onStart: (plan) => _openPracticeSession(
-            context,
-            title: i18n.t('practice.today.title'),
-            subtitle: i18n.t(
-              'practice.today.scope',
-              params: {
-                'book': localizedWordbookName(i18n, state.selectedWordbook),
-              },
-            ),
-            words: plan.queue,
-            shuffle: false,
-          ),
-        ),
-        const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  i18n.t('inline.ui.pages.practice_page.quick_start_c5b829'),
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.keep_warmups_shuffled_sprints_and_pronunciation_drills_t_54bd03',
+        if (widget.section == PracticeHubSection.freePractice) ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    i18n.t('inline.ui.pages.practice_page.quick_start_c5b829'),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
-                ),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: <Widget>[
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.flash_on_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.current_word_sprint_5c2877',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.1_card_warmup_f2bf20',
-                      ),
-                      onTap: () => _openPracticeSession(
+                  const SizedBox(height: 8),
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.practice_page.keep_warmups_shuffled_sprints_and_pronunciation_drills_t_54bd03',
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: <Widget>[
+                      _buildQuickLaunchCard(
                         context,
+                        icon: Icons.flash_on_rounded,
                         title: i18n.t(
                           'inline.ui.pages.practice_page.current_word_sprint_5c2877',
                         ),
                         subtitle: i18n.t(
-                          'inline.ui.pages.practice_page.single_item_mini_session_424690',
+                          'inline.ui.pages.practice_page.1_card_warmup_f2bf20',
                         ),
-                        words: <WordEntry>[current],
-                        shuffle: false,
-                        rotationKey: _buildPracticeScopeRotationKey(
-                          state,
-                          slot: 'current-word',
-                        ),
-                        rotationSource: buckets.currentSprintSource,
-                        rotationSourceCount: currentSprintSourceWords.length,
-                        rotationBatchSize: 1,
-                        rotationAnchorWord: current,
-                      ),
-                    ),
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.local_fire_department_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.7_word_warmup_5e2367',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.start_fast_from_current_scope_662ffa',
-                      ),
-                      onTap: warmupWords.isEmpty
-                          ? () => _showNoWordsSnack(context, i18n)
-                          : () => _openPracticeSession(
-                              context,
-                              title: i18n.t(
-                                'inline.ui.pages.practice_page.7_word_warmup_5e2367',
-                              ),
-                              subtitle: i18n.t(
-                                'inline.ui.pages.practice_page.warmupwords_length_words_494b66',
-                                params: <String, Object?>{
-                                  'warmupWords': warmupWords.length,
-                                },
-                              ),
-                              words: scopedWords,
-                              shuffle: false,
-                              rotationKey: _buildPracticeScopeRotationKey(
-                                state,
-                                slot: 'warmup-7',
-                              ),
-                              rotationSource: PracticeRoundSource.currentScope,
-                              rotationSourceCount: scopedWords.length,
-                              rotationBatchSize: 7,
-                            ),
-                    ),
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.shuffle_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.shuffle_the_current_scope_11281f',
-                      ),
-                      onTap: scopedWords.isEmpty
-                          ? () => _showNoWordsSnack(context, i18n)
-                          : () => _openPracticeSession(
-                              context,
-                              title: i18n.t(
-                                'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
-                              ),
-                              subtitle: i18n.t(
-                                'inline.ui.pages.practice_page.scopedwords_length_words_33fa4f',
-                                params: <String, Object?>{
-                                  'scope': scopedWords.length,
-                                },
-                              ),
-                              words: scopedWords,
-                              shuffle: true,
-                              rotationKey: _buildPracticeScopeRotationKey(
-                                state,
-                                slot: 'shuffle-sprint',
-                              ),
-                              rotationSource: PracticeRoundSource.currentScope,
-                              rotationSourceCount: scopedWords.length,
-                              rotationBatchSize:
-                                  state.practiceRoundSettings.roundSize,
-                              rotationCursorAdvance:
-                                  state.practiceRoundSettings.roundSize,
-                            ),
-                    ),
-                    _buildQuickLaunchCard(
-                      context,
-                      icon: Icons.mic_external_on_rounded,
-                      title: i18n.t(
-                        'inline.ui.pages.practice_page.pronunciation_drill_cb58bf',
-                      ),
-                      subtitle: i18n.t(
-                        'inline.ui.pages.practice_page.follow_along_with_current_word_3b5d8d',
-                      ),
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => FollowAlongPage(word: current),
+                        onTap: () => _openPracticeSession(
+                          context,
+                          title: i18n.t(
+                            'inline.ui.pages.practice_page.current_word_sprint_5c2877',
                           ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ],
+                          subtitle: i18n.t(
+                            'inline.ui.pages.practice_page.single_item_mini_session_424690',
+                          ),
+                          words: <WordEntry>[current],
+                          shuffle: false,
+                          rotationKey: _buildPracticeScopeRotationKey(
+                            state,
+                            slot: 'current-word',
+                          ),
+                          rotationSource: buckets.currentSprintSource,
+                          rotationSourceCount: currentSprintSourceWords.length,
+                          rotationBatchSize: 1,
+                          rotationAnchorWord: current,
+                        ),
+                      ),
+                      _buildQuickLaunchCard(
+                        context,
+                        icon: Icons.local_fire_department_rounded,
+                        title: i18n.t(
+                          'inline.ui.pages.practice_page.7_word_warmup_5e2367',
+                        ),
+                        subtitle: i18n.t(
+                          'inline.ui.pages.practice_page.start_fast_from_current_scope_662ffa',
+                        ),
+                        onTap: warmupWords.isEmpty
+                            ? () => _showNoWordsSnack(context, i18n)
+                            : () => _openPracticeSession(
+                                context,
+                                title: i18n.t(
+                                  'inline.ui.pages.practice_page.7_word_warmup_5e2367',
+                                ),
+                                subtitle: i18n.t(
+                                  'inline.ui.pages.practice_page.warmupwords_length_words_494b66',
+                                  params: <String, Object?>{
+                                    'warmupWords': warmupWords.length,
+                                  },
+                                ),
+                                words: scopedWords,
+                                shuffle: false,
+                                rotationKey: _buildPracticeScopeRotationKey(
+                                  state,
+                                  slot: 'warmup-7',
+                                ),
+                                rotationSource:
+                                    PracticeRoundSource.currentScope,
+                                rotationSourceCount: scopedWords.length,
+                                rotationBatchSize: 7,
+                              ),
+                      ),
+                      _buildQuickLaunchCard(
+                        context,
+                        icon: Icons.shuffle_rounded,
+                        title: i18n.t(
+                          'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
+                        ),
+                        subtitle: i18n.t(
+                          'inline.ui.pages.practice_page.shuffle_the_current_scope_11281f',
+                        ),
+                        onTap: scopedWords.isEmpty
+                            ? () => _showNoWordsSnack(context, i18n)
+                            : () => _openPracticeSession(
+                                context,
+                                title: i18n.t(
+                                  'inline.ui.pages.practice_page.shuffle_sprint_3f3cb5',
+                                ),
+                                subtitle: i18n.t(
+                                  'inline.ui.pages.practice_page.scopedwords_length_words_33fa4f',
+                                  params: <String, Object?>{
+                                    'scope': scopedWords.length,
+                                  },
+                                ),
+                                words: scopedWords,
+                                shuffle: true,
+                                rotationKey: _buildPracticeScopeRotationKey(
+                                  state,
+                                  slot: 'shuffle-sprint',
+                                ),
+                                rotationSource:
+                                    PracticeRoundSource.currentScope,
+                                rotationSourceCount: scopedWords.length,
+                                rotationBatchSize:
+                                    state.practiceRoundSettings.roundSize,
+                                rotationCursorAdvance:
+                                    state.practiceRoundSettings.roundSize,
+                              ),
+                      ),
+                      _buildQuickLaunchCard(
+                        context,
+                        icon: Icons.mic_external_on_rounded,
+                        title: i18n.t(
+                          'inline.ui.pages.practice_page.pronunciation_drill_cb58bf',
+                        ),
+                        subtitle: i18n.t(
+                          'inline.ui.pages.practice_page.follow_along_with_current_word_3b5d8d',
+                        ),
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => FollowAlongPage(word: current),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 16),
-        PracticeLearningGoalCard(
-          i18n: i18n,
-          goal: state.learningGoal,
-          report: state.learningProgressReport,
-          dailyNewTarget: state.learningGoal?.dailyNewQuota ?? 10,
-          onSaveGoal: state.saveLearningGoal,
-          onClearGoal: state.clearLearningGoal,
-        ),
-        const SizedBox(height: 16),
-        _buildPracticeRoundSetupCard(
-          context,
-          i18n: i18n,
-          state: state,
-          current: current,
-          wordbookWords: wordbookWords,
-          scopedWords: scopedWords,
-          taskWords: taskWords,
-          favoriteWords: favoriteWords,
-          weakWords: weakWords,
-          wrongNotebookWords: wrongNotebookWords,
-        ),
-        const SizedBox(height: 16),
-        _buildMemoryLanesCard(
-          context,
-          i18n: i18n,
-          state: state,
-          stableWords: stableWords,
-          recoveryWords: recoveryWords,
-          rememberedToday: state.practiceTodayRemembered,
-          needsReviewToday: needsReviewCount,
-          hasStableWords: hasStableWords,
-        ),
-        const SizedBox(height: 16),
-        _buildWrongNotebookCard(
-          context,
-          i18n: i18n,
-          state: state,
-          notebookWords: wrongNotebookWords,
-          dueCount: notebookDueCount,
-        ),
-        const SizedBox(height: 16),
-        _buildRecentHistoryCard(context, i18n: i18n, history: recentHistory),
-        const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.current_practice_snapshot_283461',
+          const SizedBox(height: 16),
+        ],
+        if (widget.section == PracticeHubSection.progress) ...[
+          PracticeLearningGoalCard(
+            i18n: i18n,
+            goal: state.learningGoal,
+            report: state.learningProgressReport,
+            dailyNewTarget: state.learningGoal?.dailyNewQuota ?? 10,
+            onSaveGoal: state.saveLearningGoal,
+            onClearGoal: state.clearLearningGoal,
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (widget.section == PracticeHubSection.freePractice) ...[
+          _buildPracticeRoundSetupCard(
+            context,
+            i18n: i18n,
+            state: state,
+            current: current,
+            wordbookWords: wordbookWords,
+            scopedWords: scopedWords,
+            taskWords: taskWords,
+            favoriteWords: favoriteWords,
+            weakWords: weakWords,
+            wrongNotebookWords: wrongNotebookWords,
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (widget.section == PracticeHubSection.progress) ...[
+          _buildMemoryLanesCard(
+            context,
+            i18n: i18n,
+            state: state,
+            stableWords: stableWords,
+            recoveryWords: recoveryWords,
+            rememberedToday: state.practiceTodayRemembered,
+            needsReviewToday: needsReviewCount,
+            hasStableWords: hasStableWords,
+          ),
+          const SizedBox(height: 16),
+          _buildWrongNotebookCard(
+            context,
+            i18n: i18n,
+            state: state,
+            notebookWords: wrongNotebookWords,
+            dueCount: notebookDueCount,
+          ),
+          const SizedBox(height: 16),
+          _buildRecentHistoryCard(context, i18n: i18n, history: recentHistory),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.practice_page.current_practice_snapshot_283461',
+                    ),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.current_word_current_word_bab62a',
-                    params: <String, Object?>{'word': current.word},
+                  const SizedBox(height: 10),
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.practice_page.current_word_current_word_bab62a',
+                      params: <String, Object?>{'word': current.word},
+                    ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.wordbook_localizedwordbookname_i18n_state_selectedwordbo_6292f6',
-                    params: <String, Object?>{
-                      'wordbook': localizedWordbookName(
-                        i18n,
-                        state.selectedWordbook,
-                      ),
-                    },
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.scope_scopedwords_length_task_taskwords_length_favorite_7e91f1',
-                    params: <String, Object?>{
-                      'scope': scopedWords.length,
-                      'task': taskWords.length,
-                      'favorite': favoriteWords.length,
-                    },
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.today_state_practicetodaysessions_sessions_state_practic_0b1062',
-                    params: <String, Object?>{
-                      'sessions': state.practiceTodaySessions,
-                      'reviewed': state.practiceTodayReviewed,
-                      'accuracy': todayAccuracy,
-                    },
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_page.all_time_state_practicetotalsessions_sessions_totalaccur_e9fd7e',
-                    params: <String, Object?>{
-                      'sessions': state.practiceTotalSessions,
-                      'accuracy': totalAccuracy,
-                    },
-                  ),
-                ),
-                if (state.practiceLastSessionTitle.trim().isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Text(
                     i18n.t(
-                      'inline.ui.pages.practice_page.last_session_state_practicelastsessiontitle_0cbec4',
+                      'inline.ui.pages.practice_page.wordbook_localizedwordbookname_i18n_state_selectedwordbo_6292f6',
                       params: <String, Object?>{
-                        'title': state.practiceLastSessionTitle,
+                        'wordbook': localizedWordbookName(
+                          i18n,
+                          state.selectedWordbook,
+                        ),
                       },
                     ),
                   ),
-                ],
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: <Widget>[
-                    _buildStatBadge(
-                      context,
-                      icon: Icons.local_fire_department_rounded,
-                      value: '${state.practiceTodayReviewed}',
-                      label: i18n.t(
-                        'inline.ui.pages.practice_page.reviewed_today_c8598e',
-                      ),
+                  const SizedBox(height: 6),
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.practice_page.scope_scopedwords_length_task_taskwords_length_favorite_7e91f1',
+                      params: <String, Object?>{
+                        'scope': scopedWords.length,
+                        'task': taskWords.length,
+                        'favorite': favoriteWords.length,
+                      },
                     ),
-                    _buildStatBadge(
-                      context,
-                      icon: Icons.psychology_alt_outlined,
-                      value: '${weakWords.length}',
-                      label: i18n.t(
-                        'inline.ui.pages.practice_page.weak_words_f19247',
-                      ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.practice_page.today_state_practicetodaysessions_sessions_state_practic_0b1062',
+                      params: <String, Object?>{
+                        'sessions': state.practiceTodaySessions,
+                        'reviewed': state.practiceTodayReviewed,
+                        'accuracy': todayAccuracy,
+                      },
                     ),
-                    _buildStatBadge(
-                      context,
-                      icon: Icons.task_alt_rounded,
-                      value: '${taskWords.length}',
-                      label: i18n.t(
-                        'inline.ui.pages.practice_page_helpers.task_words_75fdf1',
-                      ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.practice_page.all_time_state_practicetotalsessions_sessions_totalaccur_e9fd7e',
+                      params: <String, Object?>{
+                        'sessions': state.practiceTotalSessions,
+                        'accuracy': totalAccuracy,
+                      },
                     ),
-                    _buildStatBadge(
-                      context,
-                      icon: Icons.favorite_rounded,
-                      value: '${favoriteWords.length}',
-                      label: i18n.t(
-                        'toolbox.sound.soothing.mode_filter_favorites',
+                  ),
+                  if (state.practiceLastSessionTitle.trim().isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      i18n.t(
+                        'inline.ui.pages.practice_page.last_session_state_practicelastsessiontitle_0cbec4',
+                        params: <String, Object?>{
+                          'title': state.practiceLastSessionTitle,
+                        },
                       ),
                     ),
                   ],
-                ),
-              ],
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: <Widget>[
+                      _buildStatBadge(
+                        context,
+                        icon: Icons.local_fire_department_rounded,
+                        value: '${state.practiceTodayReviewed}',
+                        label: i18n.t(
+                          'inline.ui.pages.practice_page.reviewed_today_c8598e',
+                        ),
+                      ),
+                      _buildStatBadge(
+                        context,
+                        icon: Icons.psychology_alt_outlined,
+                        value: '${weakWords.length}',
+                        label: i18n.t(
+                          'inline.ui.pages.practice_page.weak_words_f19247',
+                        ),
+                      ),
+                      _buildStatBadge(
+                        context,
+                        icon: Icons.task_alt_rounded,
+                        value: '${taskWords.length}',
+                        label: i18n.t(
+                          'inline.ui.pages.practice_page_helpers.task_words_75fdf1',
+                        ),
+                      ),
+                      _buildStatBadge(
+                        context,
+                        icon: Icons.favorite_rounded,
+                        value: '${favoriteWords.length}',
+                        label: i18n.t(
+                          'toolbox.sound.soothing.mode_filter_favorites',
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        if (!state.practiceRoundSettings.collapsed) ...<Widget>[
+        ],
+        if (widget.section == PracticeHubSection.freePractice &&
+            !state.practiceRoundSettings.collapsed) ...<Widget>[
           const SizedBox(height: 12),
           SettingTile(
             icon: Icons.flash_on_rounded,
@@ -725,200 +756,6 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       ],
     );
   }
-}
-
-class _PracticePageRebuildToken {
-  const _PracticePageRebuildToken({
-    required this.uiLanguage,
-    required this.practiceEnabled,
-    required this.selectedWordbookId,
-    required this.selectedWordbookName,
-    required this.selectedWordbookPath,
-    required this.selectedWordbookWordCount,
-    required this.selectedWordbookLoaded,
-    required this.selectedWordbookRequiresOnDemandLoad,
-    required this.wordsVersion,
-    required this.wordsLength,
-    required this.currentWordIndex,
-    required this.searchQuery,
-    required this.searchMode,
-    required this.wordbookSearchRevision,
-    required this.favoritesIdentity,
-    required this.favoritesCount,
-    required this.taskWordsIdentity,
-    required this.taskWordsCount,
-    required this.todaySessions,
-    required this.todayReviewed,
-    required this.todayRemembered,
-    required this.totalSessions,
-    required this.totalReviewed,
-    required this.totalRemembered,
-    required this.lastSessionTitle,
-    required this.rememberedWordCount,
-    required this.weakWordCount,
-    required this.sessionHistoryCount,
-    required this.latestSessionAt,
-    required this.roundSource,
-    required this.roundStartMode,
-    required this.roundSize,
-    required this.roundShuffle,
-    required this.roundCollapsed,
-  });
-
-  factory _PracticePageRebuildToken.fromState(AppState state) {
-    final selected = state.selectedWordbook;
-    final round = state.practiceRoundSettings;
-    return _PracticePageRebuildToken(
-      uiLanguage: state.uiLanguage,
-      practiceEnabled: state.isModuleEnabled(ModuleIds.practice),
-      selectedWordbookId: selected?.id,
-      selectedWordbookName: selected?.name ?? '',
-      selectedWordbookPath: selected?.path ?? '',
-      selectedWordbookWordCount: selected?.wordCount ?? 0,
-      selectedWordbookLoaded: state.selectedWordbookLoaded,
-      selectedWordbookRequiresOnDemandLoad:
-          state.selectedWordbookRequiresOnDemandLoad,
-      wordsVersion: state.wordsVersion,
-      wordsLength: state.words.length,
-      currentWordIndex: state.currentWordIndex,
-      searchQuery: state.searchQuery,
-      searchMode: state.searchMode,
-      wordbookSearchRevision: state.wordbookSearchRevision,
-      favoritesIdentity: identityHashCode(state.favorites),
-      favoritesCount: state.favorites.length,
-      taskWordsIdentity: identityHashCode(state.taskWords),
-      taskWordsCount: state.taskWords.length,
-      todaySessions: state.practiceTodaySessions,
-      todayReviewed: state.practiceTodayReviewed,
-      todayRemembered: state.practiceTodayRemembered,
-      totalSessions: state.practiceTotalSessions,
-      totalReviewed: state.practiceTotalReviewed,
-      totalRemembered: state.practiceTotalRemembered,
-      lastSessionTitle: state.practiceLastSessionTitle,
-      rememberedWordCount: state.practiceRememberedWordCount,
-      weakWordCount: state.practiceWeakWordCount,
-      sessionHistoryCount: state.practiceSessionHistoryCount,
-      latestSessionAt: state.practiceLatestSessionAt,
-      roundSource: round.source,
-      roundStartMode: round.startMode,
-      roundSize: round.roundSize,
-      roundShuffle: round.shuffle,
-      roundCollapsed: round.collapsed,
-    );
-  }
-
-  final String uiLanguage;
-  final bool practiceEnabled;
-  final int? selectedWordbookId;
-  final String selectedWordbookName;
-  final String selectedWordbookPath;
-  final int selectedWordbookWordCount;
-  final bool selectedWordbookLoaded;
-  final bool selectedWordbookRequiresOnDemandLoad;
-  final int wordsVersion;
-  final int wordsLength;
-  final int currentWordIndex;
-  final String searchQuery;
-  final SearchMode searchMode;
-  final int wordbookSearchRevision;
-  final int favoritesIdentity;
-  final int favoritesCount;
-  final int taskWordsIdentity;
-  final int taskWordsCount;
-  final int todaySessions;
-  final int todayReviewed;
-  final int todayRemembered;
-  final int totalSessions;
-  final int totalReviewed;
-  final int totalRemembered;
-  final String lastSessionTitle;
-  final int rememberedWordCount;
-  final int weakWordCount;
-  final int sessionHistoryCount;
-  final DateTime? latestSessionAt;
-  final PracticeRoundSource roundSource;
-  final PracticeRoundStartMode roundStartMode;
-  final int roundSize;
-  final bool roundShuffle;
-  final bool roundCollapsed;
-
-  @override
-  bool operator ==(Object other) {
-    return other is _PracticePageRebuildToken &&
-        other.uiLanguage == uiLanguage &&
-        other.practiceEnabled == practiceEnabled &&
-        other.selectedWordbookId == selectedWordbookId &&
-        other.selectedWordbookName == selectedWordbookName &&
-        other.selectedWordbookPath == selectedWordbookPath &&
-        other.selectedWordbookWordCount == selectedWordbookWordCount &&
-        other.selectedWordbookLoaded == selectedWordbookLoaded &&
-        other.selectedWordbookRequiresOnDemandLoad ==
-            selectedWordbookRequiresOnDemandLoad &&
-        other.wordsVersion == wordsVersion &&
-        other.wordsLength == wordsLength &&
-        other.currentWordIndex == currentWordIndex &&
-        other.searchQuery == searchQuery &&
-        other.searchMode == searchMode &&
-        other.wordbookSearchRevision == wordbookSearchRevision &&
-        other.favoritesIdentity == favoritesIdentity &&
-        other.favoritesCount == favoritesCount &&
-        other.taskWordsIdentity == taskWordsIdentity &&
-        other.taskWordsCount == taskWordsCount &&
-        other.todaySessions == todaySessions &&
-        other.todayReviewed == todayReviewed &&
-        other.todayRemembered == todayRemembered &&
-        other.totalSessions == totalSessions &&
-        other.totalReviewed == totalReviewed &&
-        other.totalRemembered == totalRemembered &&
-        other.lastSessionTitle == lastSessionTitle &&
-        other.rememberedWordCount == rememberedWordCount &&
-        other.weakWordCount == weakWordCount &&
-        other.sessionHistoryCount == sessionHistoryCount &&
-        other.latestSessionAt == latestSessionAt &&
-        other.roundSource == roundSource &&
-        other.roundStartMode == roundStartMode &&
-        other.roundSize == roundSize &&
-        other.roundShuffle == roundShuffle &&
-        other.roundCollapsed == roundCollapsed;
-  }
-
-  @override
-  int get hashCode => Object.hashAll(<Object?>[
-    uiLanguage,
-    practiceEnabled,
-    selectedWordbookId,
-    selectedWordbookName,
-    selectedWordbookPath,
-    selectedWordbookWordCount,
-    selectedWordbookLoaded,
-    selectedWordbookRequiresOnDemandLoad,
-    wordsVersion,
-    wordsLength,
-    currentWordIndex,
-    searchQuery,
-    searchMode,
-    wordbookSearchRevision,
-    favoritesIdentity,
-    favoritesCount,
-    taskWordsIdentity,
-    taskWordsCount,
-    todaySessions,
-    todayReviewed,
-    todayRemembered,
-    totalSessions,
-    totalReviewed,
-    totalRemembered,
-    lastSessionTitle,
-    rememberedWordCount,
-    weakWordCount,
-    sessionHistoryCount,
-    latestSessionAt,
-    roundSource,
-    roundStartMode,
-    roundSize,
-    roundShuffle,
-    roundCollapsed,
-  ]);
 }
 
 class _PracticeWordbookLoadState extends StatelessWidget {

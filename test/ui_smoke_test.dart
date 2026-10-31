@@ -66,6 +66,8 @@ import 'package:vocabulary_sleep_app/src/ui/pages/language_settings_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/module_management_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/play_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_page.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/study_practice_entry.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_recovery_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_notebook_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_review_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
@@ -92,6 +94,7 @@ part 'ui_smoke/practice_lifecycle_cases.dart';
 part 'ui_smoke/practice_answer_cases.dart';
 part 'ui_smoke/practice_engine_cases.dart';
 part 'ui_smoke/practice_save_cases.dart';
+part 'ui_smoke/practice_hub_cases.dart';
 
 /// Hosts a PracticePage under a session route so popping the session runs the
 /// session page's dispose while the dashboard's ValueListenableBuilder is
@@ -142,6 +145,7 @@ void main() {
     _registerPracticeAnswerCases();
     _registerPracticeEngineCases();
     _registerPracticeSaveCases();
+    _registerPracticeHubCases();
     testWidgets('voice settings shows TTS provider controls', (tester) async {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const VoiceSettingsPage());
@@ -6112,8 +6116,13 @@ void main() {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const PracticePage());
 
-      // Quick start card now sits right below the Next card (PLAN_462),
-      // inside the first viewport: verify it before any scrolling.
+      expect(find.byKey(const ValueKey('practice-today-plan')), findsOneWidget);
+      expect(find.text('7-word warmup'), findsNothing);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('practice-free-entry')),
+      );
+      await tester.tap(find.byKey(const ValueKey('practice-free-entry')));
+      await tester.pumpAndSettle();
       expect(find.text('Quick start'), findsOneWidget);
       expect(find.text('7-word warmup'), findsOneWidget);
       expect(find.text('Shuffle sprint'), findsOneWidget);
@@ -6141,6 +6150,13 @@ void main() {
       expect(find.text('Practice source'), findsOneWidget);
       expect(find.text('Words per round'), findsOneWidget);
 
+      Navigator.of(tester.element(find.byType(PracticePage).last)).pop();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('practice-progress-entry')),
+      );
+      await tester.tap(find.byKey(const ValueKey('practice-progress-entry')));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey<String>('practice-memory-card')),
         250,
@@ -6292,11 +6308,21 @@ void main() {
       final state = _FakeAppState.sample(uiLanguage: 'zh');
       await _pumpPage(tester, state: state, child: const PracticePage());
 
-      // Quick start card sits below the Next card (PLAN_462), inside the
-      // first viewport: verify it before any scrolling.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('practice-free-entry')),
+      );
+      await tester.tap(find.byKey(const ValueKey('practice-free-entry')));
+      await tester.pumpAndSettle();
       expect(find.text('\u5feb\u901f\u5f00\u59cb'), findsOneWidget);
       expect(find.text('\u5f53\u524d\u8bcd\u901f\u7ec3'), findsWidgets);
 
+      Navigator.of(tester.element(find.byType(PracticePage).last)).pop();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('practice-progress-entry')),
+      );
+      await tester.tap(find.byKey(const ValueKey('practice-progress-entry')));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey<String>('practice-memory-card')),
         250,
@@ -7757,12 +7783,14 @@ class _FakeAppState extends ChangeNotifier
   @override
   void saveLearningGoal(LearningGoal goal) {
     _learningGoal = goal;
+    _practiceRevision.value++;
     notifyListeners();
   }
 
   @override
   void clearLearningGoal() {
     _learningGoal = null;
+    _practiceRevision.value++;
     notifyListeners();
   }
 
@@ -7779,8 +7807,11 @@ class _FakeAppState extends ChangeNotifier
     );
   }
 
+  int todayPlanReadCount = 0;
+
   @override
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {
+    todayPlanReadCount++;
     if (selectedWordbook == null || !selectedWordbookLoaded || busy) {
       return null;
     }

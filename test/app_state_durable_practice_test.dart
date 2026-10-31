@@ -14,6 +14,7 @@ import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/learning_goal.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_page.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/study_practice_entry.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
@@ -214,6 +215,188 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         await state.closePracticePersistence();
       });
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  Future<void> mountHub(WidgetTester tester, Widget page) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        riverpod.ProviderScope(
+          overrides: [appStateProvider.overrideWith((_) => state)],
+          child: ChangeNotifierProvider<AppState>.value(
+            value: state,
+            child: MaterialApp(
+              theme: buildAppTheme(state.config.appearance),
+              home: Scaffold(body: page),
+            ),
+          ),
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await state.waitForPracticeSubmission();
+    });
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> closeHub(WidgetTester tester) => tester.runAsync(() async {
+    await tester.pumpWidget(const SizedBox());
+    await Future<void>.delayed(Duration.zero);
+    await state.closePracticePersistence();
+  });
+
+  testWidgets(
+    'actual hub goal changes and book switches update the displayed queue',
+    (tester) async {
+      await tester.runAsync(() async {
+        await database.importWordbook(
+          sourcePath: 'custom:other',
+          name: 'Other',
+          entries: const [WordEntryPayload(word: 'other', fields: [])],
+        );
+        await state.init();
+        await state.selectWordbook(
+          database.getWordbooks().firstWhere((b) => b.path == 'custom:durable'),
+        );
+      });
+      state.setUiLanguage('en');
+      final bookA = state.selectedWordbook!;
+      LearningGoal target(int quota) => LearningGoal(
+        targetWordCount: 20,
+        createdAt: DateTime.now(),
+        deadline: DateTime.now().add(const Duration(days: 20)),
+        dailyNewQuota: quota,
+        scopeWordbookId: bookA.id,
+      );
+      state.saveLearningGoal(target(1));
+      await mountHub(tester, const PracticePage());
+      expect(find.text('Review 0 · New 1 · Deferred 0'), findsOneWidget);
+      state.saveLearningGoal(target(2));
+      await tester.pumpAndSettle();
+      expect(find.text('Review 0 · New 2 · Deferred 0'), findsOneWidget);
+      await tester.runAsync(
+        () => state.selectWordbook(
+          database.getWordbooks().firstWhere((b) => b.path == 'custom:other'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(state.learningTodayPlan()!.goalScopeMismatch, true);
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('practice-today-start')),
+            )
+            .onPressed,
+        isNull,
+      );
+      state.clearLearningGoal();
+      await tester.pumpAndSettle();
+      expect(find.text('Review 0 · New 1 · Deferred 0'), findsOneWidget);
+      expect(state.learningTodayPlan()!.queue.single.word, 'other');
+      await closeHub(tester);
+    },
+  );
+
+  testWidgets(
+    'actual study continuation preserves original queue after a new book and goal',
+    (tester) async {
+      late List<WordEntry> original;
+      await tester.runAsync(() async {
+        await database.importWordbook(
+          sourcePath: 'custom:other',
+          name: 'Other',
+          entries: const [WordEntryPayload(word: 'other', fields: [])],
+        );
+        await state.init();
+        final book = database.getWordbooks().firstWhere(
+          (b) => b.path == 'custom:durable',
+        );
+        await state.selectWordbook(book);
+        original = database.getWords(book.id).reversed.toList();
+        final context = PracticeRecoveryContext(
+          sessionId: 'study-original',
+          title: 'Original',
+          words: original,
+        );
+        await state.preparePracticeRecovery(
+          context,
+          PracticeSessionPreferences.defaults.toJsonMap(),
+        );
+        await state.commitPracticeSessionAnswer(
+          submission: PracticeSessionSubmission(
+            question: const PracticeQuestionIdentity(
+              sessionId: 'study-original',
+              index: 0,
+            ),
+            entry: original.first,
+            remembered: true,
+            recoveryView: PracticeSessionPreferences.defaults.toJsonMap(),
+            createdAt: DateTime.now(),
+          ),
+          title: 'Original',
+          words: original,
+          recoveryContext: context,
+        );
+        await state.selectWordbook(
+          database.getWordbooks().firstWhere((b) => b.path == 'custom:other'),
+        );
+      });
+      state.setUiLanguage('en');
+      state.saveLearningGoal(
+        LearningGoal(
+          targetWordCount: 10,
+          createdAt: DateTime.now(),
+          deadline: DateTime.now().add(const Duration(days: 10)),
+          dailyNewQuota: 1,
+        ),
+      );
+      await mountHub(
+        tester,
+        StudyPracticeEntry(
+          onOpenPractice: () => fail('Expected recovery, not a new plan'),
+        ),
+      );
+      final open = tester
+          .widget<IconButton>(
+            find.byKey(const ValueKey('study-practice-continue')),
+          )
+          .onPressed!;
+      await tester.runAsync(() async {
+        open();
+        await tester.pump();
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        await state.waitForPracticeSubmission();
+      });
+      await tester.pumpAndSettle();
+      final resume = tester
+          .widget<FilledButton>(
+            find.byKey(
+              const ValueKey('practice-recovery-resume-study-original'),
+            ),
+          )
+          .onPressed!;
+      await tester.runAsync(() async {
+        resume();
+        await tester.pump();
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        await tester.pump();
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await state.waitForPracticeSubmission();
+      });
+      await tester.pumpAndSettle();
+      final session = tester.widget<PracticeSessionPage>(
+        find.byType(PracticeSessionPage),
+      );
+      expect(session.recoveredSession!.cursor, 1);
+      expect(
+        session.recoveredSession!.recoveryContext.sessionId,
+        'study-original',
+      );
+      expect(session.words.map((e) => e.id), original.map((e) => e.id));
+      expect(sql.select('SELECT * FROM practice_sessions'), hasLength(1));
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+      expect(state.selectedWordbook!.path, 'custom:other');
+      await closeHub(tester);
       expect(tester.takeException(), isNull);
     },
   );
