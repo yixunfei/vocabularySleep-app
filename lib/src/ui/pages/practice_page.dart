@@ -230,10 +230,12 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     final currentSprintSourceWords = buckets.currentSprintSourceWords;
     final recentHistory = state.practiceSessionHistory;
     final now = DateTime.now();
-    final notebookDueCount = wrongNotebookWords.where((word) {
-      final nextReview = state.memoryProgressForWordEntry(word)?.nextReview;
-      return nextReview == null || !nextReview.isAfter(now);
-    }).length;
+    final notebookDueCount = wrongNotebookWords
+        .where(
+          (word) =>
+              isPracticeReviewDue(state.memoryProgressForWordEntry(word), now),
+        )
+        .length;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),

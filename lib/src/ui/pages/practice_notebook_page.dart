@@ -96,7 +96,10 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
     final filteredWords = _filteredWords(state, notebookWords, now: now);
     final orderedWords = _orderedWords(state, filteredWords, now: now);
     final dueCount = orderedWords
-        .where((entry) => _isDue(state.memoryProgressForWordEntry(entry), now))
+        .where(
+          (entry) =>
+              isPracticeReviewDue(state.memoryProgressForWordEntry(entry), now),
+        )
         .length;
     final masteredCount = orderedWords
         .where((entry) => _isMastered(state, entry, now))
@@ -715,7 +718,10 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
             return false;
           }
           if (_statusFilter == _PracticeNotebookStatusFilter.due &&
-              !_isDue(state.memoryProgressForWordEntry(entry), now)) {
+              !isPracticeReviewDue(
+                state.memoryProgressForWordEntry(entry),
+                now,
+              )) {
             return false;
           }
           if (_statusFilter == _PracticeNotebookStatusFilter.mastered &&
@@ -773,8 +779,8 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
     int compareByDue(WordEntry left, WordEntry right) {
       final leftProgress = state.memoryProgressForWordEntry(left);
       final rightProgress = state.memoryProgressForWordEntry(right);
-      final leftDue = _isDue(leftProgress, now);
-      final rightDue = _isDue(rightProgress, now);
+      final leftDue = isPracticeReviewDue(leftProgress, now);
+      final rightDue = isPracticeReviewDue(rightProgress, now);
       if (leftDue != rightDue) {
         return leftDue ? -1 : 1;
       }
@@ -864,7 +870,7 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
       _buildMetaChip(
         context,
         label: _dueLabel(i18n, progress, now),
-        icon: _isDue(progress, now)
+        icon: isPracticeReviewDue(progress, now)
             ? Icons.schedule_rounded
             : Icons.event_available_rounded,
       ),
@@ -1119,7 +1125,7 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
   }
 
   String _dueLabel(AppI18n i18n, WordMemoryProgress? progress, DateTime now) {
-    if (_isDue(progress, now)) {
+    if (isPracticeReviewDue(progress, now)) {
       return i18n.t('inline.ui.pages.practice_notebook_page.due_now_30a228');
     }
     final nextReview = progress?.nextReview;
@@ -1134,16 +1140,6 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
         'formatMonthDayNextReview': _formatMonthDay(nextReview),
       },
     );
-  }
-
-  bool _isDue(WordMemoryProgress? progress, DateTime now) {
-    if (progress == null ||
-        progress.timesCorrect <= 0 ||
-        progress.consecutiveCorrect <= 0) {
-      return true;
-    }
-    final nextReview = progress.nextReview;
-    return nextReview == null || !nextReview.isAfter(now);
   }
 
   bool _isMastered(AppState state, WordEntry word, DateTime now) {

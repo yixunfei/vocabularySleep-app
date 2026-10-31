@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/word_entry.dart';
+import '../../models/word_memory_progress.dart';
 import '../../services/learning/practice_content_policy.dart';
 
 const List<String> practiceWeakReasonIds = <String>[
@@ -11,6 +12,18 @@ const List<String> practiceWeakReasonIds = <String>[
   'pronunciation',
   'spelling',
 ];
+
+/// Failed recall needs review even when SM-2 retains a future nextReview date.
+/// Untracked entries remain reviewable in previews and the notebook.
+bool isPracticeReviewDue(WordMemoryProgress? progress, DateTime now) {
+  if (progress == null ||
+      progress.timesCorrect <= 0 ||
+      progress.consecutiveCorrect <= 0) {
+    return true;
+  }
+  final nextReview = progress.nextReview;
+  return nextReview == null || !nextReview.isAfter(now);
+}
 
 String practiceWeakReasonLabel(AppI18n i18n, String reasonId) {
   return switch (reasonId.trim()) {

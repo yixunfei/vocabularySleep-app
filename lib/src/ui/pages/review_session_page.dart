@@ -13,6 +13,7 @@ import '../widgets/page_header.dart';
 import '../widgets/word_row.dart';
 import 'follow_along_page.dart';
 import 'practice_session_page.dart';
+import 'practice_support.dart';
 
 enum _ReviewOrder { source, dueFirst, weakFirst, alphabetical }
 
@@ -71,7 +72,10 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
     final previewWords = orderedWords.take(20).toList(growable: false);
     final now = DateTime.now();
     final dueCount = orderedWords
-        .where((word) => _isDue(state.memoryProgressForWordEntry(word), now))
+        .where(
+          (word) =>
+              isPracticeReviewDue(state.memoryProgressForWordEntry(word), now),
+        )
         .length;
     final trackedCount = orderedWords
         .where(
@@ -258,8 +262,8 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
     int compareByDue(WordEntry left, WordEntry right) {
       final leftProgress = state.memoryProgressForWordEntry(left);
       final rightProgress = state.memoryProgressForWordEntry(right);
-      final leftDue = _isDue(leftProgress, now);
-      final rightDue = _isDue(rightProgress, now);
+      final leftDue = isPracticeReviewDue(leftProgress, now);
+      final rightDue = isPracticeReviewDue(rightProgress, now);
       if (leftDue != rightDue) {
         return leftDue ? -1 : 1;
       }
@@ -403,14 +407,6 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
         builder: (_) => FollowAlongPage(word: resolvedWord),
       ),
     );
-  }
-
-  bool _isDue(WordMemoryProgress? progress, DateTime now) {
-    final nextReview = progress?.nextReview;
-    if (nextReview == null) {
-      return true;
-    }
-    return !nextReview.isAfter(now);
   }
 
   double _accuracy(WordMemoryProgress? progress) {
