@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show FramePhase;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -11,6 +12,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:sqlite3/sqlite3.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/learning_performance_trace.dart';
 import 'package:vocabulary_sleep_app/main_native.dart' as application;
 import 'package:vocabulary_sleep_app/src/models/app_home_tab.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
@@ -33,6 +35,7 @@ void main() {
       PathProviderPlatform.instance = sandbox;
       FlutterSecureStoragePlatform.instance = EmptyProcessSecureStorage();
       HttpOverrides.global = ProfileOfflineHttp();
+      debugProfileBuildsEnabledUserWidgets = LearningPerformanceTrace.enabled;
       final sourceHash = await seed(sandbox);
       final startup = Stopwatch()..start();
       final testErrorHandler = FlutterError.onError;
@@ -68,7 +71,13 @@ void main() {
       SchedulerBinding.instance.addTimingsCallback(collect);
       try {
         for (var round = 0; round < 30; round++) {
-          final sample = await runProfileRound(tester, state, round);
+          if (Platform.environment['PROFILE_COLD_CYCLES'] == '1') {
+            await state.closePracticePersistence();
+          }
+          final sample = await LearningPerformanceTrace.async(
+            'page.round',
+            () => runProfileRound(tester, state, round),
+          );
           if (round >= 5) {
             enters.add(sample.$1);
             answers.add(sample.$2);
@@ -123,6 +132,20 @@ void main() {
             frames.map((f) => f.rasterDuration.inMicroseconds).toList(),
           ),
           'heapObservations': heap,
+          'coldCycles': Platform.environment['PROFILE_COLD_CYCLES'] == '1',
+          'frames': frames
+              .map(
+                (f) => {
+                  'number': f.frameNumber,
+                  'buildStart': f.timestampInMicroseconds(
+                    FramePhase.buildStart,
+                  ),
+                  'buildEnd': f.timestampInMicroseconds(FramePhase.buildFinish),
+                  'buildMicros': f.buildDuration.inMicroseconds,
+                  'rasterMicros': f.rasterDuration.inMicroseconds,
+                },
+              )
+              .toList(),
           'receipts': 60,
           'history': 30,
           'errors': 0,

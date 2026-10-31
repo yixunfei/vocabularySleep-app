@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
+import '../services/learning/learning_performance_trace.dart';
 import '../models/practice_recovery_context.dart';
 import '../models/practice_recovered_session.dart';
 import '../models/practice_persistence_batch.dart';
@@ -42,7 +43,11 @@ final class NativePracticeSessionLedger {
     }
     final backup = sqlite3.open(backupPath, mode: OpenMode.readOnly);
     try {
-      if (backup.select('PRAGMA quick_check').single.values.single != 'ok') {
+      if (LearningPerformanceTrace.sync(
+            'cold.backup_check',
+            () => backup.select('PRAGMA quick_check').single.values.single,
+          ) !=
+          'ok') {
         throw StateError('Invalid safety backup');
       }
       backup.select('SELECT word_id FROM progress LIMIT 0');

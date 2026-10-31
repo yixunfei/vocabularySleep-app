@@ -89,6 +89,62 @@ void main() {
     await temp.delete(recursive: true);
   });
 
+  test('unchanged task projection keeps answer notification local', () async {
+    await state.init();
+    var global = 0, practice = 0;
+    void onGlobal() => global++;
+    void onPractice() => practice++;
+    state.addListener(onGlobal);
+    state.practiceRevisionListenable.addListener(onPractice);
+    try {
+      await commit(answer(0));
+      expect(state.practiceTotalReviewed, 1);
+      expect(practice, greaterThan(0));
+      expect(global, 0);
+    } finally {
+      state.removeListener(onGlobal);
+      state.practiceRevisionListenable.removeListener(onPractice);
+    }
+  });
+
+  test('task membership and metadata changes still notify globally', () async {
+    await state.init();
+    var global = 0;
+    void onGlobal() => global++;
+    state.addListener(onGlobal);
+    try {
+      await commit(
+        PracticeSessionSubmission(
+          question: const PracticeQuestionIdentity(
+            sessionId: 'durable',
+            index: 0,
+          ),
+          entry: words.first,
+          remembered: false,
+          addToTask: true,
+          createdAt: DateTime.now(),
+        ),
+      );
+      expect(state.isTaskEntry(words.first), isTrue);
+      expect(global, greaterThan(0));
+      final task = state.wordbooks.firstWhere((b) => b.path == 'builtin:task');
+      expect(task.wordCount, 1);
+      sql.execute('UPDATE wordbooks SET name=? WHERE id=?', [
+        'changed metadata',
+        task.id,
+      ]);
+      global = 0;
+      await commit(answer(1));
+      expect(global, greaterThan(0));
+      expect(
+        state.wordbooks.firstWhere((b) => b.id == task.id).name,
+        'changed metadata',
+      );
+    } finally {
+      state.removeListener(onGlobal);
+    }
+  });
+
   test(
     'today quota survives duplicate positions and database reopen',
     () async {

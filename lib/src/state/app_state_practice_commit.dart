@@ -5,7 +5,10 @@ extension _AppStatePracticeCommit on AppState {
     Future<T> Function() action,
   ) async {
     while (_practiceSubmissionBarrier != null) {
-      await _practiceSubmissionBarrier!.future;
+      await LearningPerformanceTrace.async(
+        'barrier.wait',
+        () => _practiceSubmissionBarrier!.future,
+      );
     }
     final barrier = Completer<void>();
     _practiceSubmissionBarrier = barrier;
@@ -53,17 +56,23 @@ extension _AppStatePracticeCommit on AppState {
           'Durable practice requires native atomic storage',
         );
       }
-      _flushLegacyPracticeBeforeCommit();
+      LearningPerformanceTrace.sync(
+        'legacy.flush',
+        _flushLegacyPracticeBeforeCommit,
+      );
       PracticeSessionWriter? writer;
       try {
-        writer = await _acquirePracticeWriter();
+        writer = await LearningPerformanceTrace.async(
+          'writer.acquire',
+          _acquirePracticeWriter,
+        );
         if (recoveryContext != null) {
           if (recoveryContext.sessionId != submission.sessionId) {
             throw StateError('Recovery/answer session mismatch');
           }
           final input = jsonDecode(submission.payload) as Map;
           await _registerRecoveryContext(
-            writer,
+            writer!,
             recoveryContext,
             (input['recoveryView'] as Map).cast<String, Object?>(),
           );
@@ -74,7 +83,7 @@ extension _AppStatePracticeCommit on AppState {
           throw StateError('Practice session metadata changed');
         }
         if (registered == null) {
-          await writer.startSession(
+          await writer!.startSession(
             sessionId: submission.sessionId,
             title: title,
             wordIds: ids,
@@ -85,9 +94,15 @@ extension _AppStatePracticeCommit on AppState {
           }
           _registeredPracticeSessions[submission.sessionId] = signature;
         }
-        await writer.submit(submission);
+        await LearningPerformanceTrace.async(
+          'submit.roundtrip',
+          () => writer!.submit(submission),
+        );
         try {
-          await _drainPracticeTasks(writer);
+          await LearningPerformanceTrace.async(
+            'tasks.drain',
+            () => _drainPracticeTasks(writer!),
+          );
         } catch (error, stack) {
           _log.e(
             'practice',
@@ -108,8 +123,14 @@ extension _AppStatePracticeCommit on AppState {
           // Read committed storage even after an acknowledgement error, before
           // a queued settings change may serialize a dashboard snapshot.
           if (writer != null) {
-            _reloadCommittedTaskProjection();
-            _reloadCommittedPracticeProjection(submission.wordId);
+            LearningPerformanceTrace.sync(
+              'publish.tasks',
+              _reloadCommittedTaskProjection,
+            );
+            LearningPerformanceTrace.sync(
+              'publish.practice',
+              () => _reloadCommittedPracticeProjection(submission.wordId),
+            );
           }
         }
       }
@@ -138,12 +159,18 @@ extension _AppStatePracticeCommit on AppState {
     }
     (_practiceRepository as DatabasePracticeRepository)
         .recoverIdlePracticeOwnership();
-    final backup = await _maintenanceRepository.createSafetyBackup(
-      reason: 'before_practice_ledger',
+    final backup = await LearningPerformanceTrace.async(
+      'cold.backup',
+      () => _maintenanceRepository.createSafetyBackup(
+        reason: 'before_practice_ledger',
+      ),
     );
-    final writer = await PracticeSessionWriter.open(
-      path: _practiceRepository.databasePath,
-      backupPath: backup,
+    final writer = await LearningPerformanceTrace.async(
+      'cold.worker_open',
+      () => PracticeSessionWriter.open(
+        path: _practiceRepository.databasePath,
+        backupPath: backup,
+      ),
     );
     _practiceWriter = writer;
     return writer;
@@ -162,14 +189,29 @@ extension _AppStatePracticeCommit on AppState {
     if (_disposed) return;
     final books = _wordbookRepository.getWordbooks();
     final task = books.where((book) => book.path == 'builtin:task').firstOrNull;
+    final previous = _wordbooks
+        .where((book) => book.path == 'builtin:task')
+        .firstOrNull;
+    final metadataChanged =
+        task?.id != previous?.id ||
+        task?.name != previous?.name ||
+        task?.path != previous?.path ||
+        task?.wordCount != previous?.wordCount ||
+        task?.createdAt != previous?.createdAt ||
+        task?.schemaVersion != previous?.schemaVersion ||
+        task?.metadataJson != previous?.metadataJson;
     if (task != null) {
       if (_selectedWordbook?.id == task.id) _selectedWordbook = task;
-      _wordbooks = _wordbooks
-          .map((book) => book.id == task.id ? task : book)
-          .toList();
+      if (metadataChanged) {
+        _wordbooks = _wordbooks
+            .map((book) => book.id == task.id ? task : book)
+            .toList();
+      }
       if (changed) _refreshSelectedSpecialWordbook(task);
     }
-    _notifyStateChanged();
+    // Ordinary answers publish on practiceRevision only. Keep the global
+    // channel for actual task membership/book changes (including metadata).
+    if (changed || metadataChanged) _notifyStateChanged();
   }
 
   bool get _taskMutationNeedsRetry =>
@@ -201,11 +243,17 @@ extension _AppStatePracticeCommit on AppState {
           !_practiceRepository.hasPendingPracticeTasks) {
         return;
       }
-      _flushLegacyPracticeBeforeCommit();
+      LearningPerformanceTrace.sync(
+        'legacy.flush',
+        _flushLegacyPracticeBeforeCommit,
+      );
       PracticeSessionWriter? writer;
       try {
-        writer = await _acquirePracticeWriter();
-        await _drainPracticeTasks(writer);
+        writer = await LearningPerformanceTrace.async(
+          'writer.acquire',
+          _acquirePracticeWriter,
+        );
+        await _drainPracticeTasks(writer!);
       } finally {
         await writer?.release();
         if (writer != null) _reloadCommittedTaskProjection();

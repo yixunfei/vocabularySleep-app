@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:sqlite3/sqlite3.dart';
+
+import 'learning_performance_trace.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../models/practice_session_submission.dart';
@@ -319,10 +321,13 @@ void _practiceWriterMain(List<Object?> args) {
           case 'readRecovery':
             result = ledger!.readRecovery(arguments![0] as String);
           case 'submit':
-            result = ledger!.commit(
-              arguments![0] as String,
-              arguments[1] as int,
-              arguments[2] as String,
+            result = LearningPerformanceTrace.sync(
+              'worker.commit_transaction',
+              () => ledger!.commit(
+                arguments![0] as String,
+                arguments[1] as int,
+                arguments[2] as String,
+              ),
             );
           case 'close':
             ledger!.close();

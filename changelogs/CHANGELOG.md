@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_500-LEARNING-TRACE] - 2026-11-01
+
+### 修复与新增
+- 修复普通答题任务投影未改变却发全局通知的问题：任务成员或词书完整元数据变化才通知全局，练习revision及提交后持久投影发布保留。旧实现失败回归已复现，新增正向成员/元数据通知保护。
+- 新增默认关闭、Release关闭的学习Timeline分段：备份、校验、worker启动/获取、屏障等待、事务往返、任务消费和状态发布；仅静态阶段名，不记录词条/答案/密钥。flutter_driver从传递依赖声明为SDK dev依赖，无版本升级。
+- 扩展原生Profile采样及完整缓冲driver，新增时间线分析脚本：嵌套事件配对、学习阶段完整覆盖检查、慢帧区间归因。环形缓冲截断样本已作废，保留完整前/后/冷路径三组证据。
+
+### 验证与边界
+- 最终 `flutter test --no-pub --reporter expanded`：1296项通过、2项显式opt-in跳过，退出码0；完整日志保留 `build/learning-500-full-tests.log`。格式9文件0 changed，文档链接及三组原始trace SHA-256核对通过。
+- 默认关闭目标65项、开启追踪且加入通知回归后67项通过；Python解析回归2项通过。9文件分析0 error/warning、5条既有info。三次完整Profile流程各60回执/30历史且数据库完整性通过。
+- 相同Windows Profile采样：AppShell构建123→63次，下一题p95 107.186→75.242ms，帧构建p95 19.768→10.833ms；次数减少可确定，时延为本机观察，不外推移动端或将所有变化归于本改动。冷重开25样本备份p95 238.357ms、worker打开86.154ms（含校验78.338ms），安全步骤未删减。详见[分段报告](../docs/learning/LEARNING_TRACE_ANALYSIS_20261031.md)。
+- i18n新增/退休0，未触达UI文案，不处理历史债务；G1异步安全备份/其他场景与H1、Android/50k/TTS/应用DELETE门槛继续保留，不推送发布。
+
 ## [Unreleased-PLAN_499-NATIVE-PAGE-PROFILE] - 2026-10-31
 
 ### 新增与验证
