@@ -81,9 +81,11 @@ class AiAssistantService implements AiAssistantGateway {
     AiCancellationToken? cancellation,
   ) async {
     try {
-      return await provider
+      final response = await provider
           .complete(request, cancellation: cancellation)
           .timeout(_timeout);
+      cancellation?.throwIfCancelled();
+      return response;
     } on TimeoutException {
       throw const AiAssistantException(AiAssistantErrorKind.timeout);
     }

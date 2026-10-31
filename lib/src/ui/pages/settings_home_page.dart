@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../i18n/app_i18n.dart';
 import '../../state/app_state_provider.dart';
+import '../ai/ai_settings_page.dart';
+import '../ai/ai_study_entry.dart';
+import '../ai/ai_study_provider.dart';
 import '../../utils/asr_language.dart';
 import '../theme/app_theme.dart';
 import '../ui_copy.dart';
@@ -315,6 +318,14 @@ class SettingsHomePage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          if (ref.watch(aiStudyProvider) != null) ...[
+            ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined),
+              title: Text(i18n.t('ai.settings.title')),
+              onTap: () => _open(context, const AiSettingsPage()),
+            ),
+            AiStudyEntry(i18n: i18n),
+          ],
           SettingTile(
             icon: Icons.play_circle_outline_rounded,
             title: i18n.t(

@@ -23,7 +23,7 @@
 - 学习侧已有词本浏览、搜索、词条详情、TTS 连续播放、字段播放配置和跟读评分。
 - 练习侧已有 flashcard、释义选择、拼写、mixed，会话、错题本、统计、历史和词级 SM-2 记忆进度。
 - 练习域已有 `PracticeRepository`，高频答题状态使用独立 revision，部分页面使用 Riverpod selector 降低无关重建。
-- 应用遵循本地优先；PLAN_470/471 已实现 OpenAI 兼容 provider 和 DI，默认关闭。尚无授权设置 UI 或实际答题上下文入口，学习与判题不依赖 AI。
+- 应用遵循本地优先；PLAN_470/471 已实现 OpenAI 兼容 provider 和 DI，默认关闭。PLAN_503 已接授权设置、全局及单词/反馈/结果/报告入口，学习与判题不依赖 AI。
 
 ### 学习闭环接入状态（2026-10-31 核对）
 
@@ -103,7 +103,7 @@ PLAN_497已补可行动结果与内容策略：逐题位统计和唯一词/最�
 可选 AI
     -> AiAssistantGateway
        -> Noop/LocalFallbackProvider（默认）
-       -> OpenAICompatibleProvider（后续）
+       -> OpenAICompatibleProvider（PLAN_470/503）
 ```
 
 推荐的运行时数据边界如下：
@@ -151,13 +151,19 @@ PLAN_497已补可行动结果与内容策略：逐题位统计和唯一词/最�
 
 PLAN_500提供默认关闭的`LEARNING_PERFORMANCE_TRACE`编译开关（Release恒关闭）。使用原生Profile采样时配合`--endless-trace-buffer`和`learning_trace_driver.dart`，再用`scripts/summarize_learning_trace.py`核实60事务/30轮等覆盖；截断样本不得用于结论。分段范围、静态标签隐私边界与前后证据见[追踪报告](LEARNING_TRACE_ANALYSIS_20261031.md)。普通答题只在任务成员/词书元数据实际变化时发布全局通知，练习revision仍按提交后真实投影发布。
 
-## 六、AI 预留规则
+## 六、AI 实装规则（PLAN_503）
 
-- 第一阶段只定义 `AiAssistantGateway`、请求/响应模型、能力枚举、取消和错误类型，默认使用 `NoopAiProvider`。
+- 运行时以 `AiStudyController` 作为 `AiAssistantGateway`，通过 Riverpod 注入，AI 状态不进入 AppState 答题事务。默认返回本地化模板引用，在线开关默认 false。Noop 仍供隔离测试使用。
 - AI 不参与本地判题、SM-2 调度、到期计算或用户数据迁移；AI 失败不能阻断学习流程。
 - 上下文按最小必要原则裁剪为当前词、当前题、弱因和用户主动选择的统计摘要，不上传整本词库。
 - Provider、endpoint、模型、key、超时、缓存和速率限制必须通过依赖注入；key 复用 secure storage slot，备份/导出剥离。
 - AI 入口统一支持加载、取消、失败、离线降级和清空缓存；禁止在 build 中自动发起请求。
+
+- 连接配置（endpoint/model）进入 settings KV，`ai_assistant.api_key.v1` 只走系统安全存储；保存先关闭旧授权并取消请求，安全存储失败保持关闭。首次生成前刷新 provider 可用性，禁止依赖未刷新的 availability cache。
+- `buildAiStudyRequest` 仅接显式数据：词面120/主释义600/摘要600/主动问题1000个 Unicode 字符、最多4错因；隐藏的问题草稿不随其他能力发送。摘要仅在 userConsented 模式发送；无 database/state 引用。面板预览内容与发送范围一致。
+- 每次请求独立 HTTP client，取消/配置变更/清空关闭连接，provider 竞速取消信号；gateway 超时20秒、HTTP 超时25秒，在线失败降为 localTextKey + params，由 UI AppI18n 渲染。
+- 内存 LRU32项、TTL15分钟；SHA-256键隔离能力/语言/上下文/endpoint/model，配置变更清空。限流6次/分钟且只允许1次在途，缓存命中不扣次数；无持久缓存/聊天记录/自动重试。
+- 当前使用非流式 Chat Completions 与 `max_completion_tokens: 800`，模型由用户配置。接口参考：[OpenAI Docs](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)。第三方兼容服务需支持该参数；本切片不引入多协议兼容层。
 
 ## 七、禁止事项与审查清单
 

@@ -7,18 +7,22 @@
 /// - provider 通过依赖注入传入；本文件不提供全局单例。
 library;
 
+import 'dart:async';
 import 'ai_assistant_models.dart';
 
 /// 取消 token：调用方持有并在用户离开页面或发起新请求时取消。
 ///
-/// 与 `Completer` 解耦：取消只是标记，provider 在下一个协作点检查。
+/// 同时提供协作检查与异步信号，传输层可监听信号关闭当前连接。
 class AiCancellationToken {
   bool _cancelled = false;
+  final _completion = Completer<void>();
+  Future<void> get whenCancelled => _completion.future;
 
   bool get isCancelled => _cancelled;
 
   void cancel() {
     _cancelled = true;
+    if (!_completion.isCompleted) _completion.complete();
   }
 
   void throwIfCancelled() {

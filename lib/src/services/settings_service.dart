@@ -403,6 +403,32 @@ class SettingsService {
     _store.setSetting(aiAssistantEnabledKey, enabled ? '1' : '0');
   }
 
+  Map<String, String> loadAiAssistantConnection() {
+    try {
+      final value = jsonDecode(
+        _store.getSetting('ai_assistant_connection_v1') ?? '{}',
+      );
+      if (value is! Map) return {};
+      return {
+        for (final key in ['endpoint', 'model'])
+          if (value[key] is String && (value[key] as String).isNotEmpty)
+            key: value[key] as String,
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  void saveAiAssistantConnection({
+    required String endpoint,
+    required String model,
+  }) {
+    _store.setSetting(
+      'ai_assistant_connection_v1',
+      jsonEncode({'endpoint': endpoint, 'model': model}),
+    );
+  }
+
   Set<String> loadRememberedWords() {
     final raw = _store.getSetting('rememberedWords');
     if (raw == null || raw.trim().isEmpty) {

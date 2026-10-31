@@ -85,9 +85,10 @@ void main() {
     final second = await provider.complete(_request());
 
     expect(first.providerId, 'local_template');
-    expect(first.fromCache, isTrue);
-    expect(first.text, second.text);
-    expect(first.text, contains('apple'));
+    expect(first.fromCache, isFalse);
+    expect(first.localTextKey, second.localTextKey);
+    expect(first.localTextKey, 'ai.local.explain');
+    expect(first.localParams['word'], 'apple');
   });
 
   test('gateway uses primary provider when available', () async {

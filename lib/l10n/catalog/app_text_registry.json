@@ -373578,6 +373578,943 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "ai.title",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "AI 辅助学习",
+        "en": "AI study assistant",
+        "ja": "AI 学習アシスタント",
+        "de": "KI-Lernhilfe",
+        "fr": "Assistant d’apprentissage IA",
+        "es": "Asistente de estudio IA",
+        "ru": "ИИ-помощник в учёбе"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.title",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "AI 设置",
+        "en": "AI settings",
+        "ja": "AI 設定",
+        "de": "KI-Einstellungen",
+        "fr": "Paramètres IA",
+        "es": "Ajustes de IA",
+        "ru": "Настройки ИИ"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.privacy",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "默认使用本地建议。启用在线 AI 后，仅在你点击生成时，将面板中展示的当前词、错因、汇总或问题发送到你配置的服务商，可能产生费用。AI 内容供学习参考，不参与判题或进度更新。",
+        "en": "Local suggestions are the default. With online AI enabled, clicking Generate sends only the displayed word, difficulty, summary or question to your configured provider and may incur charges. AI content is for study and does not grade answers or update progress.",
+        "ja": "標準はローカルの学習提案です。オンライン AI を有効にすると、生成時のみ表示中の単語・苦手点・集計・質問を設定先へ送信します。料金が発生する場合があります。AI は採点や進捗更新を行いません。",
+        "de": "Standardmäßig werden lokale Lerntipps verwendet. Bei aktivierter Online-KI sendet Erstellen nur das angezeigte Wort, die Schwierigkeit, Zusammenfassung oder Frage an Ihren Anbieter. Es können Kosten entstehen. Die KI bewertet keine Antworten und ändert keinen Fortschritt.",
+        "fr": "Les conseils locaux sont utilisés par défaut. Avec l’IA en ligne, Générer envoie uniquement le mot, la difficulté, le résumé ou la question affichés au fournisseur choisi. Des frais peuvent s’appliquer. L’IA ne note pas les réponses et ne modifie pas la progression.",
+        "es": "Se usan consejos locales por defecto. Con IA en línea, Generar envía solo la palabra, dificultad, resumen o pregunta visibles al proveedor configurado y puede generar cargos. La IA no califica ni actualiza el progreso.",
+        "ru": "По умолчанию используются локальные советы. При включённом онлайн-ИИ кнопка генерации отправляет только показанные слово, трудности, сводку или вопрос выбранному провайдеру. Возможна плата. ИИ не оценивает ответы и не меняет прогресс."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.consent",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "同意上述内容并启用在线 AI",
+        "en": "I agree and enable online AI",
+        "ja": "上記に同意してオンライン AI を有効化",
+        "de": "Zustimmen und Online-KI aktivieren",
+        "fr": "Accepter et activer l’IA en ligne",
+        "es": "Acepto y activo la IA en línea",
+        "ru": "Согласен, включить онлайн-ИИ"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.endpoint",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "完整请求地址（HTTPS）",
+        "en": "Full request URL (HTTPS)",
+        "ja": "リクエスト URL（HTTPS）",
+        "de": "Vollständige Anfrage-URL (HTTPS)",
+        "fr": "URL complète de requête (HTTPS)",
+        "es": "URL completa de solicitud (HTTPS)",
+        "ru": "Полный URL запроса (HTTPS)"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.model",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "模型名称",
+        "en": "Model name",
+        "ja": "モデル名",
+        "de": "Modellname",
+        "fr": "Nom du modèle",
+        "es": "Nombre del modelo",
+        "ru": "Название модели"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.api_key",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "API 密钥",
+        "en": "API key",
+        "ja": "API キー",
+        "de": "API-Schlüssel",
+        "fr": "Clé API",
+        "es": "Clave API",
+        "ru": "Ключ API"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.key_saved",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已保存密钥；留空保留，输入替换",
+        "en": "Key saved; leave blank to keep or type to replace",
+        "ja": "キー保存済み。空欄で維持、入力で置換",
+        "de": "Schlüssel gespeichert; leer lassen zum Behalten",
+        "fr": "Clé enregistrée ; laisser vide pour la conserver",
+        "es": "Clave guardada; deja vacío para conservarla",
+        "ru": "Ключ сохранён; оставьте пустым для сохранения"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.key_required",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "在线 AI 需要有效密钥",
+        "en": "Online AI needs a valid key",
+        "ja": "オンライン AI には有効なキーが必要です",
+        "de": "Online-KI benötigt einen gültigen Schlüssel",
+        "fr": "Une clé valide est requise pour l’IA en ligne",
+        "es": "La IA en línea necesita una clave válida",
+        "ru": "Для онлайн-ИИ нужен действующий ключ"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.remove_key",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "保存时删除密钥并关闭在线 AI",
+        "en": "Delete key and disable online AI when saving",
+        "ja": "保存時にキーを削除しオンライン AI を無効化",
+        "de": "Beim Speichern Schlüssel löschen und Online-KI deaktivieren",
+        "fr": "Supprimer la clé et désactiver l’IA en ligne à l’enregistrement",
+        "es": "Eliminar clave y desactivar IA en línea al guardar",
+        "ru": "При сохранении удалить ключ и отключить онлайн-ИИ"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.storage_error",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "设置保存或安全存储访问失败，请重试并检查在线开关。",
+        "en": "Settings or secure storage failed. Retry and check the online switch.",
+        "ja": "設定または安全なストレージへのアクセスに失敗しました。再試行し、オンライン設定を確認してください。",
+        "de": "Einstellungen oder sicherer Speicher fehlgeschlagen. Erneut versuchen und Online-Schalter prüfen.",
+        "fr": "Échec des paramètres ou du stockage sécurisé. Réessayez et vérifiez l’activation en ligne.",
+        "es": "Fallaron los ajustes o el almacenamiento seguro. Reintenta y revisa el interruptor en línea.",
+        "ru": "Ошибка настроек или защищённого хранилища. Повторите и проверьте онлайн-режим."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.invalid_connection",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "请填写有效的 HTTPS 请求地址和模型名称。",
+        "en": "Enter a valid HTTPS request URL and model name.",
+        "ja": "有効な HTTPS URL とモデル名を入力してください。",
+        "de": "Gültige HTTPS-URL und Modellnamen eingeben.",
+        "fr": "Saisissez une URL HTTPS valide et un nom de modèle.",
+        "es": "Introduce una URL HTTPS válida y el nombre del modelo.",
+        "ru": "Введите действующий HTTPS URL и название модели."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.saved",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "AI 设置已保存",
+        "en": "AI settings saved",
+        "ja": "AI 設定を保存しました",
+        "de": "KI-Einstellungen gespeichert",
+        "fr": "Paramètres IA enregistrés",
+        "es": "Ajustes de IA guardados",
+        "ru": "Настройки ИИ сохранены"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.save",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "保存设置",
+        "en": "Save settings",
+        "ja": "設定を保存",
+        "de": "Einstellungen speichern",
+        "fr": "Enregistrer les paramètres",
+        "es": "Guardar ajustes",
+        "ru": "Сохранить настройки"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.clear_cache",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "清空 AI 缓存",
+        "en": "Clear AI cache",
+        "ja": "AI キャッシュを消去",
+        "de": "KI-Cache leeren",
+        "fr": "Vider le cache IA",
+        "es": "Vaciar caché de IA",
+        "ru": "Очистить кеш ИИ"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.settings.cache_cleared",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "AI 缓存已清空",
+        "en": "AI cache cleared",
+        "ja": "AI キャッシュを消去しました",
+        "de": "KI-Cache geleert",
+        "fr": "Cache IA vidé",
+        "es": "Caché de IA vaciada",
+        "ru": "Кеш ИИ очищен"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_settings_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.loading",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "正在生成…",
+        "en": "Generating…",
+        "ja": "生成中…",
+        "de": "Wird erstellt…",
+        "fr": "Génération…",
+        "es": "Generando…",
+        "ru": "Генерация…"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.cancel",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "取消",
+        "en": "Cancel",
+        "ja": "キャンセル",
+        "de": "Abbrechen",
+        "fr": "Annuler",
+        "es": "Cancelar",
+        "ru": "Отмена"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.generate",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "生成学习建议",
+        "en": "Generate study help",
+        "ja": "学習サポートを生成",
+        "de": "Lernhilfe erstellen",
+        "fr": "Générer une aide",
+        "es": "Generar ayuda de estudio",
+        "ru": "Создать подсказку"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.context",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本次使用的内容",
+        "en": "Content used for this request",
+        "ja": "今回使用する内容",
+        "de": "Inhalt dieser Anfrage",
+        "fr": "Contenu utilisé pour cette demande",
+        "es": "Contenido usado en esta solicitud",
+        "ru": "Содержимое этого запроса"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.online_notice",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "在线 AI 已启用。点击生成后，仅发送下方内容及你输入的问题；生成内容请自行核实。",
+        "en": "Online AI is enabled. Generate sends only the content below and your question. Check generated content.",
+        "ja": "オンライン AI が有効です。生成時に下の内容と入力した質問のみを送信します。結果をご確認ください。",
+        "de": "Online-KI ist aktiv. Erstellen sendet nur folgende Inhalte und Ihre Frage. Ergebnisse bitte prüfen.",
+        "fr": "L’IA en ligne est active. Générer envoie uniquement le contenu ci-dessous et votre question. Vérifiez les résultats.",
+        "es": "La IA en línea está activa. Generar envía solo el contenido de abajo y tu pregunta. Verifica los resultados.",
+        "ru": "Онлайн-ИИ включён. Генерация отправит только данные ниже и ваш вопрос. Проверяйте результат."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.local_notice",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "当前使用本地学习建议，不发送网络请求。可在 AI 设置中启用在线能力。",
+        "en": "Using local study suggestions without network requests. Enable online help in AI settings.",
+        "ja": "ローカル提案を使用し、通信は行いません。AI 設定でオンライン機能を有効にできます。",
+        "de": "Lokale Lerntipps ohne Netzwerkanfragen. Online-Hilfe in den KI-Einstellungen aktivieren.",
+        "fr": "Conseils locaux sans requêtes réseau. Activez l’aide en ligne dans les paramètres IA.",
+        "es": "Consejos locales sin solicitudes de red. Activa la ayuda en línea en los ajustes de IA.",
+        "ru": "Локальные советы без сетевых запросов. Онлайн-режим включается в настройках ИИ."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.capability.explain",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "讲解与记忆",
+        "en": "Explain and remember",
+        "ja": "解説と記憶",
+        "de": "Erklären und merken",
+        "fr": "Expliquer et mémoriser",
+        "es": "Explicar y recordar",
+        "ru": "Объяснение и запоминание"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.capability.examples",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "生成例句",
+        "en": "Examples",
+        "ja": "例文",
+        "de": "Beispiele",
+        "fr": "Exemples",
+        "es": "Ejemplos",
+        "ru": "Примеры"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.capability.questions",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "自测出题",
+        "en": "Self-test questions",
+        "ja": "確認問題",
+        "de": "Selbsttest",
+        "fr": "Questions d’autoévaluation",
+        "es": "Preguntas de autoevaluación",
+        "ru": "Вопросы для самопроверки"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.capability.summary",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "学习总结",
+        "en": "Study summary",
+        "ja": "学習まとめ",
+        "de": "Lernzusammenfassung",
+        "fr": "Bilan d’apprentissage",
+        "es": "Resumen de estudio",
+        "ru": "Итоги учёбы"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.capability.chat",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "学习问答",
+        "en": "Study questions",
+        "ja": "学習 Q&A",
+        "de": "Lernfragen",
+        "fr": "Questions d’apprentissage",
+        "es": "Consultas de estudio",
+        "ru": "Вопросы по учёбе"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.question",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "输入词汇学习问题",
+        "en": "Ask a vocabulary question",
+        "ja": "語彙学習の質問を入力",
+        "de": "Frage zum Wortschatz eingeben",
+        "fr": "Posez une question de vocabulaire",
+        "es": "Pregunta sobre vocabulario",
+        "ru": "Введите вопрос о словах"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.question_required",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "请先输入学习问题。",
+        "en": "Enter a study question first.",
+        "ja": "学習の質問を入力してください。",
+        "de": "Zuerst eine Lernfrage eingeben.",
+        "fr": "Saisissez d’abord une question.",
+        "es": "Escribe primero una pregunta.",
+        "ru": "Сначала введите учебный вопрос."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.failed",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "暂时无法生成，请重试。你可以随时返回继续学习。",
+        "en": "Could not generate. Try again or return to studying.",
+        "ja": "生成できませんでした。再試行するか、学習に戻れます。",
+        "de": "Erstellen fehlgeschlagen. Erneut versuchen oder weiterlernen.",
+        "fr": "Génération impossible. Réessayez ou reprenez l’étude.",
+        "es": "No se pudo generar. Reintenta o vuelve a estudiar.",
+        "ru": "Не удалось создать ответ. Повторите или вернитесь к учёбе."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.rate_limited",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "请求较频繁，请稍后再试或等待上一条完成。",
+        "en": "Too many requests. Wait a moment or let the previous one finish.",
+        "ja": "リクエストが多すぎます。少し待つか、前の処理が終わってから再試行してください。",
+        "de": "Zu viele Anfragen. Kurz warten oder vorherige Anfrage abschließen lassen.",
+        "fr": "Trop de demandes. Patientez ou attendez la fin de la précédente.",
+        "es": "Demasiadas solicitudes. Espera o deja que termine la anterior.",
+        "ru": "Слишком много запросов. Подождите или дождитесь завершения предыдущего."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.source.local",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本地建议（在线未启用或暂不可用）",
+        "en": "Local suggestion (online disabled or unavailable)",
+        "ja": "ローカル提案（オンライン無効または利用不可）",
+        "de": "Lokaler Tipp (online deaktiviert oder nicht verfügbar)",
+        "fr": "Conseil local (en ligne désactivé ou indisponible)",
+        "es": "Consejo local (en línea desactivado o no disponible)",
+        "ru": "Локальный совет (онлайн выключен или недоступен)"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.source.online",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "AI 生成，仅供学习参考",
+        "en": "AI generated, for study reference",
+        "ja": "AI 生成・学習の参考用",
+        "de": "KI-generiert, als Lernhilfe",
+        "fr": "Généré par IA, aide à l’étude",
+        "es": "Generado por IA, referencia de estudio",
+        "ru": "Создано ИИ для помощи в учёбе"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.source.cache",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已缓存的 AI 学习建议",
+        "en": "Cached AI study help",
+        "ja": "キャッシュ済み AI 学習サポート",
+        "de": "Gespeicherte KI-Lernhilfe",
+        "fr": "Aide IA en cache",
+        "es": "Ayuda de IA en caché",
+        "ru": "Кешированная подсказка ИИ"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/ai/ai_study_page.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.session_counts",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "答题 {attempts} 次，记住 {remembered} 次，需巩固 {reinforce} 项",
+        "en": "{attempts} answers, {remembered} remembered, {reinforce} to reinforce",
+        "ja": "回答 {attempts} 回、記憶 {remembered} 回、要復習 {reinforce} 項目",
+        "de": "{attempts} Antworten, {remembered} gewusst, {reinforce} zu festigen",
+        "fr": "{attempts} réponses, {remembered} retenues, {reinforce} à renforcer",
+        "es": "{attempts} respuestas, {remembered} recordadas, {reinforce} por reforzar",
+        "ru": "Ответов: {attempts}, запомнено: {remembered}, закрепить: {reinforce}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_session_page_result.dart",
+          "context": "PLAN_503 aggregate-only AI summary"
+        },
+        {
+          "file": "lib/src/ui/pages/practice_review_page.dart",
+          "context": "PLAN_503 aggregate-only AI summary"
+        }
+      ],
+      "sourceCount": 2,
+      "placeholders": [
+        "attempts",
+        "reinforce",
+        "remembered"
+      ]
+    },
+    {
+      "id": "ai.local.explain",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "{word}：{meaning}。先用自己的话解释词义，再遮住释义回忆；易混词可从拼写、读音和使用场景分别对比。",
+        "en": "{word}: {meaning}. Explain it in your own words, then hide the meaning and recall it. Compare confusing words by spelling, sound and usage.",
+        "ja": "{word}：{meaning}。自分の言葉で説明し、意味を隠して思い出しましょう。混同する語は綴り・音・用法を比較しましょう。",
+        "de": "{word}: {meaning}. Mit eigenen Worten erklären, dann Bedeutung abdecken und erinnern. Ähnliche Wörter nach Schreibweise, Klang und Gebrauch vergleichen.",
+        "fr": "{word} : {meaning}. Expliquez avec vos mots puis cachez le sens et rappelez-le. Comparez orthographe, son et usage des mots confondus.",
+        "es": "{word}: {meaning}. Explícalo con tus palabras, oculta el significado y recuérdalo. Compara grafía, sonido y uso de palabras similares.",
+        "ru": "{word}: {meaning}. Объясните своими словами, затем скройте значение и вспомните его. Сравните написание, звучание и употребление похожих слов."
+      },
+      "sources": [
+        {
+          "file": "lib/src/services/ai/local_template_ai_provider.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "meaning",
+        "word"
+      ]
+    },
+    {
+      "id": "ai.local.examples",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "{word}：{meaning}。本地模式不生成新例句。请围绕今天的生活写一句含该词的短句，核对词义与搭配，再朗读。",
+        "en": "{word}: {meaning}. Local mode does not generate examples. Write a short sentence about your day using the word, check meaning and collocations, then read aloud.",
+        "ja": "{word}：{meaning}。ローカルでは新しい例文は生成しません。今日の生活についてこの語を使う短文を書き、意味と組み合わせを確認して音読しましょう。",
+        "de": "{word}: {meaning}. Lokal werden keine Beispiele generiert. Einen kurzen Satz über den Tag schreiben, Bedeutung und Wortverbindungen prüfen und laut lesen.",
+        "fr": "{word} : {meaning}. Le mode local ne génère pas d’exemples. Écrivez une phrase sur votre journée, vérifiez sens et associations puis lisez à voix haute.",
+        "es": "{word}: {meaning}. El modo local no genera ejemplos. Escribe una frase sobre tu día, revisa significado y combinaciones y léela en voz alta.",
+        "ru": "{word}: {meaning}. Локальный режим не создаёт примеры. Составьте короткое предложение о своём дне, проверьте значение и сочетания, прочитайте вслух."
+      },
+      "sources": [
+        {
+          "file": "lib/src/services/ai/local_template_ai_provider.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "meaning",
+        "word"
+      ]
+    },
+    {
+      "id": "ai.local.questions",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "看见 {word} 时能说出词义吗？看到“{meaning}”能拼写原词吗？先遮住答案自测，再回到练习页核对。",
+        "en": "Can you recall the meaning of {word}? Can you spell the word for “{meaning}”? Hide the answer, test yourself, then check in practice.",
+        "ja": "{word} の意味を言えますか？「{meaning}」から元の語を綴れますか？答えを隠して確認し、練習画面で照合しましょう。",
+        "de": "Können Sie die Bedeutung von {word} nennen? Können Sie das Wort für „{meaning}“ schreiben? Antwort abdecken, selbst testen und in der Übung prüfen.",
+        "fr": "Pouvez-vous rappeler le sens de {word} et écrire le mot pour « {meaning} » ? Cachez la réponse, testez-vous puis vérifiez dans l’exercice.",
+        "es": "¿Recuerdas el significado de {word}? ¿Puedes escribir la palabra para «{meaning}»? Oculta la respuesta, haz la prueba y verifica en la práctica.",
+        "ru": "Помните значение {word}? Можете написать слово по значению «{meaning}»? Скройте ответ, проверьте себя, затем сверьтесь в практике."
+      },
+      "sources": [
+        {
+          "file": "lib/src/services/ai/local_template_ai_provider.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "meaning",
+        "word"
+      ]
+    },
+    {
+      "id": "ai.local.summary",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "根据上方汇总，下一轮先练需巩固的词，再做一轮简短复习。AI 建议不会改变你的学习目标、答题记录或复习安排。",
+        "en": "Use the summary above to practice words needing reinforcement, then do a short review. AI suggestions do not change goals, answers or review scheduling.",
+        "ja": "上の集計を参考に要復習の語から練習し、短く復習しましょう。AI 提案は目標・回答記録・復習日程を変更しません。",
+        "de": "Anhand der Übersicht zuerst schwierige Wörter üben, dann kurz wiederholen. KI-Tipps ändern weder Ziele noch Antworten oder Wiederholungspläne.",
+        "fr": "D’après le bilan ci-dessus, travaillez les mots à renforcer puis révisez brièvement. Les conseils IA ne changent ni objectifs, ni réponses, ni calendrier.",
+        "es": "Según el resumen, practica lo que necesites reforzar y haz un repaso breve. Los consejos de IA no cambian metas, respuestas ni programación.",
+        "ru": "По сводке выше сначала закрепите трудные слова, затем кратко повторите материал. Советы ИИ не меняют цели, ответы и расписание повторений."
+      },
+      "sources": [
+        {
+          "file": "lib/src/services/ai/local_template_ai_provider.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "ai.local.chat",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "本地模式暂不回答自由问题。你可以从单词详情查看释义、进行遮挡回忆，或在 AI 设置中授权并配置在线服务后重试。",
+        "en": "Local mode cannot answer open questions. Review meanings in word details, practice recall, or enable and configure online AI in settings.",
+        "ja": "ローカルでは自由質問に回答できません。単語詳細で意味を確認し、隠して思い出す練習をするか、設定でオンライン AI を有効にしてください。",
+        "de": "Lokal sind freie Fragen nicht verfügbar. Wortdetails ansehen, Abrufen üben oder Online-KI in den Einstellungen aktivieren und einrichten.",
+        "fr": "Le mode local ne répond pas aux questions libres. Consultez les détails, exercez le rappel ou activez et configurez l’IA en ligne.",
+        "es": "El modo local no responde preguntas abiertas. Consulta los detalles, practica el recuerdo o activa y configura la IA en línea.",
+        "ru": "Локальный режим не отвечает на свободные вопросы. Изучите значение в карточке, потренируйте память или настройте онлайн-ИИ."
+      },
+      "sources": [
+        {
+          "file": "lib/src/services/ai/local_template_ai_provider.dart",
+          "context": "PLAN_503 AI study UI and local fallback"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
   ],
   "lastPlan424HistoryPeriodic": {

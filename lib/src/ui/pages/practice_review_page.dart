@@ -8,6 +8,7 @@ import '../../models/practice_export_format.dart';
 import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state_provider.dart';
+import '../ai/ai_study_entry.dart';
 import '../../state/app_state.dart';
 import '../../core/module_system/module_id.dart';
 import '../module/module_access.dart';
@@ -95,6 +96,11 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                       'inline.ui.pages.practice_review_page.time_range_2b3399',
                     ),
                     style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  AiStudyEntry(
+                    i18n: i18n,
+                    summary:
+                        '${_rangeLabel(i18n, _range)}: ${i18n.t('ai.session_counts', params: {'attempts': reviewed, 'remembered': remembered, 'reinforce': reviewed - remembered})}',
                   ),
                   const SizedBox(height: 12),
                   Wrap(

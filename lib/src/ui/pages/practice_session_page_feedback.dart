@@ -87,6 +87,14 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                   ],
                 ),
               ),
+              AiStudyEntry(
+                i18n: i18n,
+                word: feedback.current.word,
+                meaning: meaning,
+                reasons: feedback.weakReasonIds
+                    .map((id) => practiceWeakReasonLabel(i18n, id))
+                    .toList(),
+              ),
               PracticeQualityControls(
                 i18n: i18n,
                 quality: feedback.resolvedQuality,
@@ -331,6 +339,14 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                           ],
                         ],
                       ),
+                    ),
+                    AiStudyEntry(
+                      i18n: i18n,
+                      word: current.word,
+                      meaning: meaning,
+                      reasons: selectedReasons
+                          .map((id) => practiceWeakReasonLabel(i18n, id))
+                          .toList(),
                     ),
                     PracticeQualityControls(
                       i18n: i18n,

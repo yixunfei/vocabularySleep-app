@@ -29,6 +29,7 @@ import '../../services/app_log_service.dart';
 import '../../services/learning/practice_session_engine.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
+import '../ai/ai_study_entry.dart';
 import '../module/module_access.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/section_header.dart';

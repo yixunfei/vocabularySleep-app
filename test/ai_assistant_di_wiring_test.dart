@@ -46,7 +46,7 @@ void main() {
 
       // 默认关闭时不报错，降级到本地模板。
       expect(response.providerId, 'local_template');
-      expect(response.fromCache, isTrue);
+      expect(response.localTextKey, isNotNull);
     },
   );
 

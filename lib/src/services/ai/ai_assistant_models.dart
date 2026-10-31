@@ -5,6 +5,8 @@
 /// 不提供整本词库或批量学习记录的字段，防止未来 provider 误传敏感数据。
 library;
 
+import 'dart:convert';
+
 /// AI 可承担的能力类别。
 enum AiCapability {
   /// 针对单个错词/弱因的讲解。
@@ -37,6 +39,8 @@ enum AiPrivacyLevel {
 
 /// 错误类别：调用方据此决定降级或提示。
 enum AiAssistantErrorKind {
+  rateLimited,
+
   /// AI 功能被关闭或无可用 provider。
   unavailable,
 
@@ -106,9 +110,9 @@ class AiAssistantContext {
       currentWord ?? '',
       currentMeaning ?? '',
       currentQuestion ?? '',
-      weakReasonIds.join(','),
+      jsonEncode(weakReasonIds),
       sessionSummary ?? '',
-    ].join('');
+    ].map(jsonEncode).join('|');
   }
 }
 
@@ -138,7 +142,7 @@ class AiAssistantRequest {
       context.cacheScope(),
       context.privacyLevel.name,
       maxTokens?.toString() ?? '',
-    ].join('');
+    ].map(jsonEncode).join('|');
   }
 }
 
@@ -148,11 +152,13 @@ class AiAssistantResponse {
     required this.fromCache,
     required this.providerId,
     this.modelId,
+    this.localTextKey,
+    this.localParams = const {},
   });
 
   final String text;
 
-  /// 是否来自本地缓存（含本地模板 provider 的确定性输出）。
+  /// 是否来自实际响应缓存；本地建议由 localTextKey 独立识别。
   final bool fromCache;
 
   /// 产生响应的 provider 标识（noop/local_template/...）。
@@ -160,4 +166,6 @@ class AiAssistantResponse {
 
   /// 模型标识（本地 provider 可为 null）。
   final String? modelId;
+  final String? localTextKey;
+  final Map<String, Object?> localParams;
 }

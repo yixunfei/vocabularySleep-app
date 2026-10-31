@@ -113,6 +113,17 @@ extension _PracticeSessionResult on _PracticeSessionPageState {
                 ),
 
               Text(i18n.t('practice.result.latest_rule')),
+              AiStudyEntry(
+                i18n: i18n,
+                summary: i18n.t(
+                  'ai.session_counts',
+                  params: {
+                    'attempts': outcome.attempts,
+                    'remembered': snapshot.rememberedCount,
+                    'reinforce': reinforce.length,
+                  },
+                ),
+              ),
               PracticeQualitySummary(
                 i18n: i18n,
                 counts: {

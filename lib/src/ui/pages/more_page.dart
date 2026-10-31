@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../i18n/app_i18n.dart';
 import '../../state/app_state_provider.dart';
+import '../ai/ai_study_entry.dart';
 import '../theme/app_theme.dart';
 import '../ui_copy.dart';
 import '../wordbook_localization.dart';
@@ -34,6 +35,7 @@ class MorePage extends ConsumerWidget {
             'inline.ui.pages.more_page.keep_management_tools_here_so_the_primary_flow_stays_foc_f3adde',
           ),
         ),
+        AiStudyEntry(i18n: i18n),
         const SizedBox(height: 18),
         Card(
           child: Padding(

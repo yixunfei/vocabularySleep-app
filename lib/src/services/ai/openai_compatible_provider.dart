@@ -59,7 +59,7 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
   // 参数也叫 _apiKeyReader/_enabledReader/_httpClient/_timeout，破坏公开 API
   // 命名；保持显式初始化列表（与 ai_assistant_service.dart 同一约定）。
 
-  // 可用性缓存：避免每次 complete 都读 secure storage。
+  // 缓存仅用于 provider 选择，发送前仍复核开关与密钥。
   bool? _availabilityCache;
 
   @override
@@ -101,6 +101,11 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
     AiCancellationToken? cancellation,
   }) async {
     cancellation?.throwIfCancelled();
+    if (request.context.privacyLevel == AiPrivacyLevel.localOnly ||
+        (request.context.sessionSummary?.isNotEmpty == true &&
+            request.context.privacyLevel != AiPrivacyLevel.userConsented)) {
+      throw const AiAssistantException(AiAssistantErrorKind.unavailable);
+    }
     if (!await _safeReadEnabled()) {
       throw const AiAssistantException(AiAssistantErrorKind.unavailable);
     }
@@ -116,13 +121,13 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
         <String, String>{'role': 'system', 'content': systemInstruction},
         <String, String>{'role': 'user', 'content': request.prompt},
       ],
-      if (request.maxTokens != null) 'max_tokens': request.maxTokens,
+      if (request.maxTokens != null) 'max_completion_tokens': request.maxTokens,
       'stream': false,
     });
 
     http.Response response;
     try {
-      response = await _httpClient
+      final pending = _httpClient
           .post(
             Uri.parse(endpoint),
             headers: <String, String>{
@@ -132,10 +137,24 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
             body: body,
           )
           .timeout(_timeout);
+      response = await Future.any([
+        pending,
+        if (cancellation != null)
+          cancellation.whenCancelled.then<http.Response>(
+            (_) => throw const AiAssistantException(
+              AiAssistantErrorKind.cancelled,
+            ),
+          ),
+      ]);
+    } on AiAssistantException {
+      rethrow;
     } on SocketException {
       throw const AiAssistantException(AiAssistantErrorKind.offline);
     } on TimeoutException {
       throw const AiAssistantException(AiAssistantErrorKind.timeout);
+    } catch (_) {
+      cancellation?.throwIfCancelled();
+      throw const AiAssistantException(AiAssistantErrorKind.offline);
     }
     cancellation?.throwIfCancelled();
 

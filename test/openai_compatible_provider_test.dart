@@ -13,7 +13,10 @@ AiAssistantRequest _request() {
   return const AiAssistantRequest(
     capability: AiCapability.explainMistake,
     prompt: 'Explain why "apple" was answered wrong.',
-    context: AiAssistantContext(currentWord: 'apple'),
+    context: AiAssistantContext(
+      currentWord: 'apple',
+      privacyLevel: AiPrivacyLevel.minimalContext,
+    ),
   );
 }
 
@@ -113,6 +116,32 @@ void main() {
   });
 
   group('complete', () {
+    test(
+      'local-only context cannot leave the device even through direct provider calls',
+      () async {
+        var calls = 0;
+        final provider = OpenAiCompatibleProvider(
+          endpoint: 'https://example.test/v1/chat/completions',
+          model: 'm',
+          apiKeyReader: () async => 'fake',
+          enabledReader: () async => true,
+          httpClient: _mockHttp((_) async {
+            calls++;
+            return _chatResponse('unexpected');
+          }),
+        );
+        await expectLater(
+          provider.complete(
+            const AiAssistantRequest(
+              capability: AiCapability.freeChat,
+              prompt: 'private local prompt',
+            ),
+          ),
+          throwsA(isA<AiAssistantException>()),
+        );
+        expect(calls, 0);
+      },
+    );
     test('parses first choice content and sends minimal body', () async {
       String? capturedBody;
       final provider = OpenAiCompatibleProvider(

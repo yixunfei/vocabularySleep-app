@@ -16,7 +16,7 @@
 - **查询性能（PLAN_457）**：词库热路径 `SELECT *` 改为显式列；`getWords`/`getWordsLite`/`searchWords(Lite)` 默认 limit 100000 → 100；`_inflateWordEntry` 在字段已从 `entry_json` 解析时跳过 `word_fields` 重复查询；`getWords` 慢查询日志（>50ms）。
 - **练习事件队列（2026-10-07）**：`_pendingPracticeMemoryEvents` 由 `List.removeAt(0)`（O(n)，flush 内 O(n²)）改为 `Queue(ListQueue).removeFirst()`（O(1)）；批量写入在 debounce Timer 中异步执行。
 - **hydrate 缓存（2026-10-07）**：`_hydratedWordCache` 由 `Map`+`List` 改为单个 `LinkedHashMap`，touch/evict 降为 O(1)；64 条 LRU 上限与失效点不变。
-- **AI 辅助接口层（PLAN_458）**：`lib/src/services/ai/` 定义 `AiAssistantGateway`/`AiAssistantProvider`/`AiCapability`/`AiCancellationToken` 与降级链 `AiAssistantService`；默认关闭，离线降级 `LocalTemplateAiProvider`；PLAN_470–471 已接 provider/DI，授权设置 UI 尚未接入。
+- **AI 辅助接口层（PLAN_458）**：`lib/src/services/ai/` 定义 `AiAssistantGateway`/`AiAssistantProvider`/`AiCapability`/`AiCancellationToken` 与降级链 `AiAssistantService`；默认关闭，离线降级 `LocalTemplateAiProvider`；PLAN_470–471 已接 provider/DI；PLAN_503 已实装授权设置、上下文面板、讲解/例句/自测/总结/问答，见下方。
 - **学习闭环服务层（PLAN_459-461）**：`lib/src/services/learning/` 提供——
   - `LearningScheduler`/`Sm2LearningScheduler`：到期/逾期复习队列、新词配额、每日上限溢出、未来 7 日到期分桶（只读，复用 `MemoryLaneSelector` 语义）。
   - `PracticeSessionEngine`/`DefaultPracticeSessionEngine`：不可变会话快照、会话 ID 注入、暂停/恢复、内存快照恢复；PLAN_482 按会话 ID + 题位幂等并接实际答题页队列/游标/记住数量，同词不同题位分别计次、无 ID 词可作答，尚无磁盘恢复。
@@ -87,3 +87,12 @@ PLAN_483 新增显式 SQLite 试验仓库 `SqlitePracticeCommitTrial` 与不可�
 - `PracticeContentPolicy` 统一四题型要求，释义/干扰项/拼写不足明确降级，mixed只轮换可用类型。Unicode字母/数字/组合符不归空，保留变音差异；忽略大小写/空白/标点，不猜测别名，不做NFC/NFKC或词库内容修改。
 - 只读详情锁定原词、hydrate不移动游标，重听复用既有语音设置，跟读显式启动；无录音可继续自评，实际声音/设备未验。
 - 新增25项，联合38项/全量1289项通过（1 opt-in跳过）、Windows Release及三进程恢复后报告再练闭环通过；英/德渲染、七语言375dp/1.5倍和德语键盘回归已验。命令/边界见[PLAN_497](../../plans/PLAN_497_可行动结果与练习内容降级.md)。下一项G1性能治理，Android/50k/真实音频设备保持待验。
+
+## AI 辅助学习（PLAN_503）
+
+- 全局入口：更多页「AI 辅助学习」；配置入口：设置中心「AI 设置」，面板右上角也可进入。
+- 上下文入口：单词详情右上角、答题反馈（内联/弹窗）、本轮结果、练习回顾。详情只携带当前词/主释义，反馈另带主动选择的错因；结果/回顾只携带可见的统计汇总。面板打开不会发请求，用户选择能力并点击生成后才执行。
+- 在线默认关闭；用户阅读授权说明，填写完整 HTTPS chat completions URL、模型与 API key 后保存。密钥留空保留，勾选删除会同时关闭在线能力；失败有可见提示，禁止明文落 settings。
+- 关闭/无密钥/离线/服务失败返回七语言本地练习建议，并独立标注来源。在线生成的例句/自测/建议不自动写入词条、答案、任务或复习调度。
+- 内存缓存最多32项，15分钟过期，键含能力/语言/上下文/连接配置的哈希；每分钟最多6次远程尝试、全局一次在途请求。离开/取消/修改配置/清空缓存使在途结果失效。取消不能保证服务商不计费。
+- 不保存聊天历史，无批量上传词库或逐条练习记录的入口。技术与验证记录：[PLAN_503](../../plans/PLAN_503_AI辅助学习实装与验证.md)。

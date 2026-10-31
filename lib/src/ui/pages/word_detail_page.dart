@@ -6,6 +6,7 @@ import '../../models/word_entry.dart';
 import '../../services/app_log_service.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
+import '../ai/ai_study_entry.dart';
 import '../modal_helpers.dart';
 import '../widgets/section_header.dart';
 import '../widgets/word_card.dart';
@@ -181,6 +182,12 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
       appBar: AppBar(
         title: Text(word.word),
         actions: <Widget>[
+          AiStudyEntry(
+            i18n: i18n,
+            word: word.word,
+            meaning: word.displayMeaning,
+            compact: true,
+          ),
           IconButton(
             onPressed: () {
               state.updateConfig(
