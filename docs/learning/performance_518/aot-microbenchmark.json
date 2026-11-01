@@ -1,0 +1,143 @@
+{
+  "stageProbeMicros": {
+    "copy": 229858,
+    "strip": 377,
+    "secondVacuum": 718201,
+    "integrity": 468765
+  },
+  "source": "K:\\workspace\\vocabularySleep-app\\build\\practice_process_runs\\trace500-cold-795922b3755d400b9e1fba29741164a2",
+  "isolatedCopy": "K:\\workspace\\vocabularySleep-app\\build\\backup-profile-62d85395\\source.db",
+  "wordCount": 15000,
+  "platform": "windows",
+  "dart": "3.12.1 (stable) (Tue May 26 01:02:21 2026 -0700) on \"windows_x64\"",
+  "note": "Windows AOT compiled scripts/profile_safety_backup.dart; alternating same 15k database copy, 12 pairs minus 2 warmup pairs. Background includes secure deletion and integrity_check; secondVacuum is only a separate diagnostic probe. Timer gaps are not Flutter frames.",
+  "samples": [
+    {
+      "mode": "sync",
+      "elapsedMicros": 265391,
+      "maxCallerGapMicros": 265473
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 741366,
+      "maxCallerGapMicros": 16075
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 716511,
+      "maxCallerGapMicros": 16621
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 242632,
+      "maxCallerGapMicros": 242697
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 275574,
+      "maxCallerGapMicros": 275627
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 768509,
+      "maxCallerGapMicros": 33098
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 720643,
+      "maxCallerGapMicros": 19633
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 341646,
+      "maxCallerGapMicros": 341697
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 267611,
+      "maxCallerGapMicros": 267683
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 812501,
+      "maxCallerGapMicros": 16602
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 754266,
+      "maxCallerGapMicros": 16156
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 223855,
+      "maxCallerGapMicros": 239373
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 244128,
+      "maxCallerGapMicros": 244190
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 782375,
+      "maxCallerGapMicros": 22592
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 753016,
+      "maxCallerGapMicros": 16610
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 249409,
+      "maxCallerGapMicros": 249473
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 218568,
+      "maxCallerGapMicros": 218634
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 662008,
+      "maxCallerGapMicros": 16156
+    },
+    {
+      "mode": "background",
+      "elapsedMicros": 655431,
+      "maxCallerGapMicros": 16488
+    },
+    {
+      "mode": "sync",
+      "elapsedMicros": 238499,
+      "maxCallerGapMicros": 238557
+    }
+  ],
+  "executable": "build/profile_safety_backup_518.exe",
+  "summary": {
+    "sync": {
+      "elapsedMicros": {
+        "count": 10,
+        "p50": 244128,
+        "p95": 341646
+      },
+      "maxCallerGapMicros": {
+        "count": 10,
+        "p50": 244190,
+        "p95": 341697
+      }
+    },
+    "background": {
+      "elapsedMicros": {
+        "count": 10,
+        "p50": 741366,
+        "p95": 812501
+      },
+      "maxCallerGapMicros": {
+        "count": 10,
+        "p50": 16602,
+        "p95": 33098
+      }
+    }
+  }
+}

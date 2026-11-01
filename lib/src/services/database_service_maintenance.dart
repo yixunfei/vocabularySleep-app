@@ -2,66 +2,49 @@ part of 'database_service_native.dart';
 
 extension AppDatabaseServiceMaintenance on AppDatabaseService {
   Future<String> createSafetyBackup({String reason = 'manual'}) async {
-    await init();
-    if (hasActivePracticeWriter) {
-      throw StateError(
-        'Close the practice writer before creating a safety backup',
+    return _withSafetyMaintenance(() async {
+      await init();
+      _assertSafetyBackupReady();
+      final backupDir = await _ensureBackupDirectory();
+      // Initialization/path-provider awaits may have yielded to a transaction.
+      _assertSafetyBackupReady();
+      final timestamp = DateTime.now()
+          .toIso8601String()
+          .replaceAll(':', '-')
+          .replaceAll('.', '-');
+      final normalizedReason = reason.trim().isEmpty
+          ? 'manual'
+          : reason.trim().replaceAll(RegExp(r'[^\w-]+'), '_');
+      return createBackgroundSafetySnapshot(
+        sourcePath: dbPath,
+        backupDirectory: backupDir.path,
+        fileStem: 'vocabulary_${normalizedReason}_$timestamp',
       );
-    }
-
-    final source = File(dbPath);
-    if (!await source.exists()) {
-      throw FileSystemException('Database file does not exist', dbPath);
-    }
-
-    final backupDir = await _ensureBackupDirectory();
-
-    final timestamp = DateTime.now()
-        .toIso8601String()
-        .replaceAll(':', '-')
-        .replaceAll('.', '-');
-    final normalizedReason = reason.trim().isEmpty
-        ? 'manual'
-        : reason.trim().replaceAll(RegExp(r'[^\w-]+'), '_');
-    final targetPath = p.join(
-      backupDir.path,
-      'vocabulary_${normalizedReason}_$timestamp.db',
-    );
-    final targetFile = File(targetPath);
-    if (await targetFile.exists()) {
-      await targetFile.delete();
-    }
-
-    _db.execute('PRAGMA wal_checkpoint(FULL);');
-    _db.execute("VACUUM INTO '${_escapeSqlString(targetPath)}';");
-    // [风险] SEC-02: 备份是整库拷贝，settings.playConfig 行可能仍含明文
-    // API key（迁移前的旧库或安全存储降级回写）。导出前在备份副本内剥离，
-    // 不触碰运行中的数据库。
-    _stripApiKeysFromBackupDatabaseFile(targetPath);
-    return targetPath;
+    });
   }
 
-  void _stripApiKeysFromBackupDatabaseFile(String targetPath) {
-    final backupDb = sqlite3.open(targetPath);
+  void _assertSafetyBackupReady() {
+    if (_disposeAfterSafetyMaintenance) {
+      throw StateError('Database disposal requested during backup preparation');
+    }
+    if (_transactionDepth != 0 || !_db.autocommit || hasActivePracticeWriter) {
+      throw StateError('Close transactions and practice writer before backup');
+    }
+  }
+
+  Future<T> _withSafetyMaintenance<T>(Future<T> Function() action) async {
+    if (_safetyMaintenanceInProgress) {
+      throw StateError('Database safety maintenance is already in progress');
+    }
+    _safetyMaintenanceInProgress = true;
     try {
-      final rows = backupDb.select(
-        'SELECT value FROM settings WHERE key = ?',
-        <Object?>[playConfigSettingKey],
-      );
-      if (rows.isEmpty) {
-        return;
-      }
-      final raw = rows.first['value']?.toString();
-      final stripped = stripPlayConfigApiKeysFromRaw(raw);
-      if (stripped == null || stripped == raw) {
-        return;
-      }
-      backupDb.execute('UPDATE settings SET value = ? WHERE key = ?', <Object?>[
-        stripped,
-        playConfigSettingKey,
-      ]);
+      return await action();
     } finally {
-      backupDb.dispose();
+      _safetyMaintenanceInProgress = false;
+      if (_disposeAfterSafetyMaintenance) {
+        _disposeAfterSafetyMaintenance = false;
+        dispose();
+      }
     }
   }
 
@@ -506,10 +489,15 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
     return exportDir.path;
   }
 
-  Future<void> restoreSafetyBackup(String backupPath) async {
+  Future<void> restoreSafetyBackup(String backupPath) =>
+      _withSafetyMaintenance(() => _restoreSafetyBackup(backupPath));
+
+  Future<void> _restoreSafetyBackup(String backupPath) async {
     await init();
-    if (hasActivePracticeWriter) {
-      throw StateError('Close the practice writer before restoring a database');
+    if (_transactionDepth != 0 || !_db.autocommit || hasActivePracticeWriter) {
+      throw StateError(
+        'Close transactions and practice writer before restoring',
+      );
     }
     if (p.equals(p.absolute(backupPath), p.absolute(dbPath))) {
       throw ArgumentError('Cannot restore the active database onto itself');
@@ -633,6 +621,10 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
   }
 
   void dispose() {
+    if (_safetyMaintenanceInProgress) {
+      _disposeAfterSafetyMaintenance = true;
+      return;
+    }
     _initFuture = null;
     if (!_initialized) return;
     _db.dispose();

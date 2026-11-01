@@ -13,7 +13,7 @@ import '../repositories/practice_writer_ownership.dart';
 import '../models/todo_item.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/learning_activity_summary.dart';
-import '../utils/play_config_api_key_persistence.dart';
+import 'background_safety_snapshot.dart';
 import '../models/tomato_timer.dart';
 import '../models/user_data_export.dart';
 import '../models/word_entry.dart';
@@ -212,6 +212,8 @@ class AppDatabaseService {
   bool get supportsAtomicPracticePersistence => _initialized;
   Future<void>? _initFuture;
   int _transactionDepth = 0;
+  bool _safetyMaintenanceInProgress = false;
+  bool _disposeAfterSafetyMaintenance = false;
 
   static const _specialWordbooks = <String, String>{
     'builtin:favorites': 'Favorites',
