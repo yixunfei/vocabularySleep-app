@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/learning_goal.dart';
 import '../../services/learning/learning_progress_service.dart';
+import 'learning_goal_advice_panel.dart';
 
 /// 学习目标与进度卡片（PLAN_469）。
 ///
@@ -167,6 +168,12 @@ class PracticeLearningGoalCard extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _LaneSummary(i18n: i18n, report: report),
+        const SizedBox(height: 12),
+        LearningGoalAdvicePanel(
+          i18n: i18n,
+          goal: goal,
+          lanes: report.laneDistribution,
+        ),
       ],
     );
   }

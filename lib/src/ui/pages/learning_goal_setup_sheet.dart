@@ -2,16 +2,31 @@ import 'package:flutter/material.dart';
 
 import '../../i18n/app_i18n.dart';
 import '../../models/learning_goal.dart';
+import '../../models/wordbook.dart';
+import '../../services/learning/learning_progress_service.dart';
+import 'learning_goal_advice_panel.dart';
+import 'learning_goal_number_field.dart';
+import 'learning_goal_plan_options.dart';
 
 /// 3 步学习目标向导（PLAN_469）。
 ///
 /// 词数 → 期限（天）→ 每日新词配额，逐步给默认值，可上一步/取消，
 /// 最后一步显示摘要后保存。返回 `LearningGoal`（取消返回 null）。
 class LearningGoalSetupSheet extends StatefulWidget {
-  const LearningGoalSetupSheet({super.key, required this.i18n, this.existing});
+  const LearningGoalSetupSheet({
+    super.key,
+    required this.i18n,
+    this.existing,
+    this.wordbooks = const [],
+    this.currentWordbookId,
+    this.currentBookLanes,
+  });
 
   final AppI18n i18n;
   final LearningGoal? existing;
+  final List<Wordbook> wordbooks;
+  final int? currentWordbookId;
+  final LaneDistribution? currentBookLanes;
 
   @override
   State<LearningGoalSetupSheet> createState() => _LearningGoalSetupSheetState();
@@ -24,11 +39,16 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
   late final TextEditingController _targetController;
   late final TextEditingController _daysController;
   late final TextEditingController _quotaController;
+  late final TextEditingController _reviewController;
+  late bool _newWordsEnabled;
+  int? _scopeWordbookId;
+  bool _showOptions = false;
 
   @override
   void initState() {
     super.initState();
     final existing = widget.existing;
+    final initialQuota = existing?.dailyNewQuota ?? 20;
     _targetController = TextEditingController(
       text: '${existing?.targetWordCount ?? 600}',
     );
@@ -37,8 +57,13 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
         : existing.remainingDays(DateTime.now()).clamp(1, 3650);
     _daysController = TextEditingController(text: '$_initialDays');
     _quotaController = TextEditingController(
-      text: '${existing?.dailyNewQuota ?? 20}',
+      text: '${initialQuota > 0 ? initialQuota : 20}',
     );
+    _reviewController = TextEditingController(
+      text: '${existing?.dailyReviewLimit ?? 100}',
+    );
+    _newWordsEnabled = initialQuota > 0;
+    _scopeWordbookId = existing?.scopeWordbookId;
   }
 
   @override
@@ -46,6 +71,7 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
     _targetController.dispose();
     _daysController.dispose();
     _quotaController.dispose();
+    _reviewController.dispose();
     super.dispose();
   }
 
@@ -89,7 +115,7 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
   Widget _buildStepBody(ThemeData theme) {
     switch (_step) {
       case 0:
-        return _NumberStepField(
+        return LearningGoalNumberField(
           key: const ValueKey<String>('goal_step_target'),
           i18n: i18n,
           controller: _targetController,
@@ -98,7 +124,7 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
           unit: i18n.t('practice.learning.word_count_unit'),
         );
       case 1:
-        return _NumberStepField(
+        return LearningGoalNumberField(
           key: const ValueKey<String>('goal_step_deadline'),
           i18n: i18n,
           controller: _daysController,
@@ -107,36 +133,79 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
           unit: i18n.t('practice.learning.days_unit'),
         );
       default:
-        final quota = _parseGoalInteger(_quotaController.text, 1, 500);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            _NumberStepField(
-              key: const ValueKey<String>('goal_step_quota'),
-              i18n: i18n,
-              controller: _quotaController,
-              min: 1,
-              max: 500,
-              unit: i18n.t('practice.learning.word_count_unit'),
-              onChanged: () => setState(() {}),
-            ),
-            if (quota != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                i18n.t(
-                  'practice.learning.wizard_summary',
-                  params: <String, Object?>{
-                    'target': _readNumber(_targetController),
-                    'days': _readNumber(_daysController),
-                    'quota': quota,
-                  },
-                ),
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-          ],
-        );
+        return _buildQuotaStep(theme);
     }
+  }
+
+  Widget _buildQuotaStep(ThemeData theme) {
+    final quota = _newWordsEnabled
+        ? parseLearningGoalInteger(_quotaController.text, 1, 500)
+        : 0;
+    final lanes =
+        (_scopeWordbookId ?? widget.currentWordbookId) ==
+            widget.currentWordbookId
+        ? widget.currentBookLanes
+        : null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LearningGoalNumberField(
+          key: const ValueKey('goal_step_quota'),
+          i18n: i18n,
+          controller: _quotaController,
+          min: 1,
+          max: 500,
+          enabled: _newWordsEnabled,
+          unit: i18n.t('practice.learning.word_count_unit'),
+          onChanged: () => setState(() {}),
+        ),
+        if (quota != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            i18n.t(
+              'practice.learning.wizard_summary',
+              params: {
+                'target': _readNumber(_targetController),
+                'days': _readNumber(_daysController),
+                'quota': quota,
+              },
+            ),
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
+        TextButton.icon(
+          key: const ValueKey('goal-plan-options'),
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => setState(() => _showOptions = !_showOptions),
+          icon: Icon(_showOptions ? Icons.expand_less : Icons.tune_rounded),
+          label: Text(i18n.t('practice.learning.plan_options')),
+        ),
+        if (_showOptions) ...[
+          LearningGoalPlanOptions(
+            i18n: i18n,
+            wordbooks: widget.wordbooks,
+            scopeWordbookId: _scopeWordbookId,
+            onScopeChanged: (id) => setState(() => _scopeWordbookId = id),
+            reviewController: _reviewController,
+            newWordsEnabled: _newWordsEnabled,
+            onNewWordsChanged: (value) =>
+                setState(() => _newWordsEnabled = value),
+          ),
+          if (quota != null) ...[
+            const SizedBox(height: 16),
+            LearningGoalAdvicePanel(
+              i18n: i18n,
+              goal: _makeGoal(reviewLimit: 0),
+              lanes: lanes,
+              onAdopt: (value) => setState(() {
+                _newWordsEnabled = true;
+                _quotaController.text = '$value';
+              }),
+            ),
+          ],
+        ],
+      ],
+    );
   }
 
   Widget _buildFooter() {
@@ -173,6 +242,14 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
   void _advance() {
     if (!_formKey.currentState!.validate()) return;
     if (_step == 2) {
+      // Collapsing settings must not unregister an invalid review draft.
+      if (parseLearningGoalInteger(_reviewController.text, 0, 100000) == null) {
+        setState(() => _showOptions = true);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _formKey.currentState!.validate();
+        });
+        return;
+      }
       _save();
     } else {
       setState(() => _step += 1);
@@ -183,6 +260,12 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
       int.parse(controller.text.trim(), radix: 10);
 
   void _save() {
+    Navigator.of(
+      context,
+    ).pop(_makeGoal(reviewLimit: _readNumber(_reviewController)));
+  }
+
+  LearningGoal _makeGoal({required int reviewLimit}) {
     final now = DateTime.now();
     final existing = widget.existing;
     final days = _readNumber(_daysController);
@@ -191,61 +274,15 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
         existing != null &&
         existing.deadline.isAfter(now) &&
         days == _initialDays;
-    final goal = LearningGoal(
+    return LearningGoal(
       targetWordCount: _readNumber(_targetController),
       deadline: preserveDeadline
           ? existing.deadline
           : now.add(Duration(days: days)),
       createdAt: existing?.createdAt ?? now,
-      dailyNewQuota: _readNumber(_quotaController),
-      dailyReviewLimit: existing?.dailyReviewLimit ?? 100,
-      scopeWordbookId: existing?.scopeWordbookId,
-    );
-    Navigator.of(context).pop(goal);
-  }
-}
-
-int? _parseGoalInteger(String? raw, int min, int max) {
-  final value = int.tryParse(raw?.trim() ?? '', radix: 10);
-  return value != null && value >= min && value <= max ? value : null;
-}
-
-class _NumberStepField extends StatelessWidget {
-  const _NumberStepField({
-    super.key,
-    required this.i18n,
-    required this.controller,
-    required this.min,
-    required this.max,
-    required this.unit,
-    this.onChanged,
-  });
-
-  final AppI18n i18n;
-  final TextEditingController controller;
-  final int min;
-  final int max;
-  final String unit;
-  final VoidCallback? onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: TextInputType.number,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      decoration: InputDecoration(
-        border: const OutlineInputBorder(),
-        suffixText: unit,
-        errorMaxLines: 4,
-      ),
-      validator: (raw) => _parseGoalInteger(raw, min, max) != null
-          ? null
-          : i18n.t(
-              'practice.learning.wizard_integer_range_error',
-              params: {'min': min, 'max': max},
-            ),
-      onChanged: (_) => onChanged?.call(),
+      dailyNewQuota: _newWordsEnabled ? _readNumber(_quotaController) : 0,
+      dailyReviewLimit: reviewLimit,
+      scopeWordbookId: _scopeWordbookId,
     );
   }
 }

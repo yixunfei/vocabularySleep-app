@@ -374534,9 +374534,13 @@
         {
           "file": "lib/src/ui/pages/learning_goal_setup_sheet.dart",
           "context": "PLAN_509 learning goal integer range validation"
+        },
+        {
+          "file": "lib/src/ui/pages/learning_goal_number_field.dart",
+          "context": "PLAN_513 shared goal number field"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "placeholders": [
         "max",
         "min"
@@ -374806,6 +374810,462 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.learning.plan_options",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "计划设置与用量建议",
+        "en": "Plan settings & quota advice",
+        "ja": "計画設定と学習量の目安",
+        "de": "Planeinstellungen und Lernmenge",
+        "fr": "Réglages du plan et quota conseillé",
+        "es": "Ajustes del plan y cuota sugerida",
+        "ru": "Настройки плана и рекомендации"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_setup_sheet.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.plan_scope_follow",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "跟随当前词书",
+        "en": "Follow the current wordbook",
+        "ja": "現在の単語帳に従う",
+        "de": "Dem aktuellen Wortbuch folgen",
+        "fr": "Suivre le lexique actuel",
+        "es": "Seguir el libro actual",
+        "ru": "Следовать текущему словарю"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_plan_options.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.plan_new_enabled",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "安排新词",
+        "en": "Include new words",
+        "ja": "新しい単語を含める",
+        "de": "Neue Wörter einplanen",
+        "fr": "Inclure de nouveaux mots",
+        "es": "Incluir palabras nuevas",
+        "ru": "Добавлять новые слова"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_plan_options.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.plan_review_limit",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "每日复习上限",
+        "en": "Daily review limit",
+        "ja": "1日の復習上限",
+        "de": "Tägliches Wiederholungslimit",
+        "fr": "Limite quotidienne de révision",
+        "es": "Límite diario de repasos",
+        "ru": "Дневной лимит повторений"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_plan_options.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.plan_review_hint",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "0 表示不限；按每天已提交的唯一复习词扣额，新词另算。",
+        "en": "0 means unlimited. Each unique reviewed word submitted today uses one slot; new words are separate.",
+        "ja": "0は無制限です。当日回答を保存した復習語を重複なく数え、新しい単語は別枠です。",
+        "de": "0 bedeutet unbegrenzt. Jedes heute beantwortete Wiederholungswort zählt einmal; neue Wörter zählen separat.",
+        "fr": "0 signifie sans limite. Chaque mot révisé et enregistré aujourd’hui compte une fois ; les nouveaux mots sont séparés.",
+        "es": "0 significa sin límite. Cada palabra repasada y guardada hoy cuenta una vez; las nuevas van aparte.",
+        "ru": "0 — без лимита. Каждое повторённое сегодня слово с сохранённым ответом учитывается один раз; новые слова считаются отдельно."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_plan_options.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.plan_scope",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标词书范围",
+        "en": "Goal wordbook scope",
+        "ja": "目標の単語帳",
+        "de": "Wortbuch für das Ziel",
+        "fr": "Lexique de l’objectif",
+        "es": "Libro de la meta",
+        "ru": "Словарь для цели"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_plan_options.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.advice_scope_unavailable",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "请先选择并加载目标词书，再查看用量估算。",
+        "en": "Select and load the goal wordbook to estimate the quota.",
+        "ja": "学習量の目安を見るには、目標の単語帳を選択して読み込んでください。",
+        "de": "Zum Schätzen der Lernmenge das Zielwortbuch auswählen und laden.",
+        "fr": "Sélectionnez et chargez le lexique de l’objectif pour estimer le quota.",
+        "es": "Selecciona y carga el libro de la meta para estimar la cuota.",
+        "ru": "Выберите и загрузите словарь цели для расчёта дневной нормы."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.advice_completed",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "已达到目标掌握词数，可调整目标或继续复习。",
+        "en": "The mastery target is met. Adjust the goal or continue reviewing.",
+        "ja": "習得語数の目標を達成しました。目標の調整や復習を続けられます。",
+        "de": "Das Wortziel ist erreicht. Ziel anpassen oder weiter wiederholen.",
+        "fr": "L’objectif de mots maîtrisés est atteint. Ajustez-le ou poursuivez les révisions.",
+        "es": "Has alcanzado la meta de palabras dominadas. Ajústala o sigue repasando.",
+        "ru": "Цель по освоенным словам достигнута. Измените цель или продолжайте повторять."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.advice_insufficient",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "范围内共 {available} 词，少于目标 {target} 词。可调整词数或词书范围。",
+        "en": "This scope has {available} words, below the target of {target}. Adjust the target or scope.",
+        "ja": "対象は{available}語で、目標の{target}語に足りません。目標語数か単語帳を調整できます。",
+        "de": "Der Bereich enthält {available} Wörter, weniger als das Ziel von {target}. Ziel oder Bereich anpassen.",
+        "fr": "Ce périmètre contient {available} mots, moins que l’objectif de {target}. Ajustez l’objectif ou le périmètre.",
+        "es": "Este ámbito tiene {available} palabras, menos que la meta de {target}. Ajusta la meta o el ámbito.",
+        "ru": "В выбранном словаре {available} слов, меньше цели в {target}. Измените цель или словарь."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "available",
+        "target"
+      ]
+    },
+    {
+      "id": "practice.learning.advice_deadline",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "截止日已到，距离目标还差 {remaining} 词。请调整期限或目标。",
+        "en": "The deadline day has arrived with {remaining} words remaining. Adjust the deadline or target.",
+        "ja": "期限日を迎え、目標まであと{remaining}語です。期限か目標を調整してください。",
+        "de": "Die Frist ist erreicht; {remaining} Wörter fehlen noch. Frist oder Ziel anpassen.",
+        "fr": "L’échéance est atteinte ; il reste {remaining} mots. Ajustez la date ou l’objectif.",
+        "es": "Ha llegado el plazo y faltan {remaining} palabras. Ajusta el plazo o la meta.",
+        "ru": "Срок наступил, до цели осталось {remaining} слов. Измените срок или цель."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "remaining"
+      ]
+    },
+    {
+      "id": "practice.learning.advice_low_quota",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "按剩余词数均摊约需每天 {required} 词，当前新词上限为 {quota}。可增加配额或延长期限。",
+        "en": "Spreading the remaining words needs about {required} a day; the new-word quota is {quota}. Increase it or extend the deadline.",
+        "ja": "残りの語数を均等に分けると1日約{required}語が必要ですが、現在の新規上限は{quota}語です。上限か期限を調整できます。",
+        "de": "Gleichmäßig verteilt sind etwa {required} Wörter täglich nötig; die Quote ist {quota}. Quote erhöhen oder Frist verlängern.",
+        "fr": "Répartir les mots restants demande environ {required} mots par jour ; le quota est de {quota}. Augmentez-le ou prolongez le délai.",
+        "es": "Repartir las palabras restantes requiere unas {required} al día; la cuota es {quota}. Auméntala o amplía el plazo.",
+        "ru": "Для равномерного распределения оставшихся слов нужно около {required} в день; норма — {quota}. Увеличьте её или продлите срок."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "quota",
+        "required"
+      ]
+    },
+    {
+      "id": "practice.learning.advice_within",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "按剩余词数均摊约需每天 {required} 词，在当前新词配额内。",
+        "en": "Spreading the remaining words needs about {required} a day, within the current new-word quota.",
+        "ja": "残りを均等に分けると1日約{required}語で、現在の新規上限内です。",
+        "de": "Gleichmäßig verteilt sind etwa {required} Wörter täglich nötig; das liegt innerhalb der aktuellen Quote.",
+        "fr": "La répartition des mots restants demande environ {required} mots par jour, dans le quota actuel.",
+        "es": "Repartir las palabras restantes requiere unas {required} al día, dentro de la cuota actual.",
+        "ru": "Для равномерного распределения нужно около {required} слов в день, что укладывается в текущую норму."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "required"
+      ]
+    },
+    {
+      "id": "practice.learning.advice_estimate_hint",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "仅为词数与配额估算；实际掌握取决于复习和回答，不保证按期掌握。",
+        "en": "This is a word-count and quota estimate. Mastery depends on review and answers; the deadline is not guaranteed.",
+        "ja": "語数と学習量の目安です。習得は復習と回答に左右され、期限内の習得を保証するものではありません。",
+        "de": "Dies ist eine Mengenabschätzung. Beherrschung hängt von Wiederholung und Antworten ab; die Frist ist nicht garantiert.",
+        "fr": "C’est une estimation de volume. La maîtrise dépend des révisions et des réponses ; le délai n’est pas garanti.",
+        "es": "Es una estimación de cantidad. El dominio depende de los repasos y las respuestas; no se garantiza el plazo.",
+        "ru": "Это оценка объёма. Освоение зависит от повторений и ответов; достижение цели к сроку не гарантируется."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.advice_adopt",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "采用每天 {quota} 词",
+        "en": "Use {quota} new words a day",
+        "ja": "1日{quota}語を採用",
+        "de": "{quota} neue Wörter täglich übernehmen",
+        "fr": "Adopter {quota} nouveaux mots par jour",
+        "es": "Usar {quota} palabras nuevas al día",
+        "ru": "Установить {quota} новых слов в день"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_advice_panel.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "quota"
+      ]
+    },
+    {
+      "id": "practice.learning.forecast_title",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "未来七日到期预览",
+        "en": "Due over the next seven days",
+        "ja": "今後7日間の復習予定",
+        "de": "Fälligkeiten der nächsten sieben Tage",
+        "fr": "Échéances des sept prochains jours",
+        "es": "Repasos de los próximos siete días",
+        "ru": "Повторения на ближайшие семь дней"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_forecast_card.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.forecast_hint",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "按当前记忆进度统计，今天含积压；不含未来回答或新词带来的变化，也未按每日复习上限截断。实际今日队列以首页计划为准。",
+        "en": "Based on current memory progress, including overdue words today. Future answers and new words may change it. Counts are before the daily review cap; use the home plan for today's actual queue.",
+        "ja": "現在の記憶進度に基づき、今日は期限超過分を含みます。今後の回答や新しい単語による変化、1日の復習上限は反映しません。今日の実際の出題はホームの計画で確認してください。",
+        "de": "Nach aktuellem Lernstand, heute einschließlich Rückständen. Künftige Antworten und neue Wörter können die Werte ändern. Das Tageslimit ist nicht abgezogen; die heutige Warteschlange steht im Startplan.",
+        "fr": "Selon la progression actuelle, avec les retards inclus aujourd’hui. Les futures réponses et les nouveaux mots peuvent modifier ces chiffres. La limite quotidienne n’est pas appliquée ; la file réelle est dans le plan d’accueil.",
+        "es": "Según el progreso actual, con atrasos incluidos hoy. Las respuestas futuras y las palabras nuevas pueden cambiarlo. No se aplica el límite diario; la cola real está en el plan de inicio.",
+        "ru": "По текущему прогрессу, с просроченными словами на сегодня. Будущие ответы и новые слова могут изменить числа. Дневной лимит не применён; фактическая очередь — в плане на главной."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_forecast_card.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.forecast_date",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "{month}月{day}日",
+        "en": "{month}/{day}",
+        "ja": "{month}月{day}日",
+        "de": "{day}.{month}.",
+        "fr": "{day}/{month}",
+        "es": "{day}/{month}",
+        "ru": "{day}.{month}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_forecast_card.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "day",
+        "month"
+      ]
+    },
+    {
+      "id": "practice.learning.forecast_today",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "今天 · {date}",
+        "en": "Today · {date}",
+        "ja": "今日 · {date}",
+        "de": "Heute · {date}",
+        "fr": "Aujourd’hui · {date}",
+        "es": "Hoy · {date}",
+        "ru": "Сегодня · {date}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_forecast_card.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "date"
+      ]
+    },
+    {
+      "id": "practice.learning.forecast_count",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "{count} 词到期",
+        "en": "{count} words due",
+        "ja": "{count}語の復習",
+        "de": "{count} Wörter fällig",
+        "fr": "{count} mots à réviser",
+        "es": "{count} palabras para repasar",
+        "ru": "{count} слов к повторению"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_forecast_card.dart",
+          "context": "PLAN_513 learning plan settings, advice and due preview"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "count"
+      ]
     }
   ],
   "lastPlan424HistoryPeriodic": {

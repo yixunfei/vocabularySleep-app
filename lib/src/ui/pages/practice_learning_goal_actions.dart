@@ -42,14 +42,25 @@ Future<void> editPracticeLearningGoal(
 ) async {
   if (!_canManageGoal(context, state)) return;
   final original = state.learningGoal;
+  final bookId = state.selectedWordbook?.id;
+  final wordsVersion = state.wordsVersion;
   final goal = await showModalBottomSheet<LearningGoal>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => LearningGoalSetupSheet(i18n: i18n, existing: original),
+    builder: (_) => LearningGoalSetupSheet(
+      i18n: i18n,
+      existing: original,
+      wordbooks: state.wordbooks,
+      currentWordbookId: bookId,
+      currentBookLanes:
+          state.currentWordbookLearningProgressReport?.laneDistribution,
+    ),
   );
   if (!context.mounted) return;
   if (goal == null || !_canManageGoal(context, state)) return;
-  if (!identical(original, state.learningGoal)) {
+  if (!identical(original, state.learningGoal) ||
+      state.selectedWordbook?.id != bookId ||
+      state.wordsVersion != wordsVersion) {
     _goalMessage(context, i18n, 'practice.learning.goal_changed');
     return;
   }

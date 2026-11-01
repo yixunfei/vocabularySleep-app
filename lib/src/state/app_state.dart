@@ -657,13 +657,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// A fixed goal on another/unloaded book has no report, rather than a false 0.
   /// Streak/history remain global learning-habit indicators.
   LearningProgressReport? get learningGoalProgressReport {
-    final book = selectedWordbook;
     final scopeId = learningGoal?.scopeWordbookId;
-    if (book == null ||
-        !selectedWordbookLoaded ||
-        (scopeId != null && scopeId != book.id)) {
+    if (scopeId != null && scopeId != selectedWordbook?.id) {
       return null;
     }
+    return currentWordbookLearningProgressReport;
+  }
+
+  /// Read-only whole-book input for goal drafts, before choosing a goal scope.
+  LearningProgressReport? get currentWordbookLearningProgressReport {
+    if (selectedWordbook == null || !selectedWordbookLoaded) return null;
     return _learningProgressService.buildReport(
       scopeWordIds: _words
           .map((entry) => entry.id)

@@ -18,7 +18,8 @@
 - [PLAN_479](../plans/PLAN_479_重装后复核与练习生命周期收尾.md)：本轮环境、回归、Windows 构建结果与剩余限制。
 - [PLAN_510](../plans/PLAN_510_Android隔离构建与练习进程恢复验收.md)：Android模拟器三进程基础续练、测试导出协议及正式入口ARM64 Debug构建/哈希。
 - [PLAN_511](../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)：实际Android写锁code5、原答案重试与后续三进程/报告再练，当时正式包已核对。
-- [PLAN_512](../plans/PLAN_512_学习目标范围一致性与取消入口.md)：目标范围一致性与取消入口，当前Windows Release/Android正式Debug产物及验证边界。
+- [PLAN_512](../plans/PLAN_512_学习目标范围一致性与取消入口.md)：目标范围一致性与取消入口，当时产物与验证边界。
+- [PLAN_513](../plans/PLAN_513_目标建议计划设置与七日预览.md)：目标建议/完整设置/七日预览，当前Windows Release/Android正式Debug产物及功能验收边界。
 - [README](../README.md)：开发和构建命令；[开发指南](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)：学习/练习技术边界。
 - 当前没有连接Android真机。PLAN_510使用Medium_Phone_API_37.0的独立只读emulator-5584（API37/x86_64、375×812dp、飞行模式），完成后已关闭；emulator-5582属于其他项目，未修改或关闭。模拟器功能证据与低端真机性能采样分开。
 
@@ -36,6 +37,10 @@
 - 原生构建使用scripts/tooling-env.ps1和android-native-env.ps1，将NDK标准头加入进程级C_INCLUDE_PATH，CARGO_BUILD_JOBS=2；不改全局Rust配置。最终正式入口ARM64 Debug构建60.9秒通过，SDK24/36、1.0.2+3，Flutter/FJS的ELF架构与kernel入口检查通过。
 - Android三PID完整证据及原始APK/数据库/tar在`build/android_practice_process_runs/efc5049f411b46078cbd5da42bcfe055`；长期JSON与截图在`docs/learning/android_510/`。Flutter全量1423项通过（2项opt-in跳过）、Python26项通过；本轮未重建Windows发布包，Windows既有验收保持原切片事实。
 - 随后的PLAN_511写锁验收在`build/android_practice_process_runs/dc31eff80e3b49578022615da774b4db`通过，长期证据在`docs/learning/android_511/`；当前正式入口ARM64 Debug再次构建21.8秒通过，哈希仍为e3025ba47fb0e7f45abd59381e8ae78684c62193d0d76fd3e612275ee03f843a。最新Flutter全量1423项通过（2 opt-in跳过）、Python28项通过。测试实例5584已关闭，其他项目5582未动；精确事务故障与真机/性能仍待。
+
+## 2026-11-01 PLAN_513功能与产物
+
+本轮PLAN_513最终Flutter全量1486项通过（2项opt-in跳过），37项功能专项及15文件分析/格式/i18n审计通过。Windows Release81.1秒、正式lib/main.dart入口ARM64目标Android Debug41.1秒构建通过；ZIP/ELF/kernel/七语言CSV与aapt核对版本1.0.2+3、SDK24/36，新APK SHA-256为`544f3c5eaadf640fd48a2700e20bf7770a6be6c6566397999cdeaccfe06f245d`。Debug包仍含三个ABI，不宣称单ABI发行包。原512 APK已保留在`build/recovery-513-before/app-debug-before.apk`，旧哈希5311638749cf1fa82245cdebf348e20fc934b0b0891f46978e1de1afbc680449不变；本轮未新增模拟器/真机进程验收，旧缓存、原数据及他项目保持。
 
 ## 清理与恢复
 
