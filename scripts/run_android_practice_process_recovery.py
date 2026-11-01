@@ -51,6 +51,7 @@ class AndroidRun:
         self.device = args.device
         self.avd = args.avd
         self.fault = getattr(args, 'fault', None)
+        self.scenario = getattr(args, 'scenario', None)
         self.run_id = uuid.uuid4().hex
         self.root = REPO / 'build' / 'android_practice_process_runs' / self.run_id
         self.root.mkdir(parents=True)
@@ -98,6 +99,10 @@ class AndroidRun:
             values['PRACTICE_PROCESS_TEST_QUALITY'] = '0'
             values['PRACTICE_PROCESS_TEST_WORKFLOW'] = '0'
             values['PRACTICE_PROCESS_TEST_BREAK'] = self.fault
+        if getattr(self, 'scenario', None):
+            values['PRACTICE_PROCESS_TEST_QUALITY'] = '0'
+            values['PRACTICE_PROCESS_TEST_WORKFLOW'] = '0'
+            values['PRACTICE_PROCESS_TEST_SCENARIO'] = self.scenario
         return [f'--dart-define={key}={value}' for key, value in values.items()]
 
     def write_json(self, name, value):
@@ -107,7 +112,8 @@ class AndroidRun:
         self.verify_device()
         print(f'Run directory: {self.root}', flush=True)
         command = [self.flutter, 'build', 'apk', '--debug', '--no-pub',
-                   '--target-platform', 'android-x64', '-t', TARGET, *self.definitions('fault' if self.fault else 'first')]
+                   '--target-platform', 'android-x64', '-t', TARGET,
+                   *self.definitions('fault' if self.fault else self.scenario or 'first')]
         print('Building isolated Android integration target', flush=True)
         with (self.root / 'build.log').open('w', encoding='utf-8') as output:
             subprocess.run(command, cwd=REPO, stdout=output, stderr=subprocess.STDOUT,
@@ -255,10 +261,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', required=True)
     parser.add_argument('--avd', required=True)
-    parser.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed', 'final'])
+    scenarios = parser.add_mutually_exclusive_group()
+    scenarios.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed', 'final'])
+    scenarios.add_argument('--scenario', choices=['backup'])
     args = parser.parse_args()
     run = AndroidRun(args)
     run.prepare()
+    if args.scenario == 'backup':
+        from android_practice_backup_runner import run_backup
+        run_backup(run)
+        return
     if args.fault:
         from android_practice_fault_runner import run_fault
         run_fault(run)

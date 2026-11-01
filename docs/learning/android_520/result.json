@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "scenario": "backup",
+  "processes": [
+    {
+      "session_id": "0b93ed4d-f0cf-40ba-86a8-8beb4648f4ae",
+      "cursor": 1,
+      "total": 2,
+      "receipts": 1,
+      "events": 1,
+      "outbox": 0,
+      "tasks": 1,
+      "pid": 6566,
+      "executable": "/system/bin/app_process64",
+      "journal_mode": "wal"
+    },
+    {
+      "session_id": "0b93ed4d-f0cf-40ba-86a8-8beb4648f4ae",
+      "cursor": 2,
+      "total": 2,
+      "receipts": 2,
+      "events": 2,
+      "outbox": 0,
+      "tasks": 1,
+      "pid": 6856,
+      "executable": "/system/bin/app_process64",
+      "journal_mode": "wal"
+    },
+    {
+      "session_id": "0b93ed4d-f0cf-40ba-86a8-8beb4648f4ae",
+      "cursor": 2,
+      "total": 2,
+      "receipts": 2,
+      "events": 2,
+      "outbox": 0,
+      "tasks": 1,
+      "pid": 7118,
+      "executable": "/system/bin/app_process64",
+      "journal_mode": "wal"
+    }
+  ],
+  "snapshot": {
+    "integrity": "ok",
+    "goal": {
+      "targetWordCount": 7,
+      "deadline": "2027-01-01T00:00:00.000",
+      "createdAt": "2026-01-01T00:00:00.000",
+      "dailyNewQuota": 10,
+      "dailyReviewLimit": 100,
+      "scopeWordbookId": null
+    },
+    "sessions": [
+      [
+        1,
+        2
+      ]
+    ],
+    "receipts": 1,
+    "events": 1,
+    "outbox": 0,
+    "sha256": "6f6e2a24a1d66f24d92e7dd9e46e432b67cab52adc6bd3ab42e3b59319c52386"
+  },
+  "restored": {
+    "integrity": "ok",
+    "goal": {
+      "targetWordCount": 7,
+      "deadline": "2027-01-01T00:00:00.000",
+      "createdAt": "2026-01-01T00:00:00.000",
+      "dailyNewQuota": 10,
+      "dailyReviewLimit": 100,
+      "scopeWordbookId": null
+    },
+    "sessions": [
+      [
+        2,
+        2
+      ]
+    ],
+    "receipts": 2,
+    "events": 2,
+    "outbox": 0
+  },
+  "export": {
+    "integrity": "ok",
+    "journal_mode": "wal",
+    "receipts": 2,
+    "events": 2,
+    "outbox": 0,
+    "history": 1,
+    "sessions": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "environment": {
+    "run_id": "afb47c78df404388bf7717f05cf46006",
+    "device": "emulator-5584",
+    "avd": "Learning_Plan516",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.release": "17",
+    "ro.product.cpu.abi": "x86_64",
+    "wm size": "Physical size: 1080x2400\nOverride size: 750x1334",
+    "wm density": "Physical density: 420\nOverride density: 320",
+    "settings get global airplane_mode_on": "1",
+    "initial_apk_sha256": "95a8654f0763b298a0d9bbf1d485f8fbcdea6ca3994ee90bdd96ef142fe40c01"
+  }
+}

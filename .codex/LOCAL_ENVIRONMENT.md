@@ -68,3 +68,7 @@ PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计�
 后台安全备份与UTC预览分桶修复最终全量1515通过/2 opt-in跳过、10文件分析无问题；Windows Release141.8秒与正式入口ARM64目标Android Debug40.4秒通过。APK SHA256=baafdc76ffac7058dca0f706314a675a4d3e78edede5694491f5a11bb68aef17，版本1.0.2+3、SDK24/36；含新后台组件且无测试入口，Debug仍含3ABI。原517包保留build/recovery-518-before/app-debug-before.apk，旧哈希f8a7286bd18f47bc6b26bac85e8e6118425bc4a33d9da35c0b240d4c4d4596e0保持。
 
 15k/30冷轮原生Profile通过，原始证据在build/practice_process_runs/backup518-64f1b13179d2433ca668bb963c69f9d0，长期摘要在docs/learning/performance_518。同库AOT主线程间隔下降但总等待增加，详见性能报告；不是Android真机结论。未启动新的模拟器，不干预其他项目；旧资料及缓存保留。
+
+## 2026-11-02 PLAN_520 Android备份恢复
+
+专用只读AVD5584完成375×667dp的后台快照/生产回滚/三进程恢复并关闭，原5554保持。三PID6566→6856→7118，快照1条/最终2条提交、历史1、目标7及完整性ok；证据见docs/learning/android_520。正式入口ARM64目标Debug22.7秒通过，新APK SHA256=1be827d8e65e757d70fbb0a8bfad61ebabc327d2cfc5ab0937cd0ae96e152a55，1.0.2+3/SDK24/36/Debug3ABI边界保持。原518包保留build/recovery-520-before/app-debug-before.apk。仅测试和文档，无生产修改；Python45项与Dart分析/格式通过，不新增Windows构建/Flutter单元全量/真机性能结论。

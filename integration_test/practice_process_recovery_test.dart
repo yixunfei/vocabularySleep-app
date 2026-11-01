@@ -50,12 +50,14 @@ void main() {
       }
 
       // Calls the production entry, bootstrap, dependencies, AppShell and pages.
+      final testErrorHandler = FlutterError.onError;
       application.main();
       await _until(tester, () => find.byType(AppShell).evaluate().isNotEmpty);
       final state = ProviderScope.containerOf(
         tester.element(find.byType(AppShell)),
       ).read(appStateProvider);
       await _until(tester, () => state.initialized);
+      FlutterError.onError = testErrorHandler;
       expect(state.initialized, isTrue, reason: state.error);
       if (practiceProcessSetting('PRACTICE_PROCESS_TEST_SCENARIO') ==
               'backup' &&
@@ -91,7 +93,7 @@ void main() {
         if (phase == 'lock') {
           await _answerWithLock(tester, sandbox);
         } else {
-          await _tapVisible(tester, find.text('Not yet'));
+          await _tapPracticeAnswer(tester, 'Not yet');
         }
         await _until(tester, () => _cursor(sandbox.databasePath) == 1);
         await _until(tester, () => find.text('beta').evaluate().isNotEmpty);
@@ -152,7 +154,7 @@ void main() {
         if (answering) {
           expect(find.text('beta'), findsWidgets);
           if (phase == 'fault-final') await _faultGate(tester, sandbox);
-          await _tapVisible(tester, find.text('Remembered'));
+          await _tapPracticeAnswer(tester, 'Remembered');
           await _until(
             tester,
             () => find
@@ -179,7 +181,8 @@ void main() {
           await _markAndWait(sandbox, 'second', row);
         }
         _writeMarker(sandbox, phase!, row);
-        if (Platform.isAndroid && phase == 'fault-final-verify') {
+        if (Platform.isAndroid &&
+            (phase == 'verify' || phase == 'fault-final-verify')) {
           await _until(
             tester,
             () => File(
@@ -269,6 +272,22 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await tester.pump(const Duration(milliseconds: 300));
 }
 
+Future<void> _tapPracticeAnswer(WidgetTester tester, String label) async {
+  final finder = find.text(label);
+  // Narrow screens lazily build the answer controls below the first viewport.
+  await tester.scrollUntilVisible(
+    finder,
+    250,
+    scrollable: find
+        .descendant(
+          of: find.byType(PracticeSessionPage),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await _tapVisible(tester, finder);
+}
+
 Future<void> _answerWithLock(
   WidgetTester tester,
   PracticeProcessSandbox sandbox,
@@ -288,7 +307,7 @@ Future<void> _answerWithLock(
   final lock = sqlite3.open(sandbox.databasePath, mode: OpenMode.readWrite);
   try {
     lock.execute('BEGIN IMMEDIATE');
-    await _tapVisible(tester, find.text('Not yet'));
+    await _tapPracticeAnswer(tester, 'Not yet');
     await _until(tester, () => find.text('Retry save').evaluate().isNotEmpty);
     expect(_cursor(sandbox.databasePath), 0);
     expect(find.text('alpha'), findsWidgets);
@@ -320,7 +339,7 @@ Future<void> _restoreSavedBackup(
     database.dispose();
   }
   state.saveLearningGoal(goal(12));
-  await _tapVisible(tester, find.text('Remembered'));
+  await _tapPracticeAnswer(tester, 'Remembered');
   await _until(
     tester,
     () => find
@@ -331,7 +350,10 @@ Future<void> _restoreSavedBackup(
   expect(_cursor(sandbox.databasePath), 2);
   expect(state.practiceSessionHistory, hasLength(1));
   Navigator.of(tester.element(find.byType(PracticeSessionPage))).pop();
-  await tester.pump(const Duration(milliseconds: 300));
+  await _until(
+    tester,
+    () => find.byType(PracticeSessionPage).evaluate().isEmpty,
+  );
   final backup = (await state.listDatabaseBackups()).singleWhere(
     (b) => b.path == backupPath,
   );
@@ -342,10 +364,27 @@ Future<void> _restoreSavedBackup(
   expect(state.practiceTodayReviewed, 1);
   expect(state.practiceSessionHistory, isEmpty);
   expect(state.learningGoal?.targetWordCount, 7);
+  // The current hub exposes goal progress in its progress subpage, not in the
+  // free-practice page to which the completed session returned.
+  await _tapVisible(tester, find.byType(BackButton).hitTestable().last);
   await _until(
     tester,
-    () => find.text('Mastered 0/7 words').evaluate().isNotEmpty,
+    () => find.byKey(const ValueKey('practice-home')).evaluate().isNotEmpty,
   );
+  final progressEntry = find.byKey(const ValueKey('practice-progress-entry'));
+  await tester.scrollUntilVisible(
+    progressEntry,
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await _tapVisible(tester, progressEntry);
+  final restoredGoal = find.text('Mastered 0/7 words');
+  await tester.scrollUntilVisible(
+    restoredGoal,
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
+  expect(restoredGoal, findsOneWidget);
 }
 
 Future<void> _faultGate(
@@ -427,12 +466,12 @@ Future<void> _verifyFault(
   expect(page.words.map((word) => word.word), ['alpha', 'beta']);
   if (expected == 0) {
     expect(find.text('alpha'), findsWidgets);
-    await _tapVisible(tester, find.text('Not yet'));
+    await _tapPracticeAnswer(tester, 'Not yet');
     await _until(tester, () => find.text('beta').evaluate().isNotEmpty);
   } else {
     expect(find.text('beta'), findsWidgets);
   }
-  await _tapVisible(tester, find.text('Remembered'));
+  await _tapPracticeAnswer(tester, 'Remembered');
   await _until(
     tester,
     () => find
