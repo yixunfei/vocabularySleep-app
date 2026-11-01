@@ -30,6 +30,24 @@ PracticeSessionRecord _session(DateTime at, {int total = 10}) {
 }
 
 void main() {
+  test('forecast buckets UTC reviews on local calendar dates', () {
+    for (final hour in [0, 23]) {
+      final now = DateTime(2026, 11, 2, hour, 30);
+      final report = const DefaultLearningProgressService().buildReport(
+        scopeWordIds: [1],
+        progressByWordId: {
+          1: _progress(
+            wordId: 1,
+            nextReview: DateTime(2026, 11, 8, hour, 30).toUtc(),
+          ),
+        },
+        sessionHistory: [],
+        now: now,
+      );
+      expect(report.dueNext7Days, [0, 0, 0, 0, 0, 0, 1]);
+    }
+  });
+
   test('recovery words are counted today despite a future review date', () {
     final now = DateTime(2026, 10, 30);
     final report = const DefaultLearningProgressService().buildReport(

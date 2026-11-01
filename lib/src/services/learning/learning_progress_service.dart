@@ -166,7 +166,7 @@ class DefaultLearningProgressService implements LearningProgressService {
       if (progress == null || !progress.isTracked) {
         continue;
       }
-      final nextReview = progress.nextReview;
+      final nextReview = progress.nextReview?.toLocal();
       if (nextReview == null ||
           progress.timesCorrect <= 0 ||
           progress.consecutiveCorrect <= 0) {

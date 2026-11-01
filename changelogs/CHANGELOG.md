@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_519-LOCAL-REVIEW-DATES] - 2026-11-02
+
+- 修正UTC保存复习时间被按UTC日历归入本地七日预览的偏移，调度与进度报告两处转换本地日期后分桶；不改SM-2或存储。固定时间复现及原页面工作流修复后联合30项通过，最终全量1515通过/2 opt-in跳过；10文件分析无问题、Windows Release141.8秒/正式入口ARM64目标Android Debug40.4秒及包核对通过。i18n新增/退休0，版本1.0.2+3和产品范围保持；真机与外部服务独立待验。
+
+
 ## [Unreleased-PLAN_517-FINAL-ANSWER-RECOVERY] - 2026-11-02
 
 - 接入Android末题提交确认丢失三进程测试；导出SQLite增加历史恰好一条检查，拒绝重复历史。仅测试层，i18n新增/退休0。

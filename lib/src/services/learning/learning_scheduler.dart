@@ -133,7 +133,8 @@ class Sm2LearningScheduler implements LearningScheduler {
     int days = 7,
     DateTime? now,
   }) {
-    final referenceTime = now ?? DateTime.now();
+    final referenceTime = (now ?? DateTime.now()).toLocal();
+    // Convert stored UTC instants before extracting the user's calendar date.
     // Calendar-day arithmetic must not lose a day across DST transitions.
     final dayStart = DateTime.utc(
       referenceTime.year,
@@ -146,7 +147,7 @@ class Sm2LearningScheduler implements LearningScheduler {
       if (progress == null || !progress.isTracked) {
         continue;
       }
-      final nextReview = progress.nextReview;
+      final nextReview = progress.nextReview?.toLocal();
       if (_isDue(progress, referenceTime)) {
         // 恢复词即使保留了未来复习日期，也必须与当日队列一致。
         counts[0] += 1;

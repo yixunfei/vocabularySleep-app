@@ -23,6 +23,31 @@ WordMemoryProgress _progress({
 }
 
 void main() {
+  test('UTC storage and local dates share the same calendar-day buckets', () {
+    for (final hour in [0, 23]) {
+      final localNow = DateTime(2026, 11, 2, hour, 30);
+      final localReview = DateTime(2026, 11, 8, hour, 30);
+      for (final reference in [localNow, localNow.toUtc()]) {
+        final counts = const Sm2LearningScheduler().countDuePerDay(
+          scope: [_word(1)],
+          progressByWordId: {
+            1: _progress(wordId: 1, nextReview: localReview.toUtc()),
+          },
+          now: reference,
+        );
+        expect(counts, [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+        ], reason: 'local hour $hour, UTC reference ${reference.isUtc}');
+      }
+    }
+  });
+
   test('recovery words with future review dates count as due today', () {
     final now = DateTime(2026, 10, 30, 12);
     final schedule = const Sm2LearningScheduler().buildDailySchedule(
