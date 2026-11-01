@@ -12,6 +12,7 @@ import tarfile
 import time
 import uuid
 import zipfile
+from urllib.parse import urlsplit, urlunsplit
 
 
 REPO = Path(__file__).resolve().parent.parent
@@ -21,12 +22,35 @@ REMOTE_BASE = f'/data/user/0/{PACKAGE}/files/learning-practice-process'
 NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
 
 
+def forwarded_vm_uri(value, port):
+    """Retain the VM authentication path, but accept only local WS endpoints."""
+    endpoint = urlsplit(value)
+    if (endpoint.scheme != 'ws' or endpoint.hostname not in {'127.0.0.1', 'localhost', '::1'}
+            or endpoint.username is not None or endpoint.password is not None
+            or endpoint.port is None or not 1 <= endpoint.port <= 65535
+            or not str(port).isascii() or not str(port).isdecimal()
+            or not 1 <= int(port) <= 65535):
+        raise ValueError('Expected a local VM endpoint and a valid forwarded port')
+    return urlunsplit(('ws', f'127.0.0.1:{int(port)}', endpoint.path, endpoint.query, endpoint.fragment))
+
+
+def device_vm_uri(log):
+    matches = re.findall(r'The Dart VM service is listening on (http://[^\s]+)', log)
+    if len(set(matches)) != 1:
+        raise ValueError('Expected one raw VM endpoint from the marked Android PID')
+    endpoint = urlsplit(matches[0])
+    uri = urlunsplit(('ws', endpoint.netloc, endpoint.path.rstrip('/') + '/ws', '', ''))
+    forwarded_vm_uri(uri, 1)
+    return uri
+
+
 class AndroidRun:
     def __init__(self, args):
         if not re.fullmatch(r'emulator-\d+', args.device):
             raise ValueError('A dedicated emulator serial is required')
         self.device = args.device
         self.avd = args.avd
+        self.fault = getattr(args, 'fault', None)
         self.run_id = uuid.uuid4().hex
         self.root = REPO / 'build' / 'android_practice_process_runs' / self.run_id
         self.root.mkdir(parents=True)
@@ -70,6 +94,10 @@ class AndroidRun:
             'PRACTICE_PROCESS_TEST_QUALITY': '1',
             'PRACTICE_PROCESS_TEST_WORKFLOW': '1',
         }
+        if self.fault:
+            values['PRACTICE_PROCESS_TEST_QUALITY'] = '0'
+            values['PRACTICE_PROCESS_TEST_WORKFLOW'] = '0'
+            values['PRACTICE_PROCESS_TEST_BREAK'] = self.fault
         return [f'--dart-define={key}={value}' for key, value in values.items()]
 
     def write_json(self, name, value):
@@ -79,7 +107,7 @@ class AndroidRun:
         self.verify_device()
         print(f'Run directory: {self.root}', flush=True)
         command = [self.flutter, 'build', 'apk', '--debug', '--no-pub',
-                   '--target-platform', 'android-x64', '-t', TARGET, *self.definitions('first')]
+                   '--target-platform', 'android-x64', '-t', TARGET, *self.definitions('fault' if self.fault else 'first')]
         print('Building isolated Android integration target', flush=True)
         with (self.root / 'build.log').open('w', encoding='utf-8') as output:
             subprocess.run(command, cwd=REPO, stdout=output, stderr=subprocess.STDOUT,
@@ -131,6 +159,29 @@ class AndroidRun:
             apk = REPO / 'build' / 'app' / 'outputs' / 'flutter-apk' / 'app-debug.apk'
             shutil.copyfile(apk, self.root / f'{phase}.apk')
 
+    def forward_fault_service(self, ready):
+        # Validate before requesting any device mutation. tcp:0 allocates a
+        # private host port rather than replacing another project's mapping.
+        expected_pid = str(ready['pid'])
+        if not expected_pid.isdecimal() or self.adb('shell', 'pidof', PACKAGE).stdout.strip() != expected_pid:
+            raise RuntimeError('VM endpoint PID no longer matches the test application')
+        log = self.adb('logcat', '-d', f'--pid={expected_pid}', '-s', 'flutter').stdout
+        endpoint = device_vm_uri(log)
+        result = self.adb('forward', 'tcp:0', f'tcp:{urlsplit(endpoint).port}')
+        port = result.stdout.strip()
+        uri = forwarded_vm_uri(endpoint, port)
+        self.fault_forward = f'tcp:{port}'
+        self.write_json('fault-ready-device.json', ready)
+        self.write_json('fault-ready.json', {**ready, 'vm_service': uri})
+        (self.root / '.practice-process-test').write_text('android forwarded VM\n', encoding='utf-8')
+        return uri
+
+    def close_fault_forward(self):
+        mapping = getattr(self, 'fault_forward', None)
+        if mapping is not None:
+            self.adb('forward', '--remove', mapping)
+            self.fault_forward = None
+
     def release_failed_save(self):
         data = self.marker('lock-failed')
         if data is None:
@@ -171,7 +222,7 @@ class AndroidRun:
                             if process.wait(timeout=120) != 0:
                                 raise RuntimeError(f'{phase}: test failed; inspect the phase log')
                         print(f'{phase}: PID {data["pid"]}, cursor {data["cursor"]}, '
-                              f'receipts {data["receipts"]}, qualities {data["qualities"]}', flush=True)
+                              f'receipts {data["receipts"]}, qualities {data.get("qualities", [])}', flush=True)
                         return data
                     if process.poll() is not None:
                         raise RuntimeError(f'{phase}: exited {process.returncode} without a marker')
@@ -204,9 +255,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', required=True)
     parser.add_argument('--avd', required=True)
+    parser.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed'])
     args = parser.parse_args()
     run = AndroidRun(args)
     run.prepare()
+    if args.fault:
+        from android_practice_fault_runner import run_fault
+        run_fault(run)
+        return
     rows = [run.run_phase('first', True), run.run_phase('second', True), run.run_phase('verify', False)]
     if len({row['pid'] for row in rows}) != 3:
         raise RuntimeError('Expected three distinct application processes')

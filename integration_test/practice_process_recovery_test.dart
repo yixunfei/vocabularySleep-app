@@ -442,6 +442,12 @@ Future<void> _verifyFault(
   expect(state.practiceTodayReviewed, 2);
   expect(state.practiceSessionHistory, hasLength(1));
   _writeMarker(sandbox, 'fault-verify', complete);
+  if (Platform.isAndroid) {
+    await _until(
+      tester,
+      () => File(p.join(sandbox.root.path, 'evidence-collected')).existsSync(),
+    );
+  }
 }
 
 int _cursor(String path) {

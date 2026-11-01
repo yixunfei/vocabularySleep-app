@@ -54,3 +54,7 @@ PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计�
 保留源素材、未提交改动、计划/评审证据、签名材料及业务数据。无引用的临时日志由本轮清理清单记录并可回退；不要清空整个 .r 或 .tmp-evidence，这些目录可能仍含有效原生依赖和测试证据。
 
 跨项目恢复与验收记录：C:/Users/yixun/Documents/Codex/2026-10-30/da/outputs/恢复状态.md。
+
+## 2026-11-02 PLAN_516 Android故障验收
+
+专用Learning_Plan516只读模拟器5584完成before/transaction/ack/consumed四项精确断点终止及生产恢复，已关闭；原5554保留。证据见PLAN_516和docs/learning/android_516。正式入口ARM64目标Debug重建23.0秒通过，SHA256=f8a7286bd18f47bc6b26bac85e8e6118425bc4a33d9da35c0b240d4c4d4596e0，版本1.0.2+3、SDK24/36，Debug仍含三个ABI。原514包保留build/recovery-516-before/app-debug-before.apk；未改生产代码，不新增真机或性能结论。

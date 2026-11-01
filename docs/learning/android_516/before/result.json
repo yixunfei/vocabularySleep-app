@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "point": "before",
+  "ready": {
+    "session_id": "9e0eb545-12f7-4c69-908d-8fdb376001c9",
+    "cursor": 0,
+    "total": 2,
+    "receipts": 0,
+    "events": 0,
+    "outbox": 0,
+    "tasks": 0,
+    "pid": 4565,
+    "executable": "/system/bin/app_process64",
+    "journal_mode": "wal",
+    "vm_service": "ws://127.0.0.1:59260/GO_As7wOZMQ=/ws"
+  },
+  "hit": {
+    "pid": 4565,
+    "executable": "/system/bin/app_process64",
+    "point": "before",
+    "script": "package:vocabulary_sleep_app/src/services/learning/practice_session_writer.dart",
+    "line": 326,
+    "breakpoint": "breakpoints/1",
+    "isolate": "isolates/6768839604662191"
+  },
+  "recovered": {
+    "session_id": "9e0eb545-12f7-4c69-908d-8fdb376001c9",
+    "cursor": 2,
+    "total": 2,
+    "receipts": 2,
+    "events": 2,
+    "outbox": 0,
+    "tasks": 1,
+    "pid": 4873,
+    "executable": "/system/bin/app_process64",
+    "journal_mode": "wal"
+  },
+  "environment": {
+    "run_id": "7d45c2698135415694342efc821089cf",
+    "device": "emulator-5584",
+    "avd": "Learning_Plan516",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.release": "17",
+    "ro.product.cpu.abi": "x86_64",
+    "wm size": "Physical size: 1080x2400\nOverride size: 750x1624",
+    "wm density": "Physical density: 420\nOverride density: 320",
+    "settings get global airplane_mode_on": "1",
+    "initial_apk_sha256": "acd0c7ebcad0b4a4e4d84a85597f3db2a98b9808856112b69c9bcda5024e0308"
+  },
+  "exported": {
+    "integrity": "ok",
+    "journal_mode": "wal",
+    "receipts": 2,
+    "events": 2,
+    "outbox": 0,
+    "sessions": [
+      [
+        2,
+        2
+      ]
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-// Debug-only controller for the isolated Windows integration target.
+// Debug-only controller for isolated desktop or forwarded Android targets.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -8,12 +8,19 @@ import 'package:vm_service/vm_service.dart';
 import 'package:vm_service/vm_service_io.dart';
 
 Future<void> main(List<String> args) async {
-  if (args.length != 2) {
+  if (args.length != 2 &&
+      !(args.length == 3 && args[2] == '--android-forwarded')) {
     throw ArgumentError('Expected test root and fault point');
   }
   final root = Directory(args[0]).resolveSymbolicLinksSync();
   final base = Directory(
-    p.join(Directory.current.path, 'build', 'practice_process_runs'),
+    p.join(
+      Directory.current.path,
+      'build',
+      args.length == 3
+          ? 'android_practice_process_runs'
+          : 'practice_process_runs',
+    ),
   ).resolveSymbolicLinksSync();
   if (!p.isWithin(base, root) ||
       !File(p.join(root, '.practice-process-test')).existsSync()) {
@@ -53,7 +60,14 @@ Future<void> main(List<String> args) async {
     }
     line = sql; // previous line, converted to one-based numbering
   } else if (point == 'before' || point == 'ownership') {
-    line = lines.indexWhere((s) => s.contains('result = ledger!.commit(')) + 1;
+    final anchors = [
+      for (var i = 0; i < lines.length; i++)
+        if (lines[i].contains('() => ledger!.commit(')) i + 1,
+    ];
+    if (anchors.length != 1) {
+      throw StateError('Expected one traced commit breakpoint anchor');
+    }
+    line = anchors.single;
   } else if (point == 'ack' || point == 'consumed' || point == 'final') {
     line =
         lines.indexWhere(

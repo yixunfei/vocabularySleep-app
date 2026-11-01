@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_516-ANDROID-FAULT-PREP] - 2026-11-02
+
+- 为Android精确故障验收补VM端口转发基础与独立测试根支持；保留认证路径，拒绝外部端点/非法端口，仅移除自有转发。生产代码未改，i18n新增/退休0。
+- 已接四类故障调度和导出握手；Python全量41项通过，断点脚本与集成测试分析无问题。首次实跑发现DDS端口误转发，已修正为核实PID后读取原始VM地址；专用模拟器transaction断点/终止/生产恢复及导出SQLite校验已通过（PID4528→4845，2回执/2事件/outbox0）；before/ack/consumed也均已通过；正式入口ARM64目标Debug重建23.0秒通过，版本/SDK/ELF/入口检查通过；Debug仍含三ABI。新增保护测试13项（Python全量41项），未改生产逻辑，不重跑Flutter全量或Windows构建。
+
+
 ## [Unreleased-PLAN_515-BASELINE-STATUS] - 2026-11-02
 
 - 校准学习开发指南：移除AI授权界面和目标/计划/恢复中层尚未接入的过期判断，补齐Android模拟器与每日提交统计当前边界；历史切片证据保留。

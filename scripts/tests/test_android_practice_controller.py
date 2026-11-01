@@ -117,5 +117,32 @@ class AndroidControllerSafetyTest(unittest.TestCase):
         self.assertEqual(self.device.pid, '')
 
 
+class ForwardedVmSafetyTest(unittest.TestCase):
+    def test_authentication_path_and_query_are_preserved(self):
+        self.assertEqual(controller.forwarded_vm_uri('ws://127.0.0.1:123/a-token=/ws?x=1', '4321'),
+                         'ws://127.0.0.1:4321/a-token=/ws?x=1')
+
+    def test_external_or_invalid_endpoints_are_rejected(self):
+        for uri in ['ws://example.com:123/ws', 'http://localhost:123/ws',
+                    'ws://user@localhost:123/ws', 'ws://localhost/ws',
+                    'ws://localhost:0/ws', 'ws://localhost:99999/ws']:
+            with self.subTest(uri=uri), self.assertRaises(ValueError):
+                controller.forwarded_vm_uri(uri, 4321)
+
+    def test_invalid_forward_ports_are_rejected(self):
+        for port in ['0', '-1', '65536', 'abc', '１２３', '123 extra']:
+            with self.subTest(port=port), self.assertRaises(ValueError):
+                controller.forwarded_vm_uri('ws://localhost:123/ws', port)
+
+    def test_cleanup_removes_only_owned_forward_once(self):
+        run = controller.AndroidRun.__new__(controller.AndroidRun)
+        calls = []
+        run.adb = lambda *args: calls.append(args)
+        run.fault_forward = 'tcp:4321'
+        run.close_fault_forward()
+        run.close_fault_forward()
+        self.assertEqual(calls, [('forward', '--remove', 'tcp:4321')])
+
+
 if __name__ == '__main__':
     unittest.main()
