@@ -19,7 +19,8 @@
 - [PLAN_510](../plans/PLAN_510_Android隔离构建与练习进程恢复验收.md)：Android模拟器三进程基础续练、测试导出协议及正式入口ARM64 Debug构建/哈希。
 - [PLAN_511](../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)：实际Android写锁code5、原答案重试与后续三进程/报告再练，当时正式包已核对。
 - [PLAN_512](../plans/PLAN_512_学习目标范围一致性与取消入口.md)：目标范围一致性与取消入口，当时产物与验证边界。
-- [PLAN_513](../plans/PLAN_513_目标建议计划设置与七日预览.md)：目标建议/完整设置/七日预览，当前Windows Release/Android正式Debug产物及功能验收边界。
+- [PLAN_513](../plans/PLAN_513_目标建议计划设置与七日预览.md)：目标建议/完整设置/七日预览，当时Windows Release/Android正式Debug产物及功能验收边界。
+- [PLAN_514](../plans/PLAN_514_未完成练习学习日与今日统计接入.md)：未完成/跨日练习学习习惯统计，当前Windows Release/Android正式Debug产物及功能验收边界。
 - [README](../README.md)：开发和构建命令；[开发指南](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)：学习/练习技术边界。
 - 当前没有连接Android真机。PLAN_510使用Medium_Phone_API_37.0的独立只读emulator-5584（API37/x86_64、375×812dp、飞行模式），完成后已关闭；emulator-5582属于其他项目，未修改或关闭。模拟器功能证据与低端真机性能采样分开。
 
@@ -41,6 +42,12 @@
 ## 2026-11-01 PLAN_513功能与产物
 
 本轮PLAN_513最终Flutter全量1486项通过（2项opt-in跳过），37项功能专项及15文件分析/格式/i18n审计通过。Windows Release81.1秒、正式lib/main.dart入口ARM64目标Android Debug41.1秒构建通过；ZIP/ELF/kernel/七语言CSV与aapt核对版本1.0.2+3、SDK24/36，新APK SHA-256为`544f3c5eaadf640fd48a2700e20bf7770a6be6c6566397999cdeaccfe06f245d`。Debug包仍含三个ABI，不宣称单ABI发行包。原512 APK已保留在`build/recovery-513-before/app-debug-before.apk`，旧哈希5311638749cf1fa82245cdebf348e20fc934b0b0891f46978e1de1afbc680449不变；本轮未新增模拟器/真机进程验收，旧缓存、原数据及他项目保持。
+
+## 2026-11-01 PLAN_514统计与产物
+
+PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计学习日，跨日和历史交叠不重复归账。新增11项真实SQLite/页面回归，联合87项及全量1497项通过（2 opt-in跳过），8文件分析0 error/warning、5条既有info，i18n新增/退休0且审计通过。Windows Release101.1秒、正式lib/main.dart入口ARM64目标Android Debug91.0秒构建通过；ZIP/ELF/kernel/文案资产与aapt核对版本1.0.2+3、SDK24/36，新APK SHA-256为`49c76d740ad560244fdd8edc284d72afbeaf33b1acadb6c16b3c18e26ccafecc`。Debug仍含三个ABI，不宣称单ABI发行包。
+
+原513 APK已保存于`build/recovery-514-before/app-debug-before.apk`，哈希544f3c5eaadf640fd48a2700e20bf7770a6be6c6566397999cdeaccfe06f245d保持；未启动模拟器/真机或修改其他项目，不追加进程/设备性能结论。原资料与旧缓存保留，当前进度仍只从PLAN_453进入。
 
 ## 清理与恢复
 

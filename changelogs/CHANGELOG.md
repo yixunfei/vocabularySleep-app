@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_514-COMMITTED-STUDY-DAYS] - 2026-11-01
+
+### 原因与修复
+- 学习报告的连续天数和今日已练量只读完成会话历史，漏掉已保存但未完成/已结束的部分练习；跨日完成又会把整轮数量归到结束日。修复前9项真实SQLite回归复现，目标卡可见连续学习仍为0。
+- 报告接入既有practice_daily_totals每日事务台账，只读计算全局学习习惯，按提交时冻结date_key计日，今日次数包含未完成会话、重复题位和临时词。目标词书掌握/到期/词道范围保持；没有台账覆盖的日期保留原完成历史，同日不叠加。
+- 新增11项真实SQLite/页面回归，覆盖未完成、跨日、结束/重开、失败/原答案重试/重放、临时词、跨书、历史去重、3000连续日、未来/空日与备份恢复；不新增schema或修改SM-2、答题事务/恢复协议，报告不创建模块表、不广播全局通知。
+
+### 验证与边界
+- 联合87项通过，全量1497项通过、2项opt-in跳过（4分21秒，退出0），Windows Release101.1秒和正式入口ARM64目标Android Debug91.0秒通过；8文件分析0 error/warning、5条AppState既有info，格式0 changed。APK版本/SDK/ARM64 ELF、新代码及无测试入口核对通过；完整命令与边界见[PLAN_514](../plans/PLAN_514_未完成练习学习日与今日统计接入.md)。
+- i18n新增0/退休0，16478 key占位符/params审计均0问题；维护3520潜在未引用/417旧source/15 active且ready、fatal0/blocked0。旧helper/catalog插值扫描通过，历史债务不处理。
+- 1.0.2+3、Android/Windows产品范围和AI在线默认关闭保持；旧迁移/兼容暂缓，Android精确故障/真机读屏触控/语音、设备性能、50k真实样本与真实AI服务独立待验。保留原资料/旧APK，仅本地提交不推送。
+
 ## [Unreleased-PLAN_513-LEARNING-PLAN-COMPLETION] - 2026-11-01
 
 ### 新增与修改

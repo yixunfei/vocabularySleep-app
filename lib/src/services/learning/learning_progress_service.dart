@@ -2,12 +2,13 @@
 ///
 /// [风险] 本服务只读，不写入任何状态。词道分布直接读
 /// `WordMemoryProgress.memoryState`（由 SM-2 计算），不重新判定；
-/// 连续学习天数从 `PracticeSessionRecord.practicedAt` 按自然日去重
-/// 推导，规则单一（今天或昨天必须有记录，否则 streak 为 0）。
+/// 学习习惯优先消费已提交每日台账摘要；没有台账输入时保留完成会话的
+/// 自然日推导。今天或昨天须有实际答题，空日与未来记录不延长连续天数。
 library;
 
 import '../../models/practice_session_record.dart';
 import '../../models/word_memory_progress.dart';
+import '../../models/learning_activity_summary.dart';
 
 /// 词道分布：memoryState → 词数。
 class LaneDistribution {
@@ -54,7 +55,7 @@ class LearningProgressReport {
   /// 未来 7 天每天到期词数；索引 0 = 今天。
   final List<int> dueNext7Days;
 
-  /// 今天已复习的词数（会话历史推导）。
+  /// 今天已答题次数（含未完成会话和同词重复题位）。
   final int reviewedToday;
 
   /// 目标范围内已达 mastered 的词数（目标完成度分子）。
@@ -67,11 +68,13 @@ abstract class LearningProgressService {
   /// - [scopeWordIds]：目标/报告范围内的词 id（如当前词本）。
   /// - [progressByWordId]：词 id → SM-2 进度（只读）。
   /// - [sessionHistory]：全部会话历史（只读）。
+  /// - [activity]：全局已提交日摘要，优先用于学习习惯指标，不改变词书范围。
   /// - [now]：可注入时间，便于测试跨日边界。
   LearningProgressReport buildReport({
     required List<int> scopeWordIds,
     required Map<int, WordMemoryProgress> progressByWordId,
     required List<PracticeSessionRecord> sessionHistory,
+    LearningActivitySummary? activity,
     DateTime? now,
   });
 }
@@ -84,6 +87,7 @@ class DefaultLearningProgressService implements LearningProgressService {
     required List<int> scopeWordIds,
     required Map<int, WordMemoryProgress> progressByWordId,
     required List<PracticeSessionRecord> sessionHistory,
+    LearningActivitySummary? activity,
     DateTime? now,
   }) {
     final referenceTime = now ?? DateTime.now();
@@ -101,8 +105,12 @@ class DefaultLearningProgressService implements LearningProgressService {
       dayStart,
       7,
     );
-    final streak = _computeStreakDays(sessionHistory, dayStart);
-    final reviewedToday = _countReviewedOnDay(sessionHistory, dayStart);
+    final streak =
+        activity?.currentStreakDays ??
+        _computeStreakDays(sessionHistory, dayStart);
+    final reviewedToday =
+        activity?.reviewedToday ??
+        _countReviewedOnDay(sessionHistory, dayStart);
 
     return LearningProgressReport(
       generatedAt: referenceTime,

@@ -1,4 +1,6 @@
 import '../models/practice_persistence_batch.dart';
+import '../models/practice_session_record.dart';
+import '../models/learning_activity_summary.dart';
 import '../models/word_memory_progress.dart';
 import '../services/database_service.dart';
 
@@ -43,6 +45,27 @@ class DatabasePracticeRepository
       _database.getWordMemoryEvents(wordId, limit: 50);
   Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) =>
       _database.learningTodayAnswerCounts(wordbookId, now);
+  LearningActivitySummary? learningActivitySummary(
+    DateTime now,
+    Iterable<PracticeSessionRecord> history,
+  ) {
+    final completedDays = <String, int>{};
+    for (final record in history) {
+      if (record.total <= 0) continue;
+      final at = record.practicedAt;
+      final key =
+          '${at.year}-'
+          '${at.month.toString().padLeft(2, '0')}-'
+          '${at.day.toString().padLeft(2, '0')}';
+      completedDays.update(
+        key,
+        (count) => count + record.total,
+        ifAbsent: () => record.total,
+      );
+    }
+    return _database.learningActivitySummary(now, completedDays);
+  }
+
   void recoverIdlePracticeOwnership() =>
       _database.recoverIdlePracticeOwnership();
   bool get hasPendingPracticeTasks => _database.hasPendingPracticeTasks;

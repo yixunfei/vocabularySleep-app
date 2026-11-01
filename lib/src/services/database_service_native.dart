@@ -12,6 +12,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../repositories/practice_writer_ownership.dart';
 import '../models/todo_item.dart';
 import '../models/practice_persistence_batch.dart';
+import '../models/learning_activity_summary.dart';
 import '../utils/play_config_api_key_persistence.dart';
 import '../models/tomato_timer.dart';
 import '../models/user_data_export.dart';

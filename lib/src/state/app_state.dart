@@ -60,6 +60,7 @@ import '../services/learning/learning_today_plan.dart';
 import '../services/learning/practice_answer_draft.dart';
 import '../services/learning/practice_session_writer.dart';
 import '../models/learning_goal.dart';
+import '../models/learning_activity_summary.dart';
 import '../services/online_ambient_catalog_service.dart';
 import '../services/playback_service.dart';
 import '../services/settings_service.dart';
@@ -640,8 +641,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// 全局学习进度报告（只读派生）。
   ///
   /// 范围取「已跟踪进度的词」与「当前词本的词」的并集 id：已跟踪词
-  /// 即使不在当前词本也计入词道分布/连续天数/到期统计。
+  /// 即使不在当前词本也计入词道分布/到期统计。学习习惯按全局已提交日，
+  /// 未完成会话的答案也计入，不要求完成整轮才更新连续天数。
   LearningProgressReport get learningProgressReport {
+    final now = DateTime.now();
     final scopeIds = <int>{
       ..._practiceStore.wordMemoryProgressByWordId.keys.where((id) => id > 0),
       ..._words.map((entry) => entry.id).whereType<int>().where((id) => id > 0),
@@ -650,12 +653,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       scopeWordIds: scopeIds,
       progressByWordId: _practiceStore.wordMemoryProgressByWordId,
       sessionHistory: _practiceStore.sessionHistory,
+      activity: _learningActivityAt(now),
+      now: now,
     );
   }
 
   /// Goal counters share today's whole-book scope, independent of search.
   /// A fixed goal on another/unloaded book has no report, rather than a false 0.
-  /// Streak/history remain global learning-habit indicators.
+  /// Learning-habit counters remain global.
   LearningProgressReport? get learningGoalProgressReport {
     final scopeId = learningGoal?.scopeWordbookId;
     if (scopeId != null && scopeId != selectedWordbook?.id) {
@@ -667,6 +672,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Read-only whole-book input for goal drafts, before choosing a goal scope.
   LearningProgressReport? get currentWordbookLearningProgressReport {
     if (selectedWordbook == null || !selectedWordbookLoaded) return null;
+    final now = DateTime.now();
     return _learningProgressService.buildReport(
       scopeWordIds: _words
           .map((entry) => entry.id)
@@ -676,7 +682,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           .toList(growable: false),
       progressByWordId: _practiceStore.wordMemoryProgressByWordId,
       sessionHistory: _practiceStore.sessionHistory,
+      activity: _learningActivityAt(now),
+      now: now,
     );
+  }
+
+  LearningActivitySummary? _learningActivityAt(DateTime now) {
+    final repository = _practiceRepository;
+    return repository is DatabasePracticeRepository
+        ? repository.learningActivitySummary(now, _practiceStore.sessionHistory)
+        : null;
   }
 
   /// 当前词本范围的当日学习队列（只读派生）。

@@ -3,6 +3,7 @@ import '../models/tomato_timer.dart';
 import '../models/wordbook.dart';
 import '../models/word_entry.dart';
 import '../models/word_memory_progress.dart';
+import '../models/learning_activity_summary.dart';
 
 /// Browser storage adapter. It intentionally does not expose a native file
 /// path or SQLite handle; the current Web shell uses this for session state.
@@ -23,6 +24,10 @@ class AppDatabaseService {
   bool get hasPendingPracticeTasks => false;
   bool get initialized => _initialized;
   Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) => {};
+  LearningActivitySummary? learningActivitySummary(
+    DateTime now,
+    Map<String, int> completedDays,
+  ) => null;
   List<Map<String, Object?>> getWordMemoryEvents(
     int wordId, {
     int limit = 50,
