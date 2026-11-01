@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_517-FINAL-ANSWER-RECOVERY] - 2026-11-02
+
+- 接入Android末题提交确认丢失三进程测试；导出SQLite增加历史恰好一条检查，拒绝重复历史。仅测试层，i18n新增/退休0。
+- Android WAL实际三进程4354→4835→5153通过，最终2回执/2事件/历史1/outbox0、导出SQLite完整性ok；Python41项、Dart分析/格式/差异检查通过。正式入口ARM64目标Debug20.1秒通过且哈希与516相同，专用模拟器已关闭。证据见PLAN_517；未改生产逻辑，不重跑Flutter全量/Windows构建，设备与其他故障边界独立保留。
+
+
 ## [Unreleased-PLAN_516-ANDROID-FAULT-PREP] - 2026-11-02
 
 - 为Android精确故障验收补VM端口转发基础与独立测试根支持；保留认证路径，拒绝外部端点/非法端口，仅移除自有转发。生产代码未改，i18n新增/退休0。

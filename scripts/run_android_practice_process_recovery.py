@@ -255,7 +255,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', required=True)
     parser.add_argument('--avd', required=True)
-    parser.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed'])
+    parser.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed', 'final'])
     args = parser.parse_args()
     run = AndroidRun(args)
     run.prepare()

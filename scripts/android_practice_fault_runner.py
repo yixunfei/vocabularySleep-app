@@ -43,20 +43,24 @@ def verify_export(root):
         receipts = db.execute('SELECT COUNT(*) FROM practice_answer_receipts').fetchone()[0]
         events = db.execute('SELECT COUNT(*) FROM word_memory_events').fetchone()[0]
         outbox = db.execute('SELECT COUNT(*) FROM practice_task_outbox').fetchone()[0]
+        dashboard_row = db.execute("SELECT value FROM settings WHERE key='practiceDashboard'").fetchone()
+        history = len(json.loads(dashboard_row[0]).get('history', [])) if dashboard_row else 0
         sessions = db.execute('SELECT cursor,total FROM practice_sessions').fetchall()
         if (integrity != 'ok' or journal != 'wal' or receipts != 2 or events != 2
-                or outbox != 0 or sessions != [(2, 2)]):
+                or outbox != 0 or history != 1 or sessions != [(2, 2)]):
             raise RuntimeError('Exported SQLite differs from completed recovery assertions')
         return {'integrity': integrity, 'journal_mode': journal, 'receipts': receipts,
-                'events': events, 'outbox': outbox, 'sessions': sessions}
+                'events': events, 'outbox': outbox, 'history': history, 'sessions': sessions}
 
 
 def run_fault(run):
     dart = shutil.which('dart.bat' if os.name == 'nt' else 'dart')
     if not dart:
         raise RuntimeError('Dart is required for exact VM breakpoints')
+    first = run.run_phase('first', True) if run.fault == 'final' else None
+    phase = 'fault-final' if run.fault == 'final' else 'fault'
     command = [run.flutter, 'test', '--no-pub', '-d', run.device, TARGET,
-               '--reporter', 'expanded', *run.definitions('fault')]
+               '--reporter', 'expanded', *run.definitions(phase)]
     debugger = None
     ready = None
     hit = None
@@ -101,7 +105,10 @@ def run_fault(run):
             stop_runner(debugger)
             stop_runner(process)
             run.close_fault_forward()
-    recovered = run.run_phase('fault-verify', False)
+    recovered = run.run_phase('fault-final-verify' if run.fault == 'final' else 'fault-verify', False)
+    if first is not None:
+        if len({first['pid'], hit['pid'], recovered['pid']}) != 3 or first['session_id'] != ready['session_id']:
+            raise RuntimeError('Final-answer recovery requires three processes and the original session')
     if recovered['pid'] == hit['pid'] or recovered['session_id'] != ready['session_id']:
         raise RuntimeError('Recovery did not preserve the session in a new process')
     for key, expected in {'cursor': 2, 'receipts': 2, 'events': 2, 'tasks': 1, 'outbox': 0}.items():
@@ -109,6 +116,6 @@ def run_fault(run):
             raise RuntimeError(f'Unexpected recovered {key}: {recovered.get(key)}')
     exported = verify_export(run.root)
     run.write_json('result.json', {'status': 'passed', 'point': run.fault,
-                                 'ready': ready, 'hit': hit, 'recovered': recovered,
+                                 'first': first, 'ready': ready, 'hit': hit, 'recovered': recovered,
                                  'environment': run.metadata, 'exported': exported})
     print(f'PASS: Android exact {run.fault} breakpoint and process recovery', flush=True)

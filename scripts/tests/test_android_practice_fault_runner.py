@@ -71,6 +71,8 @@ class ExportVerificationTest(unittest.TestCase):
                 db.execute('PRAGMA journal_mode=WAL')
                 for table in ['practice_answer_receipts', 'word_memory_events', 'practice_task_outbox']:
                     db.execute(f'CREATE TABLE {table}(id INTEGER)')
+                db.execute('CREATE TABLE settings(key TEXT,value TEXT)')
+                db.execute("INSERT INTO settings VALUES('practiceDashboard', ?)", ('{"history":[{}]}',))
                 db.execute('CREATE TABLE practice_sessions(cursor INTEGER,total INTEGER)')
                 db.execute('INSERT INTO practice_sessions VALUES(2,2)')
                 for table in ['practice_answer_receipts', 'word_memory_events']:
@@ -78,6 +80,11 @@ class ExportVerificationTest(unittest.TestCase):
                 db.commit()
                 self.assertEqual(verify_export(root)['integrity'], 'ok')
                 db.execute('INSERT INTO practice_answer_receipts VALUES(3)')
+                db.commit()
+                with self.assertRaises(RuntimeError):
+                    verify_export(root)
+                db.execute('DELETE FROM practice_answer_receipts WHERE id=3')
+                db.execute("UPDATE settings SET value=? WHERE key='practiceDashboard'", ('{"history":[{},{}]}',))
                 db.commit()
                 with self.assertRaises(RuntimeError):
                     verify_export(root)

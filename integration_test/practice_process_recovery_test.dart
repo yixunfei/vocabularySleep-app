@@ -179,6 +179,14 @@ void main() {
           await _markAndWait(sandbox, 'second', row);
         }
         _writeMarker(sandbox, phase!, row);
+        if (Platform.isAndroid && phase == 'fault-final-verify') {
+          await _until(
+            tester,
+            () => File(
+              p.join(sandbox.root.path, 'evidence-collected'),
+            ).existsSync(),
+          );
+        }
       } else {
         fail('Unknown test phase: $phase');
       }
