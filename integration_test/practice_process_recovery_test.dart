@@ -32,8 +32,8 @@ part 'practice_result_process_cases.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  final phase = Platform.environment['PRACTICE_PROCESS_TEST_PHASE'];
-  if (Platform.environment['PRACTICE_PROCESS_TEST_QUALITY'] == '1') {
+  final phase = practiceProcessSetting('PRACTICE_PROCESS_TEST_PHASE');
+  if (practiceProcessSetting('PRACTICE_PROCESS_TEST_QUALITY') == '1') {
     _registerQualityProcessCase(phase);
     return;
   }
@@ -56,7 +56,8 @@ void main() {
       ).read(appStateProvider);
       await _until(tester, () => state.initialized);
       expect(state.initialized, isTrue, reason: state.error);
-      if (Platform.environment['PRACTICE_PROCESS_TEST_SCENARIO'] == 'backup' &&
+      if (practiceProcessSetting('PRACTICE_PROCESS_TEST_SCENARIO') ==
+              'backup' &&
           phase != 'backup') {
         expect(state.learningGoal?.targetWordCount, 7);
       }
@@ -205,7 +206,7 @@ Future<void> _createFixture(PracticeProcessSandbox sandbox) async {
         sessionPrefs: PracticeSessionPreferences(
           autoAddWeakWordsToTask: true,
           showAnswerFeedbackDialog:
-              Platform.environment['PRACTICE_PROCESS_TEST_QUALITY'] == '1',
+              practiceProcessSetting('PRACTICE_PROCESS_TEST_QUALITY') == '1',
         ),
       ),
     );
@@ -223,7 +224,7 @@ Future<void> _createFixture(PracticeProcessSandbox sandbox) async {
           primaryGloss: 'second',
           fields: [],
         ),
-        if (Platform.environment['PRACTICE_PROCESS_TEST_QUALITY'] == '1') ...[
+        if (practiceProcessSetting('PRACTICE_PROCESS_TEST_QUALITY') == '1') ...[
           const WordEntryPayload(
             word: 'gamma',
             primaryGloss: 'third',
@@ -251,6 +252,7 @@ Future<void> _until(WidgetTester tester, bool Function() ready) async {
 }
 
 Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
+  await _until(tester, () => finder.evaluate().isNotEmpty);
   expect(finder, findsOneWidget);
   await tester.ensureVisible(finder);
   await tester.pump(const Duration(milliseconds: 300));
@@ -373,7 +375,7 @@ Future<void> _verifyFault(
             ).readAsStringSync(),
           )
           as Map;
-  final point = Platform.environment['PRACTICE_PROCESS_TEST_BREAK'];
+  final point = practiceProcessSetting('PRACTICE_PROCESS_TEST_BREAK');
   final expected = point == 'transaction' || point == 'before' ? 0 : 1;
   final row = _read(sandbox.databasePath);
   expect(row['cursor'], expected);

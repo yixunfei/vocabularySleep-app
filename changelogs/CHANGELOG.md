@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_510-ANDROID-PROCESS-RECOVERY] - 2026-11-01
+
+### 原因与实施范围
+- PLAN_453的Android构建/实际进程验证此前缺少证据。本轮使用独立只读Android 17/API 37 x86_64 AVD，375×812dp、飞行模式及隔离目录，保留其他项目实例和原AVD数据。
+- 测试目标复用正式启动/页面及既有三进程四档与结果再练断言；增加Android编译期测试参数、目标向导纠错保存、异步准备等待，以及核对包名/PID后终止的Android控制器。生产学习逻辑和用户数据格式不变。
+- 原L: Android CMake缓存和原ARM64 Debug APK均单独保留；首次测试包构建461.5秒通过，核对x86_64 Flutter/FJS原生库及kernel快照非空。控制器首轮ADB标记读取问题已修正，8项隔离/标记协议回归通过。
+
+### 当前验证与边界
+- 最终Android控制器退出0：PID5093→5422→5714沿同一会话恢复，游标2→4→4、质量1/3→1/3/4/5、目标与期限不变；报告→错题→再练最终5回执/5事件/2历史/错题0/outbox0。导出SQLite快照再次核对5回执/5事件/2会话、质量1/3/4/5/4与integrity ok。实际截图和JSON证据见[PLAN_510](../plans/PLAN_510_Android隔离构建与练习进程恢复验收.md)。
+- 两项控制器问题已修复：exec-out不保留缺失标记的退出码，以及Flutter成功结束后卸载包导致导出错过时机。最终通过明确的evidence-collected握手先导出再结束；前两阶段Flutter非零为核实PID后的有意终止，第三阶段与控制器均退出0。
+- 本轮Flutter全量1423项通过、2项opt-in跳过，退出码0（4分14秒）；Python全量26项通过（含新增8项），相关4文件分析无问题，格式0 changed。正式lib/main.dart入口ARM64 Debug构建60.9秒通过，确认SDK24/36、版本1.0.2+3、Flutter/FJS为AArch64且测试标记缺席；当前APK哈希和多ABI Debug边界见证据JSON。
+- i18n新增/退休0；16448 key审计missing/placeholder/params均0，维护3519潜在未引用/417旧source/14 active且ready、fatal0/blocked0，历史债务不清理。
+- 产品范围及1.0.2+3版本保持，旧迁移/兼容继续暂缓；低端真机/系统读屏触控/语音/性能、50k真实样本、真实AI服务及细粒度事务故障点分别待验，在线默认关闭。本地提交不推送。
+
 ## [Unreleased-PLAN_509-GOAL-INPUT-VALIDATION] - 2026-11-01
 
 ### 原因与修复

@@ -19,6 +19,7 @@ void _registerQualityProcessCase(String? phase) {
         await state.selectWordbook(
           state.wordbooks.firstWhere((b) => b.path == 'custom:process-test'),
         );
+        await _setProcessGoal(tester, state);
         await _tapVisible(
           tester,
           find.byKey(const ValueKey('practice-today-start')),
@@ -85,6 +86,10 @@ void _registerQualityProcessCase(String? phase) {
         }
       }
       final row = _read(sandbox.databasePath);
+      final goal = state.learningGoal;
+      expect(goal?.targetWordCount, 10);
+      expect(goal?.dailyNewQuota, 4);
+      row['goal'] = goal!.toMap();
       final expected = phase == 'first' ? 2 : 4;
       expect(row['cursor'], expected);
       expect(row['receipts'], expected);
@@ -119,13 +124,59 @@ void _registerQualityProcessCase(String? phase) {
       if (phase == 'first' || phase == 'second') {
         await _markAndWait(sandbox, phase!, row);
       } else {
-        if (Platform.environment['PRACTICE_PROCESS_TEST_WORKFLOW'] == '1') {
+        if (practiceProcessSetting('PRACTICE_PROCESS_TEST_WORKFLOW') == '1') {
           row['workflow'] = await _verifyResultWorkflow(tester, sandbox, state);
         }
+        if (Platform.isAndroid) await state.closePracticePersistence();
         _writeMarker(sandbox, 'verify', row);
+        if (Platform.isAndroid) {
+          // The mobile test runner uninstalls the package on success. Keep its
+          // isolated data alive until the host has exported the final evidence.
+          await _until(
+            tester,
+            () => File(
+              p.join(sandbox.root.path, 'evidence-collected'),
+            ).existsSync(),
+          );
+        }
       }
     },
     skip: phase == null,
     timeout: const Timeout(Duration(minutes: 5)),
+  );
+}
+
+Future<void> _setProcessGoal(WidgetTester tester, AppState state) async {
+  final entry = find.byKey(const ValueKey('practice-goal-entry'));
+  await tester.scrollUntilVisible(
+    entry,
+    150,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await _tapVisible(tester, entry);
+  final field = find.descendant(
+    of: find.byType(BottomSheet),
+    matching: find.byType(TextField),
+  );
+  await _until(tester, () => field.evaluate().isNotEmpty);
+  await tester.enterText(field, '0');
+  await _tapVisible(tester, find.widgetWithText(FilledButton, 'Next'));
+  expect(state.learningGoal, isNull);
+  expect(find.text('Enter a whole number from 10 to 100000.'), findsOneWidget);
+  for (final value in ['10', '30', '4']) {
+    await tester.enterText(field, value);
+    await _tapVisible(
+      tester,
+      find.widgetWithText(FilledButton, value == '4' ? 'Save goal' : 'Next'),
+    );
+  }
+  expect(find.byType(BottomSheet), findsNothing);
+  expect(state.learningGoal?.targetWordCount, 10);
+  expect(state.learningGoal?.dailyNewQuota, 4);
+  final start = find.byKey(const ValueKey('practice-today-start'));
+  await tester.scrollUntilVisible(
+    start,
+    -150,
+    scrollable: find.byType(Scrollable).first,
   );
 }

@@ -1,0 +1,31 @@
+{
+  "entry": "lib/main.dart",
+  "build": "debug",
+  "targetPlatform": "android-arm64",
+  "bytes": 334447101,
+  "sha256": "e3025ba47fb0e7f45abd59381e8ae78684c62193d0d76fd3e612275ee03f843a",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "requiredNativeLibraries": {
+    "lib/arm64-v8a/libflutter.so": {
+      "bytes": 37582296,
+      "elfMachine": "AArch64"
+    },
+    "lib/arm64-v8a/libfjs.so": {
+      "bytes": 39292256,
+      "elfMachine": "AArch64"
+    }
+  },
+  "productionMainReference": true,
+  "integrationTestMarkerPresent": false,
+  "package": {
+    "name": "group.zn.xianyushengxi",
+    "versionCode": "3",
+    "versionName": "1.0.2",
+    "minSdk": 24,
+    "targetSdk": 36
+  }
+}

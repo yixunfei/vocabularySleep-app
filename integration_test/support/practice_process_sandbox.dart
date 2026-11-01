@@ -4,6 +4,36 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
+/// Desktop launches inherit environment variables; mobile APKs use explicit
+/// compile-time settings. These settings exist only in integration test targets.
+String? practiceProcessSetting(String name) {
+  const mobileSettings = {
+    'PRACTICE_PROCESS_TEST_BASE': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_BASE',
+    ),
+    'PRACTICE_PROCESS_TEST_ROOT': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_ROOT',
+    ),
+    'PRACTICE_PROCESS_TEST_PHASE': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_PHASE',
+    ),
+    'PRACTICE_PROCESS_TEST_QUALITY': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_QUALITY',
+    ),
+    'PRACTICE_PROCESS_TEST_WORKFLOW': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_WORKFLOW',
+    ),
+    'PRACTICE_PROCESS_TEST_SCENARIO': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_SCENARIO',
+    ),
+    'PRACTICE_PROCESS_TEST_BREAK': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_BREAK',
+    ),
+  };
+  final value = Platform.environment[name] ?? mobileSettings[name];
+  return value == null || value.isEmpty ? null : value;
+}
+
 /// This adapter is only compiled into the explicitly launched test target.
 class PracticeProcessSandbox extends PathProviderPlatform {
   PracticeProcessSandbox._(this.root);
@@ -12,8 +42,8 @@ class PracticeProcessSandbox extends PathProviderPlatform {
   String get databasePath => p.join(root.path, 'support', 'vocabulary.db');
 
   static PracticeProcessSandbox open() {
-    final base = Platform.environment['PRACTICE_PROCESS_TEST_BASE'];
-    final requested = Platform.environment['PRACTICE_PROCESS_TEST_ROOT'];
+    final base = practiceProcessSetting('PRACTICE_PROCESS_TEST_BASE');
+    final requested = practiceProcessSetting('PRACTICE_PROCESS_TEST_ROOT');
     if (base == null ||
         requested == null ||
         !p.isAbsolute(base) ||
