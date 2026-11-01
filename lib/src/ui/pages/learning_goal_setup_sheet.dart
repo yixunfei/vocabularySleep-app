@@ -18,22 +18,35 @@ class LearningGoalSetupSheet extends StatefulWidget {
 }
 
 class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
+  final _formKey = GlobalKey<FormState>();
   int _step = 0;
-  late int _target;
   late final int _initialDays;
-  late int _days;
-  late int _quota;
+  late final TextEditingController _targetController;
+  late final TextEditingController _daysController;
+  late final TextEditingController _quotaController;
 
   @override
   void initState() {
     super.initState();
     final existing = widget.existing;
-    _target = existing?.targetWordCount ?? 600;
+    _targetController = TextEditingController(
+      text: '${existing?.targetWordCount ?? 600}',
+    );
     _initialDays = existing == null
         ? 30
         : existing.remainingDays(DateTime.now()).clamp(1, 3650);
-    _days = _initialDays;
-    _quota = existing?.dailyNewQuota ?? 20;
+    _daysController = TextEditingController(text: '$_initialDays');
+    _quotaController = TextEditingController(
+      text: '${existing?.dailyNewQuota ?? 20}',
+    );
+  }
+
+  @override
+  void dispose() {
+    _targetController.dispose();
+    _daysController.dispose();
+    _quotaController.dispose();
+    super.dispose();
   }
 
   AppI18n get i18n => widget.i18n;
@@ -56,7 +69,7 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
             const SizedBox(height: 6),
             Text(_stepTitle(), style: theme.textTheme.bodyMedium),
             const SizedBox(height: 18),
-            _buildStepBody(theme),
+            Form(key: _formKey, child: _buildStepBody(theme)),
             const SizedBox(height: 18),
             _buildFooter(),
           ],
@@ -78,45 +91,49 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
       case 0:
         return _NumberStepField(
           key: const ValueKey<String>('goal_step_target'),
-          initialValue: _target,
+          i18n: i18n,
+          controller: _targetController,
           min: 10,
           max: 100000,
           unit: i18n.t('practice.learning.word_count_unit'),
-          onChanged: (value) => _target = value,
         );
       case 1:
         return _NumberStepField(
           key: const ValueKey<String>('goal_step_deadline'),
-          initialValue: _days,
+          i18n: i18n,
+          controller: _daysController,
           min: 1,
           max: 3650,
           unit: i18n.t('practice.learning.days_unit'),
-          onChanged: (value) => _days = value,
         );
       default:
+        final quota = _parseGoalInteger(_quotaController.text, 1, 500);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             _NumberStepField(
               key: const ValueKey<String>('goal_step_quota'),
-              initialValue: _quota,
+              i18n: i18n,
+              controller: _quotaController,
               min: 1,
               max: 500,
               unit: i18n.t('practice.learning.word_count_unit'),
-              onChanged: (value) => _quota = value,
+              onChanged: () => setState(() {}),
             ),
-            const SizedBox(height: 12),
-            Text(
-              i18n.t(
-                'practice.learning.wizard_summary',
-                params: <String, Object?>{
-                  'target': _target,
-                  'days': _days,
-                  'quota': _quota,
-                },
+            if (quota != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                i18n.t(
+                  'practice.learning.wizard_summary',
+                  params: <String, Object?>{
+                    'target': _readNumber(_targetController),
+                    'days': _readNumber(_daysController),
+                    'quota': quota,
+                  },
+                ),
+                style: theme.textTheme.bodySmall,
               ),
-              style: theme.textTheme.bodySmall,
-            ),
+            ],
           ],
         );
     }
@@ -142,7 +159,7 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
           ),
         FilledButton(
           style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-          onPressed: isLast ? _save : () => setState(() => _step += 1),
+          onPressed: _advance,
           child: Text(
             isLast
                 ? i18n.t('practice.learning.wizard_save')
@@ -153,21 +170,34 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
     );
   }
 
+  void _advance() {
+    if (!_formKey.currentState!.validate()) return;
+    if (_step == 2) {
+      _save();
+    } else {
+      setState(() => _step += 1);
+    }
+  }
+
+  int _readNumber(TextEditingController controller) =>
+      int.parse(controller.text.trim(), radix: 10);
+
   void _save() {
     final now = DateTime.now();
     final existing = widget.existing;
+    final days = _readNumber(_daysController);
     // Editing quotas or targets must not silently move an existing deadline.
     final preserveDeadline =
         existing != null &&
         existing.deadline.isAfter(now) &&
-        _days == _initialDays;
+        days == _initialDays;
     final goal = LearningGoal(
-      targetWordCount: _target,
+      targetWordCount: _readNumber(_targetController),
       deadline: preserveDeadline
           ? existing.deadline
-          : now.add(Duration(days: _days)),
+          : now.add(Duration(days: days)),
       createdAt: existing?.createdAt ?? now,
-      dailyNewQuota: _quota,
+      dailyNewQuota: _readNumber(_quotaController),
       dailyReviewLimit: existing?.dailyReviewLimit ?? 100,
       scopeWordbookId: existing?.scopeWordbookId,
     );
@@ -175,57 +205,47 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
   }
 }
 
-class _NumberStepField extends StatefulWidget {
+int? _parseGoalInteger(String? raw, int min, int max) {
+  final value = int.tryParse(raw?.trim() ?? '', radix: 10);
+  return value != null && value >= min && value <= max ? value : null;
+}
+
+class _NumberStepField extends StatelessWidget {
   const _NumberStepField({
     super.key,
-    required this.initialValue,
+    required this.i18n,
+    required this.controller,
     required this.min,
     required this.max,
     required this.unit,
-    required this.onChanged,
+    this.onChanged,
   });
 
-  final int initialValue;
+  final AppI18n i18n;
+  final TextEditingController controller;
   final int min;
   final int max;
   final String unit;
-  final ValueChanged<int> onChanged;
-
-  @override
-  State<_NumberStepField> createState() => _NumberStepFieldState();
-}
-
-class _NumberStepFieldState extends State<_NumberStepField> {
-  late final TextEditingController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: '${widget.initialValue}');
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      key: widget.key,
-      controller: _controller,
+    return TextFormField(
+      controller: controller,
       keyboardType: TextInputType.number,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       decoration: InputDecoration(
         border: const OutlineInputBorder(),
-        suffixText: widget.unit,
+        suffixText: unit,
+        errorMaxLines: 4,
       ),
-      onChanged: (raw) {
-        final parsed = int.tryParse(raw.trim());
-        if (parsed == null) return;
-        final clamped = parsed.clamp(widget.min, widget.max);
-        widget.onChanged(clamped);
-      },
+      validator: (raw) => _parseGoalInteger(raw, min, max) != null
+          ? null
+          : i18n.t(
+              'practice.learning.wizard_integer_range_error',
+              params: {'min': min, 'max': max},
+            ),
+      onChanged: (_) => onChanged?.call(),
     );
   }
 }

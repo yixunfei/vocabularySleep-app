@@ -374515,6 +374515,32 @@
       ],
       "sourceCount": 1,
       "placeholders": []
+    },
+    {
+      "id": "practice.learning.wizard_integer_range_error",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "请输入 {min} 到 {max} 之间的整数。",
+        "en": "Enter a whole number from {min} to {max}.",
+        "ja": "{min}〜{max}の整数を入力してください。",
+        "de": "Gib eine ganze Zahl von {min} bis {max} ein.",
+        "fr": "Saisissez un entier entre {min} et {max}.",
+        "es": "Introduce un número entero entre {min} y {max}.",
+        "ru": "Введите целое число от {min} до {max}."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/learning_goal_setup_sheet.dart",
+          "context": "PLAN_509 learning goal integer range validation"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "max",
+        "min"
+      ]
     }
   ],
   "lastPlan424HistoryPeriodic": {
