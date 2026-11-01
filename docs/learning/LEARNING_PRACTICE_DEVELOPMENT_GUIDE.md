@@ -3,7 +3,7 @@
 ## 文档信息
 
 - **版本**：v1.0.2
-- **最近核对**：2026-11-01
+- **最近核对**：2026-11-02
 - **创建日期**：2026-09-27
 - **适用范围**：`study` 学习模块、`practice` 练习模块及其词库、学习记录、性能和 AI 接入边界
 - **配套计划**：[`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md)
@@ -25,12 +25,12 @@
 - 练习域已有 `PracticeRepository`，高频答题状态使用独立 revision，部分页面使用 Riverpod selector 降低无关重建。
 - 应用遵循本地优先；PLAN_470/471 已实现 OpenAI 兼容 provider 和 DI，默认关闭。PLAN_503 已接授权设置、全局及单词/反馈/结果/报告入口，学习与判题不依赖 AI。
 
-### 学习闭环接入状态（2026-10-31 核对）
+### 学习闭环接入状态（2026-11-02 核对）
 
 - `lib/src/services/learning/`：`LearningScheduler`（到期/逾期队列、新词配额、每日上限、7 日到期分桶）、`PracticeSessionEngine`（会话快照、暂停/恢复、内存快照恢复、会话 ID + 题位幂等）、`QuestionGenerator`（弱因→题型 + 轮换）、`WeakReasonAdvisor`（错因规则建议）、`LearningProgressService`（词道分布、连续天数、今日复习、目标 mastered）。
 - `lib/src/models/answer_quality.dart`：again/hard/good/easy 四档与 SM-2 quality 1/3/4/5 映射，旧 `remembered ? 4 : 1` 双向解释。
 - `lib/src/models/learning_goal.dart`：目标词数/期限/每日配额模型与 `dailyNewTarget`/`isAchievable`。
-- `lib/src/services/ai/`：gateway/provider/取消/降级链已具备，`AppDependencies.aiAssistantGateway` 已接远程 provider 与本地模板；开关默认 false，key 从 secure storage 惰性读取。此能力尚未接授权 UI，不能把构造 provider 视为用户授权。
+- `lib/src/services/ai/`：gateway/provider/取消/降级链已具备，`AppDependencies.aiAssistantGateway` 已接远程 provider 与本地模板；开关默认 false，key 从 secure storage 惰性读取。PLAN_503 已接授权设置、安全凭据与上下文入口；默认在线关闭，只有用户授权并主动生成才可发送允许的上下文。
 - PLAN_467–469 已将进度/调度只读派生 getter、`learning_goal_v1` settings 持久化和目标卡片/三步向导接入 AppState/UI；PLAN_482 已将会话引擎接入实际答题页的队列、游标和记住数量；PLAN_491–493已补磁盘恢复/继续及Windows WAL进程证据，PLAN_494/495已补今日计划/入口，PLAN_496已补质量四档与显式错因建议。
 - 查询/内存性能：词库热路径显式列、默认 limit 100、`_inflateWordEntry` 去重、慢查询日志；练习事件队列 O(1)；hydrate 缓存 LinkedHashMap LRU。
 - 练习首屏已按「状态 → 下一步 → 主操作 → 辅助设置 → 详情」重排（PLAN_462）。
@@ -43,7 +43,9 @@ PLAN_487 已实现真实表的显式 `PracticeSessionWriter` / `NativePracticeSe
 
 PLAN_488 已启用实际答题的持久提交：AppState屏障排空旧待写、延后设置变更、等待任务同步并拒绝冲突的同步旧答题入口；复用writer连接，答案窗口获取lease，结束释放。页面保存成功或同回执重放后才切题，失败原命令重试；存储确认丢失仍先读取已提交投影再放行设置，防止旧快照回写。备份/恢复和销毁协调关闭worker。任务outbox完整消费/确认、孤儿lease核实及重启续练未完成，仍需独立验收。
 
-### 已确认的主要债务
+最新交付补充：PLAN_510/511 已完成 Android 模拟器三进程续练和真实 SQLite 写锁失败原答案重试；不等于事务中断、提交确认丢失或真机验收。PLAN_512/513 已完成目标范围/取消、完整计划设置、主动采纳建议及同范围七日预览；PLAN_514 已只读接入每日提交台账，未完成练习与跨日答案按冻结学习日计入习惯统计。当前剩余项以 PLAN_453 顶部为准，旧迁移/兼容暂缓。
+
+### 历史提交边界与当前主要债务
 
 PLAN_483 的 `SqlitePracticeCommitTrial` 仅用于独立测试库，显式初始化，不接应用启动 schema。原子提交包含题位答案、词级投影/事件、每日计数、checkpoint 和末题历史；支持相同草案重放及陈旧词级 revision 拒绝。新增 20 项回归含 DELETE/WAL 进程退出，不等同于运行时恢复接线。后续PLAN_485–488已完成真实dashboard集合、事务后发布与异步写入接线，仍需任务outbox消费与完整恢复格式；真实词书删除与页面退出/重启另验，禁止把试验计数表当作完整 dashboard 替代。
 
@@ -52,7 +54,7 @@ PLAN_483 的 `SqlitePracticeCommitTrial` 仅用于独立测试库，显式初始
 - 完整查询仍有 `SELECT *` 和 `100000` 默认限制；详情 hydrate 会解析历史 JSON。
 - 大词库导入和搜索需要继续控制峰值内存、主 isolate 工作量和分页成本。
 - `AppState`、练习页、练习会话页和错题本页仍超出项目建议文件规模，应按职责拆分，而不是机械移动文本。
-- 现有 SM-2 反馈粒度较粗，尚无目标、计划、每日配额、会话恢复、诊断和长期进度中层。
+- 目标、计划、每日配额、会话恢复、错因建议和进度中层已接入（PLAN_491–514），四档质量沿用 SM-2，不再列为缺失能力。长期学习效果、Android 精确事务故障与真机性能仍待独立验收。
 
 PLAN_496提交采用answerVersion=2：quality取1/3/4/5，remembered表示回忆成功，objectiveCorrect独立且旧记录为未知；错因建议显式采纳/修改/忽略并冻结于原命令。SQL无需改表，既有事件quality字段直接承载四档，历史answerStatsVersion=2携带质量分布/客观统计；旧回执不重写、同题位冲突不覆盖。结果与报告使用“回忆达成率”，与客观正确数分开。快速模式仍默认Good/Again，不替换SM-2。F1已由下述PLAN_497交付；Android和设备性能仍独立验收。
 
