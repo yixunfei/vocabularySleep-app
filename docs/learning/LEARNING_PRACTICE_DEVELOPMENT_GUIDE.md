@@ -190,3 +190,7 @@ PLAN_500提供默认关闭的`LEARNING_PERFORMANCE_TRACE`编译开关（Release�
 ### 待巩固词与到期展示（PLAN_507）
 
 复习预览、错题本及进度页摘要通过展示层isPracticeReviewDue统一判断待复习状态：未曾答对或连续正确中断的词，即使保留未来nextReview也需巩固；无进度/无日期的词仍可复习，其他词按日期判定。统计、到期优先排序和实际启动词单须同源，并从practiceRevisionListenable消费已提交进度，失败不得提前呈现恢复。该状态不替代今日计划的唯一词扣额/已答排除规则，不改SM-2或持久投影。真实答题往返、事务失败重试与日期保护见[PLAN_507](../../plans/PLAN_507_复习待巩固状态与到期队列一致性.md)。
+
+### 目标编辑的期限边界（PLAN_508）
+
+目标向导按LearningGoal.remainingDays的自然日口径初始化展示天数。只改词数/配额、重复编辑或把天数改回初始值时，尚未过期的原deadline须原样保留，不能用剩余时长inDays向下取整再从保存时刻重算。明确改变天数、新建及已过期目标续期仍按所选天数保存；createdAt、scopeWordbookId和dailyReviewLimit不得被无关编辑重置。两个入口及SQLite往返证据见[PLAN_508](../../plans/PLAN_508_学习目标编辑保留截止时间.md)。

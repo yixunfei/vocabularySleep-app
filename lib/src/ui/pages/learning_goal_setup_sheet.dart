@@ -20,6 +20,7 @@ class LearningGoalSetupSheet extends StatefulWidget {
 class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
   int _step = 0;
   late int _target;
+  late final int _initialDays;
   late int _days;
   late int _quota;
 
@@ -28,9 +29,10 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
     super.initState();
     final existing = widget.existing;
     _target = existing?.targetWordCount ?? 600;
-    _days = existing == null
+    _initialDays = existing == null
         ? 30
-        : existing.deadline.difference(DateTime.now()).inDays.clamp(1, 3650);
+        : existing.remainingDays(DateTime.now()).clamp(1, 3650);
+    _days = _initialDays;
     _quota = existing?.dailyNewQuota ?? 20;
   }
 
@@ -153,13 +155,21 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
 
   void _save() {
     final now = DateTime.now();
+    final existing = widget.existing;
+    // Editing quotas or targets must not silently move an existing deadline.
+    final preserveDeadline =
+        existing != null &&
+        existing.deadline.isAfter(now) &&
+        _days == _initialDays;
     final goal = LearningGoal(
       targetWordCount: _target,
-      deadline: now.add(Duration(days: _days)),
-      createdAt: widget.existing?.createdAt ?? now,
+      deadline: preserveDeadline
+          ? existing.deadline
+          : now.add(Duration(days: _days)),
+      createdAt: existing?.createdAt ?? now,
       dailyNewQuota: _quota,
-      dailyReviewLimit: widget.existing?.dailyReviewLimit ?? 100,
-      scopeWordbookId: widget.existing?.scopeWordbookId,
+      dailyReviewLimit: existing?.dailyReviewLimit ?? 100,
+      scopeWordbookId: existing?.scopeWordbookId,
     );
     Navigator.of(context).pop(goal);
   }
