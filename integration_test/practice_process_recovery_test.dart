@@ -29,6 +29,7 @@ import 'package:vocabulary_sleep_app/src/ui/pages/practice_notebook_page.dart';
 import 'support/practice_process_sandbox.dart';
 part 'practice_quality_process_cases.dart';
 part 'practice_result_process_cases.dart';
+part 'practice_lock_process_case.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

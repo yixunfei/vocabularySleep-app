@@ -1,6 +1,7 @@
 """Ensure Android recovery checks preserve unrelated devices and processes."""
 
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -65,6 +66,17 @@ class AndroidControllerSafetyTest(unittest.TestCase):
         self.device.marker = '{"pid":123,"cursor":2}'
         self.assertEqual(self.run.marker('first'), {'pid': 123, 'cursor': 2})
         self.assertEqual(self.markers['first.json']['pid'], 123)
+
+    def test_missing_failed_save_marker_does_not_release_lock(self):
+        self.assertFalse(self.run.release_failed_save())
+
+    def test_premature_published_save_counters_prevent_lock_release(self):
+        counters = dict.fromkeys(['cursor', 'receipts', 'events', 'tasks', 'outbox', 'reviewed'], 0)
+        for name in counters:
+            with self.subTest(counter=name):
+                self.device.marker = json.dumps({**counters, name: 1})
+                with self.assertRaises(RuntimeError):
+                    self.run.release_failed_save()
 
     def test_other_avd_is_preserved(self):
         self.device.avd = 'another-project'

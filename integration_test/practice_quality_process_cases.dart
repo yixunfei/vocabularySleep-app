@@ -15,6 +15,7 @@ void _registerQualityProcessCase(String? phase) {
         tester.element(find.byType(AppShell)),
       ).read(appStateProvider);
       await _until(tester, () => state.initialized);
+      Map<String, Object?>? saveRetry;
       if (phase == 'first') {
         await state.selectWordbook(
           state.wordbooks.firstWhere((b) => b.path == 'custom:process-test'),
@@ -72,10 +73,14 @@ void _registerQualityProcessCase(String? phase) {
           final chip = find.byKey(ValueKey('practice-quality-$rating'));
           await _until(tester, () => chip.evaluate().isNotEmpty);
           await _tapVisible(tester, chip);
-          await _tapVisible(
-            tester,
-            find.text(rating == 'easy' ? 'Finish round' : 'Next word'),
-          );
+          if (Platform.isAndroid && phase == 'first' && rating == 'again') {
+            saveRetry = await _confirmWithWriteLock(tester, sandbox, state);
+          } else {
+            await _tapVisible(
+              tester,
+              find.text(rating == 'easy' ? 'Finish round' : 'Next word'),
+            );
+          }
           final expected = switch (rating) {
             'again' => 1,
             'hard' => 2,
@@ -90,6 +95,7 @@ void _registerQualityProcessCase(String? phase) {
       expect(goal?.targetWordCount, 10);
       expect(goal?.dailyNewQuota, 4);
       row['goal'] = goal!.toMap();
+      if (saveRetry != null) row['save_retry'] = saveRetry;
       final expected = phase == 'first' ? 2 : 4;
       expect(row['cursor'], expected);
       expect(row['receipts'], expected);

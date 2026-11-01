@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_511-ANDROID-SAVE-LOCK-RETRY] - 2026-11-01
+
+### 验证范围与结果
+- 在实际Android应用首题Again确认时由独立SQLite连接持写锁，真实触发database is locked/code5；失败时题位、回执、事件、任务、outbox和今日复习计数全部0。宿主核对并截图后才允许finally回滚/关闭锁，再点击原Retry save。
+- 重试沿原会话题位与quality1、原提交时间，仅产生1回执/1事件；继续Hard/Good/Easy与两次强制终止/重启，最终报告再练5回执/5事件/2历史/错题0/outbox0。控制器及最终进程退出0，导出SQLite再次验证完整性ok，证据见[PLAN_511](../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)。
+- 新增2项控制器保护回归，控制器专项10项、Python全量28项及3文件分析通过；最终Flutter全量1423项通过、2项opt-in跳过（退出0，3分39秒）。正式入口ARM64 Debug21.8秒通过，入口/ELF/aapt/hash检查通过，APK与510正式包字节哈希一致；格式0 changed，i18n审计与维护报告通过，历史债务保持。
+- 本切片只补测试协议与真实验收，无生产逻辑或schema变更；i18n新增/退休0，AI在线默认关闭，旧迁移/兼容继续暂缓。事务内/未确认提交/任务消费的精确故障、真机与性能等保持独立待验，不推送发布。
+
 ## [Unreleased-PLAN_510-ANDROID-PROCESS-RECOVERY] - 2026-11-01
 
 ### 原因与实施范围

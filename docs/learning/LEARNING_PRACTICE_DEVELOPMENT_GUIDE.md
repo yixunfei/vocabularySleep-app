@@ -204,3 +204,5 @@ PLAN_500提供默认关闭的`LEARNING_PERFORMANCE_TRACE`编译开关（Release�
 仅集成测试入口使用practiceProcessSetting：桌面继承测试进程环境，Android APK显式使用dart-define配置。路径必须为带标记的runId目录，凭据与HTTP隔离；Android控制器只接受指定模拟器，拒绝已有应用数据，核实包名/PID后才能终止。不得在终止和下一次正式启动之间从外部打开SQLite。
 
 Android标记读取使用保留退出码的shell-v2；exec-out仅用于已确认存在的二进制数据。验证末尾关闭writer、写标记并等待evidence-collected，控制器先导出/核对快照再释放握手并要求测试退出0，避免Flutter测试器成功后卸载包时丢失证据。前两次有意终止的非零测试结果须与第三次正常通过及控制器整体通过分开记录。测试后重新构建lib/main.dart正式入口，核对APK入口、原生库和哈希，保留原始APK与缓存。三PID、四档、目标/报告再练和证据见[PLAN_510](../../plans/PLAN_510_Android隔离构建与练习进程恢复验收.md)；模拟器基础续练、Android事务故障和ARM64真机/性能分别验收。
+
+[PLAN_511](../../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)将真实SQLite写锁纳入Android首题确认：失败须保留原题和零回执/事件/任务/outbox/今日复习计数，宿主核对并截图后才释放锁，锁连接在finally回滚并关闭。Retry save保留原session/题位、质量与失败前的提交时间，只落一次；后续三进程及报告再练统计不能包含失败尝试。普通锁失败与事务中/COMMIT后确认丢失的精确故障分别测试。

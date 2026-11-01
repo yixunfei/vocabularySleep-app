@@ -16,6 +16,7 @@
 - [PLAN_453](../plans/PLAN_453_学习与练习深入优化执行计划.md)：唯一当前进度入口，先读顶部日期摘要。
 - [PLAN_479](../plans/PLAN_479_重装后复核与练习生命周期收尾.md)：本轮环境、回归、Windows 构建结果与剩余限制。
 - [PLAN_510](../plans/PLAN_510_Android隔离构建与练习进程恢复验收.md)：Android模拟器三进程基础续练、测试导出协议及正式入口ARM64 Debug构建/哈希。
+- [PLAN_511](../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)：实际Android写锁code5、原答案重试与后续三进程/报告再练，当前正式包已再次核对。
 - [README](../README.md)：开发和构建命令；[开发指南](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)：学习/练习技术边界。
 - 当前没有连接Android真机。PLAN_510使用Medium_Phone_API_37.0的独立只读emulator-5584（API37/x86_64、375×812dp、飞行模式），完成后已关闭；emulator-5582属于其他项目，未修改或关闭。模拟器功能证据与低端真机性能采样分开。
 
@@ -32,6 +33,7 @@
 - 旧Android CMake的release/3l2l3fr2仍指向原L:。已将build/.cxx及app/intermediates/cxx下对应的两处目录定向保存在`build/recovery-510-android-cmake`，未清空其他原生缓存。
 - 原生构建使用scripts/tooling-env.ps1和android-native-env.ps1，将NDK标准头加入进程级C_INCLUDE_PATH，CARGO_BUILD_JOBS=2；不改全局Rust配置。最终正式入口ARM64 Debug构建60.9秒通过，SDK24/36、1.0.2+3，Flutter/FJS的ELF架构与kernel入口检查通过。
 - Android三PID完整证据及原始APK/数据库/tar在`build/android_practice_process_runs/efc5049f411b46078cbd5da42bcfe055`；长期JSON与截图在`docs/learning/android_510/`。Flutter全量1423项通过（2项opt-in跳过）、Python26项通过；本轮未重建Windows发布包，Windows既有验收保持原切片事实。
+- 随后的PLAN_511写锁验收在`build/android_practice_process_runs/dc31eff80e3b49578022615da774b4db`通过，长期证据在`docs/learning/android_511/`；当前正式入口ARM64 Debug再次构建21.8秒通过，哈希仍为e3025ba47fb0e7f45abd59381e8ae78684c62193d0d76fd3e612275ee03f843a。最新Flutter全量1423项通过（2 opt-in跳过）、Python28项通过。测试实例5584已关闭，其他项目5582未动；精确事务故障与真机/性能仍待。
 
 ## 清理与恢复
 

@@ -122,13 +122,26 @@ class AndroidRun:
         if self.adb('shell', 'pidof', PACKAGE, check=False).stdout.strip():
             raise RuntimeError('App process survived force-stop')
 
-    def capture(self, phase):
+    def capture(self, phase, copy_apk=True):
         screenshot = self.adb('exec-out', 'screencap', '-p', binary=True).stdout
         if not screenshot.startswith(b'\x89PNG\r\n\x1a\n'):
             raise RuntimeError('Device screenshot is not a PNG')
         (self.root / f'{phase}.png').write_bytes(screenshot)
-        apk = REPO / 'build' / 'app' / 'outputs' / 'flutter-apk' / 'app-debug.apk'
-        shutil.copyfile(apk, self.root / f'{phase}.apk')
+        if copy_apk:
+            apk = REPO / 'build' / 'app' / 'outputs' / 'flutter-apk' / 'app-debug.apk'
+            shutil.copyfile(apk, self.root / f'{phase}.apk')
+
+    def release_failed_save(self):
+        data = self.marker('lock-failed')
+        if data is None:
+            return False
+        for key in ['cursor', 'receipts', 'events', 'tasks', 'outbox', 'reviewed']:
+            if data.get(key) != 0:
+                raise RuntimeError(f'Failed save advanced {key}; refusing lock release')
+        self.capture('lock-failed', copy_apk=False)
+        self.adb('shell', 'run-as', PACKAGE, 'touch', f'{self.remote_root}/lock-release')
+        print('first: verified failed save has zero published counters; releasing lock', flush=True)
+        return True
 
     def run_phase(self, phase, terminate):
         command = [self.flutter, 'test', '--no-pub', '-d', self.device,
@@ -138,8 +151,11 @@ class AndroidRun:
             process = subprocess.Popen(command, cwd=REPO, stdout=output,
                                        stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
             deadline = time.monotonic() + 1200
+            released_lock = False
             try:
                 while time.monotonic() < deadline:
+                    if phase == 'first' and not released_lock:
+                        released_lock = self.release_failed_save()
                     data = self.marker(phase)
                     if data is not None:
                         self.capture(phase)
@@ -198,6 +214,9 @@ def main():
         raise RuntimeError('Restarts changed the original session identity')
     if len({json.dumps(row['goal'], sort_keys=True) for row in rows}) != 1:
         raise RuntimeError('Restarts changed the saved goal or deadline')
+    retry = rows[0].get('save_retry', {}).get('retried', {})
+    if retry.get('quality') != 1 or retry.get('receipts') != 1 or not retry.get('original_timestamp'):
+        raise RuntimeError('Original failed answer was not retried exactly once')
     for row, expected in zip(rows, [2, 4, 4]):
         if row['cursor'] != expected or row['receipts'] != expected or row['events'] != expected:
             raise RuntimeError('Unexpected committed answer counts')
