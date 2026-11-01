@@ -374541,6 +374541,271 @@
         "max",
         "min"
       ]
+    },
+    {
+      "id": "practice.learning.scope_current",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标跟随当前词书：{book}",
+        "en": "Goal follows the current wordbook: {book}",
+        "ja": "目標は現在の単語帳に従います：{book}",
+        "de": "Ziel folgt dem aktuellen Wortbuch: {book}",
+        "fr": "L’objectif suit le lexique actuel : {book}",
+        "es": "La meta sigue el libro actual: {book}",
+        "ru": "Цель относится к текущему словарю: {book}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_section.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "book"
+      ]
+    },
+    {
+      "id": "practice.learning.scope_fixed",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标词书：{book}",
+        "en": "Goal wordbook: {book}",
+        "ja": "目標の単語帳：{book}",
+        "de": "Wortbuch für das Ziel: {book}",
+        "fr": "Lexique de l’objectif : {book}",
+        "es": "Libro de la meta: {book}",
+        "ru": "Словарь цели: {book}"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_section.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": [
+        "book"
+      ]
+    },
+    {
+      "id": "practice.learning.scope_missing",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标范围不可用。请选择可用词书；若目标词书已删除，请取消该目标后重新设定。",
+        "en": "The goal scope is unavailable. Choose an available wordbook. If the goal wordbook was deleted, remove this goal and set a new one.",
+        "ja": "目標の範囲を利用できません。利用可能な単語帳を選んでください。目標の単語帳が削除された場合は、目標を解除して設定し直してください。",
+        "de": "Der Zielbereich ist nicht verfügbar. Wähle ein verfügbares Wortbuch. Wurde das Zielwortbuch gelöscht, entferne das Ziel und lege ein neues fest.",
+        "fr": "Le périmètre de l’objectif est indisponible. Choisissez un lexique disponible. Si celui de l’objectif a été supprimé, retirez l’objectif puis créez-en un autre.",
+        "es": "El ámbito de la meta no está disponible. Elige un libro disponible. Si se eliminó el libro de la meta, quita esta meta y crea otra.",
+        "ru": "Область цели недоступна. Выберите доступный словарь. Если словарь цели удалён, отмените эту цель и создайте новую."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_section.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.scope_switch_hint",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "切换到目标词书后查看进度；今日计划也以该词书为范围。",
+        "en": "Switch to the goal wordbook to view progress. Today’s plan uses the same wordbook.",
+        "ja": "目標の単語帳に切り替えると進捗を確認できます。今日の計画も同じ単語帳が対象です。",
+        "de": "Wechsle zum Zielwortbuch, um den Fortschritt zu sehen. Der Tagesplan verwendet dasselbe Wortbuch.",
+        "fr": "Passez au lexique de l’objectif pour voir la progression. Le programme du jour utilise le même lexique.",
+        "es": "Cambia al libro de la meta para ver el progreso. El plan de hoy usa el mismo libro.",
+        "ru": "Переключитесь на словарь цели для просмотра прогресса. План на сегодня использует тот же словарь."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_section.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.scope_load_hint",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "加载当前词书后查看目标进度。",
+        "en": "Load the current wordbook to view goal progress.",
+        "ja": "現在の単語帳を読み込むと目標の進捗を確認できます。",
+        "de": "Lade das aktuelle Wortbuch, um den Zielfortschritt zu sehen.",
+        "fr": "Chargez le lexique actuel pour voir la progression de l’objectif.",
+        "es": "Carga el libro actual para ver el progreso de la meta.",
+        "ru": "Загрузите текущий словарь для просмотра прогресса цели."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_section.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.global_streak_label",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "全局连续学习",
+        "en": "Global day streak",
+        "ja": "全単語帳の連続学習",
+        "de": "Globale Lernserie",
+        "fr": "Série globale",
+        "es": "Racha global",
+        "ru": "Общая серия дней"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.clear_goal_action",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "取消学习目标",
+        "en": "Remove learning goal",
+        "ja": "学習目標を解除",
+        "de": "Lernziel entfernen",
+        "fr": "Retirer l’objectif",
+        "es": "Quitar meta de aprendizaje",
+        "ru": "Отменить учебную цель"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_confirmation.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        },
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_card.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        },
+        {
+          "file": "lib/src/ui/pages/practice_page_navigation.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 3,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.clear_goal_title",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "取消当前学习目标？",
+        "en": "Remove the current learning goal?",
+        "ja": "現在の学習目標を解除しますか？",
+        "de": "Aktuelles Lernziel entfernen?",
+        "fr": "Retirer l’objectif actuel ?",
+        "es": "¿Quitar la meta de aprendizaje actual?",
+        "ru": "Отменить текущую учебную цель?"
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_confirmation.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.clear_goal_message",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "取消后，今日计划恢复默认配额。学习记录与已保存会话会保留。",
+        "en": "Today’s plan will use the default quotas. Learning records and saved sessions will be kept.",
+        "ja": "今日の計画は標準の学習量に戻ります。学習記録と保存済みセッションは保持されます。",
+        "de": "Der Tagesplan verwendet wieder die Standardquoten. Lernaufzeichnungen und gespeicherte Sitzungen bleiben erhalten.",
+        "fr": "Le programme du jour reprendra les quotas par défaut. Les données d’apprentissage et les sessions enregistrées seront conservées.",
+        "es": "El plan de hoy volverá a las cuotas predeterminadas. Se conservarán los registros y las sesiones guardadas.",
+        "ru": "План на сегодня вернётся к стандартным квотам. Учебные записи и сохранённые занятия останутся."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_confirmation.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.goal_save_failed",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标设置未能保存，请重试。",
+        "en": "Goal settings could not be saved. Please retry.",
+        "ja": "目標設定を保存できませんでした。もう一度お試しください。",
+        "de": "Die Zieleinstellungen konnten nicht gespeichert werden. Bitte erneut versuchen.",
+        "fr": "Les paramètres de l’objectif n’ont pas pu être enregistrés. Réessayez.",
+        "es": "No se pudo guardar la configuración de la meta. Inténtalo de nuevo.",
+        "ru": "Не удалось сохранить настройки цели. Повторите попытку."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_actions.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
+      "id": "practice.learning.goal_changed",
+      "kind": "i18n_runtime_reference",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "目标已变化，请重新操作。",
+        "en": "The goal changed. Please try the action again.",
+        "ja": "目標が変更されました。もう一度操作してください。",
+        "de": "Das Ziel wurde geändert. Bitte führe die Aktion erneut aus.",
+        "fr": "L’objectif a changé. Recommencez l’action.",
+        "es": "La meta ha cambiado. Repite la acción.",
+        "ru": "Цель изменилась. Повторите действие."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_learning_goal_actions.dart",
+          "context": "PLAN_512 learning goal scope and removal"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
     }
   ],
   "lastPlan424HistoryPeriodic": {

@@ -60,8 +60,10 @@ void main() {
           i18n: i18n,
           goal: null,
           report: _report(),
+          scopeDescription: 'Current wordbook: test book',
+          unavailableMessage: '',
           dailyNewTarget: 0,
-          onSaveGoal: (_) {},
+          onEditGoal: () {},
           onClearGoal: () {},
         ),
       ),
@@ -81,8 +83,10 @@ void main() {
           i18n: i18n,
           goal: _goal(),
           report: _report(),
+          scopeDescription: 'Current wordbook: test book',
+          unavailableMessage: '',
           dailyNewTarget: 20,
-          onSaveGoal: (_) {},
+          onEditGoal: () {},
           onClearGoal: () {},
         ),
       ),
@@ -90,7 +94,7 @@ void main() {
 
     expect(find.text('Mastered 120/600 words'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
-    expect(find.text('Day streak'), findsOneWidget);
+    expect(find.text('Global day streak'), findsOneWidget);
     expect(find.text('Due today'), findsOneWidget);
     expect(find.text('Daily new target'), findsOneWidget);
     expect(find.textContaining('New 400'), findsOneWidget);

@@ -14,27 +14,6 @@ extension _PracticeHubNavigation on _PracticePageState {
     );
   }
 
-  Future<void> _editGoal(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-  ) async {
-    final goal = await showModalBottomSheet<LearningGoal>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) =>
-          LearningGoalSetupSheet(i18n: i18n, existing: state.learningGoal),
-    );
-    if (!mounted ||
-        state.isDisposed ||
-        state.busy ||
-        state.wordbookImportActive ||
-        !state.isModuleEnabled(ModuleIds.practice)) {
-      return;
-    }
-    if (goal != null) state.saveLearningGoal(goal);
-  }
-
   Widget _buildPracticeHome(
     BuildContext context,
     AppState state,
@@ -78,14 +57,28 @@ extension _PracticeHubNavigation on _PracticePageState {
                 ? 'practice.learning.set_goal_action'
                 : 'practice.learning.edit_goal_action',
           ),
-          subtitle: goal == null
-              ? i18n.t('practice.learning.no_goal_message')
-              : i18n.t(
-                  'practice.hub.goal_quota',
-                  params: {'quota': goal.dailyNewQuota},
-                ),
-          onTap: () => _editGoal(context, state, i18n),
+          subtitle: [
+            goal == null
+                ? i18n.t('practice.learning.no_goal_message')
+                : i18n.t(
+                    'practice.hub.goal_quota',
+                    params: {'quota': goal.dailyNewQuota},
+                  ),
+            learningGoalScopeDescription(state, i18n),
+          ].join('\n'),
+          onTap: () => editPracticeLearningGoal(context, state, i18n),
         ),
+        if (goal != null)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              key: const ValueKey('practice-clear-goal'),
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => clearPracticeLearningGoal(context, state, i18n),
+              icon: const Icon(Icons.flag_outlined),
+              label: Text(i18n.t('practice.learning.clear_goal_action')),
+            ),
+          ),
         const SizedBox(height: 12),
         SettingTile(
           key: const ValueKey('practice-free-entry'),

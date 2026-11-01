@@ -653,6 +653,29 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
+  /// Goal counters share today's whole-book scope, independent of search.
+  /// A fixed goal on another/unloaded book has no report, rather than a false 0.
+  /// Streak/history remain global learning-habit indicators.
+  LearningProgressReport? get learningGoalProgressReport {
+    final book = selectedWordbook;
+    final scopeId = learningGoal?.scopeWordbookId;
+    if (book == null ||
+        !selectedWordbookLoaded ||
+        (scopeId != null && scopeId != book.id)) {
+      return null;
+    }
+    return _learningProgressService.buildReport(
+      scopeWordIds: _words
+          .map((entry) => entry.id)
+          .whereType<int>()
+          .where((id) => id > 0)
+          .toSet()
+          .toList(growable: false),
+      progressByWordId: _practiceStore.wordMemoryProgressByWordId,
+      sessionHistory: _practiceStore.sessionHistory,
+    );
+  }
+
   /// 当前词本范围的当日学习队列（只读派生）。
   ///
   /// - [dailyReviewLimit]：每日到期复习上限；<= 0 表示不设限。
@@ -721,17 +744,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// 保存学习目标并通知派生层刷新。
   void saveLearningGoal(LearningGoal goal) {
+    _settings.saveLearningGoal(goal);
     _learningGoalLoaded = true;
     _learningGoal = goal;
-    _settings.saveLearningGoal(goal);
     _practiceStore.notifyChanged();
   }
 
   /// 清除学习目标。
   void clearLearningGoal() {
+    _settings.clearLearningGoal();
     _learningGoalLoaded = true;
     _learningGoal = null;
-    _settings.clearLearningGoal();
     _practiceStore.notifyChanged();
   }
 

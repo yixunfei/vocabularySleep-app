@@ -7807,6 +7807,10 @@ class _FakeAppState extends ChangeNotifier
     );
   }
 
+  @override
+  LearningProgressReport? get learningGoalProgressReport =>
+      learningProgressReport;
+
   int todayPlanReadCount = 0;
   Map<String, int> qualityReasonEvidence = {};
 

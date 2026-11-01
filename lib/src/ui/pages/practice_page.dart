@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/settings_dto.dart';
-import '../../models/learning_goal.dart';
 import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state.dart';
@@ -21,7 +20,8 @@ import '../widgets/practice_quality_summary.dart';
 import '../widgets/study_wordbook_status.dart';
 import '../widgets/study_search_loading_view.dart';
 import 'follow_along_page.dart';
-import 'practice_learning_goal_card.dart';
+import 'practice_learning_goal_actions.dart';
+import 'practice_learning_goal_section.dart';
 import 'practice_today_plan_card.dart';
 import 'practice_notebook_page.dart';
 import 'practice_review_page.dart';
@@ -29,7 +29,6 @@ import 'practice_support.dart';
 import 'practice_session_page.dart';
 import 'practice_recovery_page.dart';
 import 'review_session_page.dart';
-import 'learning_goal_setup_sheet.dart';
 
 part 'practice_page_helpers.dart';
 part 'practice_page_sections.dart';
@@ -180,23 +179,47 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         (state.words.isNotEmpty ? state.words.first : null);
     if (state.selectedWordbook == null || current == null) {
       final selectedWordbook = state.selectedWordbook;
-      if (selectedWordbook != null && studyWordbookNeedsExplicitLoad(state)) {
-        return _PracticeWordbookLoadState(
-          i18n: i18n,
-          state: state,
-          onLoad: state.loadSelectedWordbook,
-          onSwitchWordbook: () =>
-              _openPracticeWordbookSheet(context, state, i18n),
+      Widget withGoalControls(Widget emptyState) {
+        if (state.learningGoal == null ||
+            widget.section == PracticeHubSection.freePractice) {
+          return emptyState;
+        }
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          children: [
+            PracticeLearningGoalSection(
+              state: state,
+              i18n: i18n,
+              onChooseWordbook: () =>
+                  _openPracticeWordbookSheet(context, state, i18n),
+            ),
+            const SizedBox(height: 16),
+            emptyState,
+          ],
         );
       }
-      return EmptyStateView(
-        icon: Icons.fitness_center_rounded,
-        title: i18n.t('study.practice.empty.title'),
-        message: selectedWordbook == null
-            ? i18n.t('noWordbookYet')
-            : i18n.t('study.practice.empty.selected_empty'),
-        actionLabel: i18n.t('study.wordbook.action.choose'),
-        onAction: () => _openPracticeWordbookSheet(context, state, i18n),
+
+      if (selectedWordbook != null && studyWordbookNeedsExplicitLoad(state)) {
+        return withGoalControls(
+          _PracticeWordbookLoadState(
+            i18n: i18n,
+            state: state,
+            onLoad: state.loadSelectedWordbook,
+            onSwitchWordbook: () =>
+                _openPracticeWordbookSheet(context, state, i18n),
+          ),
+        );
+      }
+      return withGoalControls(
+        EmptyStateView(
+          icon: Icons.fitness_center_rounded,
+          title: i18n.t('study.practice.empty.title'),
+          message: selectedWordbook == null
+              ? i18n.t('noWordbookYet')
+              : i18n.t('study.practice.empty.selected_empty'),
+          actionLabel: i18n.t('study.wordbook.action.choose'),
+          onAction: () => _openPracticeWordbookSheet(context, state, i18n),
+        ),
       );
     }
 
@@ -408,13 +431,11 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           const SizedBox(height: 16),
         ],
         if (widget.section == PracticeHubSection.progress) ...[
-          PracticeLearningGoalCard(
+          PracticeLearningGoalSection(
+            state: state,
             i18n: i18n,
-            goal: state.learningGoal,
-            report: state.learningProgressReport,
-            dailyNewTarget: state.learningGoal?.dailyNewQuota ?? 10,
-            onSaveGoal: state.saveLearningGoal,
-            onClearGoal: state.clearLearningGoal,
+            onChooseWordbook: () =>
+                _openPracticeWordbookSheet(context, state, i18n),
           ),
           const SizedBox(height: 16),
         ],

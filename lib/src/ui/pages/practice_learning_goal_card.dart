@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/learning_goal.dart';
 import '../../services/learning/learning_progress_service.dart';
-import 'learning_goal_setup_sheet.dart';
 
 /// 学习目标与进度卡片（PLAN_469）。
 ///
@@ -15,50 +14,85 @@ class PracticeLearningGoalCard extends StatelessWidget {
     required this.i18n,
     required this.goal,
     required this.report,
+    required this.scopeDescription,
+    required this.unavailableMessage,
     required this.dailyNewTarget,
-    required this.onSaveGoal,
+    required this.onEditGoal,
     required this.onClearGoal,
+    this.onChooseScope,
   });
 
   final AppI18n i18n;
   final LearningGoal? goal;
-  final LearningProgressReport report;
+  final LearningProgressReport? report;
+  final String scopeDescription;
+  final String unavailableMessage;
   final int dailyNewTarget;
-  final ValueChanged<LearningGoal> onSaveGoal;
+  final VoidCallback onEditGoal;
   final VoidCallback onClearGoal;
+  final VoidCallback? onChooseScope;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final currentGoal = goal;
+    final currentReport = report;
     return Card(
+      key: const ValueKey('practice-learning-goal-card'),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
-                Expanded(
-                  child: Text(
-                    i18n.t('practice.learning.card_title'),
-                    style: theme.textTheme.titleLarge,
-                  ),
+                Text(
+                  i18n.t('practice.learning.card_title'),
+                  style: theme.textTheme.titleLarge,
                 ),
                 if (currentGoal != null)
                   TextButton.icon(
-                    onPressed: () =>
-                        _openWizard(context, existing: currentGoal),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    onPressed: onEditGoal,
                     icon: const Icon(Icons.tune_rounded, size: 18),
                     label: Text(i18n.t('practice.learning.edit_goal_action')),
                   ),
               ],
             ),
+            const SizedBox(height: 8),
+            Text(scopeDescription, style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
             if (currentGoal == null)
               _buildEmptyState(context, theme)
-            else
-              _buildGoalState(context, theme, currentGoal),
+            else ...[
+              if (currentReport != null)
+                _buildGoalState(theme, currentGoal, currentReport)
+              else ...[
+                if (unavailableMessage != scopeDescription)
+                  Text(unavailableMessage),
+                if (onChooseScope != null)
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    onPressed: onChooseScope,
+                    child: Text(i18n.t('study.wordbook.action.choose')),
+                  ),
+              ],
+              const SizedBox(height: 12),
+              TextButton.icon(
+                key: const ValueKey('practice-clear-goal'),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: onClearGoal,
+                icon: const Icon(Icons.flag_outlined),
+                label: Text(i18n.t('practice.learning.clear_goal_action')),
+              ),
+            ],
           ],
         ),
       ),
@@ -75,7 +109,7 @@ class PracticeLearningGoalCard extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         FilledButton.icon(
-          onPressed: () => _openWizard(context),
+          onPressed: onEditGoal,
           icon: const Icon(Icons.flag_rounded),
           label: Text(i18n.t('practice.learning.set_goal_action')),
         ),
@@ -84,9 +118,9 @@ class PracticeLearningGoalCard extends StatelessWidget {
   }
 
   Widget _buildGoalState(
-    BuildContext context,
     ThemeData theme,
     LearningGoal goal,
+    LearningProgressReport report,
   ) {
     final mastered = report.masteredTowardGoal;
     final ratio = goal.completionRatio(mastered);
@@ -117,7 +151,7 @@ class PracticeLearningGoalCard extends StatelessWidget {
             _StatBadge(
               icon: Icons.local_fire_department_rounded,
               value: '${report.currentStreakDays}',
-              label: i18n.t('practice.learning.streak_label'),
+              label: i18n.t('practice.learning.global_streak_label'),
             ),
             _StatBadge(
               icon: Icons.event_available_rounded,
@@ -135,20 +169,6 @@ class PracticeLearningGoalCard extends StatelessWidget {
         _LaneSummary(i18n: i18n, report: report),
       ],
     );
-  }
-
-  Future<void> _openWizard(
-    BuildContext context, {
-    LearningGoal? existing,
-  }) async {
-    final result = await showModalBottomSheet<LearningGoal>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => LearningGoalSetupSheet(i18n: i18n, existing: existing),
-    );
-    if (result != null) {
-      onSaveGoal(result);
-    }
   }
 }
 

@@ -298149,6 +298149,12 @@
       "reason": "PLAN_497 result/report labels replaced with explicit question-attempt and latest-entry semantics.",
       "retiredAt": "2026-10-31",
       "owner": "Codex"
+    },
+    {
+      "key": "practice.learning.streak_label",
+      "reason": "PLAN_512 clarifies the streak as global across wordbooks with practice.learning.global_streak_label. Catalog retained.",
+      "retiredAt": "2026-11-01",
+      "owner": "Codex"
     }
   ],
   "duplicateKeys": []

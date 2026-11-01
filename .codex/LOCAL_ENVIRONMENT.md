@@ -9,14 +9,16 @@
 - Visual Studio Community 2022 17.14.44，Windows SDK 10.0.26100.0；`CMAKE_BIN`/PATH 解析到 `D:/env/CMake/bin/cmake.exe`。构建脚本可引导 NuGet 到 `C:/Users/yixun/.local/bin/nuget.exe`；该文件已由本轮脚本下载。
 - Rust/Cargo 已在 PATH；本项目 FJS Windows 构建使用 stable。本机已安装aarch64-linux-android及x86_64-linux-android targets，后者由PLAN_510补装。`LIBCLANG_PATH=D:/env/libclang/clang/native`，目录存在。无需复制旧 C 盘缓存或临时 wrapper。
 - 2026-10-30的`flutter doctor -v`：Android、Windows、VS、网络检查通过；恢复的 Flutter SDK remote 显示 `unknown source`，不通过伪造 FLUTTER_GIT_URL 隐藏。2026-11-01 `flutter --version`再次确认Flutter3.44.1/Dart3.12.1与unknown source；将来升级 SDK 前先核对来源。
-- 2026-10-30恢复的ARM64 Debug APK已保存在`build/recovery-510-android-cmake/app-debug-before.apk`，SHA-256仍为`22ad359b0dc10f4d90fe4f8921a015907394706a3fc0df3d859a21007961c300`。当前`build/app/outputs/flutter-apk/app-debug.apk`已由PLAN_510重建为正式lib/main.dart入口、ARM64目标Debug产物，SHA-256为`e3025ba47fb0e7f45abd59381e8ae78684c62193d0d76fd3e612275ee03f843a`；实际Debug多ABI列表及检查见证据JSON，真机运行另验。
+- 2026-10-30恢复的ARM64 Debug APK已保存在`build/recovery-510-android-cmake/app-debug-before.apk`，SHA-256仍为`22ad359b0dc10f4d90fe4f8921a015907394706a3fc0df3d859a21007961c300`。PLAN_510/511当时的`build/app/outputs/flutter-apk/app-debug.apk`已由PLAN_510重建为正式lib/main.dart入口、ARM64目标Debug产物，SHA-256为`e3025ba47fb0e7f45abd59381e8ae78684c62193d0d76fd3e612275ee03f843a`；实际Debug多ABI列表及检查见证据JSON，真机运行另验。
+- PLAN_512已将上述510/511正式APK保留至`build/recovery-512-before/app-debug-before.apk`，旧哈希e3025ba47fb0e7f45abd59381e8ae78684c62193d0d76fd3e612275ee03f843a不变。当前`build/app/outputs/flutter-apk/app-debug.apk`已用正式lib/main.dart入口、ARM64目标Debug重新构建（63.0秒），新SHA-256为`5311638749cf1fa82245cdebf348e20fc934b0b0891f46978e1de1afbc680449`；ZIP/ARM64 ELF/kernel/七语言资产及版本1.0.2+3、SDK24/36检查通过。Debug仍含三种ABI，不当作单ABI发行包；本轮未启动模拟器或追加进程/真机验收。Windows Release同步100.7秒通过，完整边界见PLAN_512。
 
 ## 当前入口
 
 - [PLAN_453](../plans/PLAN_453_学习与练习深入优化执行计划.md)：唯一当前进度入口，先读顶部日期摘要。
 - [PLAN_479](../plans/PLAN_479_重装后复核与练习生命周期收尾.md)：本轮环境、回归、Windows 构建结果与剩余限制。
 - [PLAN_510](../plans/PLAN_510_Android隔离构建与练习进程恢复验收.md)：Android模拟器三进程基础续练、测试导出协议及正式入口ARM64 Debug构建/哈希。
-- [PLAN_511](../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)：实际Android写锁code5、原答案重试与后续三进程/报告再练，当前正式包已再次核对。
+- [PLAN_511](../plans/PLAN_511_Android保存锁失败与原答案重试验收.md)：实际Android写锁code5、原答案重试与后续三进程/报告再练，当时正式包已核对。
+- [PLAN_512](../plans/PLAN_512_学习目标范围一致性与取消入口.md)：目标范围一致性与取消入口，当前Windows Release/Android正式Debug产物及验证边界。
 - [README](../README.md)：开发和构建命令；[开发指南](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)：学习/练习技术边界。
 - 当前没有连接Android真机。PLAN_510使用Medium_Phone_API_37.0的独立只读emulator-5584（API37/x86_64、375×812dp、飞行模式），完成后已关闭；emulator-5582属于其他项目，未修改或关闭。模拟器功能证据与低端真机性能采样分开。
 
