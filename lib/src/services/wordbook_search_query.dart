@@ -4,10 +4,12 @@ class WordbookSearchSqlPlan {
   const WordbookSearchSqlPlan({
     required this.whereClause,
     required this.parameters,
+    this.wordOnly = false,
   });
 
   final String whereClause;
   final List<Object?> parameters;
+  final bool wordOnly;
 }
 
 WordbookSearchSqlPlan buildWordbookSearchSqlPlan({
@@ -30,6 +32,7 @@ WordbookSearchSqlPlan buildWordbookSearchSqlPlan({
       : fuzzyLikeQuery;
   return switch (mode.trim()) {
     'word' => WordbookSearchSqlPlan(
+      wordOnly: true,
       whereClause: 'wordbook_id = ? AND search_word LIKE ?',
       parameters: <Object?>[wordbookId, likeQuery],
     ),

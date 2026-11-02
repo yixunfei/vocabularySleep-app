@@ -1,0 +1,24 @@
+import 'package:sqlite3/sqlite3.dart';
+
+import 'wordbook_search_query.dart';
+
+/// Avoid reading large word rows to reject sparse word-only matches. A bounded
+/// covering-index probe keeps dense, small result windows on the ordered scan.
+/// The probe only chooses a query plan: the final SELECT rechecks the predicate,
+/// so a concurrent import/delete cannot make a stale ID list authoritative.
+String orderedWordbookSearchWhere(
+  Database database,
+  WordbookSearchSqlPlan plan, {
+  required int limit,
+  int offset = 0,
+}) {
+  if (!plan.wordOnly || limit == 0) return plan.whereClause;
+  final window = limit < 0 ? 4096 : limit + (offset < 0 ? 0 : offset);
+  final probeLimit = window.clamp(1, 4096);
+  final matches = database.select(
+    'SELECT id FROM words WHERE ${plan.whereClause} LIMIT ?',
+    [...plan.parameters, probeLimit],
+  );
+  if (matches.length == probeLimit) return plan.whereClause;
+  return 'id IN (SELECT id FROM words WHERE ${plan.whereClause})';
+}

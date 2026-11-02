@@ -28,6 +28,7 @@ import 'app_log_service_native.dart';
 import 'built_in_wordbook_source.dart';
 import 'wordbook_import_service.dart';
 import 'wordbook_search_query.dart';
+import 'wordbook_search_scan.dart';
 
 part 'database_service_maintenance.dart';
 part 'database_service_wordbook_query.dart';

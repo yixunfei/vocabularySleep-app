@@ -82,3 +82,7 @@ PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计�
 ## 2026-11-02 PLAN_524真实50k素材
 
 当前S3无现成50k；已取得固定ECDICT版本并保留原CSV/许可证，样本位于K:/wordbook_samples/learning_524/en_zh_ecdict_real_50000.json。50,000条真实唯一词均逐条对应上游，SHA256=33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d。生产异步导入隔离库49.262302秒、50k/唯一词/无空词/integrity通过，库354263040 bytes；原始失败与成功库保留。详见PLAN_524及docs/learning/LEARNING_REAL_50K_BASELINE_20261102.md。设备性能另验，旧迁移兼容暂缓，不改内置15k或生产路径。
+
+## 2026-11-02 PLAN_526搜索扫描优化
+
+Windows Release84.6秒与正式入口ARM64目标Android Debug70.6秒通过。当前APK SHA256=1e77dd5aac0f248e7e23fe0f7a933ac12dfec03defe4312df780fe4af0aef74a，版本1.0.2+3/SDK24/36/Debug三ABI保持，ARM64 ELF/新查询函数/无测试入口核对通过；旧APK保留build/recovery-526-before/app-debug-before.apk。原生50k Profile30轮与独立库核对通过，全量1530通过3跳过、六文件分析无问题。未启动模拟器，不改变其他项目进程；真机与完整搜索呈现另验。当前进度仍以PLAN_453顶部为准。

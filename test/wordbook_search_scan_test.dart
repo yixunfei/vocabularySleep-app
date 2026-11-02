@@ -1,0 +1,200 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
+import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/models/word_field.dart';
+import 'package:vocabulary_sleep_app/src/services/database_service.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_query_worker.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_search_query.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_search_scan.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory root;
+  late AppDatabaseService service;
+  late Database sql;
+  late int bookId;
+  const channel = MethodChannel('plugins.flutter.io/path_provider');
+
+  setUpAll(() async {
+    root = await Directory.systemTemp.createTemp('wordbook_scan_');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (_) async => root.path);
+    service = AppDatabaseService(WordbookImportService());
+    await service.init();
+    final words = [
+      for (var i = 0; i < 4200; i++) 'dense$i',
+      'Café',
+      'rare',
+      'rarely',
+      '100%',
+      'under_score',
+      r'back\slash',
+    ];
+    for (final path in ['custom:scan', 'custom:other']) {
+      await service.importWordbook(
+        sourcePath: path,
+        name: path,
+        entries: [
+          for (var i = 0; i < words.length; i++)
+            WordEntryPayload(
+              word: words[i],
+              sortIndex: (words.length - i) ~/ 2,
+              fields: const [
+                WordFieldItem(
+                  key: 'meaning',
+                  label: 'Meaning',
+                  value: 'shared meaning',
+                ),
+              ],
+            ),
+        ],
+      );
+    }
+    bookId = service
+        .getWordbooks()
+        .singleWhere((b) => b.path == 'custom:scan')
+        .id;
+    sql = sqlite3.open(service.dbPath);
+  });
+
+  tearDownAll(() async {
+    sql.dispose();
+    service.dispose();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+    await root.delete(recursive: true);
+  });
+
+  List<int> reference(String query, String mode, int limit, int offset) {
+    final plan = buildWordbookSearchSqlPlan(
+      wordbookId: bookId,
+      query: query,
+      mode: mode,
+    );
+    return sql
+        .select(
+          'SELECT id FROM words WHERE ${plan.whereClause} ORDER BY sort_index,id LIMIT ? OFFSET ?',
+          [...plan.parameters, limit, offset],
+        )
+        .map((row) => row['id'] as int)
+        .toList();
+  }
+
+  for (final query in [
+    'dense',
+    'rare',
+    'missing',
+    'CAFÉ',
+    '100%',
+    'under_score',
+    r'back\slash',
+    '  ',
+  ]) {
+    test('sync and worker preserve membership/order for $query', () async {
+      for (final limit in [0, 1, 100, 100000]) {
+        final expected = reference(query, 'word', limit, 0);
+        expect(
+          service
+              .searchWordsLite(bookId, query: query, mode: 'word', limit: limit)
+              .map((w) => w.id),
+          expected,
+        );
+        expect(
+          service
+              .searchWords(bookId, query: query, mode: 'word', limit: limit)
+              .map((w) => w.id),
+          expected,
+        );
+        final worker = await searchWordbookLiteInBackground(
+          databasePath: service.dbPath,
+          wordbookId: bookId,
+          query: query,
+          mode: 'word',
+          limit: limit,
+        );
+        expect(worker.entries.map((w) => w.id), expected);
+        expect(worker.totalCount, expected.length);
+      }
+      for (final offset in [-1, 1, 50, 5000]) {
+        expect(
+          service
+              .searchWordsLite(
+                bookId,
+                query: query,
+                mode: 'word',
+                limit: 100,
+                offset: offset,
+              )
+              .map((w) => w.id),
+          reference(query, 'word', 100, offset),
+        );
+      }
+      expect(
+        service
+            .searchWordsLite(bookId, query: query, mode: 'word', limit: -1)
+            .map((w) => w.id),
+        reference(query, 'word', -1, 0),
+      );
+    });
+  }
+
+  for (final mode in ['meaning', 'fuzzy', 'all', 'unknown']) {
+    test('$mode preserves its original predicate and result', () async {
+      final plan = buildWordbookSearchSqlPlan(
+        wordbookId: bookId,
+        query: 'shared',
+        mode: mode,
+      );
+      expect(
+        orderedWordbookSearchWhere(sql, plan, limit: 100),
+        plan.whereClause,
+      );
+      final expected = reference('shared', mode, 100, 0);
+      expect(
+        service
+            .searchWordsLite(bookId, query: 'shared', mode: mode)
+            .map((w) => w.id),
+        expected,
+      );
+      final worker = await searchWordbookLiteInBackground(
+        databasePath: service.dbPath,
+        wordbookId: bookId,
+        query: 'shared',
+        mode: mode,
+        limit: 100,
+      );
+      expect(worker.entries.map((w) => w.id), expected);
+    });
+  }
+
+  test('probe does not freeze results across a concurrent change', () {
+    final plan = buildWordbookSearchSqlPlan(
+      wordbookId: bookId,
+      query: 'newneedle',
+      mode: 'word',
+    );
+    final where = orderedWordbookSearchWhere(sql, plan, limit: 100);
+    final id = sql.select('SELECT id FROM words WHERE wordbook_id=? LIMIT 1', [
+      bookId,
+    ]).single['id'];
+    sql.execute('BEGIN');
+    try {
+      sql.execute('UPDATE words SET search_word=? WHERE id=?', [
+        'newneedle',
+        id,
+      ]);
+      expect(
+        sql
+            .select('SELECT id FROM words WHERE $where', plan.parameters)
+            .map((r) => r['id']),
+        [id],
+      );
+    } finally {
+      sql.execute('ROLLBACK');
+    }
+  });
+}

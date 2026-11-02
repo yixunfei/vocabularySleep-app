@@ -367,6 +367,8 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       wordbookId: wordbookId,
       query: query,
       mode: mode,
+      orderedLimit: limit,
+      orderedOffset: offset,
     );
     if (params.length == 1) {
       return getWords(wordbookId, limit: limit, offset: offset);
@@ -419,6 +421,8 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       wordbookId: wordbookId,
       query: query,
       mode: mode,
+      orderedLimit: limit,
+      orderedOffset: offset,
     );
     if (params.length == 1) {
       return getWordsLite(wordbookId, limit: limit, offset: offset);
@@ -638,13 +642,23 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     required int wordbookId,
     required String query,
     required String mode,
+    int? orderedLimit,
+    int orderedOffset = 0,
   }) {
     final plan = buildWordbookSearchSqlPlan(
       wordbookId: wordbookId,
       query: query,
       mode: mode,
     );
-    return (plan.whereClause, plan.parameters);
+    final where = orderedLimit == null
+        ? plan.whereClause
+        : orderedWordbookSearchWhere(
+            _db,
+            plan,
+            limit: orderedLimit,
+            offset: orderedOffset,
+          );
+    return (where, plan.parameters);
   }
 
   WordEntry? findJumpWordByPrefix(

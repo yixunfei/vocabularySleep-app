@@ -6,6 +6,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../models/word_entry.dart';
 import '../models/word_entry_lite_decoder.dart';
 import 'wordbook_search_query.dart';
+import 'wordbook_search_scan.dart';
 
 const String _wordEntryLiteSelectColumns = '''
   id,
@@ -99,15 +100,17 @@ WordbookSearchResult _searchWordbookLite({
       query: query,
       mode: mode,
     );
+    final safeLimit = limit.clamp(0, 100000);
+    final where = orderedWordbookSearchWhere(database, plan, limit: safeLimit);
     final rows = database.select(
       '''
       SELECT $_wordEntryLiteSelectColumns
       FROM words
-      WHERE ${plan.whereClause}
+      WHERE $where
       ORDER BY sort_index ASC, id ASC
       LIMIT ?
       ''',
-      <Object?>[...plan.parameters, limit.clamp(0, 100000)],
+      <Object?>[...plan.parameters, safeLimit],
     );
     final entries = rows
         .map((row) => wordEntryFromLiteRow(Map<String, Object?>.from(row)))
