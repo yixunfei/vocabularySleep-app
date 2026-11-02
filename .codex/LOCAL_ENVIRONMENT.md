@@ -90,3 +90,7 @@ Windows Release84.6秒与正式入口ARM64目标Android Debug70.6秒通过。当
 ## 2026-11-02 PLAN_527加载共享与归因
 
 Windows Release92.4秒及正式入口ARM64目标Android Debug75.4秒通过；当前APK SHA256=108cb1c59eebb43ddd3bad016cfd459d138f1317b2154ea835b2bc4265cd5fb4，版本1.0.2+3/SDK24/36/Debug三ABI保持，新共享加载代码和无测试入口核对通过。旧526包保留build/recovery-527-before/app-debug-before.apk。四组原生50k证据与trace哈希见docs/learning/performance_527；默认全量1537通过3跳过、Python70，未启新模拟器或影响其他项目进程。下一步以PLAN_453顶部为准。
+
+## 2026-11-02 PLAN_528今日计划计算
+
+Windows Release124.0秒、正式入口ARM64目标Android Debug28.8秒通过，APK SHA256=9a6e3092c3b20ec0059171716e6ac3ca7d6edd58595c250c8a8dfc884ed478de，版本1.0.2+3/SDK24/36/Debug三ABI保持，ARM64 ELF及新预测选项/无测试入口核对通过。旧包保留build/recovery-528-before/app-debug-before.apk；构建后仅修正if括号lint，最终代码经分析及追踪测试。真实50k三组30轮与库核对、默认/追踪34项、全量1540通过3跳过。证据performance_528，主进度PLAN_453；无新模拟器或其他项目进程改动。

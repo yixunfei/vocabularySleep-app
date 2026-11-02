@@ -1,0 +1,51 @@
+{
+  "targetTests": {
+    "passed": 34,
+    "exitCode": 0,
+    "randomizedSamples": 600
+  },
+  "traceEnabledTargetTests": {
+    "passed": 34,
+    "exitCode": 0
+  },
+  "fullTests": {
+    "passed": 1540,
+    "skippedOptIn": 3,
+    "elapsed": "4:17",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 5,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 5,
+    "exitCode": 0,
+    "flag": "--no-fatal-infos"
+  },
+  "format": {
+    "files": 5,
+    "changed": 0
+  },
+  "builds": {
+    "windowsReleaseSeconds": 124.0,
+    "androidDebugSeconds": 28.8,
+    "exitCode": 0,
+    "note": "Both before braces-only final lint fix; final source verified by analysis and trace-enabled target tests."
+  },
+  "i18n": {
+    "newKeys": 0,
+    "retiredKeys": 0,
+    "catalogKeys": 16478,
+    "placeholderKeys": 1075,
+    "missing": 0,
+    "placeholderMismatch": 0,
+    "missingParams": 0,
+    "unreferencedCatalogKeys": 3520,
+    "staleRegistrySources": 417,
+    "activeRetirements": 15,
+    "ready": 15,
+    "blocked": 0,
+    "fatal": 0,
+    "cleanupApplied": false
+  }
+}

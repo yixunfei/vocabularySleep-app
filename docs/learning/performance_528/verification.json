@@ -1,0 +1,32 @@
+{
+  "before": {
+    "root": "K:/workspace/vocabularySleep-app/build/practice_process_runs/today528-before-99657219966548ffa3ce38d3f8bb3fd5",
+    "rows": 50000,
+    "uniqueWords": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok"
+  },
+  "after": {
+    "root": "K:/workspace/vocabularySleep-app/build/practice_process_runs/today528-after-e77140d8d75a4f01a50c31cf7e1ecbcf",
+    "rows": 50000,
+    "uniqueWords": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok"
+  },
+  "plain": {
+    "root": "K:/workspace/vocabularySleep-app/build/practice_process_runs/today528-plain-1c6681c6dcc6446c89eb598b8c8493f2",
+    "rows": 50000,
+    "uniqueWords": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok"
+  }
+}

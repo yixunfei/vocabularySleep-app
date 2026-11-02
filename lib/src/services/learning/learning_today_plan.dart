@@ -50,7 +50,17 @@ LearningTodayPlan buildLearningTodayPlan({
   var newCompleted = 0;
   var reviewCompleted = 0;
   final completedIds = <int>{};
-  for (final id in unique.keys) {
+  // Most large books have far fewer progress/event IDs than unstudied words.
+  // Dense inputs keep the original scope walk; neither path retains a cache.
+  final sparse =
+      progress.length + todayAnswerCounts.length < unique.length ~/ 2;
+  final candidates = sparse
+      ? todayAnswerCounts.keys.followedBy(progress.keys)
+      : unique.keys;
+  for (final id in candidates) {
+    if (sparse && (!unique.containsKey(id) || completedIds.contains(id))) {
+      continue;
+    }
     final count = todayAnswerCounts[id] ?? 0;
     final lastPlayed = progress[id]?.lastPlayed?.toLocal();
     final legacyCompleted =
@@ -76,13 +86,12 @@ LearningTodayPlan buildLearningTodayPlan({
   final schedule = const Sm2LearningScheduler().buildDailySchedule(
     scope: mismatch
         ? []
-        : unique.values
-              .where((entry) => !completedIds.contains(entry.id))
-              .toList(growable: false),
+        : unique.values.where((entry) => !completedIds.contains(entry.id)),
     progressByWordId: progress,
     // Scheduler's zero means unlimited; handle exhausted quotas below.
     dailyReviewLimit: remaining,
     newWordQuota: newQuota,
+    includeDueForecast: false,
     now: now,
   );
   final exhausted = limit > 0 && remaining == 0;

@@ -725,7 +725,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final time = now ?? DateTime.now();
     final repository = _practiceRepository;
     final counts = repository is DatabasePracticeRepository
-        ? repository.learningTodayAnswerCounts(book.id, time)
+        ? LearningPerformanceTrace.sync(
+            'today.counts',
+            () => repository.learningTodayAnswerCounts(book.id, time),
+          )
         : <int, int>{};
     // Old synchronous answer APIs may still have pending events in memory.
     for (final event in _pendingPracticeMemoryEvents) {
@@ -736,14 +739,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         counts.update(event.wordId, (count) => count + 1, ifAbsent: () => 1);
       }
     }
-    return buildLearningTodayPlan(
-      wordbookId: book.id,
-      scope: _words,
-      progress: _practiceStore.wordMemoryProgressByWordId,
-      todayAnswerCounts: counts,
-      now: time,
-      revision: practiceRevisionListenable.value,
-      goal: learningGoal,
+    return LearningPerformanceTrace.sync(
+      'today.plan',
+      () => buildLearningTodayPlan(
+        wordbookId: book.id,
+        scope: _words,
+        progress: _practiceStore.wordMemoryProgressByWordId,
+        todayAnswerCounts: counts,
+        now: time,
+        revision: practiceRevisionListenable.value,
+        goal: learningGoal,
+      ),
     );
   }
 

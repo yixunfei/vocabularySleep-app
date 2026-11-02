@@ -28,6 +28,7 @@ class LearningSchedule {
   final int overflowCount;
 
   /// 未来 7 天（含今天）每天到期的词数；索引 0 = 今天。
+  /// 调用方明确禁用预测时为空；默认仍返回完整七日预测。
   final List<int> dueNext7Days;
 
   List<WordEntry> get queue => <WordEntry>[...dueEntries, ...newEntries];
@@ -41,18 +42,20 @@ abstract class LearningScheduler {
   /// - [progressByWordId]：词 id → SM-2 进度（只读）。
   /// - [dailyReviewLimit]：每日到期复习上限；<= 0 表示不设限。
   /// - [newWordQuota]：每日新词配额；<= 0 表示不引入新词。
+  /// - [includeDueForecast]：只需要今日队列时可跳过七日预测遍历。
   /// - [now]：可注入时间，便于测试与跨日边界复现。
   LearningSchedule buildDailySchedule({
-    required List<WordEntry> scope,
+    required Iterable<WordEntry> scope,
     required Map<int, WordMemoryProgress> progressByWordId,
     int dailyReviewLimit = 0,
     int newWordQuota = 0,
+    bool includeDueForecast = true,
     DateTime? now,
   });
 
   /// 计算未来 [days] 天每天的到期词数（含今天，索引 0 = 今天）。
   List<int> countDuePerDay({
-    required List<WordEntry> scope,
+    required Iterable<WordEntry> scope,
     required Map<int, WordMemoryProgress> progressByWordId,
     int days = 7,
     DateTime? now,
@@ -64,10 +67,11 @@ class Sm2LearningScheduler implements LearningScheduler {
 
   @override
   LearningSchedule buildDailySchedule({
-    required List<WordEntry> scope,
+    required Iterable<WordEntry> scope,
     required Map<int, WordMemoryProgress> progressByWordId,
     int dailyReviewLimit = 0,
     int newWordQuota = 0,
+    bool includeDueForecast = true,
     DateTime? now,
   }) {
     final referenceTime = now ?? DateTime.now();
@@ -77,7 +81,7 @@ class Sm2LearningScheduler implements LearningScheduler {
     for (final entry in scope) {
       final progress = _progressFor(entry, progressByWordId);
       if (progress == null || !progress.isTracked) {
-        if (newWordQuota > 0) {
+        if (fresh.length < newWordQuota) {
           fresh.add(entry);
         }
         continue;
@@ -104,31 +108,27 @@ class Sm2LearningScheduler implements LearningScheduler {
     });
 
     final limited = dailyReviewLimit > 0 && due.length > dailyReviewLimit;
-    final dueKept = limited
-        ? due.sublist(0, dailyReviewLimit)
-        : List<WordEntry>.unmodifiable(due);
+    final dueKept = limited ? due.take(dailyReviewLimit) : due;
     final overflow = limited ? due.length - dailyReviewLimit : 0;
-
-    final newKept = newWordQuota > 0 && fresh.length > newWordQuota
-        ? fresh.sublist(0, newWordQuota)
-        : List<WordEntry>.unmodifiable(fresh);
 
     return LearningSchedule(
       dueEntries: List<WordEntry>.unmodifiable(dueKept),
-      newEntries: List<WordEntry>.unmodifiable(newKept),
+      newEntries: List<WordEntry>.unmodifiable(fresh),
       overflowCount: overflow,
-      dueNext7Days: countDuePerDay(
-        scope: scope,
-        progressByWordId: progressByWordId,
-        days: 7,
-        now: referenceTime,
-      ),
+      dueNext7Days: includeDueForecast
+          ? countDuePerDay(
+              scope: scope,
+              progressByWordId: progressByWordId,
+              days: 7,
+              now: referenceTime,
+            )
+          : const <int>[],
     );
   }
 
   @override
   List<int> countDuePerDay({
-    required List<WordEntry> scope,
+    required Iterable<WordEntry> scope,
     required Map<int, WordMemoryProgress> progressByWordId,
     int days = 7,
     DateTime? now,
