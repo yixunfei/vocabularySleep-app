@@ -78,3 +78,7 @@ PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计�
 专用只读5584完成真实双进程竞争及主应用5101→5682→5988恢复，竞争PID5301锁拒绝且前后不变；最终2回执/2事件/历史1/outbox0及完整性ok。临时原生/kernel资源已恢复，5584关闭，原5554/5582保持。正式入口ARM64目标Debug36.9秒，SHA256=ac4a76960725f247c837954556d4a3e4a80b84f5ac7373979ae442651052b186，版本/SDK/Debug3ABI保持且无测试入口；原520包位于build/recovery-522-before/app-debug-before.apk。证据见PLAN_522与docs/learning/android_522。
 
 异常Gradle转换缓存3d00c7a08fafc5b69a6e59b207cffabe缺Flutter加载类，备份在build/recovery-522-gradle-transform；移开元数据后重建通过，被占用原JAR保留并复制留证，未停其他构建或全局清理。新增18项保护测试，Python63项通过，本轮不新增真机/Windows/Flutter单元全量结论。
+
+## 2026-11-02 PLAN_524真实50k素材
+
+当前S3无现成50k；已取得固定ECDICT版本并保留原CSV/许可证，样本位于K:/wordbook_samples/learning_524/en_zh_ecdict_real_50000.json。50,000条真实唯一词均逐条对应上游，SHA256=33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d。生产异步导入隔离库49.262302秒、50k/唯一词/无空词/integrity通过，库354263040 bytes；原始失败与成功库保留。详见PLAN_524及docs/learning/LEARNING_REAL_50K_BASELINE_20261102.md。设备性能另验，旧迁移兼容暂缓，不改内置15k或生产路径。

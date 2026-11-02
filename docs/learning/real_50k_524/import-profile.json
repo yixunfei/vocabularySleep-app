@@ -1,0 +1,41 @@
+{
+  "platform": "windows",
+  "dart": "3.12.1 (stable) (Tue May 26 01:02:21 2026 -0700) on \"windows_x64\"",
+  "measurement": "Flutter test JIT, real async file import worker, one fresh disk database",
+  "source": "K:/wordbook_samples/learning_524/en_zh_ecdict_real_50000.json",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "sourceBytes": 35993952,
+  "rows": 50000,
+  "uniqueNormalizedWords": 50000,
+  "importMicros": 49262302,
+  "progressCalls": 102,
+  "lastProgress": 50000,
+  "rssBeforeBytes": 206532608,
+  "rssAfterBytes": 515895296,
+  "databaseBytesAfterClose": 354263040,
+  "runtimeNonemptyFields": {
+    "id": 50000,
+    "wordbook_id": 50000,
+    "entry_uid": 6805,
+    "word": 50000,
+    "meaning": 50000,
+    "primary_gloss": 50000,
+    "search_word": 50000,
+    "search_meaning": 50000,
+    "search_details": 50000,
+    "search_word_compact": 50000,
+    "search_details_compact": 50000,
+    "schema_version": 0,
+    "source_payload_json": 0,
+    "sort_index": 50000,
+    "extension_json": 50000,
+    "entry_json": 50000
+  },
+  "integrity": "ok",
+  "defaultLiteWindow": 100,
+  "limitations": [
+    "RSS observations are not peak memory or leak proof.",
+    "Single import sample; not a p95 or Android device result.",
+    "Real source-derived corpus, not an audited learner curriculum; no audio URLs invented."
+  ]
+}

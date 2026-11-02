@@ -1,0 +1,200 @@
+[
+  {
+    "key": "wordbooks/",
+    "size": 0,
+    "etag": null,
+    "last_modified": "2026-03-26T09:40:28.312Z"
+  },
+  {
+    "key": "wordbooks/英-阿拉伯_12000.json",
+    "size": 45991059,
+    "etag": "467faa86-19e9-4654-805b-a0ffecbbb70a.json",
+    "last_modified": "2026-06-01T13:45:23.683Z"
+  },
+  {
+    "key": "wordbooks/中日_12000.json",
+    "size": 23273376,
+    "etag": "824ba002-06b3-47c1-93d8-09729203a863.json",
+    "last_modified": "2026-06-01T13:45:22.562Z"
+  },
+  {
+    "key": "wordbooks/中文-英语_12000词单词本.json",
+    "size": 36635159,
+    "etag": "91ffcdae-dfd7-48b3-966a-4e54f2ce7504.json",
+    "last_modified": "2026-06-01T13:45:20.574Z"
+  },
+  {
+    "key": "wordbooks/中韩_12000.json",
+    "size": 26265132,
+    "etag": "b77b268a-0c80-43dc-ad04-ad4700db0648.json",
+    "last_modified": "2026-06-01T13:45:19.719Z"
+  },
+  {
+    "key": "wordbooks/中文-越南_12000.json",
+    "size": 35043590,
+    "etag": "033ba967-55b8-4838-9bc1-12b3a6a2d321.json",
+    "last_modified": "2026-06-01T13:45:19.700Z"
+  },
+  {
+    "key": "wordbooks/英日_12000.json",
+    "size": 15959620,
+    "etag": "1e37127e-6f7a-4273-a19e-d5fdfd04b067.json",
+    "last_modified": "2026-06-01T13:45:18.837Z"
+  },
+  {
+    "key": "wordbooks/中世_12000.json",
+    "size": 21972601,
+    "etag": "92317150-d87c-464c-9956-6a2e7c3de6d1.json",
+    "last_modified": "2026-06-01T13:45:18.273Z"
+  },
+  {
+    "key": "wordbooks/中文-葡萄牙语_12000.json",
+    "size": 17441234,
+    "etag": "1fc70074-bc46-4d29-b261-a3003bd3dea4.json",
+    "last_modified": "2026-06-01T13:45:16.592Z"
+  },
+  {
+    "key": "wordbooks/中拉_12000.json",
+    "size": 22805699,
+    "etag": "b3436e54-b3a0-429e-aa29-326767608183.json",
+    "last_modified": "2026-06-01T13:45:16.561Z"
+  },
+  {
+    "key": "wordbooks/中文-瑞典_12000.json",
+    "size": 17649266,
+    "etag": "bbdc2604-0eea-41f1-aafc-3f115303b6a8.json",
+    "last_modified": "2026-06-01T13:45:16.545Z"
+  },
+  {
+    "key": "wordbooks/英德_12000.json",
+    "size": 16768455,
+    "etag": "0ea42944-85d6-47e7-a784-517c9628402c.json",
+    "last_modified": "2026-06-01T13:45:15.851Z"
+  },
+  {
+    "key": "wordbooks/中-挪威_12000.json",
+    "size": 17988784,
+    "etag": "58a9859a-b629-4195-ba7f-e5d6731771c8.json",
+    "last_modified": "2026-06-01T13:45:14.879Z"
+  },
+  {
+    "key": "wordbooks/中文-芬兰_12000.json",
+    "size": 16195023,
+    "etag": "cd9a0bef-2d53-4b22-bece-538e6328278c.json",
+    "last_modified": "2026-06-01T13:45:13.075Z"
+  },
+  {
+    "key": "wordbooks/中文-丹麦语_12000.json",
+    "size": 15821360,
+    "etag": "b38ab37f-0570-4564-b1d6-6449d2e9249b.json",
+    "last_modified": "2026-06-01T13:45:13.039Z"
+  },
+  {
+    "key": "wordbooks/英拉_12000.json",
+    "size": 15615027,
+    "etag": "ef9e747b-a811-4ce0-94a6-bf6ed479d6f6.json",
+    "last_modified": "2026-06-01T13:45:11.171Z"
+  },
+  {
+    "key": "wordbooks/法语-英语_12000.json",
+    "size": 15953676,
+    "etag": "ba8931ba-9b56-4db9-8569-6050e8d33a9d.json",
+    "last_modified": "2026-06-01T13:45:10.948Z"
+  },
+  {
+    "key": "wordbooks/英法_12000.json",
+    "size": 15953656,
+    "etag": "0f5ae4ca-1f4c-42f1-b6b7-cf9fd50d1301.json",
+    "last_modified": "2026-06-01T13:45:09.549Z"
+  },
+  {
+    "key": "wordbooks/英俄_12000.json",
+    "size": 16498625,
+    "etag": "3e35602f-a7e1-4be2-973e-7baadd155f62.json",
+    "last_modified": "2026-06-01T13:45:09.474Z"
+  },
+  {
+    "key": "wordbooks/中文-意大利语_12000.json",
+    "size": 12804017,
+    "etag": "50d21118-e9dd-42bc-b47d-1f6b739f1764.json",
+    "last_modified": "2026-06-01T13:45:08.989Z"
+  },
+  {
+    "key": "wordbooks/西班牙语-英语_12000.json",
+    "size": 15615053,
+    "etag": "4bc20277-993e-4d8c-a143-efef0e43f1d0.json",
+    "last_modified": "2026-06-01T13:45:07.493Z"
+  },
+  {
+    "key": "wordbooks/俄语-英语_12000.json",
+    "size": 16498645,
+    "etag": "c5495dda-db98-4956-a1a2-8998ffadafee.json",
+    "last_modified": "2026-06-01T13:45:05.849Z"
+  },
+  {
+    "key": "wordbooks/德语-英语_12000.json",
+    "size": 16768475,
+    "etag": "c19b2192-e37c-4c6f-b51c-51edcf0dae10.json",
+    "last_modified": "2026-06-01T13:45:05.821Z"
+  },
+  {
+    "key": "wordbooks/中文-马来西亚_12000.json",
+    "size": 14219713,
+    "etag": "05ca8dc1-5326-444a-b16d-a076bbd66a21.json",
+    "last_modified": "2026-06-01T13:45:05.734Z"
+  },
+  {
+    "key": "wordbooks/中法_12000.json",
+    "size": 14089291,
+    "etag": "7a20d688-bbb5-4a83-b7b8-d77b1446de6f.json",
+    "last_modified": "2026-06-01T13:45:05.457Z"
+  },
+  {
+    "key": "wordbooks/中文-印度语_12000.json",
+    "size": 13560815,
+    "etag": "0a0de61b-09c5-47af-b56f-e880f5509400.json",
+    "last_modified": "2026-06-01T13:45:03.874Z"
+  },
+  {
+    "key": "wordbooks/中文-希腊语_12000.json",
+    "size": 13004744,
+    "etag": "d279692e-d275-44be-ae7c-002d2076d225.json",
+    "last_modified": "2026-06-01T13:45:02.299Z"
+  },
+  {
+    "key": "wordbooks/中文-泰语_12000.json",
+    "size": 12700034,
+    "etag": "75412904-2db1-40a9-8df0-f509974d2f0b.json",
+    "last_modified": "2026-06-01T13:45:02.216Z"
+  },
+  {
+    "key": "wordbooks/中-阿拉伯_12000.json",
+    "size": 14419978,
+    "etag": "db84fdbd-be98-4291-9f2b-ef959a22cdd1.json",
+    "last_modified": "2026-06-01T13:45:00.374Z"
+  },
+  {
+    "key": "wordbooks/中德_12000.json",
+    "size": 14218010,
+    "etag": "e04cf738-94e2-41e0-ae93-16073f54bd2d.json",
+    "last_modified": "2026-06-01T13:44:58.940Z"
+  },
+  {
+    "key": "wordbooks/中俄_12000.json",
+    "size": 14156911,
+    "etag": "e0f0e763-3f0b-4684-b42c-e279d0ea2584.json",
+    "last_modified": "2026-06-01T13:44:58.940Z"
+  },
+  {
+    "key": "wordbooks/中文-希伯来语_12000.json",
+    "size": 12134141,
+    "etag": "39b80c8d-aded-4697-ac59-1f9409ac1f93.json",
+    "last_modified": "2026-06-01T13:44:58.824Z"
+  },
+  {
+    "key": "wordbooks/en_zh_15000_wordbook.json",
+    "size": 33783160,
+    "etag": "c00e6b8b-cd29-4f41-9a24-b7b40c5b577a.json",
+    "last_modified": "2026-04-13T02:55:11.569Z"
+  }
+]
