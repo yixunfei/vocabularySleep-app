@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "scenario": "ownership",
+  "ready": {
+    "session_id": "43dd0f87-e445-4288-a82d-e26c1e0cbe15",
+    "cursor": 0,
+    "total": 2,
+    "receipts": 0,
+    "events": 0,
+    "outbox": 0,
+    "tasks": 0,
+    "pid": 5101,
+    "executable": "/system/bin/app_process64",
+    "journal_mode": "wal"
+  },
+  "hit": {
+    "pid": 5101,
+    "executable": "/system/bin/app_process64",
+    "point": "ownership",
+    "script": "package:vocabulary_sleep_app/src/services/learning/practice_session_writer.dart",
+    "line": 326,
+    "breakpoint": "breakpoints/1",
+    "isolate": "isolates/8348891835028631"
+  },
+  "contender": {
+    "pid": 5301,
+    "rejected": true,
+    "error": "Initialization failed: SqliteException(5): while preparing statement, database is locked, database is locked (code 5)\n  Causing statement: PRAGMA journal_mode=DELETE",
+    "before": {
+      "lease": [
+        {
+          "owner": "sqlite-mutex-v1:b6536fe1-79bb-44fd-9086-d82437a02668",
+          "writing": 0
+        }
+      ],
+      "sessions": [
+        {
+          "session_id": "43dd0f87-e445-4288-a82d-e26c1e0cbe15",
+          "cursor": 0
+        }
+      ],
+      "practice_answer_receipts": 0,
+      "word_memory_events": 0,
+      "practice_task_outbox": 0
+    },
+    "after": {
+      "lease": [
+        {
+          "owner": "sqlite-mutex-v1:b6536fe1-79bb-44fd-9086-d82437a02668",
+          "writing": 0
+        }
+      ],
+      "sessions": [
+        {
+          "session_id": "43dd0f87-e445-4288-a82d-e26c1e0cbe15",
+          "cursor": 0
+        }
+      ],
+      "practice_answer_receipts": 0,
+      "word_memory_events": 0,
+      "practice_task_outbox": 0
+    }
+  },
+  "processes": [
+    {
+      "session_id": "43dd0f87-e445-4288-a82d-e26c1e0cbe15",
+      "cursor": 1,
+      "total": 2,
+      "receipts": 1,
+      "events": 1,
+      "outbox": 0,
+      "tasks": 1,
+      "pid": 5101,
+      "executable": "/system/bin/app_process64",
+      "journal_mode": "wal"
+    },
+    {
+      "session_id": "43dd0f87-e445-4288-a82d-e26c1e0cbe15",
+      "cursor": 2,
+      "total": 2,
+      "receipts": 2,
+      "events": 2,
+      "outbox": 0,
+      "tasks": 1,
+      "pid": 5682,
+      "executable": "/system/bin/app_process64",
+      "journal_mode": "wal"
+    },
+    {
+      "session_id": "43dd0f87-e445-4288-a82d-e26c1e0cbe15",
+      "cursor": 2,
+      "total": 2,
+      "receipts": 2,
+      "events": 2,
+      "outbox": 0,
+      "tasks": 1,
+      "pid": 5988,
+      "executable": "/system/bin/app_process64",
+      "journal_mode": "wal"
+    }
+  ],
+  "environment": {
+    "run_id": "e817670169184c139133841cac2364d3",
+    "device": "emulator-5584",
+    "avd": "Learning_Plan516",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.release": "17",
+    "ro.product.cpu.abi": "x86_64",
+    "wm size": "Physical size: 1080x2400\nOverride size: 750x1334",
+    "wm density": "Physical density: 420\nOverride density: 320",
+    "settings get global airplane_mode_on": "1",
+    "contender_apk_sha256": "043ee353a0cd001e21ed880625cabb4731ce9c409f568f8972ceeec7d9484ca9",
+    "initial_apk_sha256": "8ed8d9a2499b8906c25810d2ccab18622ac26efb8ca42952e26c6e1587ac4080"
+  },
+  "exported": {
+    "integrity": "ok",
+    "journal_mode": "wal",
+    "receipts": 2,
+    "events": 2,
+    "outbox": 0,
+    "history": 1,
+    "sessions": [
+      [
+        2,
+        2
+      ]
+    ]
+  }
+}

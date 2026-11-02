@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_522-ANDROID-OWNERSHIP] - 2026-11-02
+
+- 完成同UID独立Android进程的完整应用所有权竞争：竞争进程5301因锁拒绝且租约/题位/计数不变，原进程5101继续提交，经5682/5988两次重启保持同一会话；最终2回执/2事件/历史1/outbox0及导出完整性ok。
+- 增加独立标准main/kernel/资源的临时debug fixture、文件恢复与外部改动保护；新增18项保护测试，全量Python63项、Dart分析/格式通过。入口/加载器失败与Gradle缓存修正见PLAN_522，未改生产代码。
+- 正式入口ARM64目标Debug36.9秒及无测试Activity/kernel/资源核对通过，临时输入恢复、专用5584关闭，原5554/5582保留。i18n新增/退休0，版本/产品范围不变；真机/性能/50k/真实AI与应用DELETE边界独立保留。
+
 ## [Unreleased-PLAN_521-JOURNAL-BOUNDARIES] - 2026-11-02
 
 - 核实业务库请求WAL、备份副本DELETE和独立所有权互斥DELETE的边界，开发指南明确模式返回值未核验，不将独立协议等同整应用DELETE运行证据。

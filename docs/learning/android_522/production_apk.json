@@ -1,0 +1,25 @@
+{
+  "apk": "K:/workspace/vocabularySleep-app/build/app/outputs/flutter-apk/app-debug.apk",
+  "sha256": "ac4a76960725f247c837954556d4a3e4a80b84f5ac7373979ae442651052b186",
+  "oldApkSha256": "1be827d8e65e757d70fbb0a8bfad61ebabc327d2cfc5ab0937cd0ae96e152a55",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "elfMachine": {
+    "lib/arm64-v8a/libflutter.so": 183,
+    "lib/arm64-v8a/libfjs.so": 183
+  },
+  "kernelMarkers": {
+    "createBackgroundSafetySnapshot": true,
+    "background_safety_snapshot.dart": true,
+    "package:integration_test/": false,
+    "learning_page_profile_test.dart": false
+  },
+  "catalogSha256": "e09c7058ce35cfcd28b7785dea5e1399ad0f8a8d21313563603322d077bbec28",
+  "ownershipTestEntrypointsAbsent": true,
+  "version": "1.0.2+3",
+  "minSdk": 24,
+  "targetSdk": 36
+}

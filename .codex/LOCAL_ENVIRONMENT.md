@@ -72,3 +72,9 @@ PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计�
 ## 2026-11-02 PLAN_520 Android备份恢复
 
 专用只读AVD5584完成375×667dp的后台快照/生产回滚/三进程恢复并关闭，原5554保持。三PID6566→6856→7118，快照1条/最终2条提交、历史1、目标7及完整性ok；证据见docs/learning/android_520。正式入口ARM64目标Debug22.7秒通过，新APK SHA256=1be827d8e65e757d70fbb0a8bfad61ebabc327d2cfc5ab0937cd0ae96e152a55，1.0.2+3/SDK24/36/Debug3ABI边界保持。原518包保留build/recovery-520-before/app-debug-before.apk。仅测试和文档，无生产修改；Python45项与Dart分析/格式通过，不新增Windows构建/Flutter单元全量/真机性能结论。
+
+## 2026-11-02 PLAN_522 Android所有权
+
+专用只读5584完成真实双进程竞争及主应用5101→5682→5988恢复，竞争PID5301锁拒绝且前后不变；最终2回执/2事件/历史1/outbox0及完整性ok。临时原生/kernel资源已恢复，5584关闭，原5554/5582保持。正式入口ARM64目标Debug36.9秒，SHA256=ac4a76960725f247c837954556d4a3e4a80b84f5ac7373979ae442651052b186，版本/SDK/Debug3ABI保持且无测试入口；原520包位于build/recovery-522-before/app-debug-before.apk。证据见PLAN_522与docs/learning/android_522。
+
+异常Gradle转换缓存3d00c7a08fafc5b69a6e59b207cffabe缺Flutter加载类，备份在build/recovery-522-gradle-transform；移开元数据后重建通过，被占用原JAR保留并复制留证，未停其他构建或全局清理。新增18项保护测试，Python63项通过，本轮不新增真机/Windows/Flutter单元全量结论。

@@ -103,6 +103,8 @@ class AndroidRun:
             values['PRACTICE_PROCESS_TEST_QUALITY'] = '0'
             values['PRACTICE_PROCESS_TEST_WORKFLOW'] = '0'
             values['PRACTICE_PROCESS_TEST_SCENARIO'] = self.scenario
+            if self.scenario == 'ownership':
+                values['PRACTICE_PROCESS_TEST_BREAK'] = 'ownership'
         return [f'--dart-define={key}={value}' for key, value in values.items()]
 
     def write_json(self, name, value):
@@ -113,7 +115,8 @@ class AndroidRun:
         print(f'Run directory: {self.root}', flush=True)
         command = [self.flutter, 'build', 'apk', '--debug', '--no-pub',
                    '--target-platform', 'android-x64', '-t', TARGET,
-                   *self.definitions('fault' if self.fault else self.scenario or 'first')]
+                   *self.definitions('fault' if self.fault or self.scenario == 'ownership'
+                                     else self.scenario or 'first')]
         print('Building isolated Android integration target', flush=True)
         with (self.root / 'build.log').open('w', encoding='utf-8') as output:
             subprocess.run(command, cwd=REPO, stdout=output, stderr=subprocess.STDOUT,
@@ -263,9 +266,18 @@ def main():
     parser.add_argument('--avd', required=True)
     scenarios = parser.add_mutually_exclusive_group()
     scenarios.add_argument('--fault', choices=['before', 'transaction', 'ack', 'consumed', 'final'])
-    scenarios.add_argument('--scenario', choices=['backup'])
+    scenarios.add_argument('--scenario', choices=['backup', 'ownership'])
     args = parser.parse_args()
     run = AndroidRun(args)
+    if args.scenario == 'ownership':
+        from android_ownership_fixture import ownership_fixture
+        from android_ownership_bundle import prepare_bundle, staged_bundle
+        from android_practice_ownership_runner import run_ownership
+        bundle = prepare_bundle(run)
+        with staged_bundle(REPO, bundle), ownership_fixture(REPO, run.root / 'native-fixture'):
+            run.prepare()
+            run_ownership(run)
+        return
     run.prepare()
     if args.scenario == 'backup':
         from android_practice_backup_runner import run_backup
