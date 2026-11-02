@@ -1,0 +1,16 @@
+[
+  {
+    "run": "real525-flashcard-profile-a9de6406d3b241338b046a38032f0b80",
+    "log": "build/learning-525-flashcard-profile.log",
+    "exitCode": 1,
+    "reason": "Short query ze has 613 matches; first 100 excludes the late exact word. Test assumption fixed using longer terms; production unchanged.",
+    "includedInResults": false
+  },
+  {
+    "run": "real525-flashcard-profile-final-b84b155705874cacb057b5b206d70126",
+    "log": "build/learning-525-flashcard-profile-final.log",
+    "exitCode": 1,
+    "reason": "Random string legitimately matches 11 details in fuzzy subsequence search. Test miss query replaced with independently checked rare characters; production unchanged.",
+    "includedInResults": false
+  }
+]

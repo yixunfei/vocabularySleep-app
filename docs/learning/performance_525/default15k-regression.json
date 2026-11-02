@@ -1,0 +1,18 @@
+{
+  "run": "real525-default15k-49ee5869f9e742a282a218822540f0e3",
+  "dataset": "builtin15k",
+  "wordCount": 15000,
+  "sourceSha256": "38fb7fdc1aea419a9f18bdba3cab97748f308240f0f0b96fb2823c01670870ca",
+  "receipts": 60,
+  "history": 30,
+  "finalHeap": {
+    "closed": true,
+    "inputHandoff": false,
+    "retainingPaths": [],
+    "heapBytesAfterGc": 262366400,
+    "pageStatesAfterGc": 0,
+    "practiceWorkers": 0,
+    "rssBytes": 687276032
+  },
+  "purpose": "Default path functional regression only; concurrent validation, timings not used as performance baseline."
+}

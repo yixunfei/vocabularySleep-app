@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show FramePhase;
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -14,11 +12,6 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_performance_trace.dart';
 import 'package:vocabulary_sleep_app/main_native.dart' as application;
-import 'package:vocabulary_sleep_app/src/models/app_home_tab.dart';
-import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
-import 'package:vocabulary_sleep_app/src/services/database_service.dart';
-import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
-import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state.dart';
 import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
@@ -26,12 +19,13 @@ import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
 import 'support/practice_process_sandbox.dart';
 import 'support/learning_page_profile_support.dart';
 import 'support/learning_objective_profile.dart';
+import 'support/learning_profile_dataset.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_question_type.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
-    'real 15k native practice page lifecycle profile',
+    'real dataset native practice page lifecycle profile',
     (tester) async {
       final questionType = profileQuestionType();
       if (questionType == PracticeQuestionType.spelling) {
@@ -47,7 +41,7 @@ void main() {
       FlutterSecureStoragePlatform.instance = EmptyProcessSecureStorage();
       HttpOverrides.global = ProfileOfflineHttp();
       debugProfileBuildsEnabledUserWidgets = LearningPerformanceTrace.enabled;
-      final sourceHash = await seed(sandbox);
+      final dataset = await seedProfileDataset(sandbox);
       final startup = Stopwatch()..start();
       final testErrorHandler = FlutterError.onError;
       application.main();
@@ -61,11 +55,13 @@ void main() {
       await profileUntil(tester, () => state.initialized);
       FlutterError.onError = testErrorHandler;
       final startupMicros = startup.elapsedMicroseconds;
+      final loadWatch = Stopwatch()..start();
       await state.selectWordbook(
-        state.wordbooks.firstWhere((b) => b.path == 'custom:page-profile'),
+        state.wordbooks.firstWhere((b) => b.path == profileSourcePath),
       );
       await state.loadSelectedWordbook();
-      expect(state.words.length, 15000);
+      final loadMicros = loadWatch.elapsedMicroseconds;
+      expect(state.words.length, profileWordCount);
       // Keep data shape comparable to PLAN_498; setup is outside measurement.
       for (var i = 0; i < 1500; i++) {
         state.recordPracticeAnswer(
@@ -157,8 +153,9 @@ void main() {
           db.dispose();
         }
         final output = {
-          'sourceSha256': sourceHash,
-          'wordCount': 15000,
+          ...dataset,
+          'selectAndLoadMicros': loadMicros,
+          'dataset': profileReal50k ? 'real50k' : 'builtin15k',
           'questionType': questionType.storageValue,
           'wordsPerRound': objective ? 3 : 2,
           if (objective) 'answerToJudgment': profileStats(judgments),
@@ -216,47 +213,6 @@ void main() {
     skip: Platform.environment['RUN_NATIVE_PAGE_PROFILE'] != '1',
     timeout: const Timeout(Duration(minutes: 10)),
   );
-}
-
-Future<String> seed(PracticeProcessSandbox sandbox) async {
-  if (File(sandbox.databasePath).existsSync()) {
-    throw StateError('Refusing existing DB');
-  }
-  final bytes = await rootBundle.load('assets/en_zh_15000_wordbook.json');
-  final data = bytes.buffer.asUint8List(
-    bytes.offsetInBytes,
-    bytes.lengthInBytes,
-  );
-  final importer = WordbookImportService();
-  final entries = importer.parseJsonText(utf8.decode(data));
-  expect(entries.length, 15000);
-  final database = AppDatabaseService(importer);
-  await database.init();
-  try {
-    final settings = SettingsService(database);
-    settings.saveUiLanguage('en');
-    settings.saveStartupPage(AppHomeTab.practice);
-    settings.saveFirstRunSetupCompleted(true);
-    settings.saveStartupTodoPromptEnabled(false);
-    settings.saveRemoteResourcePrewarmCompleted(true);
-    settings.saveWeatherEnabled(false);
-    settings.savePracticeDashboard(
-      PracticeDashboardState(
-        sessionPrefs: PracticeSessionPreferences(
-          defaultQuestionType: profileQuestionType(),
-          showAnswerFeedbackDialog: false,
-        ),
-      ),
-    );
-    await database.importWordbook(
-      sourcePath: 'custom:page-profile',
-      name: 'Profile',
-      entries: entries,
-    );
-  } finally {
-    database.dispose();
-  }
-  return sha256.convert(data).toString();
 }
 
 // Keep Finder caches out of the sampling frame: they retain their last Elements
