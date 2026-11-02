@@ -15,6 +15,21 @@
 
 阶段 1 的首份 canonical 映射统计见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](./LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)，执行切片见 [`PLAN_455`](../../plans/PLAN_455_词库canonical映射统计试验.md)。候选 UID 和体积均为迁移前估算，不能直接用于真实用户库。
 
+## SQLite日志模式边界（2026-11-02核实）
+
+业务库、备份副本和所有权互斥文件必须分别判断，不能把任一文件的DELETE证据当作整应用DELETE验收。详见[PLAN_521](../../plans/PLAN_521_SQLite日志模式边界核实.md)。
+
+| 对象 | 当前代码行为 | 证据与限制 |
+| --- | --- | --- |
+| 原生业务库 | `_openDatabase`启动/恢复请求WAL，导入worker也请求WAL | 正常本机启动及现有Android应用证据为WAL；无用户可选DELETE模式。代码使用execute，没有核验PRAGMA返回值，不能据此宣称所有VFS环境都强制保证WAL |
+| 安全备份 | 后台VACUUM INTO后副本切DELETE、剥离凭据并校验 | 真实备份文件为DELETE，恢复打开业务库后为WAL；备份文件模式不代表运行库模式 |
+| 所有权互斥 | 独立`.practice-owner.sqlite`请求并核验DELETE，以EXCLUSIVE事务持锁 | 与业务库不同文件；独立协议及Windows进程已有证据，Android完整应用竞争仍需验证 |
+| 独立提交试验 | 测试显式选择DELETE/WAL并终止子进程 | 只证明独立试验协议原子性，不能替代真实应用所有页面、投影及重启 |
+
+PLAN_521新增服务实测：关闭后的DELETE业务文件经生产init转WAL且设置与完整性保持；读事务阻止切换时报SQLite busy=5、初始化不成功，解除读锁后同实例可重试，原设置保持。没有新增模式配置、静默降级或通过强行切换活动库获取测试绿灯。
+
+历史“应用DELETE”项保留为**尚无整应用DELETE运行证据；当前入口请求WAL**。若后续明确要求支持DELETE运行，必须先界定启动/导入/worker的一致策略，再独立完成真实进程故障、锁及恢复验收；本次核实不将该项勾选完成，也不新增产品兼容承诺。
+
 ## 一、当前基线
 
 ### 已有能力

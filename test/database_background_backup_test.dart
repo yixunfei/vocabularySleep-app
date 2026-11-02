@@ -26,11 +26,113 @@ void main() {
   test('background backup retains reason and can restore settings', () async {
     db.setSetting('backup-test', 'original');
     final path = await db.createSafetyBackup(reason: 'test_reason');
+    final snapshot = sqlite3.open(path, mode: OpenMode.readOnly);
+    try {
+      expect(
+        snapshot.select('PRAGMA journal_mode').single.values.single,
+        'delete',
+      );
+    } finally {
+      snapshot.dispose();
+    }
     expect((await db.listSafetyBackups()).single.reason, 'test_reason');
     db.setSetting('backup-test', 'changed');
     await db.restoreSafetyBackup(path);
     expect(db.getSetting('backup-test'), 'original');
+    final restored = sqlite3.open(db.dbPath, mode: OpenMode.readOnly);
+    try {
+      expect(
+        restored.select('PRAGMA journal_mode').single.values.single,
+        'wal',
+      );
+      expect(
+        restored.select('PRAGMA integrity_check').single.values.single,
+        'ok',
+      );
+    } finally {
+      restored.dispose();
+    }
   });
+  test(
+    'startup converts a closed DELETE database to WAL without losing settings',
+    () async {
+      db.setSetting('journal-contract', 'preserved');
+      final path = db.dbPath;
+      db.dispose();
+      final source = sqlite3.open(path);
+      try {
+        expect(
+          source.select('PRAGMA journal_mode=DELETE').single.values.single,
+          'delete',
+        );
+      } finally {
+        source.dispose();
+      }
+      await db.init();
+      expect(db.getSetting('journal-contract'), 'preserved');
+      final reopened = sqlite3.open(path, mode: OpenMode.readOnly);
+      try {
+        expect(
+          reopened.select('PRAGMA journal_mode').single.values.single,
+          'wal',
+        );
+        expect(
+          reopened.select('PRAGMA integrity_check').single.values.single,
+          'ok',
+        );
+      } finally {
+        reopened.dispose();
+      }
+    },
+  );
+  test(
+    'locked DELETE conversion fails closed and can retry after reader exits',
+    () async {
+      db.setSetting('journal-contract', 'preserved');
+      final path = db.dbPath;
+      db.dispose();
+      final reader = sqlite3.open(path);
+      try {
+        reader.execute('PRAGMA journal_mode=DELETE');
+        reader.execute('BEGIN');
+        expect(
+          reader
+              .select("SELECT value FROM settings WHERE key='journal-contract'")
+              .single['value'],
+          'preserved',
+        );
+        await expectLater(
+          db.init(),
+          throwsA(
+            isA<SqliteException>().having((e) => e.resultCode, 'busy', 5),
+          ),
+        );
+        expect(db.supportsAtomicPracticePersistence, isFalse);
+        expect(
+          reader.select('PRAGMA journal_mode').single.values.single,
+          'delete',
+        );
+        reader.execute('ROLLBACK');
+      } finally {
+        reader.dispose();
+      }
+      await db.init();
+      expect(db.getSetting('journal-contract'), 'preserved');
+      final reopened = sqlite3.open(path, mode: OpenMode.readOnly);
+      try {
+        expect(
+          reopened.select('PRAGMA journal_mode').single.values.single,
+          'wal',
+        );
+        expect(
+          reopened.select('PRAGMA integrity_check').single.values.single,
+          'ok',
+        );
+      } finally {
+        reopened.dispose();
+      }
+    },
+  );
   test('overlapping backup and restore cannot enter maintenance', () async {
     final first = db.createSafetyBackup();
     await expectLater(db.createSafetyBackup(), throwsStateError);
