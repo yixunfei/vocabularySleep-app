@@ -25,12 +25,23 @@ import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
 import 'support/practice_process_sandbox.dart';
 import 'support/learning_page_profile_support.dart';
+import 'support/learning_objective_profile.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_question_type.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
     'real 15k native practice page lifecycle profile',
     (tester) async {
+      final questionType = profileQuestionType();
+      if (questionType == PracticeQuestionType.spelling) {
+        // Profile ignores the Debug-only client -1 shortcut; register the test
+        // input channel so enterText sends the actual current client ID.
+        tester.testTextInput.register();
+        addTearDown(tester.testTextInput.unregister);
+      }
+      final objective = questionType != PracticeQuestionType.flashcard;
+      final expectedReceipts = objective ? 90 : 60;
       final sandbox = PracticeProcessSandbox.open();
       PathProviderPlatform.instance = sandbox;
       FlutterSecureStoragePlatform.instance = EmptyProcessSecureStorage();
@@ -65,7 +76,10 @@ void main() {
       state.flushPendingPersistence();
       await tester.pump(const Duration(seconds: 1));
       final heap = <Map<String, Object?>>[await samplePageHeap()];
-      final enters = <int>[], answers = <int>[], exits = <int>[];
+      final enters = <int>[],
+          answers = <int>[],
+          exits = <int>[],
+          judgments = <int>[];
       final frames = <FrameTiming>[];
       void collect(List<FrameTiming> value) => frames.addAll(value);
       SchedulerBinding.instance.addTimingsCallback(collect);
@@ -76,12 +90,24 @@ void main() {
           }
           final sample = await LearningPerformanceTrace.async(
             'page.round',
-            () => runProfileRound(tester, state, round),
+            () async {
+              if (objective) {
+                return runObjectiveProfileRound(
+                  tester,
+                  state,
+                  round,
+                  questionType,
+                );
+              }
+              final row = await runProfileRound(tester, state, round);
+              return (row.$1, row.$2, row.$3, 0);
+            },
           );
           if (round >= 5) {
             enters.add(sample.$1);
             answers.add(sample.$2);
             exits.add(sample.$3);
+            if (objective) judgments.add(sample.$4);
           }
           if ([4, 14, 24, 29].contains(round)) {
             await state.waitForPracticeSubmission();
@@ -90,8 +116,17 @@ void main() {
         }
         await state.closePracticePersistence();
         await tester.pump(const Duration(seconds: 1));
+        if (questionType == PracticeQuestionType.spelling) {
+          heap.add({
+            'closedBeforeInputHandoff': true,
+            ...await samplePageHeap(),
+          });
+          handOffProfileTextInput(tester.view.viewId);
+          await tester.pump(const Duration(milliseconds: 16));
+        }
         heap.add({
           'closed': true,
+          'inputHandoff': questionType == PracticeQuestionType.spelling,
           ...await samplePageHeap(inspectRetainers: true),
         });
         if (!kProfileMode) expect(heap.last['practiceWorkers'], 0);
@@ -101,8 +136,17 @@ void main() {
             db
                 .select('SELECT COUNT(*) n FROM practice_answer_receipts')
                 .single['n'],
-            60,
+            expectedReceipts,
           );
+          final receipts = db.select(
+            'SELECT payload FROM practice_answer_receipts',
+          );
+          for (final row in receipts) {
+            final payload = jsonDecode(row['payload'] as String) as Map;
+            expect(payload['questionType'], questionType.storageValue);
+            expect(payload['objectiveCorrect'], objective ? true : null);
+          }
+          expect(state.practiceSessionHistory, hasLength(30));
           expect(db.select('SELECT * FROM practice_task_outbox'), isEmpty);
           expect(db.select('SELECT * FROM practice_writer_lease'), isEmpty);
           expect(
@@ -115,6 +159,9 @@ void main() {
         final output = {
           'sourceSha256': sourceHash,
           'wordCount': 15000,
+          'questionType': questionType.storageValue,
+          'wordsPerRound': objective ? 3 : 2,
+          if (objective) 'answerToJudgment': profileStats(judgments),
           'initialProgress': 1500,
           'platform': Platform.operatingSystem,
           'dart': Platform.version,
@@ -146,7 +193,7 @@ void main() {
                 },
               )
               .toList(),
-          'receipts': 60,
+          'receipts': expectedReceipts,
           'history': 30,
           'errors': 0,
           'cancellations': 0,
@@ -194,8 +241,9 @@ Future<String> seed(PracticeProcessSandbox sandbox) async {
     settings.saveRemoteResourcePrewarmCompleted(true);
     settings.saveWeatherEnabled(false);
     settings.savePracticeDashboard(
-      const PracticeDashboardState(
+      PracticeDashboardState(
         sessionPrefs: PracticeSessionPreferences(
+          defaultQuestionType: profileQuestionType(),
           showAnswerFeedbackDialog: false,
         ),
       ),
