@@ -1,0 +1,43 @@
+{
+  "newTests": 6,
+  "targetTests": {
+    "passed": 52,
+    "exitCode": 0
+  },
+  "fullTests": {
+    "passed": 1546,
+    "skippedOptIn": 3,
+    "elapsed": "4:04",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 4,
+    "issues": 0,
+    "exitCode": 0
+  },
+  "format": {
+    "files": 3,
+    "changed": 0
+  },
+  "builds": {
+    "windowsReleaseSeconds": 99.2,
+    "androidDebugSeconds": 26.9,
+    "exitCode": 0
+  },
+  "i18n": {
+    "newKeys": 0,
+    "retiredKeys": 0,
+    "catalogAndCallsChanged": false,
+    "auditsRerun": false
+  },
+  "failedRun": {
+    "pointer": "build/learning-529-trace-failed-root.txt",
+    "log": "build/learning-529-trace.log",
+    "cause": "K drive full, OS112; no performance result accepted"
+  },
+  "matchingRunOrder": [
+    "after",
+    "before"
+  ],
+  "baselineSource": "a99e2b1; only two changed production files temporarily restored, then optimized files byte-for-byte restored"
+}

@@ -254,6 +254,9 @@ extension AppDatabaseServiceSchema on AppDatabaseService {
     _db.execute(
       'CREATE INDEX IF NOT EXISTS idx_word_memory_events_word_time ON word_memory_events(word_id, created_at DESC, id DESC);',
     );
+    _db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_word_memory_events_date_answer ON word_memory_events(created_at, word_id, event_kind);',
+    );
   }
 
   void _applySchemaMigrations() {

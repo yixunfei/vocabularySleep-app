@@ -94,3 +94,9 @@ Windows Release92.4秒及正式入口ARM64目标Android Debug75.4秒通过；当
 ## 2026-11-02 PLAN_528今日计划计算
 
 Windows Release124.0秒、正式入口ARM64目标Android Debug28.8秒通过，APK SHA256=9a6e3092c3b20ec0059171716e6ac3ca7d6edd58595c250c8a8dfc884ed478de，版本1.0.2+3/SDK24/36/Debug三ABI保持，ARM64 ELF及新预测选项/无测试入口核对通过。旧包保留build/recovery-528-before/app-debug-before.apk；构建后仅修正if括号lint，最终代码经分析及追踪测试。真实50k三组30轮与库核对、默认/追踪34项、全量1540通过3跳过。证据performance_528，主进度PLAN_453；无新模拟器或其他项目进程改动。
+
+## 2026-11-02 PLAN_529查询与存储容量
+
+首次K盘空间耗尽导致50k原生导入/trace失败，保留build/learning-529-trace.log及failed-root指针。本轮三份诊断数据库SHA核对后移L:/workspace/vocabularySleep-app-diagnostics/learning529-query（映射performance_529/archive-moves.json），未删历史/用户数据；新原生前后对照根目录L:/workspace/vocabularySleep-app-diagnostics/practice_process_runs，两组30轮及库核对通过。后续大样本优先该独立诊断目录，使用前检查容量。
+
+Windows Release99.2秒、正式入口ARM64目标Android Debug26.9秒通过；APK SHA256=cebf2a92668477dd58215dadb0164ebb9f2bb75186fc3d57923520c6d5ae690c，版本1.0.2+3/SDK24/36/Debug三ABI与ELF/新索引/无测试入口核对通过。旧包在L:/workspace/vocabularySleep-app-diagnostics/recovery-529-before/app-debug-before.apk。全量1546通过3跳过，无模拟器或其他项目进程改动。主进度PLAN_453；导入回滚异常保真待下一切片。

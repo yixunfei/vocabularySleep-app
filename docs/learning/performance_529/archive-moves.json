@@ -1,0 +1,17 @@
+[
+  {
+    "source": "K:\\workspace\\vocabularySleep-app\\build\\learning-529-query\\evaluation-4b69a48932a74f8cbf0e262eebbe39ba.db",
+    "sha256": "DD273E3E68659BB2FC569E290E088AFA8380A3FDEFB4B69F219BB5CD92434D08",
+    "destination": "L:\\workspace\\vocabularySleep-app-diagnostics\\learning529-query\\evaluation-4b69a48932a74f8cbf0e262eebbe39ba.db"
+  },
+  {
+    "source": "K:\\workspace\\vocabularySleep-app\\build\\learning-529-query\\evaluation-d028f0e404f44ef1967c0f6f8117545c.db",
+    "sha256": "7F26BA325A79128F355A3C18CAE86937B26E21ACCCDCEC0B291A61C8C3B2F6F2",
+    "destination": "L:\\workspace\\vocabularySleep-app-diagnostics\\learning529-query\\evaluation-d028f0e404f44ef1967c0f6f8117545c.db"
+  },
+  {
+    "source": "K:\\workspace\\vocabularySleep-app\\build\\learning-529-query\\query-copy.db",
+    "sha256": "094D8764F980B5FBFE8258C06B1560A6D47DFDDD28B2D2FCF1FC4AA42E19D202",
+    "destination": "L:\\workspace\\vocabularySleep-app-diagnostics\\learning529-query\\query-copy.db"
+  }
+]

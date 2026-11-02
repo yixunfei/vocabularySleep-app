@@ -1,0 +1,10 @@
+{
+  "before": {
+    "frameTimeClampMessages": 0,
+    "allTestsPassed": true
+  },
+  "after": {
+    "frameTimeClampMessages": 0,
+    "allTestsPassed": true
+  }
+}

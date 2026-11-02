@@ -1,0 +1,24 @@
+{
+  "after": {
+    "root": "L:/workspace/vocabularySleep-app-diagnostics/practice_process_runs/counts529-trace-28d3a978308041d2a6157ccf4f148483",
+    "rows": 50000,
+    "uniqueWords": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok",
+    "newIndexPresent": true
+  },
+  "before": {
+    "root": "L:/workspace/vocabularySleep-app-diagnostics/practice_process_runs/counts529-before-e3a2d7ee535848b0908eb882e0c450bf",
+    "rows": 50000,
+    "uniqueWords": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok",
+    "newIndexPresent": false
+  }
+}

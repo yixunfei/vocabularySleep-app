@@ -70,21 +70,42 @@ extension LearningPlanQueries on AppDatabaseService {
     );
   }
 
-  /// Bounded to one book; use the existing (word_id, created_at) index.
+  /// Prefer a bounded day scan; large daily histories keep the book-first path.
   Map<int, int> learningTodayAnswerCounts(int wordbookId, DateTime now) {
     if (!_initialized) return {};
     final start = DateTime(now.year, now.month, now.day);
     final end = DateTime(now.year, now.month, now.day + 1);
+    if (_db.select('SELECT 1 FROM words WHERE wordbook_id=? LIMIT 1', [
+      wordbookId,
+    ]).isEmpty) {
+      return {};
+    }
+    final dates = [start.toIso8601String(), end.toIso8601String()];
+    // Probe only the covering date index. Bound work even when other books
+    // have a very large daily history; do not scan their full event payloads.
+    const scanLimit = 4096;
+    final dailyEvents =
+        _db
+                .select(
+                  'SELECT COUNT(*) AS n FROM (SELECT 1 FROM word_memory_events '
+                  'WHERE created_at>=? AND created_at<? LIMIT $scanLimit)',
+                  dates,
+                )
+                .single['n']
+            as int;
+    final from = dailyEvents < scanLimit
+        ? 'word_memory_events e CROSS JOIN words w ON e.word_id = w.id'
+        : 'words w JOIN word_memory_events e ON e.word_id = w.id';
     return {
       for (final row in _db.select(
         '''
         SELECT e.word_id, COUNT(*) AS answer_count
-        FROM words w JOIN word_memory_events e ON e.word_id = w.id
+        FROM $from
         WHERE w.wordbook_id = ? AND e.created_at >= ? AND e.created_at < ?
           AND e.event_kind IN ('remembered', 'weak')
         GROUP BY e.word_id
       ''',
-        [wordbookId, start.toIso8601String(), end.toIso8601String()],
+        [wordbookId, ...dates],
       ))
         row['word_id'] as int: row['answer_count'] as int,
     };

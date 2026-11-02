@@ -1,0 +1,311 @@
+{
+  "source": "K:\\workspace\\vocabularySleep-app\\build\\practice_process_runs\\today528-plain-1c6681c6dcc6446c89eb598b8c8493f2\\support\\vocabulary.db",
+  "copy": "K:\\workspace\\vocabularySleep-app\\build\\learning-529-query\\evaluation-d028f0e404f44ef1967c0f6f8117545c.db",
+  "sqlite": "3.53.4",
+  "wordbookId": 4,
+  "wordCount": 50000,
+  "note": "Python diagnostic only, 5 warmups/25 samples; later scenarios contain synthetic events, not additional real words.",
+  "scenarios": [
+    {
+      "name": "real50k_1560_events",
+      "events": 1560,
+      "cases": {
+        "bookToday": {
+          "rows": 1560,
+          "original": {
+            "p50Micros": 5352.2,
+            "p95Micros": 5551.2
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 834.2,
+            "p95Micros": 878.6
+          },
+          "indexedOriginal": {
+            "p50Micros": 5430.9,
+            "p95Micros": 6090.4
+          },
+          "indexedEventFirst": {
+            "p50Micros": 822.0,
+            "p95Micros": 843.0
+          },
+          "indexedAdaptive": {
+            "p50Micros": 862.4,
+            "p95Micros": 883.5
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        },
+        "emptyBookToday": {
+          "rows": 0,
+          "original": {
+            "p50Micros": 5.0,
+            "p95Micros": 5.2
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 291.4,
+            "p95Micros": 292.5
+          },
+          "indexedOriginal": {
+            "p50Micros": 3.9,
+            "p95Micros": 4.1
+          },
+          "indexedEventFirst": {
+            "p50Micros": 166.7,
+            "p95Micros": 192.6
+          },
+          "indexedAdaptive": {
+            "p50Micros": 211.4,
+            "p95Micros": 214.3
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        },
+        "bookEmptyDay": {
+          "rows": 0,
+          "original": {
+            "p50Micros": 4773.8,
+            "p95Micros": 4808.4
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 93.5,
+            "p95Micros": 95.1
+          },
+          "indexedOriginal": {
+            "p50Micros": 4885.6,
+            "p95Micros": 7256.0
+          },
+          "indexedEventFirst": {
+            "p50Micros": 3.1,
+            "p95Micros": 3.2
+          },
+          "indexedAdaptive": {
+            "p50Micros": 5.9,
+            "p95Micros": 6.1
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      },
+      "createIndexMicros": 7167.4,
+      "indexBytes": 77824
+    },
+    {
+      "name": "synthetic_100k_old_events",
+      "events": 101560,
+      "cases": {
+        "bookToday": {
+          "rows": 1560,
+          "original": {
+            "p50Micros": 12989.5,
+            "p95Micros": 13752.1
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 9859.1,
+            "p95Micros": 10618.1
+          },
+          "indexedOriginal": {
+            "p50Micros": 13254.1,
+            "p95Micros": 16400.9
+          },
+          "indexedEventFirst": {
+            "p50Micros": 791.9,
+            "p95Micros": 837.5
+          },
+          "indexedAdaptive": {
+            "p50Micros": 848.0,
+            "p95Micros": 863.9
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        },
+        "emptyBookToday": {
+          "rows": 0,
+          "original": {
+            "p50Micros": 3.9,
+            "p95Micros": 4.4
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 9083.3,
+            "p95Micros": 9444.9
+          },
+          "indexedOriginal": {
+            "p50Micros": 3.9,
+            "p95Micros": 4.1
+          },
+          "indexedEventFirst": {
+            "p50Micros": 189.1,
+            "p95Micros": 204.7
+          },
+          "indexedAdaptive": {
+            "p50Micros": 235.9,
+            "p95Micros": 246.8
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        },
+        "bookEmptyDay": {
+          "rows": 0,
+          "original": {
+            "p50Micros": 11714.7,
+            "p95Micros": 12422.6
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 8759.5,
+            "p95Micros": 9424.4
+          },
+          "indexedOriginal": {
+            "p50Micros": 12169.3,
+            "p95Micros": 12524.0
+          },
+          "indexedEventFirst": {
+            "p50Micros": 3.8,
+            "p95Micros": 4.0
+          },
+          "indexedAdaptive": {
+            "p50Micros": 7.5,
+            "p95Micros": 7.8
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      },
+      "createIndexMicros": 81354.7,
+      "indexBytes": 4308992
+    },
+    {
+      "name": "synthetic_100k_other_book_today",
+      "events": 201560,
+      "cases": {
+        "bookToday": {
+          "rows": 1560,
+          "original": {
+            "p50Micros": 13281.1,
+            "p95Micros": 16212.2
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 38159.7,
+            "p95Micros": 38955.2
+          },
+          "indexedOriginal": {
+            "p50Micros": 12922.2,
+            "p95Micros": 13425.9
+          },
+          "indexedEventFirst": {
+            "p50Micros": 9756.8,
+            "p95Micros": 10473.6
+          },
+          "indexedAdaptive": {
+            "p50Micros": 13183.4,
+            "p95Micros": 13252.5
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        },
+        "emptyBookToday": {
+          "rows": 1,
+          "original": {
+            "p50Micros": 32342.2,
+            "p95Micros": 34890.6
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 43906.7,
+            "p95Micros": 44906.2
+          },
+          "indexedOriginal": {
+            "p50Micros": 32626.7,
+            "p95Micros": 33146.8
+          },
+          "indexedEventFirst": {
+            "p50Micros": 25475.2,
+            "p95Micros": 26131.6
+          },
+          "indexedAdaptive": {
+            "p50Micros": 32840.5,
+            "p95Micros": 36300.2
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        },
+        "bookEmptyDay": {
+          "rows": 0,
+          "original": {
+            "p50Micros": 11709.4,
+            "p95Micros": 13578.7
+          },
+          "unindexedEventFirst": {
+            "p50Micros": 18952.0,
+            "p95Micros": 23889.9
+          },
+          "indexedOriginal": {
+            "p50Micros": 11995.0,
+            "p95Micros": 12179.9
+          },
+          "indexedEventFirst": {
+            "p50Micros": 3.9,
+            "p95Micros": 4.1
+          },
+          "indexedAdaptive": {
+            "p50Micros": 7.5,
+            "p95Micros": 7.6
+          },
+          "eventPlan": [
+            "SEARCH e USING COVERING INDEX idx_test_event_date_word_kind (created_at>? AND created_at<?)",
+            "SEARCH w USING COVERING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      },
+      "createIndexMicros": 155690.7,
+      "indexBytes": 8626176
+    }
+  ],
+  "insert10kTransactionMicros": {
+    "indexed": {
+      "samples": [
+        54522.0,
+        54083.9,
+        53069.4,
+        52334.8,
+        52237.9
+      ],
+      "median": 53069.4,
+      "excludesCommit": true
+    },
+    "original": {
+      "samples": [
+        46333.7,
+        43969.5,
+        44501.4,
+        45036.4,
+        46174.5
+      ],
+      "median": 45036.4,
+      "excludesCommit": true
+    }
+  },
+  "integrity": "ok"
+}

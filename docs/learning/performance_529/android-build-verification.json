@@ -1,0 +1,15 @@
+{
+  "apk": "build/app/outputs/flutter-apk/app-debug.apk",
+  "sha256": "cebf2a92668477dd58215dadb0164ebb9f2bb75186fc3d57923520c6d5ae690c",
+  "version": "1.0.2+3",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "arm64ElfMachine": 183,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "debugKernelContainsDateIndex": true,
+  "testEntryAbsent": true
+}
