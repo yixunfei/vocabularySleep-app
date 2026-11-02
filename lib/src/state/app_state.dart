@@ -281,6 +281,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   int? _loadedWordbookId;
   int _wordbookLoadGeneration = 0;
   int? _wordbookLoadBusyGeneration;
+  ({int wordbookId, int generation, Future<Wordbook?> result})?
+  _pendingSelectedWordbookLoad;
   int _currentWordIndex = 0;
   WordEntry? _transientCurrentWord;
   String _searchQuery = '';
@@ -1123,10 +1125,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         ),
       );
     }
-    return _wordbookRepository.getWordsLiteAsync(
-      wordbook.id,
-      limit: limit,
-      offset: offset,
+    return LearningPerformanceTrace.async(
+      'wordbook.worker_load',
+      () => _wordbookRepository.getWordsLiteAsync(
+        wordbook.id,
+        limit: limit,
+        offset: offset,
+      ),
     );
   }
 
@@ -3118,22 +3123,26 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _notifyStateChanged();
   }
 
-  void _setWords(List<WordEntry> nextWords) {
-    final transient = _transientCurrentWord;
-    _clearHydratedWordCache();
-    _words = nextWords;
-    _loadedWordbookId = _selectedWordbook?.id;
-    if (transient != null) {
-      final index = _indexOfWordEntry(nextWords, transient);
-      if (index >= 0) {
-        _currentWordIndex = index;
-      }
-    }
-    _transientCurrentWord = null;
-    _refreshWordMemoryProgressCache(nextWords);
-    _wordsVersion += 1;
-    _invalidateVisibleWordsCache();
-  }
+  void _setWords(List<WordEntry> nextWords) =>
+      LearningPerformanceTrace.sync('wordbook.publish', () {
+        final transient = _transientCurrentWord;
+        _clearHydratedWordCache();
+        _words = nextWords;
+        _loadedWordbookId = _selectedWordbook?.id;
+        if (transient != null) {
+          final index = _indexOfWordEntry(nextWords, transient);
+          if (index >= 0) {
+            _currentWordIndex = index;
+          }
+        }
+        _transientCurrentWord = null;
+        LearningPerformanceTrace.sync(
+          'wordbook.progress_cache',
+          () => _refreshWordMemoryProgressCache(nextWords),
+        );
+        _wordsVersion += 1;
+        _invalidateVisibleWordsCache();
+      });
 
   void _clearSelectedWordbookWords() {
     _clearHydratedWordCache();
@@ -3804,6 +3813,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     // snapshot. Its result must never repopulate state from the old database.
     _wordbookLoadGeneration += 1;
     _wordbookLoadBusyGeneration = null;
+    _pendingSelectedWordbookLoad = null;
     _clearMemoryProgressIndex();
     _config = _settings.loadPlayConfig();
     _playback.updateRuntimeConfig(_config);
@@ -4041,6 +4051,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _sleepSupportSessionController.dispose();
     _wordbookLoadGeneration += 1;
     _wordbookLoadBusyGeneration = null;
+    _pendingSelectedWordbookLoad = null;
     _wordbookSearchStore.cancel();
     _flushDeferredPersistence();
     _ambientSyncGeneration += 1;

@@ -38,5 +38,27 @@ class TraceSummaryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'coverage incomplete'):
                 module.summarize(root)
 
+    def test_unfinished_load_is_rejected_even_with_complete_round_counts(self):
+        for phase in ['b', 'B']:
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp); self.fixture(root)
+                data = json.loads((root/'timeline.json').read_text())
+                data['traceEvents'].append(dict(ph=phase, name='learning.wordbook.load',
+                                                id='load', cat='Dart', pid=1, tid=3, ts=10))
+                (root/'timeline.json').write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError, 'Unfinished learning stages'):
+                    module.summarize(root)
+
+    def test_engine_boundary_does_not_invalidate_finished_learning_stages(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            data = json.loads((root/'timeline.json').read_text())
+            data['traceEvents'].append(dict(ph='b', name='Frame Request Pending',
+                                            id='frame', cat='Embedder', pid=1, tid=3, ts=10))
+            (root/'timeline.json').write_text(json.dumps(data))
+            result = module.summarize(root)
+            self.assertEqual(result['unfinishedLearningStages'], [])
+            self.assertEqual(result['unfinishedAsync'], 1)
+
 if __name__ == '__main__':
     unittest.main()

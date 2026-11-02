@@ -1,0 +1,45 @@
+{
+  "before": {
+    "run": "load527-before-53aa59ad6e9f4706882037c1f889cc20",
+    "rows": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok",
+    "wordbookReads": 2,
+    "uniqueWords": 50000
+  },
+  "after": {
+    "run": "load527-after-407452b22bc54a48ba74604f18fea90e",
+    "rows": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok",
+    "wordbookReads": 2,
+    "uniqueWords": 50000
+  },
+  "trace-final": {
+    "run": "load527-trace-final-6d7dbdd1cb0641208f983dd0ac3a4e92",
+    "rows": 50000,
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok",
+    "wordbookReads": 1,
+    "uniqueWords": 50000
+  },
+  "plain-final": {
+    "run": "load527-plain-final-31e8b7649bad49d8a8f6cd7c00b5a4d8",
+    "receipts": 60,
+    "historyFromApp": 30,
+    "outbox": 0,
+    "lease": 0,
+    "integrity": "ok",
+    "rows": 50000,
+    "uniqueWords": 50000
+  }
+}

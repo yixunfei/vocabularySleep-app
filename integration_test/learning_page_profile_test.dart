@@ -56,9 +56,13 @@ void main() {
       FlutterError.onError = testErrorHandler;
       final startupMicros = startup.elapsedMicroseconds;
       final loadWatch = Stopwatch()..start();
-      await state.selectWordbook(
-        state.wordbooks.firstWhere((b) => b.path == profileSourcePath),
+      final profileBook = state.wordbooks.firstWhere(
+        (b) => b.path == profileSourcePath,
       );
+      final selectionChanged = state.selectedWordbook?.id != profileBook.id;
+      // Startup may already be loading this book. Do not invalidate that load
+      // just to select the same book again in the measurement harness.
+      if (selectionChanged) await state.selectWordbook(profileBook);
       await state.loadSelectedWordbook();
       final loadMicros = loadWatch.elapsedMicroseconds;
       expect(state.words.length, profileWordCount);
@@ -155,6 +159,7 @@ void main() {
         final output = {
           ...dataset,
           'selectAndLoadMicros': loadMicros,
+          'selectionChangedByHarness': selectionChanged,
           'dataset': profileReal50k ? 'real50k' : 'builtin15k',
           'questionType': questionType.storageValue,
           'wordsPerRound': objective ? 3 : 2,

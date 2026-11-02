@@ -7,6 +7,7 @@ import '../models/word_entry.dart';
 import '../models/word_entry_lite_decoder.dart';
 import 'wordbook_search_query.dart';
 import 'wordbook_search_scan.dart';
+import 'learning/learning_performance_trace.dart';
 
 const String _wordEntryLiteSelectColumns = '''
   id,
@@ -166,8 +167,10 @@ T _queryWordbookLiteRows<T>({
   try {
     database.execute('PRAGMA query_only = ON;');
     database.execute('PRAGMA busy_timeout = 5000;');
-    final rows = database.select(
-      '''
+    final rows = LearningPerformanceTrace.sync(
+      'wordbook.sql',
+      () => database.select(
+        '''
       SELECT
         $_wordEntryLiteSelectColumns
       FROM words
@@ -175,9 +178,10 @@ T _queryWordbookLiteRows<T>({
       ORDER BY sort_index ASC, id ASC
       LIMIT ? OFFSET ?
       ''',
-      <Object?>[wordbookId, limit, offset],
+        <Object?>[wordbookId, limit, offset],
+      ),
     );
-    return decode(rows);
+    return LearningPerformanceTrace.sync('wordbook.decode', () => decode(rows));
   } finally {
     database.dispose();
   }

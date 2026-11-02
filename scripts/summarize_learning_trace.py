@@ -48,6 +48,12 @@ def summarize(root):
     stages = {name: stats(values) for name, values in grouped.items() if name.startswith('learning.')}
     if not stages:
         raise ValueError('Missing learning stages; compile with LEARNING_PERFORMANCE_TRACE=true')
+    unfinished_learning = [event['name']
+                           for pending in [*stacks.values(), *asynchronous.values()]
+                           for event in pending
+                           if event.get('name', '').startswith('learning.')]
+    if unfinished_learning:
+        raise ValueError(f'Unfinished learning stages: {unfinished_learning}')
     coverage = {name: stages.get(name, {}).get('count', 0) for name in ['learning.worker.commit_transaction', 'learning.page.round', 'learning.cold.backup']}
     expected = [page['receipts'], page['history'], page['history'] if page.get('coldCycles') else 1]
     if list(coverage.values()) != expected:
@@ -63,6 +69,7 @@ def summarize(root):
         frame['containedSpans'] = sorted(overlaps, key=lambda s: s['end'] - s['start'], reverse=True)[:15]
     top = sorted(grouped, key=lambda n: sum(grouped[n]), reverse=True)[:30]
     return {'coverage': coverage, 'events': len(events), 'unmatchedEnds': unmatched,
+            'unfinishedLearningStages': unfinished_learning,
             'unfinishedSync': sum(map(len, stacks.values())), 'unfinishedAsync': sum(map(len, asynchronous.values())),
             'stages': stages, 'stagesAfterFiveWarmupRounds': {n: stats(v) for n, v in warm.items()}, 'topInclusiveSpans': {n: {**stats(grouped[n]), 'totalMicros': sum(grouped[n])} for n in top},
             'slowBuildFrames': frames,

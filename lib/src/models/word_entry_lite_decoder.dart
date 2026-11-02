@@ -10,8 +10,8 @@ WordEntry wordEntryFromLiteRow(Map<String, Object?> row) {
     return text.isEmpty ? null : text;
   }
 
-  final resolvedMeaning =
-      nullableText(row['primary_gloss']) ?? nullableText(row['meaning']);
+  final primaryGloss = nullableText(row['primary_gloss']);
+  final resolvedMeaning = primaryGloss ?? nullableText(row['meaning']);
   // Lite rows have no field JSON or child-table data. The summary is already
   // fully represented by the selected gloss/meaning columns, so avoid routing
   // each row through the full fields getter and a second copyWith allocation.
@@ -21,7 +21,7 @@ WordEntry wordEntryFromLiteRow(Map<String, Object?> row) {
     word: sanitizeDisplayText('${row['word'] ?? ''}'),
     meaning: resolvedMeaning,
     entryUid: nullableText(row['entry_uid']),
-    primaryGloss: nullableText(row['primary_gloss']),
+    primaryGloss: primaryGloss,
     schemaVersion: nullableText(row['schema_version']),
     sortIndex: (row['sort_index'] as num?)?.toInt(),
     rawContent: resolvedMeaning ?? '',

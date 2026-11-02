@@ -86,3 +86,7 @@ PLAN_514学习习惯读取既有每日提交台账，未完成/结束会话计�
 ## 2026-11-02 PLAN_526搜索扫描优化
 
 Windows Release84.6秒与正式入口ARM64目标Android Debug70.6秒通过。当前APK SHA256=1e77dd5aac0f248e7e23fe0f7a933ac12dfec03defe4312df780fe4af0aef74a，版本1.0.2+3/SDK24/36/Debug三ABI保持，ARM64 ELF/新查询函数/无测试入口核对通过；旧APK保留build/recovery-526-before/app-debug-before.apk。原生50k Profile30轮与独立库核对通过，全量1530通过3跳过、六文件分析无问题。未启动模拟器，不改变其他项目进程；真机与完整搜索呈现另验。当前进度仍以PLAN_453顶部为准。
+
+## 2026-11-02 PLAN_527加载共享与归因
+
+Windows Release92.4秒及正式入口ARM64目标Android Debug75.4秒通过；当前APK SHA256=108cb1c59eebb43ddd3bad016cfd459d138f1317b2154ea835b2bc4265cd5fb4，版本1.0.2+3/SDK24/36/Debug三ABI保持，新共享加载代码和无测试入口核对通过。旧526包保留build/recovery-527-before/app-debug-before.apk。四组原生50k证据与trace哈希见docs/learning/performance_527；默认全量1537通过3跳过、Python70，未启新模拟器或影响其他项目进程。下一步以PLAN_453顶部为准。

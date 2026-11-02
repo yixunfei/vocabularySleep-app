@@ -1,13 +1,50 @@
 part of 'app_state.dart';
 
 extension _AppStatePlayback on AppState {
-  Future<Wordbook?> _ensureSelectedWordbookLoadedForPlayback() async {
-    var selected = _selectedWordbook;
-    if (selected == null || selectedWordbookLoaded) {
-      return selected;
+  Future<Wordbook?> _ensureSelectedWordbookLoadedForPlayback() {
+    final selected = _selectedWordbook;
+    if (_disposed || selected == null || selectedWordbookLoaded) {
+      return Future.value(selected);
     }
-    final loadGeneration = ++_wordbookLoadGeneration;
+    final pending = _pendingSelectedWordbookLoad;
+    if (pending != null &&
+        pending.wordbookId == selected.id &&
+        pending.generation == _wordbookLoadGeneration) {
+      return pending.result;
+    }
+    final generation = ++_wordbookLoadGeneration;
+    final completer = Completer<Wordbook?>();
+    // Register before busy notifications: synchronous listeners may reenter.
+    _pendingSelectedWordbookLoad = (
+      wordbookId: selected.id,
+      generation: generation,
+      result: completer.future,
+    );
+    void release() {
+      if (identical(_pendingSelectedWordbookLoad?.result, completer.future)) {
+        _pendingSelectedWordbookLoad = null;
+      }
+    }
 
+    unawaited(
+      _runSelectedWordbookLoad(selected, generation).then<void>(
+        (value) {
+          release();
+          completer.complete(value);
+        },
+        onError: (Object error, StackTrace stack) {
+          release();
+          completer.completeError(error, stack);
+        },
+      ),
+    );
+    return completer.future;
+  }
+
+  Future<Wordbook?> _runSelectedWordbookLoad(
+    Wordbook selected,
+    int loadGeneration,
+  ) => LearningPerformanceTrace.async('wordbook.load', () async {
     final showBusy = !_busy || _wordbookLoadBusyGeneration != null;
     if (showBusy) {
       _wordbookLoadBusyGeneration = loadGeneration;
@@ -19,6 +56,11 @@ extension _AppStatePlayback on AppState {
       );
     }
     try {
+      if (_disposed ||
+          loadGeneration != _wordbookLoadGeneration ||
+          _selectedWordbook?.id != selected.id) {
+        return _selectedWordbook;
+      }
       _selectedWordbook = selected;
       final nextWords = await _queryWordbookEntriesAsync(selected);
       if (_disposed ||
@@ -48,7 +90,7 @@ extension _AppStatePlayback on AppState {
       }
     }
     return _selectedWordbook;
-  }
+  });
 
   Future<void> _syncPlaybackToSelectedWordbook(Wordbook wordbook) async {
     if (!_playbackStore.isPlaying ||
