@@ -108,6 +108,61 @@ void main() {
     expect(plan.overflowCount, 1999);
   });
 
+  test(
+    'today plan forwards scalar headwords without decoding all tied rows',
+    () {
+      var scalarReads = 0;
+      var rowReads = 0;
+      String label(int id) => 'word${id.toString().padLeft(5, '0')}';
+      final source = IndexedWordEntries(
+        orderedIds: [for (var i = 1; i <= 2000; i++) i],
+        initialEntries: const [],
+        loadIds: (ids) {
+          rowReads += ids.length;
+          return [
+            for (final id in ids)
+              WordEntry(id: id, wordbookId: 1, word: label(id)),
+          ];
+        },
+        loadHeadwords: (ids) {
+          scalarReads += ids.length;
+          return ids.map(label).toList();
+        },
+      );
+      final progress = {
+        for (final id in source.orderedIds)
+          id: WordMemoryProgress(
+            wordId: id,
+            timesPlayed: 2,
+            timesCorrect: 2,
+            consecutiveCorrect: 2,
+            nextReview: now,
+          ),
+      };
+      final plan = buildLearningTodayPlan(
+        wordbookId: 1,
+        scope: source,
+        progress: progress,
+        todayAnswerCounts: const {},
+        now: now,
+        revision: 0,
+        goal: LearningGoal(
+          targetWordCount: 2000,
+          deadline: now.add(const Duration(days: 2)),
+          createdAt: now,
+          dailyNewQuota: 0,
+          dailyReviewLimit: 10,
+        ),
+      );
+      expect(plan.due.map((word) => word.id), [
+        for (var i = 1; i <= 10; i++) i,
+      ]);
+      expect(plan.overflowCount, 1990);
+      expect(scalarReads, 2000);
+      expect(rowReads, 60);
+    },
+  );
+
   for (final tied in [false, true]) {
     test('dense indexed schedule bounds decoded rows with tied=$tied', () {
       final words = [

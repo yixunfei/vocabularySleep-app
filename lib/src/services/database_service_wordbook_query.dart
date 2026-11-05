@@ -47,6 +47,30 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   }
 
   /// Bounded primary-key fetch preserving the caller's search order.
+  List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) {
+    final output = <String>[];
+    for (var start = 0; start < ids.length; start += 500) {
+      final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
+      final rows = _db.select(
+        'SELECT id,word FROM words WHERE wordbook_id=? AND id IN '
+        '(${List.filled(batch.length, '?').join(',')})',
+        <Object?>[wordbookId, ...batch],
+      );
+      final words = {
+        for (final row in rows)
+          row['id'] as int: sanitizeDisplayText('${row['word'] ?? ''}'),
+      };
+      for (final id in batch) {
+        final word = words[id];
+        if (word == null) {
+          throw StateError('Word scope changed before headword projection');
+        }
+        output.add(word);
+      }
+    }
+    return output;
+  }
+
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
     if (ids.length > 100) throw ArgumentError.value(ids.length, 'ids.length');
     if (ids.isEmpty) return const [];

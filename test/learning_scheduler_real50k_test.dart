@@ -14,6 +14,13 @@ class _CountingRepository extends DatabaseWordbookRepository {
   _CountingRepository(super.database);
   int pages = 0;
   int decodedRows = 0;
+  int headwordIds = 0;
+  @override
+  List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) {
+    headwordIds += ids.length;
+    return super.getWordHeadwordsByIds(wordbookId, ids);
+  }
+
   @override
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
     pages++;
@@ -88,9 +95,11 @@ void main() {
           expect(schedule.overflowCount, 49990);
           expect(schedule.dueNext7Days, [50000, 0, 0, 0, 0, 0, 0]);
           expect(entries.retainedWordCount, lessThanOrEqualTo(240));
-          expect(repo.decodedRows, lessThanOrEqualTo(tied ? 50600 : 60));
+          expect(repo.decodedRows, lessThanOrEqualTo(tied ? 600 : 60));
+          expect(repo.headwordIds, tied ? 50000 : 0);
           results.add({
             'tiedDates': tied,
+            'scalarHeadwordIds': repo.headwordIds,
             'decodedRowsAfterSeed': repo.decodedRows,
             'pageReadsAfterSeed': repo.pages,
             'retainedWords': entries.retainedWordCount,

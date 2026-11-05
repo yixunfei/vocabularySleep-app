@@ -176,10 +176,14 @@ class Sm2LearningScheduler implements LearningScheduler {
     }
     // Read tied headwords in source order, not random sort-comparator order.
     // Keep only scalar strings; the source still owns its bounded row cache.
-    final headwords = <int, String>{
+    final tiedIndices = [
       for (final index in indices)
-        if (dateCounts[review(index)]! > 1)
-          index: scope[index].word.toLowerCase(),
+        if (dateCounts[review(index)]! > 1) index,
+    ];
+    final labels = scope.headwordsAt(tiedIndices);
+    final headwords = <int, String>{
+      for (var i = 0; i < tiedIndices.length; i++)
+        tiedIndices[i]: labels[i].toLowerCase(),
     };
     indices.sort((left, right) {
       final a = review(left);

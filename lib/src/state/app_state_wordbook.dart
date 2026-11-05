@@ -99,6 +99,10 @@ extension _AppStateWordbook on AppState {
             request.wordbookId,
             pageIds,
           ),
+          loadHeadwords: (ids) => _wordbookRepository.getWordHeadwordsByIds(
+            request.wordbookId,
+            ids,
+          ),
           snapshotLoader: () => loadWordbookSnapshotInBackground(
             databasePath: _wordbookRepository.databasePath,
             wordbookId: request.wordbookId,

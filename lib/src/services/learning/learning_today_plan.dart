@@ -96,6 +96,9 @@ LearningTodayPlan buildLearningTodayPlan({
           : unique.keys.where((id) => !completedIds.contains(id)).toList(),
       initialEntries: const [],
       loadIds: (pageIds) => [for (final id in pageIds) scope[unique[id]!]],
+      loadHeadwords: (pageIds) => scope is IndexedWordEntries
+          ? scope.headwordsAt([for (final id in pageIds) unique[id]!])
+          : [for (final id in pageIds) scope[unique[id]!].word],
     ),
     progressByWordId: progress,
     // Zero still means unlimited; exhausted goals request counts only.

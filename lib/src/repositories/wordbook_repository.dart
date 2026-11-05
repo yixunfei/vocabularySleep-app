@@ -25,6 +25,8 @@ abstract class WordbookRepository {
 
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids);
 
+  List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids);
+
   List<WordEntry> getWordsLiteAtCursor(WordbookPageCursor cursor, {int limit});
 
   /// Defaults to the synchronous repository path for non-database adapters.
@@ -178,6 +180,10 @@ class DatabaseWordbookRepository implements WordbookRepository {
   String get databasePath => _database.dbPath;
 
   @override
+  List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) =>
+      _database.getWordHeadwordsByIds(wordbookId, ids);
+
+  @override
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) =>
       _database.getWordsLiteByIds(wordbookId, ids);
 
@@ -237,6 +243,7 @@ class DatabaseWordbookRepository implements WordbookRepository {
         orderedIds: result.orderedIds!,
         initialEntries: result.entries,
         loadIds: (ids) => getWordsLiteByIds(wordbookId, ids),
+        loadHeadwords: (ids) => getWordHeadwordsByIds(wordbookId, ids),
         snapshotLoader: () => loadWordbookSnapshotInBackground(
           databasePath: _database.dbPath,
           wordbookId: wordbookId,

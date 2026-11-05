@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-06",
+  "version": "1.0.2+3",
+  "targetedTests": {
+    "passed": 55,
+    "randomComparisons": 200,
+    "exitCode": 0
+  },
+  "fullTests": {
+    "passed": 1625,
+    "skipped": 6,
+    "elapsed": "4:10",
+    "exitCode": 0
+  },
+  "nativeReal50k": {
+    "passed": 1,
+    "constructedProgressCases": 2,
+    "sourceUnchanged": true,
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 9,
+    "issues": 0,
+    "exitCode": 0
+  },
+  "format": {
+    "files": 9,
+    "changes": 0,
+    "diffCheck": true
+  },
+  "windowsRelease": {
+    "entry": "lib/main.dart",
+    "seconds": 101.4,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "catalogUiTextAndCallsChanged": false,
+    "audits": "No relevant i18n changes; PLAN_540 audit retained, not rerun or relabeled."
+  },
+  "limitations": [
+    "Scalar headwords/IDs remain O(n), and reads are synchronous.",
+    "Tied-date elapsed time 295514 microseconds is a single observation versus PLAN_542 single 1119463 microseconds, not p95 or a strict controlled benchmark.",
+    "Service-level real word data with constructed progress is not UI/device/IME/TTS/live AI evidence.",
+    "Nonempty collection matching, complete sessions and continuous frame/device gates remain open."
+  ],
+  "logs": [
+    {
+      "path": "build/learning-543-analysis-final.log",
+      "sha256": "43faabbecf269324c9ed677245381c2ae1f2ac1b8873df87bc438344e0262a0e"
+    },
+    {
+      "path": "build/learning-543-analysis.log",
+      "sha256": "63c8d3981cf466228b3128dbeeb22dfc6f86c3be988dfa320a27d6cc6367f972"
+    },
+    {
+      "path": "build/learning-543-full.log",
+      "sha256": "0ee7863fb59785320e761350e63743223ecd83ce44778479eed8a91a635dbc08"
+    },
+    {
+      "path": "build/learning-543-real50k.log",
+      "sha256": "7f765805f9764bf23d6d5c5cf7861e3f64e499dc21744cec0542791e06c9b644"
+    },
+    {
+      "path": "build/learning-543-release.log",
+      "sha256": "a90b4017633b363ad315a41275ed4a23a30368de204fe0b81e4a98125aad8e76"
+    },
+    {
+      "path": "build/learning-543-target.log",
+      "sha256": "27760bf09c2c499a6139ff8725841f05bdc455ea5edefc74f73a324bda96a2f7"
+    }
+  ]
+}
