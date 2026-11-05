@@ -128,6 +128,52 @@ void main() {
     );
   });
 
+  test('mixed batch keeps inline precedence and child fallback isolated', () {
+    final inlineId = words.first.id!;
+    final childId = words.last.id!;
+    sql.execute(
+      'UPDATE words SET entry_json=?, extension_json=NULL WHERE id=?',
+      [
+        jsonEncode({
+          'fields': [
+            {'key': 'examples', 'label': 'Examples', 'value': r'\\\\n'},
+          ],
+        }),
+        inlineId,
+      ],
+    );
+    sql.execute(
+      'UPDATE words SET entry_json=NULL, extension_json=NULL, '
+      'meaning=NULL, primary_gloss=NULL WHERE id=?',
+      [childId],
+    );
+    for (final id in [inlineId, childId]) {
+      sql.execute(
+        'INSERT INTO word_fields '
+        '(word_id,field_key,field_label,field_value_json,sort_order) '
+        'VALUES (?,?,?,?,?)',
+        [
+          id,
+          'examples',
+          'Examples',
+          jsonEncode(['child only']),
+          0,
+        ],
+      );
+    }
+    final inline = database.getFullWordsByIds([inlineId])[inlineId]!;
+    final child = database.hydrateWordEntry(words.last)!;
+    final batch = database.getFullWordsByIds([childId, inlineId]);
+    expect(batch[inlineId]!.toJsonMap(), inline.toJsonMap());
+    expect(batch[childId]!.toJsonMap(), child.toJsonMap());
+    expect(batch[childId]!.fields.single.value, ['child only']);
+    expect(batch[inlineId]!.fields.single.value, isNot(['child only']));
+    expect(
+      batch[inlineId]!.copyWith(word: 'changed').toJsonMap(),
+      inline.copyWith(word: 'changed').toJsonMap(),
+    );
+  });
+
   test('worker recovery preserves the exact hydrated nested content', () async {
     final source = jsonEncode({
       'escaped': r'\\\\\\\\n',

@@ -1,0 +1,14 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full571-c45439b5568e4f99a0abfa64df629b7d",
+  "queueAndDefinitionIds": 50000,
+  "cursor": 2,
+  "receipts": 2,
+  "events": 2,
+  "integrity": "ok",
+  "leaseCount": 0,
+  "sourceUnchanged": true,
+  "nativeExitCode": 0,
+  "profileBuildSeconds": 119.3,
+  "runDuration": "1:22",
+  "limits": "Full suite overlapped native build/run; no p95 or isolated performance comparison."
+}

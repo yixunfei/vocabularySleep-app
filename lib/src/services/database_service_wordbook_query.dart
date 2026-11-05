@@ -568,15 +568,22 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       '(${List.filled(ids.length, '?').join(',')})',
       <Object?>[...ids],
     );
-    final entries = {
-      for (final row in rows)
-        (row['id'] as num).toInt(): WordEntry.fromMap(row),
-    };
+    final entries = <int, WordEntry>{};
+    final fallbackIds = <int>[];
+    for (final row in rows) {
+      final id = (row['id'] as num).toInt();
+      final entry = WordEntry.fromMap(row);
+      // Derive while this word's exact text inputs are still in the small cache.
+      // Keep unresolved entries intact until the child-table fallback is known.
+      if (entry.fields.isEmpty) {
+        fallbackIds.add(id);
+        entries[id] = entry;
+      } else {
+        entries[id] = entry.compactFieldStorage();
+      }
+    }
     // Match hydrateWordEntry: inline fields win; only empty entries use tables.
-    final fallbackIds = [
-      for (final item in entries.entries)
-        if (item.value.fields.isEmpty) item.key,
-    ];
+    if (fallbackIds.isEmpty) return entries;
     final fields = _getWordFieldsByWordIds(fallbackIds);
     return {
       for (final item in entries.entries)

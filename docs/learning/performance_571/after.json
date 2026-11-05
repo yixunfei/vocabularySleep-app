@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "fullSqlMicros": 515268,
+  "fullDecodeMicros": 2552211,
+  "batchHydrateMicros": 3146955,
+  "definitionValidateMicros": 91681,
+  "identityValidateMicros": 294911,
+  "displayMeaningsMicros": 10579,
+  "contentIndexMicros": 325620,
+  "recoveredSessionMicros": 375770,
+  "recoveryMetadataMicros": 114296,
+  "uniqueMeanings": 46835,
+  "contentIndexEquivalent": true,
+  "limitations": "Independent host stages, not additive or page latency. Meaning extraction precedes index building; metadata prewarming follows constructor validation. No transport/peak/p95 claim.",
+  "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+  "rows": 50000,
+  "fullContentEquivalent": true,
+  "sourceUnchanged": true
+}

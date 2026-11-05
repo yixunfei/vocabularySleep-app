@@ -1,0 +1,32 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full571-isolated-41ab3c7d632243ea9aa4ac1c219abbae",
+  "stagesMicros": {
+    "enterFullQueue": 6218104,
+    "firstAnswer": 75198,
+    "exitAndCloseWriter": 736123,
+    "resumeThroughSavedList": 10287157,
+    "secondAnswerAfterResume": 85021,
+    "finalExit": 753306
+  },
+  "baselineRssBytes": 375701504,
+  "sampledMaxRssBytes": 610910208,
+  "processHighWaterBytes": 632651776,
+  "samples": 440,
+  "maxSampleGapMicros": 53931,
+  "frames": 1312,
+  "maxBuildMicros": 50470,
+  "buildsOver16667": 4,
+  "maxRasterMicros": 118190,
+  "independentChecks": {
+    "queueAndDefinitionIds": 50000,
+    "cursor": 2,
+    "receipts": 2,
+    "events": 2,
+    "integrity": "ok",
+    "leaseCount": 0,
+    "sourceUnchanged": true
+  },
+  "nativeExitCode": 0,
+  "duration": "1:09",
+  "limitations": "Single Windows lifecycle, first two answers; no p95 or device gate. No concurrent task build/full suite. Final page retained; RSS not leak proof."
+}

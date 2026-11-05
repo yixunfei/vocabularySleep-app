@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-06",
+  "targetTests": 57,
+  "real50kStage": {
+    "passed": 1,
+    "seconds": 17,
+    "exitCode": 0
+  },
+  "analysis": "2 files; No issues found; exit0",
+  "format": "2 files unchanged",
+  "initialConcurrentFullSuite": {
+    "passed": 1663,
+    "skipped": 13,
+    "failed": 2,
+    "duration": "5:13",
+    "exitCode": 1,
+    "failure": "WAL crash-worker case timed out during native build; late worker code14 and cleanup errno32; logs retained"
+  },
+  "finalFullSuite": {
+    "passed": 1665,
+    "skipped": 13,
+    "duration": "4:14",
+    "exitCode": 0,
+    "changesBetweenRuns": "No code/assertion/timeout changes; task build/native run finished first"
+  },
+  "windowsRelease": {
+    "seconds": 88.0,
+    "exitCode": 0
+  },
+  "nativeProfile": {
+    "buildSeconds": 119.3,
+    "initialRun": "1:22",
+    "isolatedPrebuiltRun": "1:09",
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/AppI18n/copy changes"
+  },
+  "limitations": [
+    "Single desktop run, first two answers; not device/p95 gate",
+    "Entry latency and slow frames did not improve; no overall performance or memory claim",
+    "Existing 1303-line query extension retained; local function edit only"
+  ],
+  "logs": {
+    "build/learning-571-target.log": "93688db484b87ecd697fbfe8c477c09f8c39e9f6a5cd056bfc6b9a81971e94d3",
+    "build/learning-571-stages.log": "f45f8e62e55b92442d42e389137622d8080ffb1d9de398a86fcb3c1dcc5a4927",
+    "build/learning-571-analysis.log": "f3b7d565d010a9397962060b0be08c29af1919f46a692deae17478323d46d5ef",
+    "build/learning-571-full.log": "7795fa18e5d9a60567cb8f3470e1c7e8424976b1e5f11d8ddfc5bb95a86b8961",
+    "build/learning-571-full-serial.log": "df8d6f45ded1ea010d8e4b009e229cbec22363b5d62a34327f936ad2fcb09930",
+    "build/learning-571-native.log": "0420377db1c1741fe6999d220dc40e7e7a21e6376c58f52ecc5a4067f60eb230",
+    "build/learning-571-isolated.log": "3ea1702ee79616abd8a7fd67190aab46277387fad56c760bc9007c587208bc66",
+    "build/learning-571-release.log": "8ff8c914c28e2b86f1530eddd4a723ddd5410005bd13375a57453099358bc464"
+  }
+}
