@@ -22,6 +22,24 @@ class _ReloadRepository extends DatabaseWordbookRepository {
   _ReloadRepository(super.database);
   int wholeBookReads = 0;
   int idPageReads = 0;
+  int historyQueries = 0;
+
+  @override
+  List<int> findWordIdsByCollectionKeys(
+    int wordbookId,
+    List<int> ids,
+    Set<String> keys, {
+    bool trackedHistory = false,
+  }) {
+    if (trackedHistory) historyQueries++;
+    return super.findWordIdsByCollectionKeys(
+      wordbookId,
+      ids,
+      keys,
+      trackedHistory: trackedHistory,
+    );
+  }
+
   Future<void> Function()? beforeSnapshot;
   Future<void> Function(int)? beforeRead;
 
@@ -211,6 +229,55 @@ void main() {
     }
   });
 
+  test(
+    'recorded cross-book representative avoids full history queries',
+    () async {
+      await state.loadSelectedWordbook();
+      final target = database
+          .getWordsLite(book.id, limit: 1, offset: 1999)
+          .single;
+      await database.importWordbook(
+        sourcePath: 'custom:history546',
+        name: 'Other history book',
+        entries: [WordEntryPayload(word: target.word, fields: const [])],
+      );
+      final otherBook = database.getWordbooks().singleWhere(
+        (b) => b.path == 'custom:history546',
+      );
+      final recorded = database.getWordsLite(otherBook.id, limit: 1).single;
+      state.recordPracticeSession(
+        title: 'recorded representative',
+        total: 1,
+        remembered: 0,
+        rememberedWords: const [],
+        weakWords: [target.word],
+        weakEntries: [recorded],
+      );
+      repository.historyQueries = 0;
+      expect(state.practiceWrongNotebookEntries.map((entry) => entry.id), [
+        recorded.id,
+      ]);
+      expect(
+        state.practiceWrongNotebookEntries.single.wordbookId,
+        otherBook.id,
+      );
+      expect(repository.historyQueries, 0);
+      // A later bare-word request must still choose this book, not the recorded
+      // homograph from another book, even though full identities share a key.
+      state.recordPracticeSession(
+        title: 'legacy scope first',
+        total: 1,
+        remembered: 0,
+        rememberedWords: const [],
+        weakWords: [target.word],
+      );
+      expect(repository.historyQueries, 1);
+      expect(state.practiceWrongNotebookEntries.single.id, target.id);
+      expect(state.practiceWrongNotebookEntries.single.wordbookId, book.id);
+      expect(repository.historyQueries, 1);
+    },
+  );
+
   test('sparse legacy practice history decodes only matched pages', () async {
     await state.loadSelectedWordbook();
     final target = database
@@ -224,7 +291,10 @@ void main() {
       rememberedWords: const [],
       weakWords: ['  ${target.word.toUpperCase()}  '],
     );
+    expect(repository.historyQueries, 1);
+    repository.historyQueries = 0;
     expect(state.recentWeakWordEntries.map((entry) => entry.id), [target.id]);
+    expect(repository.historyQueries, 0);
     expect(repository.idPageReads, lessThanOrEqualTo(1));
   });
 

@@ -778,6 +778,13 @@ extension _AppStatePractice on AppState {
     final requested = trackedWords.map(_normalizeTrackedWord).toSet();
     final byTrackingKey = <String, WordEntry>{};
     final byLegacyWord = <String, WordEntry>{};
+    // The recorded representative already wins for a full identity. Resolve it
+    // before scanning; bare-word fallback must still keep scope-first order.
+    for (final entry in _practiceStore.trackedEntriesByWord.values) {
+      final key = _practiceTrackingKeyForEntry(entry);
+      if (key.isNotEmpty && requested.contains(key)) byTrackingKey[key] = entry;
+    }
+    final unresolved = requested.difference(byTrackingKey.keys.toSet());
 
     void addEntries(Iterable<WordEntry> entries) {
       if (entries is IndexedWordEntries && _loadedWordbookId != null) {
@@ -785,33 +792,28 @@ extension _AppStatePractice on AppState {
         final ids = _wordbookRepository.findWordIdsByCollectionKeys(
           _loadedWordbookId!,
           indexed.orderedIds,
-          requested,
+          unresolved,
           trackedHistory: true,
         );
         entries = ids.map((id) => indexed[indexed.indexForId(id)]);
       }
       for (final entry in entries) {
         final trackingKey = _practiceTrackingKeyForEntry(entry);
-        if (trackingKey.isNotEmpty && requested.contains(trackingKey)) {
+        if (trackingKey.isNotEmpty && unresolved.contains(trackingKey)) {
           byTrackingKey.putIfAbsent(trackingKey, () => entry);
         }
         final legacyKey = _normalizeTrackedWord(entry.word);
-        if (legacyKey.isNotEmpty && requested.contains(legacyKey)) {
+        if (legacyKey.isNotEmpty && unresolved.contains(legacyKey)) {
           byLegacyWord.putIfAbsent(legacyKey, () => entry);
         }
       }
     }
 
-    final scope = _scopeWords;
-    addEntries(scope);
-    if (!identical(scope, _words)) addEntries(_words);
-    addEntries(_practiceStore.trackedEntriesByWord.values);
-    // A collection reference can be shared across books. Keep its recorded
-    // representative instead of silently substituting the current book's copy.
-    // Legacy bare-word resolution retains its existing scope-first behavior.
-    for (final entry in _practiceStore.trackedEntriesByWord.values) {
-      final key = _practiceTrackingKeyForEntry(entry);
-      if (key.isNotEmpty && requested.contains(key)) byTrackingKey[key] = entry;
+    if (unresolved.isNotEmpty) {
+      final scope = _scopeWords;
+      addEntries(scope);
+      if (!identical(scope, _words)) addEntries(_words);
+      addEntries(_practiceStore.trackedEntriesByWord.values);
     }
     if (byTrackingKey.isEmpty && byLegacyWord.isEmpty) {
       return const <WordEntry>[];
