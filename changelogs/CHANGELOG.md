@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_559-EQUIVALENT-FIELD-STORAGE] - 2026-11-06
+
+- 恢复DB词条在rawFieldsJson为空且原/派生fields逐成员完全等价时只保留派生存储，跨isolate后直接读取。保留key/label/value/style/tags/media及copyWith语义，不等价的转义/legacy覆盖继续旧路径。
+- 59联合/最终3专项，2000组混合字段及复制对照通过；真实50k完整字段等价、SHA与554一致。实际页面RSS采样最大678555648→631402496 bytes，进程高水位710610944→641359872 bytes；续练22.089秒、进入6.535秒，无速度收益。全部队列身份/两回执事件/SQL/源SHA独立通过。
+- 全量1660通过/10跳过（4:19），4文件分析0 error/warning（2既有info，exit1）及格式通过；Profile83.6秒/运行1:28、Release106.1秒通过。运行后仅补if括号，最终全量/Release覆盖。i18n新增/退休0，无catalog/AppI18n改动，审计未重跑；领域/版本/schema不变。约22秒与约602MiB仍需优化，见PLAN_559及performance_559。
+
 ## [Unreleased-PLAN_558-VALIDATED-RECOVERY-TRANSFER] - 2026-11-06
 
 - 私有worker直接返回已构造并验证的PracticeRecoveredSession，移除Map拆装与主线程重复队列/回执重建。所有DB格式/定义/身份/回执/视图/计数校验仍在worker；缓存少量恢复元数据并返回前预热，公开context仍返回新Map。

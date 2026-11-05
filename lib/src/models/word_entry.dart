@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'word_field.dart';
+import 'word_field_equivalence.dart';
 import 'word_collection_reference.dart';
 
 class WordEntryPayload {
@@ -136,7 +137,30 @@ class WordEntry {
     this.rawContent = '',
     String rawFieldsJson = '',
   }) : _fields = fields,
-       _rawFieldsJson = rawFieldsJson;
+       _rawFieldsJson = rawFieldsJson,
+       _fieldsResolved = false;
+
+  WordEntry._resolved(WordEntry source, List<WordFieldItem> resolved)
+    : id = source.id,
+      wordbookId = source.wordbookId,
+      word = source.word,
+      meaning = source.meaning,
+      examples = source.examples,
+      etymology = source.etymology,
+      roots = source.roots,
+      affixes = source.affixes,
+      variations = source.variations,
+      memory = source.memory,
+      story = source.story,
+      entryUid = source.entryUid,
+      primaryGloss = source.primaryGloss,
+      schemaVersion = source.schemaVersion,
+      sortIndex = source.sortIndex,
+      sourcePayloadJson = source.sourcePayloadJson,
+      rawContent = source.rawContent,
+      _fields = List.of(resolved),
+      _rawFieldsJson = '',
+      _fieldsResolved = true;
 
   final int? id;
   final int wordbookId;
@@ -157,6 +181,7 @@ class WordEntry {
   final String rawContent;
   final List<WordFieldItem> _fields;
   final String _rawFieldsJson;
+  final bool _fieldsResolved;
 
   // [性能] fields 合并结果缓存：
   // 该 getter 会做 jsonDecode + 合并，被 displayMeaning / summaryMeaningText /
@@ -237,6 +262,7 @@ class WordEntry {
   };
 
   List<WordFieldItem> get fields {
+    if (_fieldsResolved) return _fields;
     final cached = _fieldsCache[this];
     if (cached != null) {
       return cached;
@@ -252,6 +278,15 @@ class WordEntry {
     ]);
     _fieldsCache[this] = merged;
     return merged;
+  }
+
+  /// Compact DB recovery snapshots only when copyWith retains exact semantics.
+  /// Non-idempotent escaping or fallback merging must keep the original storage.
+  WordEntry compactFieldStorage() {
+    if (_fieldsResolved || _rawFieldsJson.isNotEmpty) return this;
+    final resolved = fields;
+    if (!equivalentWordFields(_fields, resolved)) return this;
+    return WordEntry._resolved(this, resolved);
   }
 
   bool get _canUseMeaningFastPath => _fields.isEmpty && _rawFieldsJson.isEmpty;

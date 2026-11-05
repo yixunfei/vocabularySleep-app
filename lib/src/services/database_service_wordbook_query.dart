@@ -580,9 +580,11 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     final fields = _getWordFieldsByWordIds(fallbackIds);
     return {
       for (final item in entries.entries)
-        item.key: (fields[item.key]?.isNotEmpty ?? false)
-            ? item.value.copyWith(fields: fields[item.key])
-            : item.value,
+        item.key:
+            ((fields[item.key]?.isNotEmpty ?? false)
+                    ? item.value.copyWith(fields: fields[item.key])
+                    : item.value)
+                .compactFieldStorage(),
     };
   }
 

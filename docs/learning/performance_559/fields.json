@@ -1,0 +1,13 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "fullSqlMicros": 493216,
+  "fullDecodeMicros": 11899558,
+  "batchHydrateMicros": 16625560,
+  "definitionValidateMicros": 112879,
+  "identityValidateMicros": 553498,
+  "recoveredSessionMicros": 650805,
+  "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+  "rows": 50000,
+  "fullContentEquivalent": true,
+  "sourceUnchanged": true
+}
