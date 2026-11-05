@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-06",
+  "plan": 565,
+  "realBackup": {
+    "passed": 1,
+    "duration": "0:15",
+    "exitCode": 0,
+    "checks": 6
+  },
+  "default": {
+    "skipped": 1,
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 1,
+    "result": "No issues found",
+    "exitCode": 0
+  },
+  "format": "1 file unchanged",
+  "productionChanges": false,
+  "decision": "Retain current production cache and full integrity_check. Limited savings do not yet justify larger transient memory; prioritize full word recovery cost.",
+  "fullSuiteAndRelease": "Not rerun: read-only opt-in test only; PLAN_564 remains latest production evidence",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not rerun; no UI/catalog/AppI18n changes"
+  },
+  "references": [
+    "https://www.sqlite.org/pragma.html#pragma_cache_size",
+    "https://www.sqlite.org/pragma.html#pragma_integrity_check"
+  ],
+  "logs": {
+    "build\\learning-565-analysis.log": {
+      "sha256": "c8c74e557c8318dcce01f9cb687408b259b23d95ed65c3f38149d52be06359da"
+    },
+    "build\\learning-565-cache.log": {
+      "sha256": "5b6ba4abb7cea682acc0cd1dd74eefc50bc38fa71b6cd4da1278d838f0e12720"
+    },
+    "build\\learning-565-default.log": {
+      "sha256": "10c9727b6a175a6644c414681b1bb6b805d19051d7e21e0d385d23230492f1c3"
+    },
+    "build\\learning-565-format.log": {
+      "sha256": "56d314280a92aac617eeeacbfee28ae9d98c01fb997840fdb15f112fcf773615"
+    }
+  }
+}
