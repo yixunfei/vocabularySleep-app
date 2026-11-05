@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-06",
+  "plan": 552,
+  "targetTests": 60,
+  "finalRecoveryTests": 15,
+  "fullSuite": {
+    "passed": 1646,
+    "skipped": 9,
+    "duration": "4:11",
+    "exitCode": 0
+  },
+  "analysis": "4 files, no issues",
+  "format": "4 files, unchanged",
+  "windowsRelease": {
+    "seconds": 96.7,
+    "exitCode": 0,
+    "target": "lib/main.dart"
+  },
+  "real50k": {
+    "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\queue552-final-d851154e4ba84ad298ec43173314681e",
+    "baselineReadMicros": 29629958,
+    "directTransportReadMicros": 20543646,
+    "finalReadMicros": 19790299,
+    "exitCode": 0,
+    "sourceUnchanged": true
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no copy/catalog/AppI18n changes"
+  },
+  "limitations": [
+    "Single service measurements, not p95 or page frames",
+    "Full recovery remains about 19.8 seconds; performance gate remains open",
+    "Full rich-word materialization and isolate copying remain; peak memory unmeasured",
+    "Physical Android/IME/TTS and real AI gates remain",
+    "No schema/format or canonical/old-owner compatibility changes"
+  ],
+  "logs": {
+    "build\\learning-552-after.log": {
+      "sha256": "1e54d2689812bed63a50ac5a230d71a9ebe6270b441315a4c2df7d6836eee08a"
+    },
+    "build\\learning-552-analyze.log": {
+      "sha256": "9070172cd4634922f256c7a5523f4008dabf08675ac7cf06d67aee0029b706a9"
+    },
+    "build\\learning-552-batch-target.log": {
+      "sha256": "93829e45376efbc0d0e1d8745dfb9688c48922f5e69950c1b8189d32d886ef76"
+    },
+    "build\\learning-552-before.log": {
+      "sha256": "649487a4b9bd0f5071a539d5b23b2e02bee63e5c4341059c3cbfebff0366eff7"
+    },
+    "build\\learning-552-final.log": {
+      "sha256": "1e54d2689812bed63a50ac5a230d71a9ebe6270b441315a4c2df7d6836eee08a"
+    },
+    "build\\learning-552-format.log": {
+      "sha256": "20edeb1f47f7b9ab73adc166304f89551f151e46e67e2fad44795b46309cd839"
+    },
+    "build\\learning-552-full.log": {
+      "sha256": "88dcf1f095341545b365859c95e3a11303a3db36d12776a6c8d7c3d7677d0ad4"
+    },
+    "build\\learning-552-parity.log": {
+      "sha256": "423defeab7a5d8d37ca4ae603ceba1229bc2b235173fb709be398653d5e105a7"
+    },
+    "build\\learning-552-release.log": {
+      "sha256": "54396a18a8ad0fb8fe5e62bd7274530414152138cec19de7ddc7c196c2367417"
+    },
+    "build\\learning-552-target.log": {
+      "sha256": "2ba8d77b230b0368da1277a79045cfe1982bd46be2724aff39adc10c04af68af"
+    }
+  }
+}

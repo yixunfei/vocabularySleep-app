@@ -9,6 +9,7 @@ import 'package:vocabulary_sleep_app/src/models/practice_session_snapshot.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/models/word_field.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/practice_session_writer.dart';
@@ -95,6 +96,72 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
     await temp.delete(recursive: true);
+  });
+
+  test('bounded full reads preserve child fields and exact IDs', () {
+    final id = words.first.id!;
+    sql.execute('UPDATE words SET entry_json=NULL, meaning=NULL WHERE id=?', [
+      id,
+    ]);
+    sql.execute(
+      'INSERT INTO word_fields '
+      '(word_id,field_key,field_label,field_value_json,sort_order) '
+      'VALUES (?,?,?,?,?)',
+      [
+        id,
+        'examples',
+        'Examples',
+        jsonEncode(['first', 'second']),
+        0,
+      ],
+    );
+    final expected = database.hydrateWordEntry(words.first)!;
+    expect(expected.fields.single.value, ['first', 'second']);
+    final batch = database.getFullWordsByIds([words.last.id!, id, id, -1]);
+    expect(batch.keys.toSet(), {id, words.last.id!});
+    expect(batch[id]!.toJsonMap(), expected.toJsonMap());
+    expect(database.getFullWordsByIds([]), isEmpty);
+    expect(database.getFullWordsByIds(List.filled(100, id)).length, 1);
+    expect(
+      () => database.getFullWordsByIds(List.filled(101, id)),
+      throwsArgumentError,
+    );
+  });
+
+  test('worker recovery preserves the exact hydrated nested content', () async {
+    final source = jsonEncode({
+      'escaped': r'\\\\\\\\n',
+      'path': r'C:\\notes\\file',
+    });
+    sql.execute('UPDATE words SET source_payload_json=? WHERE id=?', [
+      source,
+      words.first.id,
+    ]);
+    final rich = WordEntry(
+      id: words.first.id,
+      wordbookId: words.first.wordbookId,
+      word: words.first.word,
+      fields: const [
+        WordFieldItem(key: 'meaning', label: 'Meaning', value: 'first meaning'),
+        WordFieldItem(
+          key: 'examples',
+          label: 'Examples',
+          value: ['one example', 'second example'],
+        ),
+      ],
+    );
+    sql.execute('UPDATE words SET entry_json=? WHERE id=?', [
+      jsonEncode(rich.toJsonMap()),
+      words.first.id,
+    ]);
+    final expected = database.hydrateWordEntry(words.first)!;
+    await open();
+    await writer!.registerRecovery(
+      context(queue: [expected]),
+      view.toJsonMap(),
+    );
+    final recovered = await writer!.readRecovery('recovery');
+    expect(recovered.words.single.toJsonMap(), expected.toJsonMap());
   });
 
   test(

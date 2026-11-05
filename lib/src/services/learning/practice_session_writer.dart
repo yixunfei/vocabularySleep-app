@@ -140,9 +140,7 @@ final class PracticeSessionWriter {
       view: data['view'] as Map,
       status: data['status'] as String,
       cursor: data['cursor'] as int,
-      words: (data['words'] as List)
-          .map((w) => WordEntry.fromJsonMap((w as Map).cast<String, Object?>()))
-          .toList(),
+      words: (data['words'] as List).cast<WordEntry>(),
       answers: (data['answers'] as List)
           .map(
             (a) => PracticeRecoveredAnswer(

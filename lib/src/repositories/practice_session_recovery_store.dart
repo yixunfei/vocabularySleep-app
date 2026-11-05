@@ -132,7 +132,15 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
       throw const FormatException('Recovery queue incomplete');
     }
     final words = <WordEntry>[];
+    var batchWords = const <int, WordEntry>{};
     for (var i = 0; i < queue.length; i++) {
+      if (i % 100 == 0) {
+        final end = (i + 100).clamp(0, queue.length);
+        batchWords = projections.getFullWordsByIds([
+          for (var index = i; index < end; index++)
+            if ((queue[index] as Map)['id'] case final int id when id > 0) id,
+        ]);
+      }
       final spec = queue[i] as Map;
       if (storedQueue[i]['question_index'] != i ||
           storedQueue[i]['word_id'] != spec['id']) {
@@ -144,20 +152,7 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
           (spec['temporary'] as Map).cast<String, Object?>(),
         );
       } else {
-        // Never let hydrate fall back to another word after an ID was deleted.
-        final exists = db.select(
-          'SELECT id FROM words WHERE id=? AND wordbook_id=?',
-          [spec['id'], spec['wordbookId']],
-        );
-        if (exists.isNotEmpty) {
-          word = projections.hydrateWordEntry(
-            WordEntry(
-              id: spec['id'] as int,
-              wordbookId: spec['wordbookId'] as int,
-              word: spec['word'] as String,
-            ),
-          );
-        }
+        word = batchWords[spec['id']];
       }
       if (word == null || !PracticeRecoveryContext.matches(spec, word)) {
         throw StateError('Recovery word deleted or identity changed');
@@ -192,7 +187,9 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
       'view': result.view,
       'status': result.status,
       'cursor': result.cursor,
-      'words': words.map((w) => w.toJsonMap()).toList(),
+      // Internal isolate transport: preserve the already hydrated objects.
+      // A JSON round-trip would reparse every field on the receiving isolate.
+      'words': words,
       'answers': answers
           .map((a) => {'index': a.index, 'payload': a.payload})
           .toList(),

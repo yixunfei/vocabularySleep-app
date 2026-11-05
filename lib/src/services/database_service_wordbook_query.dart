@@ -559,6 +559,33 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     return rows.map(_wordEntryLiteFromRow).toList(growable: false);
   }
 
+  /// Exact IDs only: recovery must never fall back to a same-word replacement.
+  Map<int, WordEntry> getFullWordsByIds(List<int> ids) {
+    if (ids.length > 100) throw ArgumentError.value(ids.length, 'ids.length');
+    if (ids.isEmpty) return const {};
+    final rows = _selectMaps(
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE id IN '
+      '(${List.filled(ids.length, '?').join(',')})',
+      <Object?>[...ids],
+    );
+    final entries = {
+      for (final row in rows)
+        (row['id'] as num).toInt(): WordEntry.fromMap(row),
+    };
+    // Match hydrateWordEntry: inline fields win; only empty entries use tables.
+    final fallbackIds = [
+      for (final item in entries.entries)
+        if (item.value.fields.isEmpty) item.key,
+    ];
+    final fields = _getWordFieldsByWordIds(fallbackIds);
+    return {
+      for (final item in entries.entries)
+        item.key: (fields[item.key]?.isNotEmpty ?? false)
+            ? item.value.copyWith(fields: fields[item.key])
+            : item.value,
+    };
+  }
+
   WordEntry? hydrateWordEntry(WordEntry entry) {
     final wordId = entry.id;
     if (wordId != null && wordId > 0) {

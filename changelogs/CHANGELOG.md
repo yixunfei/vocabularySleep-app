@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_552-RECOVERY-TRANSPORT] - 2026-11-06
+
+- 恢复worker直接传递完整WordEntry，取消Map/JSON重复解析；持久词条按最多100个精确ID批量读取，保留子表字段fallback及所有身份/回执校验，不回退同形词。schema/format2不变。
+- 同源真实50k独立副本单次完整恢复29.629958→20.543646（直接传输）→19.790299秒（批量读取），注册379.931ms；全部身份/顺序/定义、源SHA、独立SQL完整性/题位/租约均通过。仍非性能达标或页面p95，不宣称内存峰值改善。
+- 60联合恢复专项、最终15恢复测试、全量1646通过/9跳过（4:11），4文件分析/格式及Windows Release96.7秒通过。i18n新增/退休0，无文案/catalog/AppI18n改动，审计未重跑。领域与1.0.2+3不变；完整页面/峰值/真机继续待验。见PLAN_552与performance_552。
+
 ## [Unreleased-PLAN_551-FULL-QUEUE-CAPACITY] - 2026-11-06
 
 - 修复全作用域可传50k而恢复定义/原生ledger只接受10k的链路缺口；真实定义8680143字节原被1MiB拒绝。统一运行时50000条/16MiB双重上限，保留16KiB临时词条及身份/长度校验；format2/schema不变，不做canonical迁移或旧owner兼容。
