@@ -287,42 +287,43 @@ class WordbookImportService {
       onProgress(processed, total);
     }
 
+    Object? decoded;
     try {
-      final decoded = jsonDecode(content);
-      if (decoded is List) {
+      decoded = jsonDecode(content);
+    } on FormatException {
+      // Only decoding failures select JSONL; consumer failures must propagate.
+    }
+    if (decoded is List) {
+      var count = 0;
+      final total = decoded.length;
+      reportProgress(0, total, force: true);
+      for (var index = 0; index < total; index += 1) {
+        count += emitPayload(decoded[index], index);
+        reportProgress(index + 1, total);
+      }
+      reportProgress(total, total, force: true);
+      return count;
+    }
+
+    if (decoded is Map) {
+      final container = _resolveRecordContainer(
+        decoded.cast<String, Object?>(),
+      );
+      if (container != null) {
         var count = 0;
-        final total = decoded.length;
+        final total = container.length;
         reportProgress(0, total, force: true);
         for (var index = 0; index < total; index += 1) {
-          count += emitPayload(decoded[index], index);
+          count += emitPayload(container[index], index);
           reportProgress(index + 1, total);
         }
         reportProgress(total, total, force: true);
         return count;
       }
-
-      if (decoded is Map) {
-        final container = _resolveRecordContainer(
-          decoded.cast<String, Object?>(),
-        );
-        if (container != null) {
-          var count = 0;
-          final total = container.length;
-          reportProgress(0, total, force: true);
-          for (var index = 0; index < total; index += 1) {
-            count += emitPayload(container[index], index);
-            reportProgress(index + 1, total);
-          }
-          reportProgress(total, total, force: true);
-          return count;
-        }
-        reportProgress(0, 1, force: true);
-        final count = emitPayload(decoded, 0);
-        reportProgress(1, 1, force: true);
-        return count;
-      }
-    } catch (_) {
-      // Fall back to JSONL / concatenated object parser below.
+      reportProgress(0, 1, force: true);
+      final count = emitPayload(decoded, 0);
+      reportProgress(1, 1, force: true);
+      return count;
     }
 
     final lines = content.split(RegExp(r'\r?\n'));
@@ -346,14 +347,16 @@ class WordbookImportService {
       buffer.clear();
       if (chunk.isEmpty) continue;
 
+      Object? decodedRow;
       try {
-        final decoded = jsonDecode(chunk);
-        count += emitPayload(decoded, processed);
-        processed += 1;
-        reportProgress(processed, null);
-      } catch (_) {
-        // Ignore malformed rows.
+        decodedRow = jsonDecode(chunk);
+      } on FormatException {
+        // Ignore malformed rows, but never swallow persistence/callback errors.
+        continue;
       }
+      count += emitPayload(decodedRow, processed);
+      processed += 1;
+      reportProgress(processed, null);
     }
 
     reportProgress(processed, null, force: true);

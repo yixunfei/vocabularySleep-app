@@ -20,12 +20,7 @@ extension AppDatabaseServiceCore on AppDatabaseService {
       }
       return result;
     } catch (_) {
-      if (depth == 0) {
-        _db.execute('ROLLBACK;');
-      } else {
-        _db.execute('ROLLBACK TO SAVEPOINT $savepoint;');
-        _db.execute('RELEASE SAVEPOINT $savepoint;');
-      }
+      _rollbackTransactionIfActive(depth, savepoint);
       rethrow;
     } finally {
       _transactionDepth = depth;
@@ -51,15 +46,22 @@ extension AppDatabaseServiceCore on AppDatabaseService {
       }
       return result;
     } catch (_) {
-      if (depth == 0) {
-        _db.execute('ROLLBACK;');
-      } else {
-        _db.execute('ROLLBACK TO SAVEPOINT $savepoint;');
-        _db.execute('RELEASE SAVEPOINT $savepoint;');
-      }
+      _rollbackTransactionIfActive(depth, savepoint);
       rethrow;
     } finally {
       _transactionDepth = depth;
+    }
+  }
+
+  void _rollbackTransactionIfActive(int depth, String savepoint) {
+    // SQLITE_FULL and RAISE(ROLLBACK) can already end the whole transaction,
+    // including its savepoints. A second rollback would hide the original error.
+    if (_db.autocommit) return;
+    if (depth == 0) {
+      _db.execute('ROLLBACK;');
+    } else {
+      _db.execute('ROLLBACK TO SAVEPOINT $savepoint;');
+      _db.execute('RELEASE SAVEPOINT $savepoint;');
     }
   }
 

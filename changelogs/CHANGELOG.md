@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_530-IMPORT-ERROR] - 2026-11-05
+
+- 修复SQLite已自动结束事务后再次ROLLBACK覆盖原始错误；同步/异步路径共用autocommit检查，活动事务和嵌套savepoint继续正常回滚。
+- 修复同步JSON/JSONL解析器吞掉写入和回调异常、误报部分成功；仅解码FormatException进入格式降级，消费者异常原样传播。
+- 新增25项故障/回调测试，联合92通过；全量1571通过3 opt-in跳过（4:49），五文件分析无问题、格式/差异通过，Windows Release129.1秒通过。Android构建/真机磁盘满未在本轮复验。
+- i18n新增/退休0，未触达catalog或文案调用；格式/schema/产品范围不变，旧迁移兼容暂缓。详见PLAN_530。
+
 ## [Unreleased-PLAN_529-TODAY-COUNTS-QUERY] - 2026-11-02
 
 - 新增答题事件日期覆盖索引，通过4096条有界探测选择事件优先/原词书优先查询，空书提前返回；保持日期/词书/种类/重复计次语义，不缓存ID。初始化补建索引，表/字段/schema版本/答案事务不变，旧迁移兼容暂缓。
