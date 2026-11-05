@@ -413,6 +413,7 @@ extension _AppStatePlayback on AppState {
   }
 
   Future<void> _stopPlaybackImpl() async {
+    _pronunciationPreviewGeneration += 1;
     try {
       _playbackStore.playSessionId += 1;
       await _playback.stop();

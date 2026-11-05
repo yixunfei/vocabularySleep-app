@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_534-PREVIEW-GENERATION] - 2026-11-05
+
+- 修复旧发音请求迟到失败后覆盖新请求提示、重启旧词本地回退的问题。预览按代次校验，stop失效在途请求，销毁后不再发起预览；错误通知监听器同步重入后也重新检查。有效远端失败的本地降级保持，未改底层音频取消语义。
+- 五项竞争回归均先在原实现失败，修复后联合TTS服务24通过，全量1578通过/3 opt-in跳过（4:30）；目标分析0 error/warning、5既有构造风格info（命令退出1），格式/差异通过，Windows Release108.7秒通过。
+- i18n新增/退休0，16478 key/1075占位审计通过；维护3520未引用/417旧source/15 ready、fatal0，旧helper/插值0；无历史清理。未做新Android构建或真机发声/IME验收，详见PLAN_534和verification_534。
+
 ## [Unreleased-PLAN_533-SEARCH-PAGING] - 2026-11-05
 
 - 扩展真实50k实际搜索页：四模式各命中/无结果5预热+25样本（200有效样本）；p95 all 387.858/378.657ms、word 253.047/252.166ms、meaning 397.889/370.372ms、fuzzy 262.742/399.285ms，含160ms防抖及tester轮询。单次Windows Profile，不泛化为真机达标或前后优化收益。

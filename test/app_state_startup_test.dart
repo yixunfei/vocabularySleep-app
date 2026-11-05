@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:vocabulary_sleep_app/src/models/play_config.dart';
@@ -15,6 +17,31 @@ import 'package:vocabulary_sleep_app/src/services/weather_service.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state.dart';
 import 'test_support/app_state_test_doubles.dart';
+
+class _PendingPreviewPlayback extends TrackingPlaybackService {
+  final pending = <Completer<void>>[];
+
+  @override
+  Future<void> speakText(String text, PlayConfig config) {
+    speakTextTexts.add(text);
+    speakTextConfigs.add(config);
+    final completion = Completer<void>();
+    pending.add(completion);
+    return completion.future;
+  }
+}
+
+AppState _previewState(_PendingPreviewPlayback playback) {
+  final state = _createState(playback: playback);
+  state.updateConfig(
+    PlayConfig.defaults.copyWith(
+      tts: PlayConfig.defaults.tts.copyWith(
+        provider: TtsProviderType.aliyunBailian,
+      ),
+    ),
+  );
+  return state;
+}
 
 class _MemoryDatabaseService extends AppDatabaseService {
   _MemoryDatabaseService() : super(WordbookImportService());
@@ -252,6 +279,74 @@ void main() {
       );
       expect(playback.speakTextConfigs.last.tts.localVoice, 'LocalSystemVoice');
       expect(state.error, contains('remote failed'));
+    },
+  );
+
+  for (final duringFallback in [false, true]) {
+    test('stale preview error is ignored, fallback=$duringFallback', () async {
+      final playback = _PendingPreviewPlayback();
+      final state = _previewState(playback);
+      final old = state.previewPronunciation('old');
+      if (duringFallback) {
+        playback.pending.first.completeError(StateError('remote failed'));
+        await Future<void>.delayed(Duration.zero);
+        expect(playback.pending.length, 2);
+      }
+      final errorBefore = state.error;
+      final oldPending = playback.pending.last;
+      final current = state.previewPronunciation('current');
+      playback.pending.last.complete();
+      await current;
+      var notices = 0;
+      state.addListener(() => notices++);
+      oldPending.completeError(StateError('stale failure'));
+      await Future<void>.delayed(Duration.zero);
+      expect(playback.speakTextTexts.last, 'current');
+      expect(state.error, errorBefore);
+      expect(notices, 0);
+      await old;
+    });
+  }
+
+  for (final action in ['dispose', 'stop']) {
+    test('preview failure after $action cannot restart speech', () async {
+      final playback = _PendingPreviewPlayback();
+      final state = _previewState(playback);
+      final old = state.previewPronunciation('old');
+      if (action == 'dispose') {
+        state.dispose();
+      } else {
+        await state.stop();
+      }
+      final errorBefore = state.error;
+      playback.pending.first.completeError(StateError('late failure'));
+      await Future<void>.delayed(Duration.zero);
+      expect(playback.pending.length, 1);
+      expect(state.error, errorBefore);
+      await old;
+      if (action == 'dispose') {
+        await state.previewPronunciation('after dispose');
+        expect(playback.pending.length, 1);
+      }
+    });
+  }
+
+  test(
+    'preview error notification reentry cannot start old fallback',
+    () async {
+      final playback = _PendingPreviewPlayback();
+      final state = _previewState(playback);
+      final old = state.previewPronunciation('old');
+      Future<void>? current;
+      state.addListener(() {
+        current ??= state.previewPronunciation('current');
+      });
+      playback.pending.first.completeError(StateError('remote failed'));
+      await Future<void>.delayed(Duration.zero);
+      expect(playback.speakTextTexts, ['old', 'current']);
+      playback.pending.last.complete();
+      await current;
+      await old;
     },
   );
 

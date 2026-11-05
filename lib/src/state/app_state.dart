@@ -259,6 +259,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   final LinkedHashMap<int, WordMemoryProgress?> _memoryProgressIndex =
       LinkedHashMap<int, WordMemoryProgress?>();
   bool _disposed = false;
+  int _pronunciationPreviewGeneration = 0;
   int _ambientSyncGeneration = 0;
 
   FocusService get focusService => _focusService;
@@ -2513,7 +2514,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> previewPronunciation(String word) async {
     final target = word.trim();
-    if (target.isEmpty) return;
+    if (_disposed || target.isEmpty) return;
+    final generation = ++_pronunciationPreviewGeneration;
+    bool isCurrent() =>
+        !_disposed && generation == _pronunciationPreviewGeneration;
     final configSnapshot = _config;
     final isRemotePreview =
         configSnapshot.tts.provider != TtsProviderType.local;
@@ -2521,6 +2525,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       await _playback.speakText(target, configSnapshot);
       return;
     } catch (error, stackTrace) {
+      if (!isCurrent()) return;
       _log.e(
         'app_state',
         'preview pronunciation failed',
@@ -2537,7 +2542,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         params: <String, Object?>{'error': 'preview pronunciation: $error'},
       );
       _notifyStateChanged();
-      if (!isRemotePreview) {
+      // Error listeners may synchronously start another preview or stop playback.
+      if (!isRemotePreview || !isCurrent()) {
         return;
       }
 
@@ -2554,6 +2560,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       try {
         await _playback.speakText(target, fallbackConfig);
       } catch (fallbackError, fallbackStackTrace) {
+        if (!isCurrent()) return;
         _log.e(
           'app_state',
           'preview pronunciation local fallback failed',
