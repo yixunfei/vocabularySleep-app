@@ -88,6 +88,7 @@ LearningTodayPlan buildLearningTodayPlan({
   final newQuota = math.max(0, (goal?.dailyNewQuota ?? 10) - newCompleted);
   final limit = goal?.dailyReviewLimit ?? 100;
   final remaining = math.max(0, limit - reviewCompleted);
+  final exhausted = limit > 0 && remaining == 0;
   final schedule = const Sm2LearningScheduler().buildDailySchedule(
     scope: IndexedWordEntries(
       orderedIds: mismatch
@@ -97,22 +98,21 @@ LearningTodayPlan buildLearningTodayPlan({
       loadIds: (pageIds) => [for (final id in pageIds) scope[unique[id]!]],
     ),
     progressByWordId: progress,
-    // Scheduler's zero means unlimited; handle exhausted quotas below.
+    // Zero still means unlimited; exhausted goals request counts only.
     dailyReviewLimit: remaining,
     newWordQuota: newQuota,
     includeDueForecast: false,
+    includeDueEntries: !exhausted,
     now: now,
   );
-  final exhausted = limit > 0 && remaining == 0;
   return LearningTodayPlan(
     wordbookId: wordbookId,
     generatedAt: now,
     revision: revision,
     newCompleted: newCompleted,
     reviewCompleted: reviewCompleted,
-    overflowCount:
-        schedule.overflowCount + (exhausted ? schedule.dueEntries.length : 0),
-    due: exhausted ? [] : schedule.dueEntries,
+    overflowCount: schedule.overflowCount,
+    due: schedule.dueEntries,
     fresh: schedule.newEntries,
     goalScopeMismatch: mismatch,
   );

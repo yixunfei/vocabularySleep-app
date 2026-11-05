@@ -44,6 +44,7 @@ abstract class LearningScheduler {
   /// - [progressByWordId]：词 id → SM-2 进度（只读）。
   /// - [dailyReviewLimit]：每日到期复习上限；<= 0 表示不设限。
   /// - [newWordQuota]：每日新词配额；<= 0 表示不引入新词。
+  /// - [includeDueEntries]：false时只统计到期数并全部计入overflow，不读复习词条。
   /// - [includeDueForecast]：只需要今日队列时可跳过七日预测遍历。
   /// - [now]：可注入时间，便于测试与跨日边界复现。
   LearningSchedule buildDailySchedule({
@@ -52,6 +53,7 @@ abstract class LearningScheduler {
     int dailyReviewLimit = 0,
     int newWordQuota = 0,
     bool includeDueForecast = true,
+    bool includeDueEntries = true,
     DateTime? now,
   });
 
@@ -74,22 +76,34 @@ class Sm2LearningScheduler implements LearningScheduler {
     int dailyReviewLimit = 0,
     int newWordQuota = 0,
     bool includeDueForecast = true,
+    bool includeDueEntries = true,
     DateTime? now,
   }) {
     final referenceTime = now ?? DateTime.now();
     final due = <WordEntry>[];
     final fresh = <WordEntry>[];
+    var dueCount = 0;
 
     if (scope is IndexedWordEntries) {
+      final dueIndices = <int>[];
       for (var index = 0; index < scope.length; index++) {
         final id = scope.orderedIds[index];
         final progress = id <= 0 ? null : progressByWordId[id];
         if (progress == null || !progress.isTracked) {
           if (fresh.length < newWordQuota) fresh.add(scope[index]);
         } else if (_isDue(progress, referenceTime)) {
-          due.add(scope[index]);
+          dueCount++;
+          if (includeDueEntries) dueIndices.add(index);
         }
       }
+      due.addAll(
+        _indexedDueEntries(
+          scope,
+          dueIndices,
+          progressByWordId,
+          dailyReviewLimit,
+        ),
+      );
     } else {
       for (final entry in scope) {
         final progress = _progressFor(entry, progressByWordId);
@@ -100,30 +114,37 @@ class Sm2LearningScheduler implements LearningScheduler {
           continue;
         }
         if (_isDue(progress, referenceTime)) {
-          due.add(entry);
+          dueCount++;
+          if (includeDueEntries) due.add(entry);
         }
       }
     }
 
-    // 最逾期优先；从未到期的按 lastPlayed 升序，保持确定性。
-    due.sort((left, right) {
-      final leftProgress = progressByWordId[left.id]!;
-      final rightProgress = progressByWordId[right.id]!;
-      final leftReview = leftProgress.nextReview;
-      final rightReview = rightProgress.nextReview;
-      if (leftReview == null && rightReview == null) {
+    if (scope is! IndexedWordEntries) {
+      // Null review first, then review instant and lowercase headword.
+      due.sort((left, right) {
+        final leftProgress = progressByWordId[left.id]!;
+        final rightProgress = progressByWordId[right.id]!;
+        final leftReview = leftProgress.nextReview;
+        final rightReview = rightProgress.nextReview;
+        if (leftReview == null && rightReview == null) {
+          return left.word.toLowerCase().compareTo(right.word.toLowerCase());
+        }
+        if (leftReview == null) return -1;
+        if (rightReview == null) return 1;
+        final order = leftReview.compareTo(rightReview);
+        if (order != 0) return order;
         return left.word.toLowerCase().compareTo(right.word.toLowerCase());
-      }
-      if (leftReview == null) return -1;
-      if (rightReview == null) return 1;
-      final order = leftReview.compareTo(rightReview);
-      if (order != 0) return order;
-      return left.word.toLowerCase().compareTo(right.word.toLowerCase());
-    });
+      });
+    }
 
-    final limited = dailyReviewLimit > 0 && due.length > dailyReviewLimit;
+    final limited = dailyReviewLimit > 0 && dueCount > dailyReviewLimit;
     final dueKept = limited ? due.take(dailyReviewLimit) : due;
-    final overflow = limited ? due.length - dailyReviewLimit : 0;
+    final overflow = !includeDueEntries
+        ? dueCount
+        : limited
+        ? dueCount - dailyReviewLimit
+        : 0;
 
     return LearningSchedule(
       dueEntries: List<WordEntry>.unmodifiable(dueKept),
@@ -138,6 +159,40 @@ class Sm2LearningScheduler implements LearningScheduler {
             )
           : const <int>[],
     );
+  }
+
+  List<WordEntry> _indexedDueEntries(
+    IndexedWordEntries scope,
+    List<int> indices,
+    Map<int, WordMemoryProgress> progress,
+    int limit,
+  ) {
+    int? review(int index) =>
+        progress[scope.orderedIds[index]]!.nextReview?.microsecondsSinceEpoch;
+    final dateCounts = <int?, int>{};
+    for (final index in indices) {
+      final date = review(index);
+      dateCounts[date] = (dateCounts[date] ?? 0) + 1;
+    }
+    // Read tied headwords in source order, not random sort-comparator order.
+    // Keep only scalar strings; the source still owns its bounded row cache.
+    final headwords = <int, String>{
+      for (final index in indices)
+        if (dateCounts[review(index)]! > 1)
+          index: scope[index].word.toLowerCase(),
+    };
+    indices.sort((left, right) {
+      final a = review(left);
+      final b = review(right);
+      if (a == null && b != null) return -1;
+      if (a != null && b == null) return 1;
+      final order = a == null ? 0 : a.compareTo(b!);
+      if (order != 0) return order;
+      if (left == right) return 0;
+      return headwords[left]!.compareTo(headwords[right]!);
+    });
+    final kept = limit > 0 ? indices.take(limit) : indices;
+    return [for (final index in kept) scope[index]];
   }
 
   @override
