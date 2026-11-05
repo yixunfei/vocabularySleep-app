@@ -48,17 +48,29 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
   Future<void> _prepareSession() async {
     if (!mounted ||
         _preparingSession ||
-        _sessionWords.isEmpty ||
-        _isCompleted ||
+        (_pendingQueueSource == null &&
+            (_sessionWords.isEmpty || _isCompleted)) ||
         _preparationStatus == PracticePreparationStatus.ready) {
       return;
     }
     final state = ref.read(appStateProvider);
     if (!state.isModuleEnabled(ModuleIds.practice)) return;
-    final sessionId = _sessionEngine.snapshot.sessionId;
+    var sessionId = _sessionEngine.snapshot.sessionId;
     _preparingSession = true;
     _updatePreparationStatus(PracticePreparationStatus.loading);
     try {
+      if (_pendingQueueSource case final source?) {
+        final words = await source.snapshot();
+        if (!mounted ||
+            state.isDisposed ||
+            !state.isModuleEnabled(ModuleIds.practice) ||
+            sessionId != _sessionEngine.snapshot.sessionId) {
+          return;
+        }
+        _startSessionEngine(words, shuffle: widget.shuffle);
+        sessionId = _sessionEngine.snapshot.sessionId;
+        _pendingQueueSource = null;
+      }
       if (!_contentPrepared) {
         final policy = await ref.read(practiceContentPreparationProvider)(
           _sessionWords,

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_556-ASYNC-QUEUE-PREPARATION] - 2026-11-06
+
+- IndexedWordEntries新练习先显示既有准备页，通过已有snapshot loader后台读取完整队列，再初始化引擎/内容索引/恢复保存；避免initState同步遍历整书。快照ID/顺序校验、失败重试、退出/停用迟到隔离、完整shuffle保留；普通列表与恢复路径不变。
+- 42联合/4新增生命周期场景通过；真实50k同页面闭环及独立SQL/源SHA通过。进入阶段最大构建帧704.573→29.068ms；进入总耗时5.612→6.050秒、续练28.966→28.815秒、RSS采样最大707600384→745676800 bytes，不宣称速度或内存收益。响应性改善但性能门禁仍未完成。
+- 全量1653通过/10跳过（4:05），3文件分析/格式通过；Windows Profile84.3秒/实际运行1:29及Release101.4秒通过。首轮专项测试fake-async阻塞已主动中止，修正harness后重跑通过。i18n新增/退休0，无catalog/AppI18n调用改动，审计未重跑；领域/版本/schema不变。见PLAN_556及performance_556。
+
 ## [Unreleased-PLAN_555-FULL-QUEUE-PAGE-PROFILE] - 2026-11-06
 
 - 新增真实50k完整队列Windows Profile页面闭环：进入、首题提交、退出并关闭writer、保存列表续练、再次提交；全部50000题位/ID/定义与前两回执/事件、完整性/租约及源SHA独立检查通过。只答前两题，不称全书答完。

@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
+import '../../models/indexed_word_entries.dart';
 import '../../models/practice_question_type.dart';
 import '../../models/answer_quality.dart';
 import '../../services/learning/weak_reason_advisor.dart';
@@ -137,6 +138,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   bool _preparingSession = false;
   late PracticeSessionEngine _sessionEngine;
   List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
+  IndexedWordEntries? _pendingQueueSource;
   late PracticeContentPolicy _contentPolicy;
   bool _contentPrepared = false;
   final TextEditingController _spellingController = TextEditingController();
@@ -186,6 +188,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     super.initState();
     if (widget.recoveredSession case final saved?) {
       _restoreSavedSession(saved);
+    } else if (widget.words is IndexedWordEntries && widget.words.isNotEmpty) {
+      _pendingQueueSource = widget.words as IndexedWordEntries;
+      _startSessionEngine(const []);
     } else {
       _startSessionEngine(widget.words, shuffle: widget.shuffle);
     }
@@ -258,7 +263,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         body: ModuleDisabledView(i18n: i18n, moduleId: ModuleIds.practice),
       );
     }
-    if (_sessionWords.isEmpty) {
+    if (_sessionWords.isEmpty && _pendingQueueSource == null) {
       return Scaffold(
         appBar: AppBar(title: Text(widget.title)),
         body: EmptyStateView(
@@ -273,7 +278,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       );
     }
 
-    if (!_isCompleted &&
+    if ((_pendingQueueSource != null || !_isCompleted) &&
         _preparationStatus != PracticePreparationStatus.ready) {
       // A route may stay mounted while its module is disabled, then re-enabled.
       if (_preparationStatus == PracticePreparationStatus.loading &&

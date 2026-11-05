@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-06",
+  "plan": 556,
+  "targetTests": 42,
+  "newLifecycleTests": 4,
+  "fullSuite": {
+    "passed": 1653,
+    "skipped": 10,
+    "duration": "4:05",
+    "exitCode": 0
+  },
+  "analysis": "3 files no issues",
+  "format": "3 files unchanged",
+  "windowsRelease": {
+    "seconds": 101.4,
+    "exitCode": 0
+  },
+  "nativeProfile": {
+    "buildSeconds": 84.3,
+    "duration": "1:29",
+    "exitCode": 0,
+    "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full556-8ea8ad6b3245415f9ddb4782b143d69a",
+    "target": "integration_test/learning_full_queue_profile_test.dart"
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; existing copy reused, no catalog/AppI18n calls changed"
+  },
+  "limitations": [
+    "Single desktop lifecycle, not p95/Android",
+    "Entry frame blocking improved, total entry latency did not improve",
+    "Recovery path unchanged; no recovery speed or memory improvement claim",
+    "RSS peak is sampled and process-wide, not exact heap peak",
+    "Web/no-loader fallback unmeasured",
+    "Initial target run was interrupted after test harness fake-async await; corrected final run passed"
+  ],
+  "logs": {
+    "build\\learning-556-analysis.log": {
+      "sha256": "48641aea8a2e1f7fd4b350e97cbab8d4d54b1ca66b686608e96461ec4c124a8e"
+    },
+    "build\\learning-556-format.log": {
+      "sha256": "d62fe8bc12be6eda848eaf9a25722e5c0b87ff222ac84c4c95443457c93f8939"
+    },
+    "build\\learning-556-full.log": {
+      "sha256": "af0d503ea84daa67c3bef767e3d8b431524185bac1ed106d949f4b67b030050a"
+    },
+    "build\\learning-556-native.log": {
+      "sha256": "7d7287a09a5e7fa7f5601f6a67ac59a128b0f49d1037c7af797c9f459a9888b4"
+    },
+    "build\\learning-556-release.log": {
+      "sha256": "a90b4017633b363ad315a41275ed4a23a30368de204fe0b81e4a98125aad8e76"
+    },
+    "build\\learning-556-target-final.log": {
+      "sha256": "d7630fb510e7f0c05bf401a4c8f00335e7e77f792157aa594579e568cc4da93a"
+    },
+    "build\\learning-556-target.log": {
+      "sha256": "7540b1d0fbce5e9f39e9d72188fc09be0e30e9325b0ec7899160d22b4777a16a"
+    }
+  }
+}
