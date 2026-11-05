@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/word_field.dart';
 import 'package:vocabulary_sleep_app/src/models/wordbook.dart';
+import 'package:vocabulary_sleep_app/src/models/wordbook_page_cursor.dart';
 import 'package:vocabulary_sleep_app/src/repositories/wordbook_repository.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
@@ -41,6 +42,36 @@ class _ControllableSearchRepository extends DatabaseWordbookRepository {
   int activeRequests = 0;
   int maxActiveRequests = 0;
   final pageReads = <List<int>>[];
+  List<WordEntry>? deferredRows;
+  final offsetReads = <int>[];
+  final cursorReads = <WordbookPageCursor>[];
+
+  @override
+  List<WordEntry> getWordsLite(
+    int wordbookId, {
+    int limit = 100,
+    int offset = 0,
+  }) {
+    final rows = deferredRows;
+    if (rows == null) {
+      return super.getWordsLite(wordbookId, limit: limit, offset: offset);
+    }
+    offsetReads.add(offset);
+    return rows.skip(offset).take(limit).toList();
+  }
+
+  @override
+  List<WordEntry> getWordsLiteAtCursor(
+    WordbookPageCursor cursor, {
+    int limit = 60,
+  }) {
+    cursorReads.add(cursor);
+    final rows = deferredRows!;
+    final position = rows.indexWhere((word) => word.id == cursor.wordId);
+    return cursor.before
+        ? rows.sublist(position - limit, position)
+        : rows.skip(position + 1).take(limit).toList();
+  }
 
   @override
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
@@ -220,6 +251,29 @@ void main() {
       expect(repository.pageReads.length, 1);
       await state.setSearchQuery('');
       expect(state.visibleWords, isEmpty);
+    },
+  );
+
+  test(
+    'deferred pages use adjacent cursors and invalidate them with criteria',
+    () async {
+      final book = state.selectedWordbook!;
+      repository.deferredRows = List.generate(
+        2000,
+        (i) => _word(i + 1, book.id, 'entry$i').copyWith(sortIndex: i ~/ 2),
+      );
+      expect(state.selectedWordbookLoaded, isFalse);
+      for (final offset in [0, 60, 960, 1020, 900]) {
+        expect(
+          state.getVisibleWordsPage(limit: 60, offset: offset).map((w) => w.id),
+          List.generate(60, (i) => offset + i + 1),
+        );
+      }
+      expect(repository.offsetReads, [0, 960]);
+      expect(repository.cursorReads.map((c) => c.before), [false, false, true]);
+      await state.setSearchCriteria(query: '', mode: SearchMode.word);
+      expect(state.getVisibleWordsPage(limit: 60, offset: 1080).first.id, 1081);
+      expect(repository.offsetReads, [0, 960, 1080]);
     },
   );
 

@@ -1,5 +1,6 @@
 import '../models/word_entry.dart';
 import '../models/wordbook.dart';
+import '../models/wordbook_page_cursor.dart';
 import '../services/database_service.dart';
 import '../services/wordbook_query_worker.dart';
 
@@ -22,6 +23,8 @@ abstract class WordbookRepository {
   List<WordEntry> getWordsLite(int wordbookId, {int limit, int offset});
 
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids);
+
+  List<WordEntry> getWordsLiteAtCursor(WordbookPageCursor cursor, {int limit});
 
   /// Defaults to the synchronous repository path for non-database adapters.
   Future<List<WordEntry>> getWordsLiteAsync(
@@ -174,6 +177,12 @@ class DatabaseWordbookRepository implements WordbookRepository {
   @override
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) =>
       _database.getWordsLiteByIds(wordbookId, ids);
+
+  @override
+  List<WordEntry> getWordsLiteAtCursor(
+    WordbookPageCursor cursor, {
+    int limit = 60,
+  }) => _database.getWordsLiteAtCursor(cursor, limit: limit);
 
   @override
   bool isLazyBuiltInPath(String path) => _database.isLazyBuiltInPath(path);

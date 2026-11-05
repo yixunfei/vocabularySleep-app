@@ -72,6 +72,7 @@ import 'practice_store.dart';
 import 'wordbook_import_store.dart';
 import 'wordbook_load_store.dart';
 import 'wordbook_search_store.dart';
+import 'wordbook_page_cursor_store.dart';
 import 'weather_store.dart';
 import 'test_mode_store.dart';
 import 'startup_store.dart';
@@ -349,6 +350,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   final LinkedHashMap<String, List<WordEntry>> _deferredWordbookPageCache =
       LinkedHashMap<String, List<WordEntry>>();
   final Set<String> _deferredWordbookPageCompleteKeys = <String>{};
+  final _deferredWordbookCursors = WordbookPageCursorStore();
   String _visibleWordCountCacheSignature = '';
   int? _visibleWordCountCacheValue;
 
@@ -1079,6 +1081,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         limit: limit,
         offset: offset,
       );
+    }
+    if (_shouldUseLiteWordQueries(wordbook) && limit <= 100) {
+      final cursor = _deferredWordbookCursors.find(wordbook.id, offset, limit);
+      final page = cursor == null
+          ? _queryWordbookEntries(wordbook, limit: limit, offset: offset)
+          : _wordbookRepository.getWordsLiteAtCursor(cursor, limit: limit);
+      _deferredWordbookCursors.record(offset, page);
+      return page;
     }
     return _queryWordbookEntries(wordbook, limit: limit, offset: offset);
   }
@@ -3178,6 +3188,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _visibleWordsCacheMode = SearchMode.all;
     _deferredWordbookPageCache.clear();
     _deferredWordbookPageCompleteKeys.clear();
+    _deferredWordbookCursors.clear();
     _visibleWordCountCacheSignature = '';
     _visibleWordCountCacheValue = null;
   }

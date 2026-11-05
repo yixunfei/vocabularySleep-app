@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/word_field.dart';
+import 'package:vocabulary_sleep_app/src/models/wordbook_page_cursor.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_query_worker.dart';
@@ -183,6 +184,49 @@ void main() {
     expect(
       () => service.getWordsLiteByIds(bookId, List.filled(101, ids.first)),
       throwsArgumentError,
+    );
+  });
+
+  test('bidirectional cursors preserve tied sort order and book isolation', () {
+    final all = service.getWordsLite(bookId, limit: 10000);
+    WordbookPageCursor boundary(WordEntry word, bool before, {int? book}) =>
+        WordbookPageCursor(
+          wordbookId: book ?? bookId,
+          sortIndex: word.sortIndex!,
+          wordId: word.id!,
+          before: before,
+        );
+    for (final offset in [1, 60, 2040, all.length - 5]) {
+      final expected = all.skip(offset).take(60).map((w) => w.id).toList();
+      expect(
+        service
+            .getWordsLiteAtCursor(boundary(all[offset - 1], false))
+            .map((w) => w.id),
+        expected,
+      );
+      if (offset + 60 < all.length) {
+        expect(
+          service
+              .getWordsLiteAtCursor(boundary(all[offset + 60], true))
+              .map((w) => w.id),
+          expected,
+        );
+      }
+    }
+    expect(service.getWordsLiteAtCursor(boundary(all.first, true)), isEmpty);
+    expect(service.getWordsLiteAtCursor(boundary(all.last, false)), isEmpty);
+    expect(
+      service.getWordsLiteAtCursor(boundary(all.first, false, book: -1)),
+      isEmpty,
+    );
+    expect(
+      service.getWordsLiteAtCursor(boundary(all.first, false), limit: 0),
+      isEmpty,
+    );
+    expect(
+      () =>
+          service.getWordsLiteAtCursor(boundary(all.first, false), limit: 101),
+      throwsRangeError,
     );
   });
 

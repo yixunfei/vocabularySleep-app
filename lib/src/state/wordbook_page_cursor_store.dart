@@ -1,0 +1,46 @@
+import '../models/word_entry.dart';
+import '../models/wordbook_page_cursor.dart';
+
+/// Scalar boundaries only; invalidated with the corresponding deferred pages.
+class WordbookPageCursorStore {
+  static const maxBoundaries = 64;
+  final _boundaries = <(int, bool), WordbookPageCursor>{};
+
+  int get length => _boundaries.length;
+
+  void clear() => _boundaries.clear();
+
+  WordbookPageCursor? find(int wordbookId, int offset, int limit) {
+    for (final key in [(offset, false), (offset + limit, true)]) {
+      final cursor = _boundaries.remove(key);
+      if (cursor == null) continue;
+      if (cursor.wordbookId != wordbookId) continue;
+      _boundaries[key] = cursor;
+      return cursor;
+    }
+    return null;
+  }
+
+  void record(int offset, List<WordEntry> entries) {
+    if (entries.isEmpty) return;
+    void add(int position, WordEntry entry, bool before) {
+      final id = entry.id;
+      final sortIndex = entry.sortIndex;
+      if (id == null || id <= 0 || sortIndex == null) return;
+      final key = (position, before);
+      _boundaries.remove(key);
+      _boundaries[key] = WordbookPageCursor(
+        wordbookId: entry.wordbookId,
+        sortIndex: sortIndex,
+        wordId: id,
+        before: before,
+      );
+      while (_boundaries.length > maxBoundaries) {
+        _boundaries.remove(_boundaries.keys.first);
+      }
+    }
+
+    add(offset, entries.first, true);
+    add(offset + entries.length, entries.last, false);
+  }
+}

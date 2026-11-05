@@ -17,6 +17,7 @@ import 'background_safety_snapshot.dart';
 import '../models/tomato_timer.dart';
 import '../models/user_data_export.dart';
 import '../models/word_entry.dart';
+import '../models/wordbook_page_cursor.dart';
 import '../models/word_entry_lite_decoder.dart';
 import '../models/word_field.dart';
 import '../models/word_memory_progress.dart';
