@@ -17,6 +17,7 @@ import 'package:vocabulary_sleep_app/src/ui/widgets/word_row.dart';
 import 'support/practice_process_sandbox.dart';
 import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
+import 'support/learning_search_page_profile_support.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -63,26 +64,6 @@ void main() {
           .descendant(of: library, matching: find.byType(TextField))
           .first;
       final rows = find.descendant(of: library, matching: find.byType(WordRow));
-      final hits = <int>[], misses = <int>[];
-      for (var round = 0; round < 30; round++) {
-        for (final hit in [true, false]) {
-          final query = hit ? target.word : '龘龘龘龘龘龘';
-          final watch = Stopwatch()..start();
-          await tester.enterText(input, query);
-          await profileUntil(tester, () {
-            if (state.searchQuery != query || state.wordbookSearchInProgress) {
-              return false;
-            }
-            final shown = tester
-                .widgetList<WordRow>(rows)
-                .map((w) => w.word.id);
-            return hit ? shown.contains(target.id) : shown.isEmpty;
-          });
-          await tester.pump(const Duration(milliseconds: 16));
-          watch.stop();
-          if (round >= 5) (hit ? hits : misses).add(watch.elapsedMicroseconds);
-        }
-      }
       expect(RegExp(r'^[A-Za-z]+$').hasMatch(target.word), isTrue);
       final sql = sqlite3.open(sandbox.databasePath, mode: OpenMode.readOnly);
       final fuzzyPattern = '%${target.word.toLowerCase().split('').join('%')}%';
@@ -96,11 +77,14 @@ void main() {
       final fuzzyCount = fuzzyRows.length;
       sql.dispose();
       final checkedModes = <String>[];
+      final modeProfiles = <String, Object?>{};
+      final pagination = <String, Object?>{};
       final segments = find.descendant(
         of: library,
         matching: find.byType(SegmentedButton<SearchMode>),
       );
       for (final mode in SearchMode.values) {
+        debugPrint('SEARCH_PROFILE ${mode.name}');
         final control = tester.widget<SegmentedButton<SearchMode>>(segments);
         final label =
             (control.segments.singleWhere((s) => s.value == mode).label!
@@ -119,15 +103,14 @@ void main() {
             : target.word;
         expect(query, isNotEmpty);
         final expectedId = mode == SearchMode.fuzzy ? fuzzyFirstId : target.id;
-        await tester.enterText(input, query);
-        await profileUntil(
+        modeProfiles[mode.name] = await sampleSearchMode(
           tester,
-          () =>
-              state.searchQuery == query &&
-              !state.wordbookSearchInProgress &&
-              tester
-                  .widgetList<WordRow>(rows)
-                  .any((r) => r.word.id == expectedId),
+          state,
+          library,
+          input,
+          rows,
+          query,
+          expectedId!,
         );
         checkedModes.add(mode.name);
       }
@@ -199,6 +182,66 @@ void main() {
             !state.wordbookSearchInProgress &&
             rows.evaluate().isNotEmpty,
       );
+      for (final mode in [SearchMode.word, SearchMode.fuzzy]) {
+        debugPrint('SEARCH_PAGINATION ${mode.name}');
+        await scrollSearchToTop(tester, library);
+        debugPrint('SEARCH_PAGE top');
+        await tester.ensureVisible(input);
+        final control = tester.widget<SegmentedButton<SearchMode>>(segments);
+        final label =
+            (control.segments.singleWhere((s) => s.value == mode).label!
+                    as Text)
+                .data!;
+        final choice = find.descendant(
+          of: segments,
+          matching: find.text(label),
+        );
+        await tester.ensureVisible(choice);
+        await tester.tap(choice);
+        await tester.pump();
+        debugPrint('SEARCH_PAGE mode selected');
+        const query = 'tion';
+        final reference = sqlite3.open(
+          sandbox.databasePath,
+          mode: OpenMode.readOnly,
+        );
+        final predicate = mode == SearchMode.word
+            ? 'search_word LIKE ?'
+            : '(search_word_compact LIKE ? OR search_details_compact LIKE ?)';
+        final pattern = mode == SearchMode.word ? '%tion%' : '%t%i%o%n%';
+        final expectedIds = reference
+            .select(
+              'SELECT id FROM words WHERE wordbook_id=? AND $predicate '
+              'ORDER BY sort_index,id LIMIT 100',
+              [book.id, pattern, if (mode == SearchMode.fuzzy) pattern],
+            )
+            .map((r) => r['id'] as int)
+            .toList();
+        reference.dispose();
+        expect(expectedIds.length, 100);
+        debugPrint('SEARCH_PAGE reference ready');
+        await tester.enterText(input, query);
+        debugPrint('SEARCH_PAGE query entered');
+        await profileUntil(
+          tester,
+          () => state.searchQuery == query && !state.wordbookSearchInProgress,
+        );
+        await scrollSearchToTop(tester, library);
+        expect(
+          tester
+              .widgetList<WordRow>(rows)
+              .any((r) => r.word.id == expectedIds.first),
+          isTrue,
+          reason: 'First result after returning to top',
+        );
+        debugPrint('SEARCH_PAGE results ready');
+        pagination[mode.name] = await verifySearchPagination(
+          tester,
+          library,
+          rows,
+          expectedIds,
+        );
+      }
       nav.pop();
       await tester.pumpAndSettle();
       await state.closePracticePersistence();
@@ -206,10 +249,8 @@ void main() {
         'dataset': dataset,
         'target': target.word,
         'wordCount': state.words.length,
-        'hitMicros': hits,
-        'missMicros': misses,
-        'hit': profileStats(hits),
-        'miss': profileStats(misses),
+        'modeProfiles': modeProfiles,
+        'pagination': pagination,
         'includesDebounce': true,
         'checkedModes': checkedModes,
         'fuzzyMatchCount': fuzzyCount,
@@ -218,7 +259,7 @@ void main() {
         'detailAndReturnVerified': true,
         'clearButtonVerified': true,
         'limitations':
-            'Windows Profile, harness navigation and test keyboard; timings for word mode; other modes functional checks only, not device/IME evidence.',
+            'Windows Profile, harness navigation and test keyboard; four modes timed with tester polling; pagination checks first 65 rows only, not device/IME evidence.',
       };
       File(
         '${sandbox.root.path}/search-page-profile.json',
