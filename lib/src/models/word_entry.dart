@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'word_field.dart';
+import 'word_collection_reference.dart';
 
 class WordEntryPayload {
   const WordEntryPayload({
@@ -177,21 +178,13 @@ class WordEntry {
     return 'wb:$wordbookId|word:${sanitizeDisplayText(word)}|gloss:${sanitizeDisplayText(primaryGloss ?? summaryMeaningText)}|raw:${sanitizeDisplayText(rawContent)}';
   }
 
-  String get collectionReferenceKey {
-    final entryUidPart = sanitizeDisplayText(entryUid ?? '');
-    if (entryUidPart.isNotEmpty) {
-      return 'entry:$entryUidPart';
-    }
-    final glossPart = sanitizeDisplayText(primaryGloss ?? summaryMeaningText);
-    if (glossPart.isNotEmpty) {
-      return 'word:${sanitizeDisplayText(word)}|gloss:$glossPart';
-    }
-    final rawPart = sanitizeDisplayText(rawContent);
-    if (rawPart.isNotEmpty) {
-      return 'word:${sanitizeDisplayText(word)}|raw:$rawPart';
-    }
-    return 'word:${sanitizeDisplayText(word)}';
-  }
+  String get collectionReferenceKey =>
+      entryUidCollectionReference(entryUid) ??
+      wordCollectionReference(
+        word: word,
+        gloss: primaryGloss ?? summaryMeaningText,
+        rawContent: rawContent,
+      );
 
   bool sameEntryAs(WordEntry other, {bool ignoreWordbook = false}) {
     if (identical(this, other)) {

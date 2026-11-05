@@ -376,13 +376,15 @@ extension _AppStateWordbook on AppState {
   }
 
   int _indexOfExactWordText(List<WordEntry> entries, String word) {
-    final selected = _selectedWordbook;
-    if (entries is! IndexedWordEntries || selected == null) {
+    final wordbookId = identical(entries, _words)
+        ? _loadedWordbookId
+        : _selectedWordbook?.id;
+    if (entries is! IndexedWordEntries || wordbookId == null) {
       return entries.indexWhere((entry) => entry.word == word);
     }
     var first = -1;
     for (final id in _wordbookRepository.findWordIdsByExactText(
-      selected.id,
+      wordbookId,
       word,
     )) {
       final index = entries.indexForId(id);

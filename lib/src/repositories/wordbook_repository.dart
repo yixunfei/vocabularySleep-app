@@ -27,6 +27,12 @@ abstract class WordbookRepository {
 
   List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids);
 
+  List<int> findWordIdsByCollectionKeys(
+    int wordbookId,
+    List<int> ids,
+    Set<String> keys,
+  );
+
   List<WordEntry> getWordsLiteAtCursor(WordbookPageCursor cursor, {int limit});
 
   /// Defaults to the synchronous repository path for non-database adapters.
@@ -178,6 +184,13 @@ class DatabaseWordbookRepository implements WordbookRepository {
 
   @override
   String get databasePath => _database.dbPath;
+
+  @override
+  List<int> findWordIdsByCollectionKeys(
+    int wordbookId,
+    List<int> ids,
+    Set<String> keys,
+  ) => _database.findWordIdsByCollectionKeys(wordbookId, ids, keys);
 
   @override
   List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) =>

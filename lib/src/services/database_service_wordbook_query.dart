@@ -47,6 +47,56 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   }
 
   /// Bounded primary-key fetch preserving the caller's search order.
+  List<int> findWordIdsByCollectionKeys(
+    int wordbookId,
+    List<int> ids,
+    Set<String> keys,
+  ) {
+    if (ids.isEmpty || keys.isEmpty) return const [];
+    final matcher = CollectionReferenceMatcher(keys);
+    final matched = <int>[];
+    for (var start = 0; start < ids.length; start += 500) {
+      final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
+      final rows = _db.select(
+        'SELECT id,word,entry_uid FROM words WHERE wordbook_id=? '
+        'AND id IN (${List.filled(batch.length, '?').join(',')})',
+        <Object?>[wordbookId, ...batch],
+      );
+      final candidates = {
+        for (final row in rows)
+          row['id'] as int: mayMatchCollectionReferenceFromLiteRow(
+            row,
+            matcher,
+          ),
+      };
+      final candidateIds = [
+        for (final item in candidates.entries)
+          if (item.value) item.key,
+      ];
+      final exact = <int, bool>{};
+      if (candidateIds.isNotEmpty) {
+        final details = _db.select(
+          'SELECT id,word,entry_uid,primary_gloss,meaning FROM words WHERE wordbook_id=? '
+          'AND id IN (${List.filled(candidateIds.length, '?').join(',')})',
+          <Object?>[wordbookId, ...candidateIds],
+        );
+        for (final row in details) {
+          exact[row['id'] as int] = matcher.contains(
+            collectionReferenceFromLiteRow(row),
+          );
+        }
+      }
+      for (final id in batch) {
+        final candidate = candidates[id];
+        if (candidate == null || (candidate && !exact.containsKey(id))) {
+          throw StateError('Word scope changed before collection matching');
+        }
+        if (candidate && exact[id]!) matched.add(id);
+      }
+    }
+    return matched;
+  }
+
   List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) {
     final output = <String>[];
     for (var start = 0; start < ids.length; start += 500) {

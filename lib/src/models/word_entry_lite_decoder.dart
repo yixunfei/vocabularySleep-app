@@ -1,5 +1,6 @@
 import 'word_entry.dart';
 import 'word_field.dart';
+import 'word_collection_reference.dart';
 
 /// Builds the summary-only representation used while browsing large books.
 /// Keeping this decoder outside the database connection lets both the normal
@@ -26,4 +27,35 @@ WordEntry wordEntryFromLiteRow(Map<String, Object?> row) {
     sortIndex: (row['sort_index'] as num?)?.toInt(),
     rawContent: resolvedMeaning ?? '',
   );
+}
+
+/// Same normalization stages as the lite decoder followed by its identity getter.
+String collectionReferenceFromLiteRow(Map<String, Object?> row) {
+  final uid = entryUidCollectionReference(
+    sanitizeDisplayText('${row['entry_uid'] ?? ''}'),
+  );
+  if (uid != null) return uid;
+  final primary = sanitizeDisplayText('${row['primary_gloss'] ?? ''}');
+  final meaning = primary.isNotEmpty
+      ? primary
+      : sanitizeDisplayText('${row['meaning'] ?? ''}');
+  return wordCollectionReference(
+    word: sanitizeDisplayText('${row['word'] ?? ''}'),
+    gloss: primary.isNotEmpty ? primary : sanitizeDisplayText(meaning),
+    rawContent: meaning,
+  );
+}
+
+bool mayMatchCollectionReferenceFromLiteRow(
+  Map<String, Object?> row,
+  CollectionReferenceMatcher matcher,
+) {
+  final uid = entryUidCollectionReference(
+    sanitizeDisplayText('${row['entry_uid'] ?? ''}'),
+  );
+  return uid != null
+      ? matcher.contains(uid)
+      : matcher.mayMatchDecodedWord(
+          sanitizeDisplayText('${row['word'] ?? ''}'),
+        );
 }

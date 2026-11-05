@@ -882,10 +882,21 @@ extension _AppStatePractice on AppState {
     }
     final taskEntries = <WordEntry>[];
     final favoriteEntries = <WordEntry>[];
-    for (final entry
-        in (_taskWords.isEmpty && _favorites.isEmpty
-            ? const <WordEntry>[]
-            : _words)) {
+    Iterable<WordEntry> candidates = _words;
+    final words = _words;
+    final wordbookId = _loadedWordbookId;
+    final keys = <String>{..._taskWords, ..._favorites};
+    if (keys.isEmpty) {
+      candidates = const [];
+    } else if (words is IndexedWordEntries && wordbookId != null) {
+      final ids = _wordbookRepository.findWordIdsByCollectionKeys(
+        wordbookId,
+        words.orderedIds,
+        keys,
+      );
+      candidates = ids.map((id) => words[words.indexForId(id)]);
+    }
+    for (final entry in candidates) {
       if (isTaskEntry(entry)) {
         taskEntries.add(entry);
       }

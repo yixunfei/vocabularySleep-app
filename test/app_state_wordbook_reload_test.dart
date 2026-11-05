@@ -23,6 +23,7 @@ class _ReloadRepository extends DatabaseWordbookRepository {
   int wholeBookReads = 0;
   int idPageReads = 0;
   Future<void> Function()? beforeSnapshot;
+  Future<void> Function(int)? beforeRead;
 
   @override
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
@@ -40,6 +41,7 @@ class _ReloadRepository extends DatabaseWordbookRepository {
     int offset = 0,
   }) async {
     if (limit < 0 || limit > 100) wholeBookReads++;
+    await beforeRead?.call(wordbookId);
     final entries = await super.getWordsLiteAsync(
       wordbookId,
       limit: limit,
@@ -208,6 +210,75 @@ void main() {
       sql.dispose();
     }
   });
+
+  test(
+    'sparse task and favorite caches decode only matched pages and invalidate',
+    () async {
+      await state.loadSelectedWordbook();
+      final target = database
+          .getWordsLite(book.id, limit: 1, offset: 1999)
+          .single;
+      await state.toggleFavorite(target);
+      await state.addPracticeWordsToTask([target]);
+      repository.idPageReads = 0;
+      expect(state.practiceFavoriteEntries.map((entry) => entry.id), [
+        target.id,
+      ]);
+      expect(state.practiceTaskEntries.map((entry) => entry.id), [target.id]);
+      expect(repository.idPageReads, lessThanOrEqualTo(1));
+      final reads = repository.idPageReads;
+      expect(state.practiceFavoriteEntries, hasLength(1));
+      expect(repository.idPageReads, reads);
+      await state.toggleFavorite(target);
+      repository.idPageReads = 0;
+      expect(state.practiceFavoriteEntries, isEmpty);
+      expect(state.practiceTaskEntries.map((entry) => entry.id), [target.id]);
+      expect(repository.idPageReads, lessThanOrEqualTo(1));
+    },
+  );
+
+  test(
+    'collection projection uses loaded owner while another book is loading',
+    () async {
+      await database.importWordbook(
+        sourcePath: 'custom:other544',
+        name: 'Other',
+        entries: [
+          for (var i = 0; i < 2000; i++)
+            WordEntryPayload(word: 'other$i', sortIndex: i, fields: const []),
+        ],
+      );
+      await state.refreshBuiltInWordbookCatalog();
+      await state.loadSelectedWordbook();
+      final target = database
+          .getWordsLite(book.id, limit: 1, offset: 1999)
+          .single;
+      await state.toggleFavorite(target);
+      final other = state.wordbooks.singleWhere(
+        (b) => b.path == 'custom:other544',
+      );
+      final entered = Completer<void>();
+      final release = Completer<void>();
+      repository.beforeRead = (id) async {
+        if (id == other.id) {
+          entered.complete();
+          await release.future;
+        }
+      };
+      final pending = state.selectWordbook(other, focusWord: 'other1999');
+      await entered.future;
+      expect(state.selectedWordbook?.id, other.id);
+      expect(state.practiceFavoriteEntries.map((entry) => entry.id), [
+        target.id,
+      ]);
+      state.selectWordByText('entry1999');
+      expect(state.currentWord?.id, target.id);
+      release.complete();
+      await pending;
+      expect(state.currentWord?.word, 'other1999');
+      expect(state.practiceFavoriteEntries, isEmpty);
+    },
+  );
 
   test('renaming a deferred book does not materialize its words', () async {
     await state.renameWordbook(book, 'Renamed');
