@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_554-DECODED-FIELDS] - 2026-11-06
+
+- 完整词条entry_json每行解码一次；已解码entry/extension字段直接走原字段解析器，移除JSON往返。公开fromJsonMap继续保留自定义toJson语义，异常fallback、字段normalize/merge与恢复身份校验不变。
+- 2000组冻结规则对照、异常/raw-only及公开入口测试通过；真实50k全部完整内容SHA前后一致。单次完整解码12.878982→12.079226秒，批量hydrate17.885028→16.803188秒；实际worker完整恢复18.884553秒，仍未达标。全部身份/顺序/定义/源SHA及独立SQL通过。
+- 51联合及最终10模型专项，全量1649通过/10条件跳过（4:12），4文件分析0 error/warning及2既有info（exit1如实保留）、格式/差异及Windows Release100.6秒通过。i18n新增/退休0，无文案/catalog/AppI18n改动，审计未重跑；领域/版本/schema不变。下一步实际完整队列页面与峰值，真机门禁保留。见PLAN_554及performance_554。
+
 ## [Unreleased-PLAN_553-RECOVERY-STAGE-PROFILE] - 2026-11-06
 
 - 增加显式启用、默认跳过的真实50k只读阶段画像；与生产相同完整投影，独立比较逐行解码与100条批量hydrate的全部字段，验证所有身份及源SHA。

@@ -559,7 +559,12 @@ class WordEntry {
     };
   }
 
-  static WordEntry fromJsonMap(Map<String, Object?> map) {
+  static WordEntry fromJsonMap(Map<String, Object?> map) => _fromJsonMap(map);
+
+  static WordEntry _fromJsonMap(
+    Map<String, Object?> map, {
+    bool decodedFields = false,
+  }) {
     List<String>? parseExamples(Object? raw) {
       if (raw is List) {
         final output = raw
@@ -583,7 +588,9 @@ class WordEntry {
       if (raw is! List) {
         return const <WordFieldItem>[];
       }
-      return parseFieldItemsJson(jsonEncode(raw));
+      return decodedFields
+          ? parseDecodedFieldItems(raw)
+          : parseFieldItemsJson(jsonEncode(raw));
     }
 
     String? sanitizeNullable(Object? raw) {
@@ -647,7 +654,7 @@ class WordEntry {
         if (decoded is Map) {
           final fields = decoded['fields'];
           if (fields is List) {
-            return parseInlineFields(fields);
+            return parseDecodedFieldItems(fields);
           }
         }
       } catch (_) {
@@ -695,12 +702,20 @@ class WordEntry {
       ...parseExtensionFields(map['extension_json']),
     ]);
     final entryJson = '${map['entry_json'] ?? ''}'.trim();
+    Object? decodedEntry;
+    if (entryJson.isNotEmpty) {
+      try {
+        decodedEntry = jsonDecode(entryJson);
+      } catch (_) {
+        // Keep the existing legacy fallback for malformed entry JSON.
+      }
+    }
     String readRecoveryRawContent() {
       if (entryJson.isEmpty) {
         return '';
       }
       try {
-        final decoded = jsonDecode(entryJson);
+        final decoded = decodedEntry;
         if (decoded is Map) {
           return sanitizeDisplayText(
             '${decoded['rawContent'] ?? decoded['raw_content'] ?? ''}',
@@ -715,7 +730,7 @@ class WordEntry {
     final recoveryRawContent = readRecoveryRawContent();
     if (entryJson.isNotEmpty) {
       try {
-        final decoded = jsonDecode(entryJson);
+        final decoded = decodedEntry;
         if (decoded is Map) {
           final decodedMap = decoded.cast<String, Object?>();
           final hasStructuredLegacyPayload =
@@ -730,7 +745,10 @@ class WordEntry {
               decodedMap.containsKey('memory') ||
               decodedMap.containsKey('story');
           if (hasStructuredLegacyPayload) {
-            final entry = WordEntry.fromJsonMap(decodedMap);
+            final entry = WordEntry._fromJsonMap(
+              decodedMap,
+              decodedFields: true,
+            );
             final resolvedMeaning = rowMeaning ?? entry.meaning;
             final resolvedExamples = examples ?? entry.examples;
             final resolvedEtymology = rowEtymology ?? entry.etymology;

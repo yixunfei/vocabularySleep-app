@@ -637,7 +637,15 @@ List<WordFieldItem> parseFieldItemsJson(String raw) {
   if (raw.trim().isEmpty) return const [];
 
   try {
-    final decoded = jsonDecode(raw);
+    return parseDecodedFieldItems(jsonDecode(raw));
+  } catch (_) {
+    return const [];
+  }
+}
+
+/// Accepts a tree already produced by jsonDecode; keeps the JSON parser rules.
+List<WordFieldItem> parseDecodedFieldItems(Object? decoded) {
+  try {
     if (decoded is! List) return const [];
 
     final items = <WordFieldItem>[];

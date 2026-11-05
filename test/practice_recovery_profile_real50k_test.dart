@@ -98,6 +98,16 @@ void main() {
           );
         }
         expect(recovered.words.map((w) => w.id), lite.map((w) => w.id));
+        final digest = await sha256
+            .bind(
+              Stream.fromIterable(
+                decoded.map(
+                  (word) => utf8.encode('${jsonEncode(word.toJsonMap())}\n'),
+                ),
+              ),
+            )
+            .first;
+        report['fullContentSha256'] = digest.toString();
         report.addAll({'rows': rows.length, 'fullContentEquivalent': true});
       } finally {
         sql.dispose();
