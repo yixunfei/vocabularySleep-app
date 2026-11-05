@@ -30,8 +30,9 @@ abstract class WordbookRepository {
   List<int> findWordIdsByCollectionKeys(
     int wordbookId,
     List<int> ids,
-    Set<String> keys,
-  );
+    Set<String> keys, {
+    bool trackedHistory = false,
+  });
 
   List<WordEntry> getWordsLiteAtCursor(WordbookPageCursor cursor, {int limit});
 
@@ -189,8 +190,14 @@ class DatabaseWordbookRepository implements WordbookRepository {
   List<int> findWordIdsByCollectionKeys(
     int wordbookId,
     List<int> ids,
-    Set<String> keys,
-  ) => _database.findWordIdsByCollectionKeys(wordbookId, ids, keys);
+    Set<String> keys, {
+    bool trackedHistory = false,
+  }) => _database.findWordIdsByCollectionKeys(
+    wordbookId,
+    ids,
+    keys,
+    trackedHistory: trackedHistory,
+  );
 
   @override
   List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) =>

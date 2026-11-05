@@ -50,6 +50,10 @@ bool mayMatchCollectionReferenceFromLiteRow(
   Map<String, Object?> row,
   CollectionReferenceMatcher matcher,
 ) {
+  if (matcher.trackedHistory &&
+      matcher.matchesLegacyWord(sanitizeDisplayText('${row['word'] ?? ''}'))) {
+    return true;
+  }
   final uid = entryUidCollectionReference(
     sanitizeDisplayText('${row['entry_uid'] ?? ''}'),
   );

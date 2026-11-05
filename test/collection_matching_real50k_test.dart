@@ -36,6 +36,32 @@ void main() {
         final watch = Stopwatch()..start();
         final actual = service.findWordIdsByCollectionKeys(bookId, ids, keys);
         watch.stop();
+        final historyKeys = {
+          keys.first.trim().toLowerCase(),
+          wordEntryFromLiteRow(rows[49999]).word.trim().toLowerCase(),
+        };
+        final historyExpected = [
+          for (final row in rows)
+            if (historyKeys.contains(
+                  wordEntryFromLiteRow(
+                    row,
+                  ).collectionReferenceKey.trim().toLowerCase(),
+                ) ||
+                historyKeys.contains(
+                  wordEntryFromLiteRow(row).word.trim().toLowerCase(),
+                ))
+              row['id'] as int,
+        ];
+        final historyWatch = Stopwatch()..start();
+        final historyActual = service.findWordIdsByCollectionKeys(
+          bookId,
+          ids,
+          historyKeys,
+          trackedHistory: true,
+        );
+        historyWatch.stop();
+        expect(historyActual, historyExpected);
+
         expect(actual, expected);
         expect(actual, isNotEmpty);
         expect(
@@ -56,6 +82,9 @@ void main() {
           File(report).writeAsStringSync(
             jsonEncode({
               'rows': 50000,
+              'historyMatchedIds': historyActual,
+              'historyMatchMicrosSingleSample':
+                  historyWatch.elapsedMicroseconds,
               'requestedKeys': keys.length,
               'matchedIds': actual,
               'sourceSha256': before,

@@ -24,16 +24,24 @@ String wordCollectionReference({
 /// Conservative prefix checks only; final membership always uses the full key.
 /// Sorted keys avoid parsing ambiguous separators inside words or glosses.
 class CollectionReferenceMatcher {
-  CollectionReferenceMatcher(Set<String> keys)
+  CollectionReferenceMatcher(Set<String> keys, {this.trackedHistory = false})
     : _keys = Set.unmodifiable(keys),
       _wordKeys = keys.where((key) => key.startsWith('word:')).toList()..sort();
 
+  // Historical callers supply trim/lowercase keys; exact collections do not.
+  final bool trackedHistory;
   final Set<String> _keys;
   final List<String> _wordKeys;
-  bool contains(String key) => _keys.contains(key);
+  bool contains(String key) =>
+      _keys.contains(trackedHistory ? key.trim().toLowerCase() : key);
+
+  bool matchesLegacyWord(String decodedWord) =>
+      trackedHistory && _keys.contains(decodedWord.trim().toLowerCase());
 
   bool mayMatchDecodedWord(String word) {
-    final base = 'word:${sanitizeDisplayText(word)}';
+    final identityWord = sanitizeDisplayText(word);
+    final base =
+        'word:${trackedHistory ? identityWord.toLowerCase() : identityWord}';
     return contains(base) ||
         _hasPrefix('$base|gloss:') ||
         _hasPrefix('$base|raw:');

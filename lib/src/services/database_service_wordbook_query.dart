@@ -50,10 +50,14 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   List<int> findWordIdsByCollectionKeys(
     int wordbookId,
     List<int> ids,
-    Set<String> keys,
-  ) {
+    Set<String> keys, {
+    bool trackedHistory = false,
+  }) {
     if (ids.isEmpty || keys.isEmpty) return const [];
-    final matcher = CollectionReferenceMatcher(keys);
+    final matcher = CollectionReferenceMatcher(
+      keys,
+      trackedHistory: trackedHistory,
+    );
     final matched = <int>[];
     for (var start = 0; start < ids.length; start += 500) {
       final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
@@ -81,9 +85,12 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
           <Object?>[wordbookId, ...candidateIds],
         );
         for (final row in details) {
-          exact[row['id'] as int] = matcher.contains(
-            collectionReferenceFromLiteRow(row),
-          );
+          exact[row['id'] as int] =
+              matcher.contains(collectionReferenceFromLiteRow(row)) ||
+              (trackedHistory &&
+                  matcher.matchesLegacyWord(
+                    sanitizeDisplayText('${row['word'] ?? ''}'),
+                  ));
         }
       }
       for (final id in batch) {

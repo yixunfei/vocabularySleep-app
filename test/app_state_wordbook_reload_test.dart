@@ -211,6 +211,23 @@ void main() {
     }
   });
 
+  test('sparse legacy practice history decodes only matched pages', () async {
+    await state.loadSelectedWordbook();
+    final target = database
+        .getWordsLite(book.id, limit: 1, offset: 1999)
+        .single;
+    repository.idPageReads = 0;
+    state.recordPracticeSession(
+      title: 'history projection',
+      total: 1,
+      remembered: 0,
+      rememberedWords: const [],
+      weakWords: ['  ${target.word.toUpperCase()}  '],
+    );
+    expect(state.recentWeakWordEntries.map((entry) => entry.id), [target.id]);
+    expect(repository.idPageReads, lessThanOrEqualTo(1));
+  });
+
   test(
     'sparse task and favorite caches decode only matched pages and invalidate',
     () async {

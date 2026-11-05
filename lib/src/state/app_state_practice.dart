@@ -780,6 +780,16 @@ extension _AppStatePractice on AppState {
     final byLegacyWord = <String, WordEntry>{};
 
     void addEntries(Iterable<WordEntry> entries) {
+      if (entries is IndexedWordEntries && _loadedWordbookId != null) {
+        final indexed = entries;
+        final ids = _wordbookRepository.findWordIdsByCollectionKeys(
+          _loadedWordbookId!,
+          indexed.orderedIds,
+          requested,
+          trackedHistory: true,
+        );
+        entries = ids.map((id) => indexed[indexed.indexForId(id)]);
+      }
       for (final entry in entries) {
         final trackingKey = _practiceTrackingKeyForEntry(entry);
         if (trackingKey.isNotEmpty && requested.contains(trackingKey)) {

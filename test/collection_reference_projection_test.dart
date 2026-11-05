@@ -31,6 +31,9 @@ void main() {
       '  ',
       'word',
       'Word',
+      'ÄPFEL',
+      'İSTANBUL',
+      'ΣΟΣ',
       '中 文',
       'word|gloss:x',
       'entry:uid',
@@ -53,6 +56,18 @@ void main() {
         'meaning': pick(),
       };
       final entry = wordEntryFromLiteRow(row);
+      for (final key in [reference(entry), entry.word]) {
+        final history = CollectionReferenceMatcher({
+          key.trim().toLowerCase(),
+        }, trackedHistory: true);
+        expect(mayMatchCollectionReferenceFromLiteRow(row, history), isTrue);
+        expect(
+          history.contains(collectionReferenceFromLiteRow(row)) ||
+              history.matchesLegacyWord(entry.word),
+          isTrue,
+        );
+      }
+
       expect(entry.collectionReferenceKey, reference(entry));
       final matcher = CollectionReferenceMatcher({
         reference(entry),
@@ -108,6 +123,18 @@ void main() {
             'word:same|gloss:gloss520',
           }),
           [520, 1, 1],
+        );
+        expect(
+          db.findWordIdsByCollectionKeys(7, ids, {
+            'same',
+          }, trackedHistory: true),
+          ids,
+        );
+        expect(
+          db.findWordIdsByCollectionKeys(7, ids, {
+            'entry:uid1',
+          }, trackedHistory: true),
+          [1, 1],
         );
         expect(db.findWordIdsByCollectionKeys(7, ids, {'missing'}), isEmpty);
         expect(db.findWordIdsByCollectionKeys(7, ids, {}), isEmpty);
