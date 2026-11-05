@@ -35,7 +35,7 @@ import '../models/todo_item.dart';
 import '../models/user_data_export.dart';
 import '../models/weather_snapshot.dart';
 import '../models/word_entry.dart';
-import '../models/search_word_entries.dart';
+import '../models/indexed_word_entries.dart';
 import '../models/word_field.dart';
 import '../models/word_memory_progress.dart';
 import '../models/wordbook.dart';
@@ -653,7 +653,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final now = DateTime.now();
     final scopeIds = <int>{
       ..._practiceStore.wordMemoryProgressByWordId.keys.where((id) => id > 0),
-      ..._words.map((entry) => entry.id).whereType<int>().where((id) => id > 0),
+      ..._wordIdsFor(_words),
     }.toList(growable: false);
     return _learningProgressService.buildReport(
       scopeWordIds: scopeIds,
@@ -680,12 +680,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (selectedWordbook == null || !selectedWordbookLoaded) return null;
     final now = DateTime.now();
     return _learningProgressService.buildReport(
-      scopeWordIds: _words
-          .map((entry) => entry.id)
-          .whereType<int>()
-          .where((id) => id > 0)
-          .toSet()
-          .toList(growable: false),
+      scopeWordIds: _wordIdsFor(_words).toSet().toList(growable: false),
       progressByWordId: _practiceStore.wordMemoryProgressByWordId,
       sessionHistory: _practiceStore.sessionHistory,
       activity: _learningActivityAt(now),
@@ -828,6 +823,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
             selectedWordbook,
             query: normalizedQuery,
             mode: _searchMode.name,
+            limit: -1,
           );
     _visibleWordsCache = computed;
     _visibleWordsCacheVersion = _wordsVersion;
@@ -1106,7 +1102,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   List<WordEntry> _queryWordbookEntries(
     Wordbook wordbook, {
-    int limit = 100000,
+    required int limit,
     int offset = 0,
     bool? includeFields,
   }) {
@@ -1128,7 +1124,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<List<WordEntry>> _queryWordbookEntriesAsync(
     Wordbook wordbook, {
-    int limit = 100000,
+    int? limit,
     int offset = 0,
     bool? includeFields,
   }) {
@@ -1138,7 +1134,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       return Future<List<WordEntry>>.sync(
         () => _wordbookRepository.getWords(
           wordbook.id,
-          limit: limit,
+          limit: limit ?? -1,
           offset: offset,
         ),
       );
@@ -1147,7 +1143,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       'wordbook.worker_load',
       () => _wordbookRepository.getWordsLiteAsync(
         wordbook.id,
-        limit: limit,
+        limit: limit ?? -1,
         offset: offset,
       ),
     );
@@ -1157,7 +1153,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     Wordbook wordbook, {
     required String query,
     required String mode,
-    int limit = 100000,
+    required int limit,
     int offset = 0,
   }) {
     if (_shouldUseLiteWordQueries(wordbook)) {
@@ -1211,13 +1207,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     final wordId = entry.id;
     if (_searchQuery.trim().isEmpty || wordId == null || wordId <= 0) {
-      final index = visibleWords.indexWhere(
-        (item) => _isSameWordEntry(item, entry),
-      );
+      final index = _indexOfWordEntry(visibleWords, entry);
       return index < 0 ? null : index;
     }
     final entries = visibleWords;
-    if (entries is SearchWordEntries) {
+    if (entries is IndexedWordEntries) {
       final index = entries.indexForId(wordId);
       return index < 0 ? null : index;
     }
@@ -3397,8 +3391,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     return index;
   }
 
+  Iterable<int> _wordIdsFor(List<WordEntry> entries) =>
+      entries is IndexedWordEntries
+      ? entries.orderedIds
+      : entries.map((entry) => entry.id).whereType<int>().where((id) => id > 0);
+
   int _indexOfWordEntry(List<WordEntry> entries, WordEntry target) {
-    if (entries is SearchWordEntries) {
+    if (entries is IndexedWordEntries) {
       final id = target.id;
       if (id != null && id > 0) return entries.indexForId(id);
     }

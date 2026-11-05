@@ -1,6 +1,7 @@
 import '../models/word_entry.dart';
 import '../models/wordbook.dart';
 import '../models/wordbook_page_cursor.dart';
+import '../models/indexed_word_entries.dart';
 import '../services/database_service.dart';
 import '../services/wordbook_query_worker.dart';
 
@@ -223,6 +224,24 @@ class DatabaseWordbookRepository implements WordbookRepository {
     int limit = 100,
     int offset = 0,
   }) async {
+    if (limit < 0 || limit > 100) {
+      final result = await loadWordbookLiteIndexInBackground(
+        databasePath: _database.dbPath,
+        wordbookId: wordbookId,
+        limit: limit,
+        offset: offset,
+      );
+      return IndexedWordEntries(
+        orderedIds: result.orderedIds!,
+        initialEntries: result.entries,
+        loadIds: (ids) => getWordsLiteByIds(wordbookId, ids),
+        snapshotLoader: () => loadWordbookSnapshotInBackground(
+          databasePath: _database.dbPath,
+          wordbookId: wordbookId,
+          orderedIds: result.orderedIds!,
+        ),
+      );
+    }
     try {
       return await loadWordbookLiteEntriesInBackground(
         databasePath: _database.dbPath,

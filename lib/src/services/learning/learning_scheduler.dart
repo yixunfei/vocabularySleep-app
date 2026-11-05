@@ -6,6 +6,8 @@
 /// 保证调度结果与现有词道看板一致。
 library;
 
+import '../../models/indexed_word_entries.dart';
+
 import '../../models/word_entry.dart';
 import '../../models/word_memory_progress.dart';
 
@@ -78,16 +80,28 @@ class Sm2LearningScheduler implements LearningScheduler {
     final due = <WordEntry>[];
     final fresh = <WordEntry>[];
 
-    for (final entry in scope) {
-      final progress = _progressFor(entry, progressByWordId);
-      if (progress == null || !progress.isTracked) {
-        if (fresh.length < newWordQuota) {
-          fresh.add(entry);
+    if (scope is IndexedWordEntries) {
+      for (var index = 0; index < scope.length; index++) {
+        final id = scope.orderedIds[index];
+        final progress = id <= 0 ? null : progressByWordId[id];
+        if (progress == null || !progress.isTracked) {
+          if (fresh.length < newWordQuota) fresh.add(scope[index]);
+        } else if (_isDue(progress, referenceTime)) {
+          due.add(scope[index]);
         }
-        continue;
       }
-      if (_isDue(progress, referenceTime)) {
-        due.add(entry);
+    } else {
+      for (final entry in scope) {
+        final progress = _progressFor(entry, progressByWordId);
+        if (progress == null || !progress.isTracked) {
+          if (fresh.length < newWordQuota) {
+            fresh.add(entry);
+          }
+          continue;
+        }
+        if (_isDue(progress, referenceTime)) {
+          due.add(entry);
+        }
       }
     }
 
@@ -142,8 +156,11 @@ class Sm2LearningScheduler implements LearningScheduler {
       referenceTime.day,
     );
     final counts = List<int>.filled(days < 1 ? 1 : days, 0);
-    for (final entry in scope) {
-      final progress = _progressFor(entry, progressByWordId);
+    final ids = scope is IndexedWordEntries
+        ? scope.orderedIds
+        : scope.map((entry) => entry.id);
+    for (final id in ids) {
+      final progress = id == null || id <= 0 ? null : progressByWordId[id];
       if (progress == null || !progress.isTracked) {
         continue;
       }

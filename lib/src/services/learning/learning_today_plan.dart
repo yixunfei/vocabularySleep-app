@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import '../../models/indexed_word_entries.dart';
+
 import '../../models/learning_goal.dart';
 import '../../models/word_entry.dart';
 import '../../models/word_memory_progress.dart';
@@ -43,9 +45,12 @@ LearningTodayPlan buildLearningTodayPlan({
   required int revision,
   LearningGoal? goal,
 }) {
-  final unique = <int, WordEntry>{
-    for (final entry in scope)
-      if (entry.id != null && entry.id! > 0) entry.id!: entry,
+  final ids = scope is IndexedWordEntries
+      ? scope.orderedIds
+      : scope.map((entry) => entry.id).toList(growable: false);
+  final unique = <int, int>{
+    for (var index = 0; index < ids.length; index++)
+      if (ids[index] != null && ids[index]! > 0) ids[index]!: index,
   };
   var newCompleted = 0;
   var reviewCompleted = 0;
@@ -84,9 +89,13 @@ LearningTodayPlan buildLearningTodayPlan({
   final limit = goal?.dailyReviewLimit ?? 100;
   final remaining = math.max(0, limit - reviewCompleted);
   final schedule = const Sm2LearningScheduler().buildDailySchedule(
-    scope: mismatch
-        ? []
-        : unique.values.where((entry) => !completedIds.contains(entry.id)),
+    scope: IndexedWordEntries(
+      orderedIds: mismatch
+          ? []
+          : unique.keys.where((id) => !completedIds.contains(id)).toList(),
+      initialEntries: const [],
+      loadIds: (pageIds) => [for (final id in pageIds) scope[unique[id]!]],
+    ),
     progressByWordId: progress,
     // Scheduler's zero means unlimited; handle exhausted quotas below.
     dailyReviewLimit: remaining,

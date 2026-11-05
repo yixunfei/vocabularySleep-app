@@ -113,28 +113,20 @@ extension _AppStatePlayback on AppState {
         startIndex = scopedIndex;
       }
     }
-    final words = scopeWords;
-    final safeStart = startIndex.clamp(0, words.length - 1);
     final syncToken = ++_playbackStore.wordbookPlaybackSyncToken;
-    _playbackStore.playingWordbookId = wordbook.id;
-    _playbackStore.playingWordbookName = wordbook.name;
-    _playbackStore.playingScopeWords = words;
-    _playbackStore.playingScopeIndex = safeStart;
-    _playbackStore.playingWord = words[safeStart].word;
-    _rememberPlaybackProgressImpl(words[safeStart]);
-    _playbackStore.resetUnitProgress();
-    _notifyPlaybackChanged();
-
-    _playbackStore.playSessionId += 1;
+    final sessionId = ++_playbackStore.playSessionId;
     await _playback.stop();
     if (_disposed) return;
-    if (syncToken != _playbackStore.wordbookPlaybackSyncToken) return;
+    if (syncToken != _playbackStore.wordbookPlaybackSyncToken ||
+        sessionId != _playbackStore.playSessionId) {
+      return;
+    }
     if (_selectedWordbook?.id != wordbook.id) return;
 
     unawaited(
       _startPlaySession(
-        scopeWords: words,
-        startIndex: safeStart,
+        scopeWords: scopeWords,
+        startIndex: startIndex,
         playingWordbookId: wordbook.id,
         playingWordbookName: wordbook.name,
       ),
@@ -163,22 +155,34 @@ extension _AppStatePlayback on AppState {
       final scopedIndex = _indexOfWordEntry(scopeWords, activeWord);
       if (scopedIndex >= 0) startIndex = scopedIndex;
     }
-    final words = scopeWords;
+    var words = scopeWords;
     final safeStart = startIndex.clamp(0, words.length - 1);
     final sessionId = ++_playbackStore.playSessionId;
-
-    _playbackStore.isPlaying = false;
-    _playbackStore.isPaused = true;
-    _playbackStore.playingWordbookId = selected.id;
-    _playbackStore.playingWordbookName = selected.name;
-    _playbackStore.playingScopeWords = words;
-    _playbackStore.playingScopeIndex = safeStart;
-    _playbackStore.playingWord = words[safeStart].word;
-    _rememberPlaybackProgressImpl(words[safeStart]);
-    _playbackStore.resetUnitProgress();
-    _notifyPlaybackChanged();
-
+    final loadGeneration = _wordbookLoadGeneration;
+    var published = false;
     try {
+      if (words is IndexedWordEntries) {
+        words = await words.snapshot();
+        if (_disposed ||
+            sessionId != _playbackStore.playSessionId ||
+            loadGeneration != _wordbookLoadGeneration) {
+          return;
+        }
+      }
+      if (_disposed) return;
+      published = true;
+
+      _playbackStore.isPlaying = false;
+      _playbackStore.isPaused = true;
+      _playbackStore.playingWordbookId = selected.id;
+      _playbackStore.playingWordbookName = selected.name;
+      _playbackStore.playingScopeWords = words;
+      _playbackStore.playingScopeIndex = safeStart;
+      _playbackStore.playingWord = words[safeStart].word;
+      _rememberPlaybackProgressImpl(words[safeStart]);
+      _playbackStore.resetUnitProgress();
+      _notifyPlaybackChanged();
+
       await _playback.preparePlay(
         words: words,
         startIndex: safeStart,
@@ -218,7 +222,11 @@ extension _AppStatePlayback on AppState {
       );
       _log.i('app_state', 'Playback prepared successfully');
     } catch (error, stackTrace) {
-      if (sessionId != _playbackStore.playSessionId) return;
+      if (_disposed ||
+          sessionId != _playbackStore.playSessionId ||
+          (!published && loadGeneration != _wordbookLoadGeneration)) {
+        return;
+      }
       _log.e(
         'app_state',
         'playback prepare failed',
@@ -308,22 +316,34 @@ extension _AppStatePlayback on AppState {
   }) async {
     if (_disposed) return;
     if (scopeWords.isEmpty) return;
-    final words = scopeWords;
+    var words = scopeWords;
     final safeStart = startIndex.clamp(0, words.length - 1);
     final sessionId = ++_playbackStore.playSessionId;
-
-    _playbackStore.isPlaying = true;
-    _playbackStore.isPaused = false;
-    _playbackStore.playingWordbookId = playingWordbookId;
-    _playbackStore.playingWordbookName = playingWordbookName;
-    _playbackStore.playingScopeWords = words;
-    _playbackStore.playingScopeIndex = safeStart;
-    _playbackStore.playingWord = words[safeStart].word;
-    _rememberPlaybackProgressImpl(words[safeStart]);
-    _playbackStore.resetUnitProgress();
-    _notifyPlaybackChanged();
-
+    final loadGeneration = _wordbookLoadGeneration;
+    var published = false;
     try {
+      if (words is IndexedWordEntries) {
+        words = await words.snapshot();
+        if (_disposed ||
+            sessionId != _playbackStore.playSessionId ||
+            loadGeneration != _wordbookLoadGeneration) {
+          return;
+        }
+      }
+      if (_disposed) return;
+      published = true;
+
+      _playbackStore.isPlaying = true;
+      _playbackStore.isPaused = false;
+      _playbackStore.playingWordbookId = playingWordbookId;
+      _playbackStore.playingWordbookName = playingWordbookName;
+      _playbackStore.playingScopeWords = words;
+      _playbackStore.playingScopeIndex = safeStart;
+      _playbackStore.playingWord = words[safeStart].word;
+      _rememberPlaybackProgressImpl(words[safeStart]);
+      _playbackStore.resetUnitProgress();
+      _notifyPlaybackChanged();
+
       await _playback.playWords(
         words: words,
         startIndex: safeStart,
@@ -362,7 +382,11 @@ extension _AppStatePlayback on AppState {
         },
       );
     } catch (error, stackTrace) {
-      if (sessionId != _playbackStore.playSessionId) return;
+      if (_disposed ||
+          sessionId != _playbackStore.playSessionId ||
+          (!published && loadGeneration != _wordbookLoadGeneration)) {
+        return;
+      }
       _log.e(
         'app_state',
         'playback crashed',

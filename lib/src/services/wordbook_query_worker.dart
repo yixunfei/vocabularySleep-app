@@ -32,12 +32,75 @@ class WordbookSearchResult {
   final List<int>? orderedIds;
 }
 
+/// Captures session content in one read transaction, with bounded SQL batches.
+/// The returned full scope is intentionally retained by the playback session.
+Future<List<WordEntry>> loadWordbookSnapshotInBackground({
+  required String databasePath,
+  required int wordbookId,
+  required List<int> orderedIds,
+}) {
+  final ids = List<int>.unmodifiable(orderedIds);
+  return Isolate.run(() {
+    final database = sqlite3.open(databasePath, mode: OpenMode.readOnly);
+    try {
+      database.execute('PRAGMA query_only = ON;');
+      database.execute('PRAGMA busy_timeout = 5000;');
+      database.execute('BEGIN');
+      final entries = <WordEntry>[];
+      for (var start = 0; start < ids.length; start += 100) {
+        final page = ids.sublist(start, (start + 100).clamp(0, ids.length));
+        final rows = database.select(
+          'SELECT $_wordEntryLiteSelectColumns FROM words '
+          'WHERE wordbook_id = ? AND id IN (${List.filled(page.length, '?').join(',')})',
+          <Object?>[wordbookId, ...page],
+        );
+        final byId = {
+          for (final row in rows)
+            row['id'] as int: wordEntryFromLiteRow(
+              Map<String, Object?>.from(row),
+            ),
+        };
+        for (final id in page) {
+          final entry = byId[id];
+          if (entry == null) {
+            throw StateError('Word scope changed before snapshot');
+          }
+          entries.add(entry);
+        }
+      }
+      database.execute('COMMIT');
+      return entries;
+    } finally {
+      database.dispose();
+    }
+  });
+}
+
+/// Projects a requested ordered range without materializing all word rows.
+/// A negative [limit] explicitly requests the complete wordbook identity set.
+Future<WordbookSearchResult> loadWordbookLiteIndexInBackground({
+  required String databasePath,
+  required int wordbookId,
+  required int limit,
+  int offset = 0,
+}) => Isolate.run(
+  () => _searchWordbookLite(
+    databasePath: databasePath,
+    wordbookId: wordbookId,
+    query: '',
+    mode: 'word',
+    limit: 60,
+    membershipLimit: limit,
+    offset: offset,
+  ),
+);
+
 /// Reads summary rows on a worker isolate so a large wordbook does not block
 /// Flutter's raster/UI isolate while SQLite scans and materializes rows.
 Future<List<Map<String, Object?>>> loadWordbookLiteRowsInBackground({
   required String databasePath,
   required int wordbookId,
-  int limit = 100000,
+  required int limit,
   int offset = 0,
 }) {
   return Isolate.run(
@@ -57,7 +120,7 @@ Future<List<Map<String, Object?>>> loadWordbookLiteRowsInBackground({
 Future<List<WordEntry>> loadWordbookLiteEntriesInBackground({
   required String databasePath,
   required int wordbookId,
-  int limit = 100000,
+  required int limit,
   int offset = 0,
 }) {
   return Isolate.run(
@@ -96,6 +159,8 @@ WordbookSearchResult _searchWordbookLite({
   required String query,
   required String mode,
   required int limit,
+  int membershipLimit = -1,
+  int offset = 0,
 }) {
   final database = sqlite3.open(databasePath, mode: OpenMode.readOnly);
   try {
@@ -111,8 +176,8 @@ WordbookSearchResult _searchWordbookLite({
     final where = orderedWordbookSearchWhere(database, plan, limit: -1);
     final ids = database
         .select(
-          'SELECT id FROM words WHERE $where ORDER BY sort_index ASC, id ASC',
-          plan.parameters,
+          'SELECT id FROM words WHERE $where ORDER BY sort_index ASC, id ASC LIMIT ? OFFSET ?',
+          [...plan.parameters, membershipLimit, offset],
         )
         .map((row) => row['id'] as int)
         .toList(growable: false);

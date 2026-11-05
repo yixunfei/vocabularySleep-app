@@ -1,3 +1,4 @@
+import '../models/indexed_word_entries.dart';
 import '../models/word_entry.dart';
 import '../models/word_memory_progress.dart';
 
@@ -13,12 +14,11 @@ class MemoryLaneSelector {
       return const <WordEntry>[];
     }
     final referenceTime = now ?? DateTime.now();
-    final selected = words
-        .where((entry) {
-          final progress = _progressForEntry(entry, progressByWordId);
-          return progress != null && _isStable(progress, referenceTime);
-        })
-        .toList(growable: false);
+    final selected = _selectCandidates(
+      words,
+      progressByWordId,
+      (progress) => _isStable(progress, referenceTime),
+    );
     final ordered = List<WordEntry>.from(selected);
     ordered.sort(
       (left, right) => _compareStableEntries(left, right, progressByWordId),
@@ -35,18 +35,38 @@ class MemoryLaneSelector {
       return const <WordEntry>[];
     }
     final referenceTime = now ?? DateTime.now();
-    final selected = words
-        .where((entry) {
-          final progress = _progressForEntry(entry, progressByWordId);
-          return progress != null && _isRecovery(progress, referenceTime);
-        })
-        .toList(growable: false);
+    final selected = _selectCandidates(
+      words,
+      progressByWordId,
+      (progress) => _isRecovery(progress, referenceTime),
+    );
     final ordered = List<WordEntry>.from(selected);
     ordered.sort(
       (left, right) =>
           _compareRecoveryEntries(left, right, progressByWordId, referenceTime),
     );
     return ordered;
+  }
+
+  static List<WordEntry> _selectCandidates(
+    List<WordEntry> words,
+    Map<int, WordMemoryProgress> progressByWordId,
+    bool Function(WordMemoryProgress) matches,
+  ) {
+    if (words is IndexedWordEntries) {
+      return [
+        for (var index = 0; index < words.length; index++)
+          if (words.orderedIds[index] > 0)
+            if (progressByWordId[words.orderedIds[index]] case final progress?)
+              if (matches(progress)) words[index],
+      ];
+    }
+    return words
+        .where((entry) {
+          final progress = _progressForEntry(entry, progressByWordId);
+          return progress != null && matches(progress);
+        })
+        .toList(growable: false);
   }
 
   static WordMemoryProgress? _progressForEntry(

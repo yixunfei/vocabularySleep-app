@@ -1,3 +1,4 @@
+import 'package:vocabulary_sleep_app/src/models/indexed_word_entries.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
@@ -17,6 +18,53 @@ void main() {
       _entry(3, 'gamma'),
       _entry(4, 'delta'),
     ];
+
+    test('indexed lanes decode only pages containing qualifying progress', () {
+      final source = [for (var i = 1; i <= 2000; i++) _entry(i, 'word$i')];
+      final reads = <int>[];
+      final indexed = IndexedWordEntries(
+        orderedIds: source.map((entry) => entry.id!).toList(),
+        initialEntries: const [],
+        loadIds: (ids) {
+          reads.addAll(ids);
+          return ids.map((id) => source[id - 1]).toList();
+        },
+      );
+      final progress = {
+        1999: WordMemoryProgress(
+          wordId: 1999,
+          timesPlayed: 2,
+          timesCorrect: 2,
+          consecutiveCorrect: 2,
+          nextReview: now.add(const Duration(days: 1)),
+        ),
+        1201: const WordMemoryProgress(
+          wordId: 1201,
+          timesPlayed: 1,
+          timesCorrect: 0,
+          consecutiveCorrect: 0,
+        ),
+      };
+      for (final select in [
+        MemoryLaneSelector.selectStableEntries,
+        MemoryLaneSelector.selectRecoveryEntries,
+      ]) {
+        expect(
+          select(
+            words: indexed,
+            progressByWordId: progress,
+            now: now,
+          ).map((entry) => entry.id),
+          select(
+            words: source,
+            progressByWordId: progress,
+            now: now,
+          ).map((entry) => entry.id),
+        );
+      }
+      expect(reads.length, lessThanOrEqualTo(120));
+      expect(reads, isNot(contains(1)));
+    });
 
     test('stable lane keeps remembered words that are not due yet', () {
       final progress = <int, WordMemoryProgress>{

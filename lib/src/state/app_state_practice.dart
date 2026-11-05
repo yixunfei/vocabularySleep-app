@@ -775,31 +775,33 @@ extension _AppStatePractice on AppState {
     if (trackedWords.isEmpty) {
       return const <WordEntry>[];
     }
+    final requested = trackedWords.map(_normalizeTrackedWord).toSet();
     final byTrackingKey = <String, WordEntry>{};
     final byLegacyWord = <String, WordEntry>{};
 
     void addEntries(Iterable<WordEntry> entries) {
       for (final entry in entries) {
         final trackingKey = _practiceTrackingKeyForEntry(entry);
-        if (trackingKey.isNotEmpty) {
+        if (trackingKey.isNotEmpty && requested.contains(trackingKey)) {
           byTrackingKey.putIfAbsent(trackingKey, () => entry);
         }
         final legacyKey = _normalizeTrackedWord(entry.word);
-        if (legacyKey.isNotEmpty) {
+        if (legacyKey.isNotEmpty && requested.contains(legacyKey)) {
           byLegacyWord.putIfAbsent(legacyKey, () => entry);
         }
       }
     }
 
-    addEntries(_scopeWords);
-    addEntries(_words);
+    final scope = _scopeWords;
+    addEntries(scope);
+    if (!identical(scope, _words)) addEntries(_words);
     addEntries(_practiceStore.trackedEntriesByWord.values);
     // A collection reference can be shared across books. Keep its recorded
     // representative instead of silently substituting the current book's copy.
     // Legacy bare-word resolution retains its existing scope-first behavior.
     for (final entry in _practiceStore.trackedEntriesByWord.values) {
       final key = _practiceTrackingKeyForEntry(entry);
-      if (key.isNotEmpty) byTrackingKey[key] = entry;
+      if (key.isNotEmpty && requested.contains(key)) byTrackingKey[key] = entry;
     }
     if (byTrackingKey.isEmpty && byLegacyWord.isEmpty) {
       return const <WordEntry>[];
@@ -880,7 +882,10 @@ extension _AppStatePractice on AppState {
     }
     final taskEntries = <WordEntry>[];
     final favoriteEntries = <WordEntry>[];
-    for (final entry in _words) {
+    for (final entry
+        in (_taskWords.isEmpty && _favorites.isEmpty
+            ? const <WordEntry>[]
+            : _words)) {
       if (isTaskEntry(entry)) {
         taskEntries.add(entry);
       }
@@ -960,7 +965,7 @@ extension _AppStatePractice on AppState {
 
   void _refreshWordMemoryProgressCache(List<WordEntry> words) {
     final wordIds = <int>{
-      ...words.map((item) => item.id).whereType<int>().where((id) => id > 0),
+      ..._wordIdsFor(words),
       ..._practiceStore.trackedEntriesByWord.values
           .map((item) => item.id)
           .whereType<int>()

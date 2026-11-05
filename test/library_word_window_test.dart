@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry_window.dart';
-import 'package:vocabulary_sleep_app/src/models/search_word_entries.dart';
+import 'package:vocabulary_sleep_app/src/models/indexed_word_entries.dart';
 
 void main() {
   test(
@@ -12,7 +12,7 @@ void main() {
       final ids = List.generate(50000, (i) => 50000 - i);
       final seed = ids.take(60).map(entry).toList();
       final reads = <List<int>>[];
-      final entries = SearchWordEntries(
+      final entries = IndexedWordEntries(
         orderedIds: ids,
         initialEntries: seed,
         loadIds: (page) {

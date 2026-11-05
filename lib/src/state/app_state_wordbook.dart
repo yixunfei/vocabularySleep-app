@@ -92,12 +92,17 @@ extension _AppStateWordbook on AppState {
       final ids = result.orderedIds;
       if (ids == null) return result;
       return WordbookSearchResult(
-        entries: SearchWordEntries(
+        entries: IndexedWordEntries(
           orderedIds: ids,
           initialEntries: result.entries,
           loadIds: (pageIds) => _wordbookRepository.getWordsLiteByIds(
             request.wordbookId,
             pageIds,
+          ),
+          snapshotLoader: () => loadWordbookSnapshotInBackground(
+            databasePath: _wordbookRepository.databasePath,
+            wordbookId: request.wordbookId,
+            orderedIds: ids,
           ),
         ),
         totalCount: ids.length,
@@ -333,7 +338,10 @@ extension _AppStateWordbook on AppState {
           )
         : 0;
     if (focusWordId != null) {
-      final index = _words.indexWhere((item) => item.id == focusWordId);
+      final entries = _words;
+      final index = entries is IndexedWordEntries
+          ? entries.indexForId(focusWordId)
+          : entries.indexWhere((item) => item.id == focusWordId);
       if (index >= 0) {
         _currentWordIndex = index;
       }

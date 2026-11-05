@@ -1,3 +1,4 @@
+import 'package:vocabulary_sleep_app/src/models/indexed_word_entries.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -48,9 +49,27 @@ void main() {
       if (state.selectedWordbook?.id != book.id) {
         await state.selectWordbook(book);
       }
+      final loadWatch = Stopwatch()..start();
       await state.loadSelectedWordbook();
+      loadWatch.stop();
       expect(state.words.length, 50000);
-      final target = state.words.lastWhere((w) => w.word.length >= 12);
+      final indexed = state.words as IndexedWordEntries;
+      final initialRetained = indexed.retainedWordCount;
+      expect(initialRetained, lessThanOrEqualTo(60));
+      // Select a distant fixture via SQL, without scanning/hydrating the UI scope.
+      final targetSql = sqlite3.open(
+        sandbox.databasePath,
+        mode: OpenMode.readOnly,
+      );
+      final targetId =
+          targetSql.select(
+                'SELECT id FROM words WHERE wordbook_id=? AND length(word)>=12 '
+                'ORDER BY sort_index DESC,id DESC LIMIT 1',
+                [book.id],
+              ).single['id']
+              as int;
+      targetSql.dispose();
+      final target = indexed[indexed.indexForId(targetId)];
       state.setSearchMode(SearchMode.word);
       final nav = Navigator.of(tester.element(find.byType(AppShell)));
       nav.push(
@@ -254,10 +273,14 @@ void main() {
       nav.pop();
       await tester.pumpAndSettle();
       await state.closePracticePersistence();
+      expect(indexed.retainedWordCount, lessThanOrEqualTo(240));
       final result = <String, Object?>{
         'dataset': dataset,
         'target': target.word,
         'wordCount': state.words.length,
+        'explicitLoadMicrosSingleSample': loadWatch.elapsedMicroseconds,
+        'initialRetainedWordCount': initialRetained,
+        'finalRetainedWordCount': indexed.retainedWordCount,
         'modeProfiles': modeProfiles,
         'pagination': pagination,
         'includesDebounce': true,

@@ -1098,7 +1098,15 @@ void main() {
 
       await state.play();
 
-      expect(identical(playback.lastWords, loadedWords), isTrue);
+      // Playback owns a stable snapshot; hydration must not replace the UI window.
+      expect(
+        playback.lastWords!.map((entry) => entry.id),
+        loadedWords.map((entry) => entry.id),
+      );
+      expect(
+        playback.lastWords!.map((entry) => entry.word),
+        loadedWords.map((entry) => entry.word),
+      );
       expect(identical(state.words, loadedWords), isTrue);
       expect(state.wordsVersion, loadedVersion);
       expect(database.memoryProgressQueryCalls, memoryQueriesAfterLoad);

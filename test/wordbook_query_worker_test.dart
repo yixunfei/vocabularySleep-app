@@ -41,6 +41,7 @@ void main() {
       final rows = await loadWordbookLiteRowsInBackground(
         databasePath: databasePath,
         wordbookId: 7,
+        limit: 100,
       );
 
       expect(rows, hasLength(1));
@@ -55,6 +56,7 @@ void main() {
       final entries = await loadWordbookLiteEntriesInBackground(
         databasePath: databasePath,
         wordbookId: 7,
+        limit: 100,
       );
       expect(entries, hasLength(1));
       expect(entries.single.id, 1);
