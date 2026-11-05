@@ -9,8 +9,6 @@ import 'package:uuid/uuid.dart';
 import '../../models/practice_session_submission.dart';
 import '../../models/practice_recovery_context.dart';
 import '../../models/practice_recovered_session.dart';
-import '../../models/practice_content_index.dart';
-import '../../models/word_entry.dart';
 import '../../repositories/native_practice_session_ledger.dart';
 import '../../repositories/practice_writer_ownership.dart';
 
@@ -133,26 +131,8 @@ final class PracticeSessionWriter {
   }) async => (await _request('listRecovery', [limit, offset]) as List)
       .map((r) => (r as Map).cast<String, Object?>())
       .toList();
-  Future<PracticeRecoveredSession> readRecovery(String id) async {
-    final data = (await _request('readRecovery', [id]) as Map)
-        .cast<String, Object?>();
-    return PracticeRecoveredSession(
-      definition: data['definition'] as String,
-      view: data['view'] as Map,
-      status: data['status'] as String,
-      cursor: data['cursor'] as int,
-      words: (data['words'] as List).cast<WordEntry>(),
-      contentIndex: data['contentIndex'] as PracticeContentIndex,
-      answers: (data['answers'] as List)
-          .map(
-            (a) => PracticeRecoveredAnswer(
-              (a as Map)['index'] as int,
-              a['payload'] as String,
-            ),
-          )
-          .toList(),
-    );
-  }
+  Future<PracticeRecoveredSession> readRecovery(String id) async =>
+      (await _request('readRecovery', [id])) as PracticeRecoveredSession;
 
   Future<void> startSession({
     required String sessionId,

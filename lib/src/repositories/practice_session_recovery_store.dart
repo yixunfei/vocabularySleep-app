@@ -102,7 +102,7 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
         .toList();
   });
 
-  Map<String, Object?> readRecovery(String id) => _owned(() {
+  PracticeRecoveredSession readRecovery(String id) => _owned(() {
     final rows = db.select(
       'SELECT s.*,r.definition_json,r.view_json,r.status,r.format_version FROM practice_sessions s LEFT JOIN practice_session_recovery r USING(session_id) WHERE session_id=?',
       [id],
@@ -178,23 +178,14 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
       cursor: row['cursor'] as int,
       words: words,
       answers: answers,
+      contentIndex: PracticeContentIndex(words.map((w) => w.displayMeaning)),
     );
     if (answers.where((a) => a.remembered).length != row['remembered']) {
       throw const FormatException('Recovery remembered count mismatch');
     }
-    return {
-      'definition': result.definition,
-      'view': result.view,
-      'status': result.status,
-      'cursor': result.cursor,
-      // Internal isolate transport: preserve the already hydrated objects.
-      // A JSON round-trip would reparse every field on the receiving isolate.
-      'words': words,
-      // Hydration has already populated field caches on this worker.
-      'contentIndex': PracticeContentIndex(words.map((w) => w.displayMeaning)),
-      'answers': answers
-          .map((a) => {'index': a.index, 'payload': a.payload})
-          .toList(),
-    };
+    // All external database data has passed the constructor and ledger checks.
+    // Prewarm only small metadata; do not retain the parsed 50k queue tree.
+    result.recoveryContext;
+    return result;
   });
 }

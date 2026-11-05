@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_558-VALIDATED-RECOVERY-TRANSFER] - 2026-11-06
+
+- 私有worker直接返回已构造并验证的PracticeRecoveredSession，移除Map拆装与主线程重复队列/回执重建。所有DB格式/定义/身份/回执/视图/计数校验仍在worker；缓存少量恢复元数据并返回前预热，公开context仍返回新Map。
+- 79联合验证富字段/回执跨isolate、不可变性、元数据复用与外部Map修改隔离、恶意数据拒绝及恢复页面。真实50k续练最大构建帧255.640→6.799ms，续练22.002→21.369秒，RSS采样最大778264576→678555648 bytes；全队列身份/两回执事件/SQL/源SHA独立通过。单次2392观测帧无构建超16.67ms，不称持续节奏/真机达标。
+- 全量1657通过/10跳过（4:04），4文件分析/格式、Profile80.2秒/运行1:23及Release101.8秒通过。RSS采样与全进程高水位不同，约21秒等待仍待优化；保留启动clamping提示。i18n新增/退休0，无catalog/AppI18n改动，审计未重跑；领域/版本/schema不变。见PLAN_558与performance_558。
+
 ## [Unreleased-PLAN_557-RECOVERED-CONTENT-INDEX] - 2026-11-06
 
 - 纯模型PracticeContentIndex保存不可变释义去重索引；恢复worker使用已经hydrate的词条生成索引并随内存结果返回，页面复用以避免第二次富词条跨isolate内容准备。所有定义/身份/回执和保存门禁保留，新一轮重新准备；索引不落盘。

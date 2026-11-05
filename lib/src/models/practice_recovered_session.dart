@@ -77,6 +77,7 @@ final class PracticeRecoveredSession {
     final definitionData = PracticeRecoveryContext.validateDefinition(
       definition,
     );
+    _sessionId = definitionData['sessionId'] as String;
     final queue = definitionData['queue'] as List;
     if (queue.length != words.length) {
       throw const FormatException('Recovery content length mismatch');
@@ -116,8 +117,9 @@ final class PracticeRecoveredSession {
   final PracticeContentIndex? contentIndex;
   Map<String, dynamic> get context =>
       PracticeRecoveryContext.validateDefinition(definition);
-  String get sessionId => context['sessionId'] as String;
-  PracticeRecoveryContext get recoveryContext =>
+  late final String _sessionId;
+  String get sessionId => _sessionId;
+  late final PracticeRecoveryContext recoveryContext =
       PracticeRecoveryContext.fromDefinition(definition);
   PracticeSessionSnapshot get engineSnapshot {
     if (status == 'abandoned') {

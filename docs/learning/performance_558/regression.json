@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-06",
+  "plan": 558,
+  "targetTests": 79,
+  "fullSuite": {
+    "passed": 1657,
+    "skipped": 10,
+    "duration": "4:04",
+    "exitCode": 0
+  },
+  "analysis": "4 files no issues",
+  "format": "4 files unchanged",
+  "windowsRelease": {
+    "seconds": 101.8,
+    "exitCode": 0
+  },
+  "nativeProfile": {
+    "buildSeconds": 80.2,
+    "duration": "1:23",
+    "exitCode": 0,
+    "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full558-3bb373dc74b44b168fe9aaf629427a66",
+    "target": "integration_test/learning_full_queue_profile_test.dart"
+  },
+  "validationBoundary": "All database input validation stays in the native worker; private same-app port transfers the already constructed pure model",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/AppI18n/copy changes"
+  },
+  "limitations": [
+    "Single Windows lifecycle, not p95 or physical-device proof",
+    "All observed build frames under 16.67ms is not a complete display cadence guarantee",
+    "Full restore still 21.37 seconds; sampled peak RSS about 647MiB remains substantial",
+    "Process high-water 710610944 bytes exceeds sampled peak and includes startup/import",
+    "Two startup frame-time clamping messages retained",
+    "No schema/canonical/old-owner changes; full word transfer still may copy objects"
+  ],
+  "logs": {
+    "build\\learning-558-analysis.log": {
+      "sha256": "1e50399a59e9e39a3bc3cf7d02c5a94dade6fed013eccf63549f96e1cc1e9256"
+    },
+    "build\\learning-558-format.log": {
+      "sha256": "e8678aee3bdaf0734011e486e51ed7b971b48e1cf7e6723ae3d23edac901bdd2"
+    },
+    "build\\learning-558-full.log": {
+      "sha256": "c5e5468d3abefae54b691695334412742fcbdd50b98e65d3bf4783eab81b553f"
+    },
+    "build\\learning-558-native.log": {
+      "sha256": "870c3369e8c02953e3f17b1605438ce914575fed4bd8fdb0c71ef6620e35f7eb"
+    },
+    "build\\learning-558-release.log": {
+      "sha256": "6fcd787ae96d67e1aeed3b6d1033e3b0b00464104c1edfa80d717546fca08268"
+    },
+    "build\\learning-558-target.log": {
+      "sha256": "f206ee95fa5368a2cc8be9f480da3479d7caa014941dfe0eb882382a001b160d"
+    }
+  }
+}

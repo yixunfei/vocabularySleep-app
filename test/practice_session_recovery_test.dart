@@ -181,6 +181,18 @@ void main() {
       await writer!.registerRecovery(original, view.toJsonMap());
       final restored = await writer!.readRecovery('recovery');
       expect(restored.recoveryContext.definition, original.definition);
+      expect(
+        identical(restored.recoveryContext, restored.recoveryContext),
+        isTrue,
+      );
+      final external = restored.context;
+      external['sessionId'] = 'mutated';
+      (external['queue'] as List).clear();
+      expect(restored.sessionId, 'recovery');
+      expect(restored.context['queue'], hasLength(words.length));
+      expect(restored.engineSnapshot.sessionId, 'recovery');
+      expect(() => restored.view.clear(), throwsUnsupportedError);
+      expect(() => restored.answers.clear(), throwsUnsupportedError);
       expect(restored.cursor, 0);
       expect(restored.status, 'active');
       expect(restored.context['rotationKey'], 'book:original');
