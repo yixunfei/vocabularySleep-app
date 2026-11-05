@@ -1,0 +1,22 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full570-cpu-c2c2519497204fd0bdac4c799f914ee5",
+  "stagesMicros": {
+    "enterFullQueue": 6225825,
+    "firstAnswer": 76512,
+    "exitAndCloseWriter": 725476,
+    "resumeThroughSavedList": 12255944,
+    "secondAnswerAfterResume": 89209,
+    "finalExit": 1545271
+  },
+  "failure": null,
+  "independentChecks": {
+    "queueAndDefinitionIds": 50000,
+    "cursor": 2,
+    "receipts": 2,
+    "events": 2,
+    "integrity": "ok",
+    "leaseCount": 0,
+    "sourceUnchanged": true
+  },
+  "limits": "CPU profiling adds overhead; not an uninstrumented latency baseline. Raw CPU and page reports retained in root."
+}
