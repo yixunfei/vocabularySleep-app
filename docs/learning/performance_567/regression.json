@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-06",
+  "plan": 567,
+  "targetTests": 66,
+  "frozenMixedCases": 3000,
+  "fullSuite": {
+    "passed": 1663,
+    "skipped": 12,
+    "duration": "4:40",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 3,
+    "result": "No issues found",
+    "exitCode": 0
+  },
+  "format": "3 files unchanged",
+  "windowsRelease": {
+    "seconds": 120.8,
+    "exitCode": 0
+  },
+  "nativeProfile": {
+    "buildSeconds": 104.7,
+    "duration": "1:18",
+    "exitCode": 0,
+    "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full567-e253d5d9e559439b9b7ab41381a9c772"
+  },
+  "fullContent": {
+    "rows": 50000,
+    "sha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+    "beforeAfterEquivalent": true,
+    "matchesPlan554": true,
+    "sourceUnchanged": true
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/AppI18n/copy changes"
+  },
+  "limitations": [
+    "Single Windows lifecycle, first two answers only; not p95 or device proof",
+    "Resume time essentially unchanged; only local allocation/sorting reduction and lower observed RSS",
+    "Sampled RSS is not exact heap peak; process high-water includes startup/import",
+    "Empty lists remain independent and mutable; normalization/precedence and in-place sort behavior retained"
+  ],
+  "logs": {
+    "build\\learning-567-after.log": {
+      "sha256": "0ff8d2973fa04026fe249bf0aa65041e7b69e37de079ad7c1f4cb77855b9c23e"
+    },
+    "build\\learning-567-analysis.log": {
+      "sha256": "7af2d765ed1591e665dd43943665fc4d8efca375b027436f84186a3dcdd60b15"
+    },
+    "build\\learning-567-before.log": {
+      "sha256": "0ff8d2973fa04026fe249bf0aa65041e7b69e37de079ad7c1f4cb77855b9c23e"
+    },
+    "build\\learning-567-format.log": {
+      "sha256": "863b5401b7644a22386a25309281b11d6e37e252d0a6f7852dfb1abed0a59272"
+    },
+    "build\\learning-567-full.log": {
+      "sha256": "0c0a9b6d81ac046244aed652575685f926ecba95f24d3252d7f59f572de9b7c2"
+    },
+    "build\\learning-567-native.log": {
+      "sha256": "876047dfa9b337e5f88ebfc8e2f493de04e500614324b7a132bcaef88434cb78"
+    },
+    "build\\learning-567-release.log": {
+      "sha256": "f6ff8fdb186ebc4fcba591e41efb20de5650cf31963e7f6ca849b20ae8487216"
+    },
+    "build\\learning-567-target.log": {
+      "sha256": "3308ab895c0653a7a6ff1bb57537bf0d680ccac029f931984ef46c32084532c6"
+    }
+  }
+}

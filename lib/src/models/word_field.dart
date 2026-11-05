@@ -518,6 +518,7 @@ WordFieldValue _mergeFieldValues(WordFieldValue base, WordFieldValue next) {
 
 List<String> _mergeFieldTags(List<String> base, List<String> next) {
   final merged = <String>[];
+  if (base.isEmpty && next.isEmpty) return merged;
   for (final tag in <String>[...base, ...next]) {
     final normalized = tag.trim();
     if (normalized.isEmpty || merged.contains(normalized)) {
@@ -533,6 +534,7 @@ List<WordFieldMediaItem> _mergeFieldMedia(
   List<WordFieldMediaItem> next,
 ) {
   final merged = <WordFieldMediaItem>[];
+  if (base.isEmpty && next.isEmpty) return merged;
   final keys = <String>{};
   for (final item in <WordFieldMediaItem>[...base, ...next]) {
     final source = item.source.trim();
@@ -569,14 +571,14 @@ WordFieldValue _coerceExamples(WordFieldValue value) {
   return rows;
 }
 
-List<WordFieldItem> orderFieldItems(List<WordFieldItem> items) {
-  final orderMap = <String, int>{
-    for (var i = 0; i < _legacyOrder.length; i++) _legacyOrder[i]: i,
-  };
+final _legacyFieldOrderIndexes = <String, int>{
+  for (var i = 0; i < _legacyOrder.length; i++) _legacyOrder[i]: i,
+};
 
+List<WordFieldItem> orderFieldItems(List<WordFieldItem> items) {
   items.sort((a, b) {
-    final ai = orderMap[a.key] ?? 99999;
-    final bi = orderMap[b.key] ?? 99999;
+    final ai = _legacyFieldOrderIndexes[a.key] ?? 99999;
+    final bi = _legacyFieldOrderIndexes[b.key] ?? 99999;
     if (ai != bi) return ai.compareTo(bi);
     return a.label.compareTo(b.label);
   });
@@ -584,6 +586,7 @@ List<WordFieldItem> orderFieldItems(List<WordFieldItem> items) {
 }
 
 List<WordFieldItem> mergeFieldItems(List<WordFieldItem> items) {
+  if (items.isEmpty) return <WordFieldItem>[];
   final merged = <String, WordFieldItem>{};
 
   for (final item in items) {
@@ -623,6 +626,7 @@ List<WordFieldItem> buildFieldItemsFromRecord(Map<String, Object?> record) {
   final output = <WordFieldItem>[];
 
   for (final entry in record.entries) {
+    if (entry.value == null) continue;
     if (entry.key.isEmpty) continue;
     if (isWordKey(entry.key) || isContentKey(entry.key)) continue;
 
