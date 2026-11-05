@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-06",
+  "plan": 548,
+  "targetTests": 36,
+  "frozenOracle": "All byte-range single characters, Unicode whitespace, 10000 deterministic token strings; one and two normalization passes",
+  "real50k": {
+    "passed": 2,
+    "concurrency": 1,
+    "exitCode": 0,
+    "sourceUnchanged": true,
+    "timing": "Single before/after observations, not p95 or UI/device evidence"
+  },
+  "fullSuite": {
+    "passed": 1632,
+    "skipped": 7,
+    "duration": "4:04",
+    "exitCode": 0
+  },
+  "analysis": "2 files, no issues",
+  "format": "2 files, zero changes",
+  "windowsRelease": {
+    "target": "lib/main.dart",
+    "seconds": 99.6,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not rerun; no product copy/catalog/AppI18n changes"
+  },
+  "logs": {
+    "build\\learning-548-before.log": {
+      "sha256": "535e4aa775f2811af0ed0d8a48ad49e5f1bb68c7bbd683eee6460d6d4b9c8b90"
+    },
+    "build\\learning-548-target.log": {
+      "sha256": "70cddc8d6da4320558db4da778793c450cfb56e454eab61d73b386b7afb275fe"
+    },
+    "build\\learning-548-real50k.log": {
+      "sha256": "2879acfee382b8889316ed8de385cb76d15f9a48cfbb9a8ced29d2aadc429b3e"
+    },
+    "build\\learning-548-real50k-serial.log": {
+      "sha256": "0edffc8cf3dc52e0eb3964bc5b5c5528d534129c75115f163f454a36365930be"
+    },
+    "build\\learning-548-full.log": {
+      "sha256": "86cf81351ed30f6c65e938323f69276b43a6177ac3a3d986be6792e9385d64ce"
+    },
+    "build\\learning-548-analysis.log": {
+      "sha256": "e1844f6246fd8d7a75583d3c3ce905f9cd3c3c8fb8a49f7e012ed12e0f55fdbc"
+    },
+    "build\\learning-548-format.log": {
+      "sha256": "5992cf2445f2e5d9b1278a90c801bf529073f97f1498c16b936a06275812cbcd"
+    },
+    "build\\learning-548-release.log": {
+      "sha256": "c31111a18eb9271389513cd273b6a31e4961b9e051fe312df52422c6e6ea7f68"
+    }
+  },
+  "limitations": [
+    "Synchronous O(n) scalar lookup remains around 200ms in this service observation",
+    "Dense scheduling still reads 50000 scalar headwords",
+    "No new UI/physical Android/IME/TTS/peak-memory validation",
+    "No schema migration or cache introduced"
+  ]
+}

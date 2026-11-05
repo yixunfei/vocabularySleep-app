@@ -428,9 +428,13 @@ bool isWordKey(String key) =>
 bool isContentKey(String key) =>
     _contentKeyAliases.contains(key.trim().toLowerCase());
 
+// Only these inputs can change beyond trimming under the existing rules.
+final _displayTextNeedsNormalization = RegExp(r'[\x00\r\n\t\\]| {2}');
+
 String sanitizeDisplayText(String raw) {
   var text = raw;
   if (text.isEmpty) return '';
+  if (!_displayTextNeedsNormalization.hasMatch(text)) return text.trim();
 
   text = text.replaceAll('\u0000', '');
   text = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
