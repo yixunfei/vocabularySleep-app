@@ -1,0 +1,4046 @@
+{
+  "isolates": {
+    "isolates/7428430952446471": "main",
+    "isolates/2008894845683823": "wordbook-json-import-write",
+    "isolates/2491674948644883": "LearningRssSampler._sample",
+    "isolates/6112692479630783": "_RemoteRunner._remoteExecute",
+    "isolates/6046175843678939": "practice.content.prepare",
+    "isolates/6539615383904807": "_RemoteRunner._remoteExecute",
+    "isolates/1473335341407787": "_practiceWriterMain",
+    "isolates/8102461292922471": "_RemoteRunner._remoteExecute",
+    "isolates/4852814204654195": "_practiceWriterMain"
+  },
+  "chunks": [
+    {
+      "isolateId": "isolates/1473335341407787",
+      "name": "_practiceWriterMain",
+      "requestedStart": 51272794699,
+      "requestedEnd": 51273794699,
+      "samplePeriod": 1000,
+      "sampleCount": 297,
+      "recoverySamples": 0,
+      "truncatedRecoverySamples": 0,
+      "functions": []
+    },
+    {
+      "isolateId": "isolates/4852814204654195",
+      "name": "_practiceWriterMain",
+      "requestedStart": 51278489327,
+      "requestedEnd": 51279489327,
+      "samplePeriod": 1000,
+      "sampleCount": 302,
+      "recoverySamples": 7,
+      "truncatedRecoverySamples": 0,
+      "functions": [
+        {
+          "name": "decode16",
+          "inclusive": 7,
+          "exclusive": 7
+        },
+        {
+          "name": "convertSingle",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "convert",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "decode",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "Utf8Utils.readString",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_text",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_readValue",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_selectResults",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "selectWith",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "select",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "<anonymous closure>",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabaseServiceCore._runInTransaction",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabasePracticePersistence.runPracticeWriterTransaction",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_owned",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "PracticeSessionRecoveryStore.readRecovery",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "timeSync",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "sync",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "runUnaryGuarded",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_sendData",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_add",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "add",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_handleMessage",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa2084b",
+          "inclusive": 7,
+          "exclusive": 0
+        }
+      ]
+    },
+    {
+      "isolateId": "isolates/4852814204654195",
+      "name": "_practiceWriterMain",
+      "requestedStart": 51279489328,
+      "requestedEnd": 51283998097,
+      "samplePeriod": 1000,
+      "sampleCount": 2992,
+      "recoverySamples": 484,
+      "truncatedRecoverySamples": 0,
+      "functions": [
+        {
+          "name": "_fillBuffer",
+          "inclusive": 8,
+          "exclusive": 8
+        },
+        {
+          "name": "convert",
+          "inclusive": 164,
+          "exclusive": 0
+        },
+        {
+          "name": "encode",
+          "inclusive": 11,
+          "exclusive": 0
+        },
+        {
+          "name": "validateDefinition",
+          "inclusive": 44,
+          "exclusive": 0
+        },
+        {
+          "name": "<anonymous closure>",
+          "inclusive": 484,
+          "exclusive": 3
+        },
+        {
+          "name": "AppDatabaseServiceCore._runInTransaction",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabasePracticePersistence.runPracticeWriterTransaction",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "_owned",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "PracticeSessionRecoveryStore.readRecovery",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "timeSync",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "sync",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "runUnaryGuarded",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "_sendData",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "_add",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "add",
+          "inclusive": 484,
+          "exclusive": 6
+        },
+        {
+          "name": "_handleMessage",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa2084b",
+          "inclusive": 484,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x10059b1",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec3ed80081",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "hashCode",
+          "inclusive": 11,
+          "exclusive": 11
+        },
+        {
+          "name": "_hashCode",
+          "inclusive": 32,
+          "exclusive": 21
+        },
+        {
+          "name": "_populateUnsafe",
+          "inclusive": 11,
+          "exclusive": 1
+        },
+        {
+          "name": "createMapFromKeyValueListUnsafe",
+          "inclusive": 14,
+          "exclusive": 2
+        },
+        {
+          "name": "endObject",
+          "inclusive": 15,
+          "exclusive": 0
+        },
+        {
+          "name": "parse",
+          "inclusive": 133,
+          "exclusive": 2
+        },
+        {
+          "name": "_parseJson",
+          "inclusive": 136,
+          "exclusive": 0
+        },
+        {
+          "name": "decode",
+          "inclusive": 153,
+          "exclusive": 0
+        },
+        {
+          "name": "jsonDecode",
+          "inclusive": 136,
+          "exclusive": 0
+        },
+        {
+          "name": "Uint32List",
+          "inclusive": 29,
+          "exclusive": 29
+        },
+        {
+          "name": "_getCharUnsafe",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "_growToNextCapacity",
+          "inclusive": 18,
+          "exclusive": 3
+        },
+        {
+          "name": "arrayElement",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "substring",
+          "inclusive": 37,
+          "exclusive": 4
+        },
+        {
+          "name": "getString",
+          "inclusive": 21,
+          "exclusive": 1
+        },
+        {
+          "name": "parseString",
+          "inclusive": 101,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f6067",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_substringUncheckedNative",
+          "inclusive": 33,
+          "exclusive": 2
+        },
+        {
+          "name": "_substringUnchecked",
+          "inclusive": 33,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b1972",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "popContainer",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "propertyValue",
+          "inclusive": 7,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2fc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_grow",
+          "inclusive": 15,
+          "exclusive": 10
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bb0",
+          "inclusive": 5,
+          "exclusive": 5
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a5c",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "addSliceToString",
+          "inclusive": 66,
+          "exclusive": 0
+        },
+        {
+          "name": "parseStringToBuffer",
+          "inclusive": 73,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] 1ec2aa22cd6",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "_allocateData",
+          "inclusive": 6,
+          "exclusive": 5
+        },
+        {
+          "name": "propertyName",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a57",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2d0",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_hashPattern",
+          "inclusive": 6,
+          "exclusive": 6
+        },
+        {
+          "name": "_set",
+          "inclusive": 93,
+          "exclusive": 18
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b1951",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e96",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[]",
+          "inclusive": 33,
+          "exclusive": 8
+        },
+        {
+          "name": "_getValueOrData",
+          "inclusive": 26,
+          "exclusive": 10
+        },
+        {
+          "name": "==",
+          "inclusive": 7,
+          "exclusive": 7
+        },
+        {
+          "name": "_equals",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "toSet",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "elementAt",
+          "inclusive": 6,
+          "exclusive": 1
+        },
+        {
+          "name": "moveNext",
+          "inclusive": 19,
+          "exclusive": 9
+        },
+        {
+          "name": "_GrowableList._ofEfficientLengthIterable",
+          "inclusive": 9,
+          "exclusive": 1
+        },
+        {
+          "name": "_GrowableList.of",
+          "inclusive": 21,
+          "exclusive": 3
+        },
+        {
+          "name": "List.of",
+          "inclusive": 24,
+          "exclusive": 1
+        },
+        {
+          "name": "toList",
+          "inclusive": 16,
+          "exclusive": 0
+        },
+        {
+          "name": "current",
+          "inclusive": 4,
+          "exclusive": 2
+        },
+        {
+          "name": "writeList",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "writeJsonValue",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "writeObject",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "printOn",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "stringify",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "jsonEncode",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "_positiveBase10Length",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "toString",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "writeNumber",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "#ffiClosure40",
+          "inclusive": 4,
+          "exclusive": 2
+        },
+        {
+          "name": "sqlite3_column_int64",
+          "inclusive": 4,
+          "exclusive": 0
+        },
+        {
+          "name": "_readValue",
+          "inclusive": 32,
+          "exclusive": 1
+        },
+        {
+          "name": "_selectResults",
+          "inclusive": 37,
+          "exclusive": 0
+        },
+        {
+          "name": "selectWith",
+          "inclusive": 37,
+          "exclusive": 0
+        },
+        {
+          "name": "select",
+          "inclusive": 40,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0xd4350",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "RtlEnterCriticalSection",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure43",
+          "inclusive": 5,
+          "exclusive": 2
+        },
+        {
+          "name": "sqlite3_column_type",
+          "inclusive": 8,
+          "exclusive": 3
+        },
+        {
+          "name": "decode16",
+          "inclusive": 10,
+          "exclusive": 10
+        },
+        {
+          "name": "convertSingle",
+          "inclusive": 17,
+          "exclusive": 0
+        },
+        {
+          "name": "Utf8Utils.readString",
+          "inclusive": 18,
+          "exclusive": 1
+        },
+        {
+          "name": "sqlite3_column_text",
+          "inclusive": 19,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabaseServiceCore._selectMaps",
+          "inclusive": 39,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabaseServiceWordbookQuery.getFullWordsByIds",
+          "inclusive": 422,
+          "exclusive": 1
+        },
+        {
+          "name": "_mergeFieldTags",
+          "inclusive": 14,
+          "exclusive": 2
+        },
+        {
+          "name": "mergeFieldItems",
+          "inclusive": 191,
+          "exclusive": 7
+        },
+        {
+          "name": "parseDecodedFieldItems",
+          "inclusive": 44,
+          "exclusive": 0
+        },
+        {
+          "name": "parseExtensionFields",
+          "inclusive": 143,
+          "exclusive": 1
+        },
+        {
+          "name": "fromMap",
+          "inclusive": 269,
+          "exclusive": 2
+        },
+        {
+          "name": "normalizeFieldValue",
+          "inclusive": 27,
+          "exclusive": 5
+        },
+        {
+          "name": "fields",
+          "inclusive": 93,
+          "exclusive": 3
+        },
+        {
+          "name": "_addPart",
+          "inclusive": 15,
+          "exclusive": 5
+        },
+        {
+          "name": "_consumeBuffer",
+          "inclusive": 41,
+          "exclusive": 4
+        },
+        {
+          "name": "_writeString",
+          "inclusive": 48,
+          "exclusive": 1
+        },
+        {
+          "name": "write",
+          "inclusive": 50,
+          "exclusive": 2
+        },
+        {
+          "name": "equivalentWordFields",
+          "inclusive": 10,
+          "exclusive": 7
+        },
+        {
+          "name": "compactFieldStorage",
+          "inclusive": 13,
+          "exclusive": 1
+        },
+        {
+          "name": "saveState",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_findValueOrInsertPoint",
+          "inclusive": 11,
+          "exclusive": 11
+        },
+        {
+          "name": "[]=",
+          "inclusive": 110,
+          "exclusive": 6
+        },
+        {
+          "name": "_init",
+          "inclusive": 65,
+          "exclusive": 15
+        },
+        {
+          "name": "_rehash",
+          "inclusive": 68,
+          "exclusive": 2
+        },
+        {
+          "name": "_insert",
+          "inclusive": 78,
+          "exclusive": 13
+        },
+        {
+          "name": "orderFieldItems",
+          "inclusive": 96,
+          "exclusive": 3
+        },
+        {
+          "name": "_mergeFieldMedia",
+          "inclusive": 10,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8ea6",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x857fe6",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_create",
+          "inclusive": 27,
+          "exclusive": 1
+        },
+        {
+          "name": "buildFieldItemsFromRecord",
+          "inclusive": 55,
+          "exclusive": 2
+        },
+        {
+          "name": "WordEntry._resolved",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_isOneByteWhitespace",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_isWhitespace",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_lastNonWhitespace",
+          "inclusive": 5,
+          "exclusive": 4
+        },
+        {
+          "name": "trim",
+          "inclusive": 16,
+          "exclusive": 6
+        },
+        {
+          "name": "sanitizeDisplayText",
+          "inclusive": 17,
+          "exclusive": 2
+        },
+        {
+          "name": "readRecoveryRawContent",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba917",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "scan",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_GrowableList._ofGrowableList",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "normalizeFieldKey",
+          "inclusive": 25,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa20ada",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "contains",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "isContentKey",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "iterator",
+          "inclusive": 6,
+          "exclusive": 6
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed4d",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_ExecuteMatch",
+          "inclusive": 13,
+          "exclusive": 1
+        },
+        {
+          "name": "hasMatch",
+          "inclusive": 16,
+          "exclusive": 2
+        },
+        {
+          "name": "_insertionSort",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "_doSort",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "sort",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x1054260",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "_RegExp",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "RegExp",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "addAll",
+          "inclusive": 12,
+          "exclusive": 11
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8ea440",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_getKeyOrData",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "isWordKey",
+          "inclusive": 4,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed92",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a7e",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "Map._fromLiteral",
+          "inclusive": 12,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b6d25",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "toLowerCase",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] 1ec2aa20ad5",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_concatAll",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_interpolate",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "wordCollectionReference",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "collectionReferenceKey",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "matches",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "castFrom",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "cast",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "__JsonStringParser&_JsonParserWithListener&_ChunkedJsonParser",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "_JsonStringParser",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x81891b",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818973",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "writeCharCode",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "addCharToString",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "parseStringEscape",
+          "inclusive": 4,
+          "exclusive": 2
+        },
+        {
+          "name": "_legacyFieldRecord",
+          "inclusive": 5,
+          "exclusive": 1
+        },
+        {
+          "name": "allocateTwoByteString",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "_firstNonWhitespace",
+          "inclusive": 5,
+          "exclusive": 5
+        },
+        {
+          "name": "AppDatabaseServiceCore._rowsAsMaps",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "_GrowableList",
+          "inclusive": 7,
+          "exclusive": 6
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b262",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7cc5f0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8287c2",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9b5",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed51",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x858b41",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "allMatches",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "replaceAllMapped",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_decodeWhitelistedEscapes",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_count",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a38",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa2001f",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x867870",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "Utf8Utils.readNullableString",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_table_name",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_GrowableList.generate",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_tableNames",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85a9b0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_concatRangeNative",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_concatRange",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "endString",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a4d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7baa4c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20ab7",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_GrowableList._ofArray",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e9d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1ced8",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "length",
+          "inclusive": 5,
+          "exclusive": 5
+        },
+        {
+          "name": "_sameStrings",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f6062",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1f29c",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5d06",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0xf6ca",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9d7",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_GrowableList._ofOther",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2e4",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e1d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0x2af2d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9bc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20aac",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_interpolateSingle",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b0221",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8eaa",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0x83da4",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure22",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_prepare_v3",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_prepare",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_prepareInternal",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "prepare",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1cfbf",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_List._ofGrowableList",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_List.of",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "List.from",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "List.unmodifiable",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "Row",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "choose",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "mergeWith",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "dispose",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x81899d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x94bed0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8aef95",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0xf690",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure42",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_bytes",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x1005e5e",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "RtlAcquireSRWLockExclusive",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] f",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "skipBomSingle",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_sameValue",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b1981",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "containsKey",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba963",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "Uint16List",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_ensureCapacity",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_isDeleted",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0xf567",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bc0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed41",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818902",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5c30",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "writeAll",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "join",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8188c0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60b9",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "beginContainer",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "beginObject",
+          "inclusive": 1,
+          "exclusive": 0
+        }
+      ]
+    },
+    {
+      "isolateId": "isolates/4852814204654195",
+      "name": "_practiceWriterMain",
+      "requestedStart": 51283998098,
+      "requestedEnd": 51288714371,
+      "samplePeriod": 1000,
+      "sampleCount": 3038,
+      "recoverySamples": 470,
+      "truncatedRecoverySamples": 0,
+      "functions": [
+        {
+          "name": "trim",
+          "inclusive": 14,
+          "exclusive": 8
+        },
+        {
+          "name": "normalizeFieldKey",
+          "inclusive": 31,
+          "exclusive": 0
+        },
+        {
+          "name": "mergeFieldItems",
+          "inclusive": 201,
+          "exclusive": 8
+        },
+        {
+          "name": "fields",
+          "inclusive": 90,
+          "exclusive": 3
+        },
+        {
+          "name": "AppDatabaseServiceWordbookQuery.getFullWordsByIds",
+          "inclusive": 464,
+          "exclusive": 1
+        },
+        {
+          "name": "<anonymous closure>",
+          "inclusive": 470,
+          "exclusive": 4
+        },
+        {
+          "name": "AppDatabaseServiceCore._runInTransaction",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabasePracticePersistence.runPracticeWriterTransaction",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "_owned",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "PracticeSessionRecoveryStore.readRecovery",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "timeSync",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "sync",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "runUnaryGuarded",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "_sendData",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "_add",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "add",
+          "inclusive": 470,
+          "exclusive": 5
+        },
+        {
+          "name": "_handleMessage",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa2084b",
+          "inclusive": 470,
+          "exclusive": 0
+        },
+        {
+          "name": "_hashCode",
+          "inclusive": 23,
+          "exclusive": 12
+        },
+        {
+          "name": "[]=",
+          "inclusive": 98,
+          "exclusive": 7
+        },
+        {
+          "name": "orderFieldItems",
+          "inclusive": 78,
+          "exclusive": 2
+        },
+        {
+          "name": "buildFieldItemsFromRecord",
+          "inclusive": 47,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed51",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_create",
+          "inclusive": 31,
+          "exclusive": 3
+        },
+        {
+          "name": "_consumeBuffer",
+          "inclusive": 47,
+          "exclusive": 2
+        },
+        {
+          "name": "_writeString",
+          "inclusive": 57,
+          "exclusive": 4
+        },
+        {
+          "name": "write",
+          "inclusive": 58,
+          "exclusive": 0
+        },
+        {
+          "name": "addSliceToString",
+          "inclusive": 73,
+          "exclusive": 1
+        },
+        {
+          "name": "parseStringToBuffer",
+          "inclusive": 86,
+          "exclusive": 4
+        },
+        {
+          "name": "parseString",
+          "inclusive": 106,
+          "exclusive": 1
+        },
+        {
+          "name": "parse",
+          "inclusive": 129,
+          "exclusive": 2
+        },
+        {
+          "name": "_parseJson",
+          "inclusive": 129,
+          "exclusive": 0
+        },
+        {
+          "name": "convert",
+          "inclusive": 157,
+          "exclusive": 0
+        },
+        {
+          "name": "decode",
+          "inclusive": 158,
+          "exclusive": 1
+        },
+        {
+          "name": "jsonDecode",
+          "inclusive": 129,
+          "exclusive": 0
+        },
+        {
+          "name": "parseExtensionFields",
+          "inclusive": 175,
+          "exclusive": 0
+        },
+        {
+          "name": "fromMap",
+          "inclusive": 302,
+          "exclusive": 2
+        },
+        {
+          "name": "collectionReferenceKey",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "matches",
+          "inclusive": 4,
+          "exclusive": 0
+        },
+        {
+          "name": "_grow",
+          "inclusive": 11,
+          "exclusive": 3
+        },
+        {
+          "name": "_growToNextCapacity",
+          "inclusive": 13,
+          "exclusive": 1
+        },
+        {
+          "name": "_addPart",
+          "inclusive": 18,
+          "exclusive": 10
+        },
+        {
+          "name": "_insert",
+          "inclusive": 72,
+          "exclusive": 16
+        },
+        {
+          "name": "_set",
+          "inclusive": 83,
+          "exclusive": 10
+        },
+        {
+          "name": "_init",
+          "inclusive": 56,
+          "exclusive": 9
+        },
+        {
+          "name": "_rehash",
+          "inclusive": 58,
+          "exclusive": 1
+        },
+        {
+          "name": "length",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "allocateBytes",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "newCompiler",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_prepareInternal",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "prepare",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "select",
+          "inclusive": 37,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabaseServiceCore._selectMaps",
+          "inclusive": 46,
+          "exclusive": 0
+        },
+        {
+          "name": "_findValueOrInsertPoint",
+          "inclusive": 13,
+          "exclusive": 13
+        },
+        {
+          "name": "parseDecodedFieldItems",
+          "inclusive": 57,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa22cd6",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "AppDatabaseServiceCore._rowsAsMaps",
+          "inclusive": 9,
+          "exclusive": 0
+        },
+        {
+          "name": "normalizeFieldValue",
+          "inclusive": 42,
+          "exclusive": 7
+        },
+        {
+          "name": "decode16",
+          "inclusive": 24,
+          "exclusive": 22
+        },
+        {
+          "name": "convertSingle",
+          "inclusive": 28,
+          "exclusive": 1
+        },
+        {
+          "name": "Utf8Utils.readString",
+          "inclusive": 31,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_text",
+          "inclusive": 31,
+          "exclusive": 0
+        },
+        {
+          "name": "_readValue",
+          "inclusive": 35,
+          "exclusive": 0
+        },
+        {
+          "name": "_selectResults",
+          "inclusive": 36,
+          "exclusive": 0
+        },
+        {
+          "name": "selectWith",
+          "inclusive": 36,
+          "exclusive": 0
+        },
+        {
+          "name": "equivalentWordFields",
+          "inclusive": 22,
+          "exclusive": 15
+        },
+        {
+          "name": "compactFieldStorage",
+          "inclusive": 22,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e30",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_ExecuteMatch",
+          "inclusive": 25,
+          "exclusive": 3
+        },
+        {
+          "name": "hasMatch",
+          "inclusive": 27,
+          "exclusive": 2
+        },
+        {
+          "name": "sanitizeDisplayText",
+          "inclusive": 32,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e70",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "Uint32List",
+          "inclusive": 32,
+          "exclusive": 32
+        },
+        {
+          "name": "Map._fromLiteral",
+          "inclusive": 7,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1cfbf",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_getValueOrData",
+          "inclusive": 26,
+          "exclusive": 14
+        },
+        {
+          "name": "[]",
+          "inclusive": 37,
+          "exclusive": 11
+        },
+        {
+          "name": "isErrorState",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "parseStringEscape",
+          "inclusive": 7,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7fb1",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "elementAt",
+          "inclusive": 10,
+          "exclusive": 2
+        },
+        {
+          "name": "moveNext",
+          "inclusive": 16,
+          "exclusive": 4
+        },
+        {
+          "name": "_GrowableList._ofOther",
+          "inclusive": 13,
+          "exclusive": 0
+        },
+        {
+          "name": "_GrowableList.of",
+          "inclusive": 25,
+          "exclusive": 1
+        },
+        {
+          "name": "List.of",
+          "inclusive": 26,
+          "exclusive": 0
+        },
+        {
+          "name": "toList",
+          "inclusive": 22,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bb0",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "sanitizeNullable",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60ee",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "hashCode",
+          "inclusive": 11,
+          "exclusive": 11
+        },
+        {
+          "name": "_insertionSort",
+          "inclusive": 6,
+          "exclusive": 1
+        },
+        {
+          "name": "_doSort",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "sort",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "_getCharUnsafe",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed40",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b262",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_substringUncheckedNative",
+          "inclusive": 25,
+          "exclusive": 6
+        },
+        {
+          "name": "_substringUnchecked",
+          "inclusive": 28,
+          "exclusive": 1
+        },
+        {
+          "name": "substring",
+          "inclusive": 30,
+          "exclusive": 2
+        },
+        {
+          "name": "getString",
+          "inclusive": 15,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba96a",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba8ed",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8d2a0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_lastNonWhitespace",
+          "inclusive": 3,
+          "exclusive": 2
+        },
+        {
+          "name": "_RegExp",
+          "inclusive": 7,
+          "exclusive": 3
+        },
+        {
+          "name": "RegExp",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa22dc0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec39c3d5f9",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818996",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure43",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "sqlite3_column_type",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "toLowerCase",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "beginContainer",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "beginObject",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e99",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x1005e20",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_index",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "iterator",
+          "inclusive": 6,
+          "exclusive": 6
+        },
+        {
+          "name": "_GrowableList._ofEfficientLengthIterable",
+          "inclusive": 9,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7eed",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "==",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "_equals",
+          "inclusive": 3,
+          "exclusive": 2
+        },
+        {
+          "name": "_populateUnsafe",
+          "inclusive": 12,
+          "exclusive": 2
+        },
+        {
+          "name": "createMapFromKeyValueListUnsafe",
+          "inclusive": 12,
+          "exclusive": 0
+        },
+        {
+          "name": "endObject",
+          "inclusive": 13,
+          "exclusive": 0
+        },
+        {
+          "name": "allocateTwoByteString",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "_mergeFieldMedia",
+          "inclusive": 8,
+          "exclusive": 4
+        },
+        {
+          "name": "_GrowableList",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "toString",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "StringBuffer",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "beginString",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9d7",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "addCharToString",
+          "inclusive": 4,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5c30",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "beginArray",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_mergeFieldTags",
+          "inclusive": 11,
+          "exclusive": 1
+        },
+        {
+          "name": "_sameStrings",
+          "inclusive": 4,
+          "exclusive": 1
+        },
+        {
+          "name": "contains",
+          "inclusive": 6,
+          "exclusive": 1
+        },
+        {
+          "name": "isContentKey",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "indexOf",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "addAll",
+          "inclusive": 12,
+          "exclusive": 10
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60d0",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "allocateOneByteString",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_allocate",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_concatAll",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_interpolate",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "wordCollectionReference",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "propertyName",
+          "inclusive": 4,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa20aac",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a08",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x858c0c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a76",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "map",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "_sameValue",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "RtlLeaveCriticalSection",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure40",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_int64",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_concatRangeNative",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "_concatRange",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "endString",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "checkValidWeakTarget",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e9d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_getKeyOrData",
+          "inclusive": 4,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a1f",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_allocateData",
+          "inclusive": 8,
+          "exclusive": 8
+        },
+        {
+          "name": "replaceAll",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "_hashPattern",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "isWordKey",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7eff",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_GrowableList._ofGrowableList",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a3d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "makeFixedListUnmodifiable",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "List.unmodifiable",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "Row",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "current",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7efc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "castFrom",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "cast",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2e4",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "containsKey",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e5c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a46",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba977",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x81891b",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_legacyFieldRecord",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba917",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20ad5",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7ea0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f6093",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_ensureCapacity",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "writeCharCode",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x910117",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 41",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "checkValidRange",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed8b",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e11",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20af9",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2d3",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa22e4a",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0xf6ce",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "allMatches",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_decodeWhitelistedEscapes",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] C:\\WINDOWS\\SYSTEM32\\winsqlite3.dll+0x2af28",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8ed9",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x1054260",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_checkExternalTypedDataLength",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "Uint8Pointer.asTypedList",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f6041",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1ced0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_firstNonWhitespace",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8287ce",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "values",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_shrink",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "length=",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "removeLast",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "popContainer",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aede5",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5c40",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba936",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "Uint16List",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "sqlite3_step",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_step",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa20b27",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60c4",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b0221",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "handleString",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x858b40",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20ac2",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e5a",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x858065",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8f4c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b1940",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_List._ofGrowableList",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_List.of",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "List.from",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "bitLength",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_indexSizeToHashMask",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7c1a",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b64b5",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b38f",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_isModifiedSince",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a38",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa22cc0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a57",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "where",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_isOneByteWhitespace",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_isWhitespace",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7baa7e",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bc4",
+          "inclusive": 1,
+          "exclusive": 1
+        }
+      ]
+    },
+    {
+      "isolateId": "isolates/4852814204654195",
+      "name": "_practiceWriterMain",
+      "requestedStart": 51288714372,
+      "requestedEnd": 51293159277,
+      "samplePeriod": 1000,
+      "sampleCount": 2857,
+      "recoverySamples": 516,
+      "truncatedRecoverySamples": 0,
+      "functions": [
+        {
+          "name": "[]=",
+          "inclusive": 69,
+          "exclusive": 4
+        },
+        {
+          "name": "orderFieldItems",
+          "inclusive": 51,
+          "exclusive": 2
+        },
+        {
+          "name": "mergeFieldItems",
+          "inclusive": 139,
+          "exclusive": 5
+        },
+        {
+          "name": "buildFieldItemsFromRecord",
+          "inclusive": 36,
+          "exclusive": 1
+        },
+        {
+          "name": "fields",
+          "inclusive": 91,
+          "exclusive": 5
+        },
+        {
+          "name": "AppDatabaseServiceWordbookQuery.getFullWordsByIds",
+          "inclusive": 328,
+          "exclusive": 0
+        },
+        {
+          "name": "<anonymous closure>",
+          "inclusive": 516,
+          "exclusive": 2
+        },
+        {
+          "name": "AppDatabaseServiceCore._runInTransaction",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabasePracticePersistence.runPracticeWriterTransaction",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "_owned",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "PracticeSessionRecoveryStore.readRecovery",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "timeSync",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "sync",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "runUnaryGuarded",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "_sendData",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "_add",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "add",
+          "inclusive": 516,
+          "exclusive": 6
+        },
+        {
+          "name": "_handleMessage",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa2084b",
+          "inclusive": 516,
+          "exclusive": 0
+        },
+        {
+          "name": "decode16",
+          "inclusive": 12,
+          "exclusive": 12
+        },
+        {
+          "name": "convertSingle",
+          "inclusive": 16,
+          "exclusive": 1
+        },
+        {
+          "name": "convert",
+          "inclusive": 185,
+          "exclusive": 0
+        },
+        {
+          "name": "decode",
+          "inclusive": 165,
+          "exclusive": 0
+        },
+        {
+          "name": "Utf8Utils.readString",
+          "inclusive": 16,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_text",
+          "inclusive": 19,
+          "exclusive": 0
+        },
+        {
+          "name": "_readValue",
+          "inclusive": 21,
+          "exclusive": 0
+        },
+        {
+          "name": "_selectResults",
+          "inclusive": 23,
+          "exclusive": 0
+        },
+        {
+          "name": "selectWith",
+          "inclusive": 23,
+          "exclusive": 0
+        },
+        {
+          "name": "select",
+          "inclusive": 23,
+          "exclusive": 0
+        },
+        {
+          "name": "AppDatabaseServiceCore._selectMaps",
+          "inclusive": 30,
+          "exclusive": 0
+        },
+        {
+          "name": "hasMatch",
+          "inclusive": 24,
+          "exclusive": 2
+        },
+        {
+          "name": "sanitizeDisplayText",
+          "inclusive": 25,
+          "exclusive": 3
+        },
+        {
+          "name": "elementAt",
+          "inclusive": 25,
+          "exclusive": 2
+        },
+        {
+          "name": "moveNext",
+          "inclusive": 51,
+          "exclusive": 16
+        },
+        {
+          "name": "_GrowableList._ofOther",
+          "inclusive": 11,
+          "exclusive": 2
+        },
+        {
+          "name": "_GrowableList.of",
+          "inclusive": 26,
+          "exclusive": 3
+        },
+        {
+          "name": "List.of",
+          "inclusive": 29,
+          "exclusive": 0
+        },
+        {
+          "name": "toList",
+          "inclusive": 15,
+          "exclusive": 0
+        },
+        {
+          "name": "normalizeFieldValue",
+          "inclusive": 33,
+          "exclusive": 4
+        },
+        {
+          "name": "fromMap",
+          "inclusive": 193,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5c40",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_create",
+          "inclusive": 19,
+          "exclusive": 1
+        },
+        {
+          "name": "_consumeBuffer",
+          "inclusive": 30,
+          "exclusive": 2
+        },
+        {
+          "name": "_writeString",
+          "inclusive": 36,
+          "exclusive": 2
+        },
+        {
+          "name": "write",
+          "inclusive": 41,
+          "exclusive": 5
+        },
+        {
+          "name": "addSliceToString",
+          "inclusive": 59,
+          "exclusive": 2
+        },
+        {
+          "name": "parseStringToBuffer",
+          "inclusive": 71,
+          "exclusive": 8
+        },
+        {
+          "name": "parseString",
+          "inclusive": 123,
+          "exclusive": 10
+        },
+        {
+          "name": "parse",
+          "inclusive": 149,
+          "exclusive": 3
+        },
+        {
+          "name": "_parseJson",
+          "inclusive": 149,
+          "exclusive": 0
+        },
+        {
+          "name": "jsonDecode",
+          "inclusive": 149,
+          "exclusive": 0
+        },
+        {
+          "name": "parseExtensionFields",
+          "inclusive": 115,
+          "exclusive": 0
+        },
+        {
+          "name": "equivalentWordFields",
+          "inclusive": 11,
+          "exclusive": 7
+        },
+        {
+          "name": "compactFieldStorage",
+          "inclusive": 15,
+          "exclusive": 1
+        },
+        {
+          "name": "iterator",
+          "inclusive": 8,
+          "exclusive": 8
+        },
+        {
+          "name": "parseDecodedFieldItems",
+          "inclusive": 29,
+          "exclusive": 1
+        },
+        {
+          "name": "sanitizeNullable",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "Uint16List",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_ensureCapacity",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "writeCharCode",
+          "inclusive": 5,
+          "exclusive": 2
+        },
+        {
+          "name": "addCharToString",
+          "inclusive": 6,
+          "exclusive": 1
+        },
+        {
+          "name": "parseStringEscape",
+          "inclusive": 10,
+          "exclusive": 2
+        },
+        {
+          "name": "substring",
+          "inclusive": 49,
+          "exclusive": 7
+        },
+        {
+          "name": "getString",
+          "inclusive": 34,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b6d25",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_ExecuteMatch",
+          "inclusive": 35,
+          "exclusive": 3
+        },
+        {
+          "name": "_sameStrings",
+          "inclusive": 3,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85804c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_getValueOrData",
+          "inclusive": 34,
+          "exclusive": 12
+        },
+        {
+          "name": "[]",
+          "inclusive": 39,
+          "exclusive": 10
+        },
+        {
+          "name": "_GrowableList._ofEfficientLengthIterable",
+          "inclusive": 4,
+          "exclusive": 2
+        },
+        {
+          "name": "addAll",
+          "inclusive": 13,
+          "exclusive": 13
+        },
+        {
+          "name": "_mergeFieldTags",
+          "inclusive": 11,
+          "exclusive": 0
+        },
+        {
+          "name": "_GrowableList._ofArray",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_addPart",
+          "inclusive": 13,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8f31",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_substringUncheckedNative",
+          "inclusive": 36,
+          "exclusive": 4
+        },
+        {
+          "name": "_substringUnchecked",
+          "inclusive": 39,
+          "exclusive": 0
+        },
+        {
+          "name": "_hashCode",
+          "inclusive": 17,
+          "exclusive": 9
+        },
+        {
+          "name": "_grow",
+          "inclusive": 14,
+          "exclusive": 8
+        },
+        {
+          "name": "_growToNextCapacity",
+          "inclusive": 17,
+          "exclusive": 1
+        },
+        {
+          "name": "propertyValue",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] 1ec2aa1fb37",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "List.unmodifiable",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "Row",
+          "inclusive": 5,
+          "exclusive": 0
+        },
+        {
+          "name": "_insert",
+          "inclusive": 50,
+          "exclusive": 12
+        },
+        {
+          "name": "_set",
+          "inclusive": 65,
+          "exclusive": 13
+        },
+        {
+          "name": "Map._fromLiteral",
+          "inclusive": 6,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x94bed2",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_init",
+          "inclusive": 39,
+          "exclusive": 8
+        },
+        {
+          "name": "_rehash",
+          "inclusive": 44,
+          "exclusive": 2
+        },
+        {
+          "name": "length",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_sameValue",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure42",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "sqlite3_column_bytes",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7cc5d0",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "==",
+          "inclusive": 20,
+          "exclusive": 20
+        },
+        {
+          "name": "_equals",
+          "inclusive": 14,
+          "exclusive": 0
+        },
+        {
+          "name": "normalizeFieldKey",
+          "inclusive": 24,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] 1ec2aa22da3",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "replaceAll",
+          "inclusive": 45,
+          "exclusive": 0
+        },
+        {
+          "name": "Uint32List",
+          "inclusive": 16,
+          "exclusive": 16
+        },
+        {
+          "name": "_mergeFieldMedia",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "toLowerCase",
+          "inclusive": 7,
+          "exclusive": 7
+        },
+        {
+          "name": "isContentKey",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "checkValidRange",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a38",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a5c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7cc5f3",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed4d",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "#ffiClosure43",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "sqlite3_column_type",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "indexOf",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_decodeWhitelistedEscapes",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_interpolateSingle",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure40",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "sqlite3_column_int64",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f6093",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_hashPattern",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "AppDatabaseServiceCore._rowsAsMaps",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2af",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "trim",
+          "inclusive": 8,
+          "exclusive": 6
+        },
+        {
+          "name": "current",
+          "inclusive": 7,
+          "exclusive": 4
+        },
+        {
+          "name": "_findValueOrInsertPoint",
+          "inclusive": 12,
+          "exclusive": 12
+        },
+        {
+          "name": "createMapFromKeyValueListUnsafe",
+          "inclusive": 14,
+          "exclusive": 2
+        },
+        {
+          "name": "endObject",
+          "inclusive": 14,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e5a",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "#ffiClosure41",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1f29c",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_firstNonWhitespace",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_getCharUnsafe",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7fb6",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9fc",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] 1ec2aa1cecc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_GrowableList._ofGrowableList",
+          "inclusive": 6,
+          "exclusive": 6
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818996",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_GrowableList.withCapacity",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa22cdc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e21",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a08",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba985",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "checkValidWeakTarget",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_allocateData",
+          "inclusive": 7,
+          "exclusive": 7
+        },
+        {
+          "name": "_GrowableList",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7f03",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bc0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "values",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "containsKey",
+          "inclusive": 10,
+          "exclusive": 0
+        },
+        {
+          "name": "_legacyFieldRecord",
+          "inclusive": 5,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2d3",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20afb",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_RegExp",
+          "inclusive": 7,
+          "exclusive": 1
+        },
+        {
+          "name": "RegExp",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f6040",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_populateUnsafe",
+          "inclusive": 12,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a4d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa22cd6",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "_lastNonWhitespace",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "hashCode",
+          "inclusive": 8,
+          "exclusive": 7
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x1054260",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed60",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "columnAt",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8f4c",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa1ced0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f605b",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x91011f",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2c5d2f28",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "makeFixedListUnmodifiable",
+          "inclusive": 2,
+          "exclusive": 0
+        },
+        {
+          "name": "entries",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed8b",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b64bc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "beginContainer",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "beginObject",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sqlite3_column_count",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "isEmpty",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "allocateTwoByteString",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "scan",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bb0",
+          "inclusive": 4,
+          "exclusive": 4
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9b8",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x91025b",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec3ab48058",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "StringBuffer",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "join",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818a76",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2d0",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7efc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b021d",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60aa",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_insertionSort",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_doSort",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "sort",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "matches",
+          "inclusive": 16,
+          "exclusive": 1
+        },
+        {
+          "name": "WordEntry._resolved",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba977",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba9bc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "RtlReleaseSRWLockExclusive",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2c5bc818",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "_List._ofGrowableList",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "_List.of",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "List.from",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "normalizePracticeText",
+          "inclusive": 48,
+          "exclusive": 1
+        },
+        {
+          "name": "PracticeContentIndex",
+          "inclusive": 73,
+          "exclusive": 0
+        },
+        {
+          "name": "primaryMeaningField",
+          "inclusive": 8,
+          "exclusive": 0
+        },
+        {
+          "name": "displayMeaning",
+          "inclusive": 10,
+          "exclusive": 0
+        },
+        {
+          "name": "_end",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "end",
+          "inclusive": 4,
+          "exclusive": 1
+        },
+        {
+          "name": "_addReplaceSlice",
+          "inclusive": 4,
+          "exclusive": 1
+        },
+        {
+          "name": "_start",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "start",
+          "inclusive": 3,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7f53",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e76",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e51",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "asList",
+          "inclusive": 3,
+          "exclusive": 3
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7fb1",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa20ad5",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7aed40",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] 1ec2aa22e4a",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60ee",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] 1ec2aa20aac",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "_joinReplaceAllOneByteResult",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f606e",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b7e10",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec2aa22d9e",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5cfc",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "_canUseMeaningFastPath",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7c27",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8570b3",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "forEach",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "LinkedHashMap.from",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "Map.unmodifiable",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "_fillBuffer",
+          "inclusive": 18,
+          "exclusive": 18
+        },
+        {
+          "name": "encode",
+          "inclusive": 20,
+          "exclusive": 0
+        },
+        {
+          "name": "validateDefinition",
+          "inclusive": 94,
+          "exclusive": 0
+        },
+        {
+          "name": "PracticeRecoveredSession",
+          "inclusive": 63,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x10059a3",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec3f500081",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f5c38",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "length=",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "removeLast",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "restoreState",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b232",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b1960",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60d0",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b2e4",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x818902",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x8f60b9",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b37b",
+          "inclusive": 2,
+          "exclusive": 2
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8f55",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8f49",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e93",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "toSet",
+          "inclusive": 7,
+          "exclusive": 0
+        },
+        {
+          "name": "_concatAll",
+          "inclusive": 2,
+          "exclusive": 1
+        },
+        {
+          "name": "_interpolate",
+          "inclusive": 3,
+          "exclusive": 0
+        },
+        {
+          "name": "wordCollectionReference",
+          "inclusive": 6,
+          "exclusive": 1
+        },
+        {
+          "name": "collectionReferenceKey",
+          "inclusive": 6,
+          "exclusive": 0
+        },
+        {
+          "name": "PracticeRecoveryContext.fromDefinition",
+          "inclusive": 46,
+          "exclusive": 0
+        },
+        {
+          "name": "recoveryContext",
+          "inclusive": 46,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x10059f6",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] 1ec3f480081",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b1963",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "arrayElement",
+          "inclusive": 1,
+          "exclusive": 0
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8ee8",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x85b230",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7b8e87",
+          "inclusive": 1,
+          "exclusive": 1
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7ba958",
+          "inclusive": 1,
+          "exclusive": 1
+        }
+      ]
+    }
+  ],
+  "pollErrors": [],
+  "limitations": "500ms polling, exited isolates may lose the final window. CPU samples are statistical and profiling adds overhead. Only writer stacks containing readRecovery are aggregated; inclusive function counts overlap. No user arguments captured."
+}

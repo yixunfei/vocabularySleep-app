@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_566-RECOVERY-CPU-PROFILE] - 2026-11-06
+
+- 新增诊断CPU driver，仅轮询练习writer并汇总包含readRecovery入口的调用栈；恢复样本为零时拒绝成功。最终1477个恢复样本、1000µs采样周期、5块/9486个writer样本、无截断恢复样本及轮询错误。实际RPC窗口约4.5秒，非严格500ms连续覆盖。
+- 恢复样本内getFullWordsByIds出现1214次、fromMap764次、mergeFieldItems531次、JSON解析414次，重叠计数不能转为墙钟耗时；下一步优先字段合并重复分配。原字段无连续空行，不继续扩大缺乏真实覆盖的文本快速路径。
+- 首轮无关isolate/完整函数表生成约1.43GB而未覆盖恢复栈，记录保留且不作热点证据；修正后输出63342 bytes。复用564产物最终页面1:15/exit0，完整50k队列/两回执事件/SQL/源SHA及产物SHA独立通过，单文件分析/格式通过。仅诊断driver，无生产修改/全量重跑，564仍为最新生产构建。
+- i18n新增/退休0，无catalog/AppI18n/文案改动，审计未重跑；产品范围/版本/schema与真机/IME/TTS/真实AI门禁、旧迁移暂缓保持。见PLAN_566及performance_566。
+
 ## [Unreleased-PLAN_565-BACKUP-CACHE-PROFILE] - 2026-11-06
 
 - 对564已验证的351514624-byte真实50k安全备份，只读新连接交错/逆序比较默认、8MiB、32MiB缓存；六次完整integrity_check均ok、50000词/空writer租约与源SHA保持。默认1.804/1.868秒，8MiB1.545/1.720秒，32MiB1.338/1.346秒。
