@@ -574,7 +574,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     );
     final target = _selectOne(
       '''
-      SELECT id
+      SELECT id, sort_index
       FROM words
       WHERE $whereClause
         AND search_word_compact LIKE ?
@@ -591,8 +591,8 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       return null;
     }
     final row = _selectOne(
-      'SELECT COUNT(*) AS count FROM words WHERE $whereClause AND id < ?',
-      <Object?>[...params, targetId],
+      'SELECT COUNT(*) AS count FROM words WHERE $whereClause AND (sort_index, id) < (?, ?)',
+      <Object?>[...params, target!['sort_index'], targetId],
     );
     return ((row?['count'] as num?) ?? 0).toInt();
   }
@@ -614,7 +614,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     );
     final target = normalized == '#'
         ? _selectOne('''
-            SELECT id
+            SELECT id, sort_index
             FROM words
             WHERE $whereClause
               AND (
@@ -627,7 +627,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
             ''', params)
         : _selectOne(
             '''
-            SELECT id
+            SELECT id, sort_index
             FROM words
             WHERE $whereClause
               AND substr(search_word_compact, 1, 1) = ?
@@ -641,8 +641,8 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       return null;
     }
     final row = _selectOne(
-      'SELECT COUNT(*) AS count FROM words WHERE $whereClause AND id < ?',
-      <Object?>[...params, targetId],
+      'SELECT COUNT(*) AS count FROM words WHERE $whereClause AND (sort_index, id) < (?, ?)',
+      <Object?>[...params, target!['sort_index'], targetId],
     );
     return ((row?['count'] as num?) ?? 0).toInt();
   }
@@ -662,15 +662,15 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       mode: mode,
     );
     final exists = _selectOne(
-      'SELECT id FROM words WHERE $whereClause AND id = ? LIMIT 1',
+      'SELECT id, sort_index FROM words WHERE $whereClause AND id = ? LIMIT 1',
       <Object?>[...params, wordId],
     );
     if (exists == null) {
       return null;
     }
     final row = _selectOne(
-      'SELECT COUNT(*) AS count FROM words WHERE $whereClause AND id < ?',
-      <Object?>[...params, wordId],
+      'SELECT COUNT(*) AS count FROM words WHERE $whereClause AND (sort_index, id) < (?, ?)',
+      <Object?>[...params, exists['sort_index'], wordId],
     );
     return ((row?['count'] as num?) ?? 0).toInt();
   }

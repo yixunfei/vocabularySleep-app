@@ -230,6 +230,71 @@ void main() {
     );
   });
 
+  test(
+    'prefix, initial and ID positions use list order rather than ID order',
+    () {
+      final all = service.getWordsLite(bookId, limit: 10000);
+      final prefixIndex = all.indexWhere((w) => w.word.startsWith('dense40'));
+      expect(
+        service.findSearchOffsetByPrefix(
+          bookId,
+          prefix: 'dense40',
+          query: '',
+          mode: 'word',
+        ),
+        prefixIndex,
+      );
+      expect(
+        service.findSearchOffsetByInitial(
+          bookId,
+          initial: 'D',
+          query: '',
+          mode: 'word',
+        ),
+        all.indexWhere((w) => w.word.startsWith('dense')),
+      );
+      expect(
+        service.findSearchOffsetByInitial(
+          bookId,
+          initial: '#',
+          query: '',
+          mode: 'word',
+        ),
+        all.indexWhere((w) => !RegExp(r'^[A-Za-z]').hasMatch(w.word)),
+      );
+      for (final index in [0, 60, 2000, all.length - 1]) {
+        expect(
+          service.findSearchOffsetByWordId(
+            bookId,
+            wordId: all[index].id!,
+            query: '',
+            mode: 'word',
+          ),
+          index,
+        );
+      }
+      final matches = all.where((w) => w.word.contains('dense40')).toList();
+      expect(
+        service.findSearchOffsetByWordId(
+          bookId,
+          wordId: matches.last.id!,
+          query: 'dense40',
+          mode: 'word',
+        ),
+        matches.length - 1,
+      );
+      expect(
+        service.findSearchOffsetByWordId(
+          bookId,
+          wordId: all.first.id!,
+          query: 'missing',
+          mode: 'word',
+        ),
+        isNull,
+      );
+    },
+  );
+
   test('probe does not freeze results across a concurrent change', () {
     final plan = buildWordbookSearchSqlPlan(
       wordbookId: bookId,

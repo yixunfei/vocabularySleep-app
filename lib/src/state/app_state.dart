@@ -1904,7 +1904,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _setBusy(true);
     try {
       final id = _wordbookRepository.createWordbook(name.trim());
-      await _reloadWordbooks(keepCurrentSelection: false);
+      await _reloadWordbooks(
+        keepCurrentSelection: false,
+        preloadSelectedWords: false,
+      );
       final created = _wordbooks
           .where((item) => item.id == id)
           .cast<Wordbook?>()
@@ -2020,7 +2023,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           );
         },
       );
-      await _reloadWordbooks(keepCurrentSelection: false);
+      await _reloadWordbooks(
+        keepCurrentSelection: false,
+        preloadSelectedWords: false,
+      );
       final importedWordbook = _wordbooks
           .where((item) => item.path == normalizedPath)
           .cast<Wordbook?>()
@@ -2143,8 +2149,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           payload: payload,
         );
       }
-      await _reloadWordbooks(keepCurrentSelection: true);
-      await selectWordbook(selected, focusWord: word.trim());
+      await _reloadWordbooks(
+        keepCurrentSelection: true,
+        preloadSelectedWords: false,
+      );
+      await selectWordbook(_selectedWordbook, focusWord: word.trim());
       await _syncSpecialWordbooks();
       return true;
     } catch (error) {
@@ -2173,8 +2182,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         );
         imported += 1;
       }
-      await _reloadWordbooks(keepCurrentSelection: true);
-      await selectWordbook(selected);
+      await _reloadWordbooks(
+        keepCurrentSelection: true,
+        preloadSelectedWords: false,
+      );
+      await selectWordbook(_selectedWordbook);
       await _syncSpecialWordbooks();
       _setMessage(
         'importWordbookSuccess',
@@ -2203,8 +2215,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _setBusy(true);
     try {
       _wordbookRepository.deleteWord(selected.id, word.word);
-      await _reloadWordbooks(keepCurrentSelection: true);
-      await selectWordbook(selected);
+      await _reloadWordbooks(
+        keepCurrentSelection: true,
+        preloadSelectedWords: false,
+      );
+      await selectWordbook(_selectedWordbook);
       await _syncSpecialWordbooks();
     } catch (error) {
       _setMessage(
@@ -2367,7 +2382,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _setBusy(true);
     try {
       final exportedId = _wordbookRepository.exportWordbook(taskBook.id, name);
-      await _reloadWordbooks(keepCurrentSelection: false);
+      await _reloadWordbooks(
+        keepCurrentSelection: false,
+        preloadSelectedWords: false,
+      );
       final exported = _wordbooks
           .where((item) => item.id == exportedId)
           .cast<Wordbook?>()
@@ -3099,7 +3117,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _reloadWordbooks({
     required bool keepCurrentSelection,
-    bool preloadSelectedWords = true,
+    // null preserves a loaded scope; false only preloads small books before
+    // an imminent explicit selection; true requests loading regardless.
+    bool? preloadSelectedWords,
   }) async {
     final selectedId = keepCurrentSelection ? _selectedWordbook?.id : null;
     _wordbooks = _wordbookRepository
@@ -3124,7 +3144,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final selectedWordbook = _selectedWordbook;
     final shouldLoadSelectedWords = switch (selectedWordbook) {
       null => false,
-      _ when preloadSelectedWords => true,
+      _ when preloadSelectedWords == true => true,
+      final wordbook
+          when preloadSelectedWords == null &&
+              _loadedWordbookId == wordbook.id =>
+        true,
       final wordbook => _shouldEagerLoadWordbookOnStartup(wordbook),
     };
 

@@ -201,7 +201,10 @@ extension _AppStateWordbook on AppState {
         if (_disposed || loadGeneration != _wordbookLoadGeneration) {
           return;
         }
-        await _reloadWordbooks(keepCurrentSelection: false);
+        await _reloadWordbooks(
+          keepCurrentSelection: false,
+          preloadSelectedWords: false,
+        );
         if (_disposed || loadGeneration != _wordbookLoadGeneration) {
           return;
         }
