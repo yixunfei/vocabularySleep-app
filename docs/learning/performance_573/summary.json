@@ -1,0 +1,65 @@
+[
+  {
+    "progressCount": 0,
+    "firstCall": {
+      "micros": 14502,
+      "decodedRows": 0,
+      "pageReads": 0,
+      "headwordIds": 0,
+      "headwordMicros": 0
+    },
+    "repeatP50Micros": 4584,
+    "repeatP95Micros": 8057,
+    "headwordP50Micros": 0,
+    "headwordP95Micros": 0,
+    "repeatDecodedRows": [
+      0
+    ],
+    "repeatHeadwordIds": [
+      0
+    ],
+    "retainedWords": 60
+  },
+  {
+    "progressCount": 100,
+    "firstCall": {
+      "micros": 11973,
+      "decodedRows": 120,
+      "pageReads": 2,
+      "headwordIds": 90,
+      "headwordMicros": 660
+    },
+    "repeatP50Micros": 4946,
+    "repeatP95Micros": 9650,
+    "headwordP50Micros": 252,
+    "headwordP95Micros": 429,
+    "repeatDecodedRows": [
+      0
+    ],
+    "repeatHeadwordIds": [
+      90
+    ],
+    "retainedWords": 180
+  },
+  {
+    "progressCount": 50000,
+    "firstCall": {
+      "micros": 243087,
+      "decodedRows": 120,
+      "pageReads": 2,
+      "headwordIds": 49990,
+      "headwordMicros": 189531
+    },
+    "repeatP50Micros": 230825,
+    "repeatP95Micros": 238669,
+    "headwordP50Micros": 190458,
+    "headwordP95Micros": 196517,
+    "repeatDecodedRows": [
+      0
+    ],
+    "repeatHeadwordIds": [
+      49990
+    ],
+    "retainedWords": 180
+  }
+]
