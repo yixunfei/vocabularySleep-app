@@ -1,0 +1,92 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "rows": 50000,
+  "requestedIds": 49990,
+  "sqliteVersion": "3.43.2",
+  "orderedHeadwordsSha256": "d180bf168e728a6ed1bf0c06898f8be0563cd42f17c6d39f4c6dcae9ba04ca85",
+  "plans": {
+    "default_prepareEach": [
+      "SEARCH words USING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)"
+    ],
+    "primaryKey_prepareEach": [
+      "SEARCH words USING INTEGER PRIMARY KEY (rowid=?)"
+    ],
+    "default_reuse": [
+      "SEARCH words USING INDEX idx_words_wordbook (wordbook_id=? AND rowid=?)"
+    ],
+    "primaryKey_reuse": [
+      "SEARCH words USING INTEGER PRIMARY KEY (rowid=?)"
+    ],
+    "default_reuse_range": [
+      "SEARCH words USING INDEX idx_words_wordbook (wordbook_id=? AND rowid>? AND rowid<?)"
+    ],
+    "primaryKey_reuse_range": [
+      "SEARCH words USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)"
+    ]
+  },
+  "timingsMicros": {
+    "default_prepareEach": [
+      189960,
+      173552,
+      168761,
+      171212,
+      170310,
+      174256,
+      178242,
+      176341
+    ],
+    "primaryKey_prepareEach": [
+      168832,
+      159679,
+      160178,
+      163629,
+      161894,
+      166002,
+      164592,
+      165135
+    ],
+    "default_reuse": [
+      162911,
+      156238,
+      155894,
+      167812,
+      158946,
+      160641,
+      163914,
+      164028
+    ],
+    "primaryKey_reuse": [
+      149291,
+      146850,
+      145432,
+      154597,
+      147204,
+      152281,
+      151903,
+      149139
+    ],
+    "default_reuse_range": [
+      144434,
+      141398,
+      143225,
+      142240,
+      145205,
+      146392,
+      148810,
+      145749
+    ],
+    "primaryKey_reuse_range": [
+      142317,
+      143381,
+      140909,
+      141834,
+      146885,
+      144121,
+      144109,
+      144427
+    ]
+  },
+  "fullSequenceEquivalent": true,
+  "limitations": "Eight alternating calls per variant on the same warm read-only connection; not cold OS cache, AOT/device p95 or page latency. Prepared statements live for one method invocation, maximum three shapes. Range requires positive IDs and interval size no larger than batch length.",
+  "sourceUnchanged": true
+}
