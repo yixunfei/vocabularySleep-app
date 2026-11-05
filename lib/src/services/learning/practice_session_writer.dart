@@ -110,7 +110,10 @@ final class PracticeSessionWriter {
     PracticeRecoveryContext context,
     Map<String, Object?> view,
   ) async {
-    await _request('registerRecovery', [context.definition, view]);
+    await LearningPerformanceTrace.async(
+      'recovery.register_request',
+      () => _request('registerRecovery', [context.definition, view]),
+    );
   }
 
   Future<void> updateRecoveryView(
@@ -132,7 +135,11 @@ final class PracticeSessionWriter {
       .map((r) => (r as Map).cast<String, Object?>())
       .toList();
   Future<PracticeRecoveredSession> readRecovery(String id) async =>
-      (await _request('readRecovery', [id])) as PracticeRecoveredSession;
+      (await LearningPerformanceTrace.async(
+            'recovery.read_request',
+            () => _request('readRecovery', [id]),
+          ))
+          as PracticeRecoveredSession;
 
   Future<void> startSession({
     required String sessionId,
@@ -278,9 +285,12 @@ void _practiceWriterMain(List<Object?> args) {
               (arguments[2] as List).cast<int?>(),
             );
           case 'registerRecovery':
-            ledger!.registerRecovery(
-              arguments![0] as String,
-              (arguments[1] as Map).cast<String, Object?>(),
+            LearningPerformanceTrace.sync(
+              'worker.register_recovery',
+              () => ledger!.registerRecovery(
+                arguments![0] as String,
+                (arguments[1] as Map).cast<String, Object?>(),
+              ),
             );
           case 'recoveryView':
             ledger!.updateRecoveryView(
@@ -299,7 +309,10 @@ void _practiceWriterMain(List<Object?> args) {
               arguments[1] as int,
             );
           case 'readRecovery':
-            result = ledger!.readRecovery(arguments![0] as String);
+            result = LearningPerformanceTrace.sync(
+              'worker.read_recovery',
+              () => ledger!.readRecovery(arguments![0] as String),
+            );
           case 'submit':
             result = LearningPerformanceTrace.sync(
               'worker.commit_transaction',

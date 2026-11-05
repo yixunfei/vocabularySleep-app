@@ -1,0 +1,24 @@
+{
+  "rows": 50000,
+  "cursor": 2,
+  "status": "paused",
+  "allQueueDefinitionIdsAndReceiptsEventsMatch": true,
+  "integrity": "ok",
+  "leaseRows": 0,
+  "sourceSha256Unchanged": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "profileBinaryUnchanged": true,
+  "rss": {
+    "samples": 520,
+    "baselineBytes": 390164480,
+    "sampleMaxBytes": 673378304,
+    "maxGapMicros": 54088,
+    "processMaxRssBytes": 687603712
+  },
+  "frames": {
+    "count": 1804,
+    "buildMaxMicros": 22730,
+    "buildOver16667": 1,
+    "rasterMaxMicros": 17527
+  },
+  "limitation": "Endless trace buffer includes substantial recording overhead; do not compare this RSS/latency to non-traced runs as a production improvement."
+}

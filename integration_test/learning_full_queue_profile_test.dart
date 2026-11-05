@@ -10,6 +10,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:vocabulary_sleep_app/main_native.dart' as application;
 import 'package:vocabulary_sleep_app/src/models/indexed_word_entries.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/learning_performance_trace.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
 import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
@@ -76,7 +77,7 @@ void main() {
         phase = name;
         sampler.phase(name);
         final watch = Stopwatch()..start();
-        await action();
+        await LearningPerformanceTrace.async('page.$name', action);
         stages[name] = watch.elapsedMicroseconds;
       }
 
