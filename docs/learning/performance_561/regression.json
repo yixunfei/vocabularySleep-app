@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-06",
+  "plan": 561,
+  "real50k": {
+    "passed": 1,
+    "duration": "0:24",
+    "exitCode": 0
+  },
+  "default": {
+    "skipped": 1,
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 1,
+    "result": "No issues found",
+    "exitCode": 0
+  },
+  "format": "1 file unchanged",
+  "productionChanges": false,
+  "fullSuiteAndRelease": "Not rerun: test-only profiling; PLAN_560 remains latest production evidence",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not rerun; no UI/catalog/AppI18n changes"
+  },
+  "logs": {
+    "build\\learning-561-analysis.log": {
+      "sha256": "53dd7701402e0a52a62d00f1135587a9f5766952f18346597bbd85239694f183"
+    },
+    "build\\learning-561-default.log": {
+      "sha256": "01565fa0db3d9879cce6ecbd7dfe156d3fc6744ba4ae363074638a13aaed4841"
+    },
+    "build\\learning-561-fields.log": {
+      "sha256": "7de70c7fd0dddf340626407feb8eaf5d1b007a150cab1b1f53cd33d2abe9d367"
+    },
+    "build\\learning-561-format.log": {
+      "sha256": "56d314280a92aac617eeeacbfee28ae9d98c01fb997840fdb15f112fcf773615"
+    }
+  }
+}
