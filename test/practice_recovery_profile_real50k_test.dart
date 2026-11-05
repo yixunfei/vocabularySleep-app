@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_content_index.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_recovered_session.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_recovery_context.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
@@ -78,6 +79,14 @@ void main() {
             }
           }
         });
+        final meanings = measure(
+          'displayMeaningsMicros',
+          () => [for (final word in hydrated) word.displayMeaning],
+        );
+        final contentIndex = measure(
+          'contentIndexMicros',
+          () => PracticeContentIndex(meanings),
+        );
         final recovered = measure(
           'recoveredSessionMicros',
           () => PracticeRecoveredSession(
@@ -87,8 +96,36 @@ void main() {
             cursor: 0,
             words: hydrated,
             answers: [],
+            contentIndex: contentIndex,
           ),
         );
+        final metadata = measure(
+          'recoveryMetadataMicros',
+          () => recovered.recoveryContext,
+        );
+        expect(metadata.definition, context.definition);
+        expect(metadata.sessionId, context.sessionId);
+        expect(identical(recovered.contentIndex, contentIndex), true);
+        // Frozen normalization rule, independent of the production index helper.
+        final expectedMeanings = <String>[];
+        final expectedIndexes = <String, int>{};
+        final nonLetters = RegExp(r'[^\p{L}\p{N}\p{M}]+', unicode: true);
+        for (final meaning in meanings) {
+          final text = meaning.trim();
+          final key = text.toLowerCase().replaceAll(nonLetters, '');
+          if (key.isNotEmpty && !expectedIndexes.containsKey(key)) {
+            expectedIndexes[key] = expectedMeanings.length;
+            expectedMeanings.add(text);
+          }
+        }
+        expect(contentIndex.meanings, expectedMeanings);
+        expect(contentIndex.meaningIndexes, expectedIndexes);
+        report['uniqueMeanings'] = contentIndex.meanings.length;
+        report['contentIndexEquivalent'] = true;
+        report['limitations'] =
+            'Independent host stages, not additive or page '
+            'latency. Meaning extraction precedes index building; metadata '
+            'prewarming follows constructor validation. No transport/peak/p95 claim.';
         // Full field equality is checked outside timing; no lite-only substitute.
         for (var i = 0; i < decoded.length; i++) {
           expect(
