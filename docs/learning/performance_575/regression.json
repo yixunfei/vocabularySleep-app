@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-06",
+  "targetTests": {
+    "passed": 45,
+    "seconds": 1,
+    "exitCode": 0
+  },
+  "realTodayPlan": {
+    "passed": 1,
+    "seconds": 12,
+    "exitCode": 0,
+    "frozenMatches": 93,
+    "sourceUnchanged": true
+  },
+  "fullSuite": {
+    "passed": 1667,
+    "skipped": 15,
+    "duration": "4:06",
+    "exitCode": 0
+  },
+  "analysis": "2 files; No issues found; exit0",
+  "format": "2 files unchanged",
+  "windowsRelease": {
+    "seconds": 73.6,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/UI/AppI18n changes"
+  },
+  "limits": [
+    "Real word data with synthetic progress, host repository timings; not AOT/widget/device acceptance",
+    "No new native page run in this slice; dense AOT page timing is next",
+    "Exception-path usability is not a heap-leak proof; statement ownership is explicit finally"
+  ],
+  "logs": {
+    "build/learning-575-target.log": "f5cf7219440d3bf0369064100527e7ecc99f2a5af09f137fffb7e2e4016c3575",
+    "build/learning-575-real.log": "5eb23023f3d34d57bc7cae4fee2017393c4111ec53ca7beeba00df2144aa8ee7",
+    "build/learning-575-analysis.log": "5a6067051a00f97e9a6e453f4d5043ff7e1ab2fe15c16496ba1d7427a398a813",
+    "build/learning-575-full.log": "0f0bf1135a72dc913da2e91e0e3ad12b1d503b286e035e59678df6fc6122ba5f",
+    "build/learning-575-release.log": "85ca790befbeaa296fd9199984a4d338d5edc7469e3e6da2650cc105ef3018d8"
+  }
+}

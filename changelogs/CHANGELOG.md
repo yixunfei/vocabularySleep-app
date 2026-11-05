@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_575-HEADWORD-PRIMARY-KEY-REUSE] - 2026-11-06
+
+- 生产词面查询改为主键IN，保留wordbook过滤及500ID批次；单调用最多两种批大小prepared statement，finally释放，无跨调用缓存或区间分支。输入顺序/重复、清洗、缺失拒绝保持。
+- 真实50k密集今日计划重复p50从230.825→205.846ms，词面方法190.458→164.031ms，93次冻结队列/统计与源SHA通过；稀疏/空进度未见本轮明显退化。仍为宿主合成进度，不能宣称首页/AOT/设备流畅度达标。
+- 45项专项、真实专项1项12秒、两文件分析/格式、全量1667通过15跳过（4:06，exit0）、Windows Release73.6秒通过。新增跨批重复/反序、编辑、尾批缺失失败后重读、错书和无次级索引验证。
+- i18n新增/退休0，无catalog/UI/AppI18n改动，审计未重跑；范围/版本/schema保持，下一步真实词库密集进度的原生首页/AOT帧验证，真机等外部门禁与旧迁移暂缓不变。见PLAN_575与performance_575。
+
 ## [Unreleased-PLAN_574-HEADWORD-SQL-COMPARISON] - 2026-11-06
 
 - 实际Dart SQLite3.43.2只读真实词库，6种SQL/prepare方案各8次正反交替对照，48次49990词面完整序列相等，跨批重复ID和错词书拒绝通过，源SHA不变。

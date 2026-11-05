@@ -106,23 +106,32 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
 
   List<String> getWordHeadwordsByIds(int wordbookId, List<int> ids) {
     final output = <String>[];
-    for (var start = 0; start < ids.length; start += 500) {
-      final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
-      final rows = _db.select(
-        'SELECT id,word FROM words WHERE wordbook_id=? AND id IN '
-        '(${List.filled(batch.length, '?').join(',')})',
-        <Object?>[wordbookId, ...batch],
-      );
-      final words = {
-        for (final row in rows)
-          row['id'] as int: sanitizeDisplayText('${row['word'] ?? ''}'),
-      };
-      for (final id in batch) {
-        final word = words[id];
-        if (word == null) {
-          throw StateError('Word scope changed before headword projection');
+    // Full batches share one statement; at most one tail size remains.
+    // Keep ownership local so edits and failures cannot leave a stale cache.
+    final statements = <int, PreparedStatement>{};
+    try {
+      for (var start = 0; start < ids.length; start += 500) {
+        final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
+        final statement = statements[batch.length] ??= _db.prepare(
+          'SELECT id,word FROM words NOT INDEXED WHERE wordbook_id=? AND id IN '
+          '(${List.filled(batch.length, '?').join(',')})',
+        );
+        final rows = statement.select(<Object?>[wordbookId, ...batch]);
+        final words = {
+          for (final row in rows)
+            row['id'] as int: sanitizeDisplayText('${row['word'] ?? ''}'),
+        };
+        for (final id in batch) {
+          final word = words[id];
+          if (word == null) {
+            throw StateError('Word scope changed before headword projection');
+          }
+          output.add(word);
         }
-        output.add(word);
+      }
+    } finally {
+      for (final statement in statements.values) {
+        statement.dispose();
       }
     }
     return output;
