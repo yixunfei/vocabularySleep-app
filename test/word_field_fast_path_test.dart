@@ -44,6 +44,19 @@ String frozenDecode(String raw) {
 }
 
 void main() {
+  test('multiline fast path preserves every BMP line-ending character', () {
+    for (var code = 0; code <= 0xffff; code++) {
+      final char = String.fromCharCode(code);
+      for (final raw in ['a$char\nb', 'a$char\n\nb', 'a\n$char\nb']) {
+        expect(
+          sanitizeDisplayText(raw),
+          frozenSanitize(raw),
+          reason: 'line-ending U+${code.toRadixString(16)}',
+        );
+      }
+    }
+  });
+
   test('fast cleaning preserves frozen rules for whitespace and escapes', () {
     final tokens = [
       '',

@@ -428,8 +428,11 @@ bool isWordKey(String key) =>
 bool isContentKey(String key) =>
     _contentKeyAliases.contains(key.trim().toLowerCase());
 
-// Only these inputs can change beyond trimming under the existing rules.
-final _displayTextNeedsNormalization = RegExp(r'[\x00\r\n\t\\]| {2}');
+// Stable multiline text needs only trim. NEL is trimmed by String.trimRight
+// but is not part of RegExp's whitespace class. Consecutive LF falls back too.
+final _displayTextNeedsNormalization = RegExp(
+  r'[\x00\r\t\\]| {2}|[\s\u0085]\n',
+);
 final _repeatedDisplayBackslashes = RegExp(r'\\{2,}');
 final _displayHorizontalWhitespace = RegExp(r'[ \t]+');
 final _displayExtraNewlines = RegExp(r'\n{3,}');

@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-06",
+  "plan": 562,
+  "targetTests": 64,
+  "frozenBmpCases": 196608,
+  "frozenRandomCases": 10000,
+  "fullSuite": {
+    "passed": 1661,
+    "skipped": 11,
+    "duration": "4:25",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 2,
+    "result": "No issues found",
+    "exitCode": 0
+  },
+  "format": "2 files unchanged",
+  "windowsRelease": {
+    "seconds": 107.0,
+    "exitCode": 0
+  },
+  "nativeProfile": {
+    "buildSeconds": 86.9,
+    "duration": "1:13",
+    "exitCode": 0,
+    "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full562-036e71b4efdb46ccb8320cb8eb4a4493"
+  },
+  "fullContent": {
+    "rows": 50000,
+    "sha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+    "matchesPlan554": true,
+    "sourceUnchanged": true
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/AppI18n/copy changes"
+  },
+  "limitations": [
+    "Single Windows lifecycle; first two answers only, not p95 or device proof",
+    "Resume improved; entry and memory did not improve",
+    "One build frame exceeded 16667us; startup frame-time clamping reported",
+    "Sampled RSS is not exact heap peak; process high-water includes startup/import",
+    "Phase labels are callback delivery, not exact execution attribution; final widget retention prevents leak conclusion"
+  ],
+  "logs": {
+    "build\\learning-562-analysis.log": {
+      "sha256": "3f3582ef1936e051fbb5d4159b1ea3e5762c0af776db9a44661acef49ec43b11"
+    },
+    "build\\learning-562-fields.log": {
+      "sha256": "b7f8199d0bcd4f70622fd7a4961eb0877f5aead64cefc946f60306cf9de0b1c1"
+    },
+    "build\\learning-562-format.log": {
+      "sha256": "d3c51591a0bccbeeaefbae7e3d4ad257f8b0f4cd3371d73ccb769d9b63d2aab3"
+    },
+    "build\\learning-562-full.log": {
+      "sha256": "96cb9b57578365f4a2a73d212f7a768dc1ab175dbd782b4407150726066f4755"
+    },
+    "build\\learning-562-native.log": {
+      "sha256": "a887c9f6439414faa07275283a50883828a64d4ba2ec42209410d2000eb7a0b5"
+    },
+    "build\\learning-562-release.log": {
+      "sha256": "86347dd35f0ee63b49667e486b706958f2856a3c11b78a31b1e2aa922222ce67"
+    },
+    "build\\learning-562-target.log": {
+      "sha256": "d2c2cf7b95864ea6569c9aa682c2b81ec612c4c4a1447de04c072727083d80bf"
+    }
+  }
+}
