@@ -1,0 +1,159 @@
+{
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "wordCount": 50000,
+  "importMicros": 44328401,
+  "queries": {
+    "context": "Same connection after import; warm caches, 5 warmup + 25 samples; includes result assertions. Hit/hydration use distinct entries.",
+    "samples": {
+      "first100": {
+        "count": 25,
+        "minMicros": 1163,
+        "p50Micros": 1248,
+        "p95Micros": 1427,
+        "maxMicros": 1667
+      },
+      "last100Offset49900": {
+        "count": 25,
+        "minMicros": 2449,
+        "p50Micros": 3231,
+        "p95Micros": 4917,
+        "maxMicros": 4942
+      },
+      "wordHit": {
+        "count": 25,
+        "minMicros": 5356,
+        "p50Micros": 5453,
+        "p95Micros": 11360,
+        "maxMicros": 11910
+      },
+      "wordMiss": {
+        "count": 25,
+        "minMicros": 5532,
+        "p50Micros": 5748,
+        "p95Micros": 9421,
+        "maxMicros": 10291
+      },
+      "meaningMiss": {
+        "count": 25,
+        "minMicros": 134105,
+        "p50Micros": 136752,
+        "p95Micros": 138596,
+        "maxMicros": 138988
+      },
+      "fuzzyMiss": {
+        "count": 25,
+        "minMicros": 129637,
+        "p50Micros": 133405,
+        "p95Micros": 139867,
+        "maxMicros": 142302
+      },
+      "allMiss": {
+        "count": 25,
+        "minMicros": 135747,
+        "p50Micros": 138584,
+        "p95Micros": 140656,
+        "maxMicros": 144206
+      },
+      "hydrateDistinctEntries": {
+        "count": 25,
+        "minMicros": 225,
+        "p50Micros": 337,
+        "p95Micros": 665,
+        "maxMicros": 1183
+      }
+    }
+  },
+  "selectAndLoadMicros": 1059471,
+  "selectionChangedByHarness": false,
+  "dataset": "real50k",
+  "questionType": "flashcard",
+  "wordsPerRound": 2,
+  "initialProgress": 1500,
+  "platform": "windows",
+  "dart": "3.12.1 (stable) (Tue May 26 01:02:21 2026 -0700) on \"windows_x64\"",
+  "build": "Windows native Profile integration target",
+  "startupToInitializedMicros": 247908,
+  "pageEnterReady": {
+    "count": 25,
+    "minMicros": 80731,
+    "p50Micros": 92845,
+    "p95Micros": 103794,
+    "maxMicros": 103971
+  },
+  "answerToNextInteractive": {
+    "count": 25,
+    "minMicros": 44215,
+    "p50Micros": 58112,
+    "p95Micros": 70011,
+    "maxMicros": 77529
+  },
+  "pageExitIncluding400msSettle": {
+    "count": 25,
+    "minMicros": 738999,
+    "p50Micros": 751335,
+    "p95Micros": 767389,
+    "maxMicros": 770986
+  },
+  "allFrameBuild": {
+    "count": 837,
+    "minMicros": 77,
+    "p50Micros": 232,
+    "p95Micros": 9505,
+    "maxMicros": 19563
+  },
+  "allFrameRaster": {
+    "count": 837,
+    "minMicros": 157,
+    "p50Micros": 357,
+    "p95Micros": 930,
+    "maxMicros": 18140
+  },
+  "heapObservations": [
+    {
+      "rssBytes": 379101184,
+      "heapSampling": "Debug-only; see separate Debug run"
+    },
+    {
+      "rounds": 5,
+      "rssBytes": 382447616,
+      "heapSampling": "Debug-only; see separate Debug run"
+    },
+    {
+      "rounds": 15,
+      "rssBytes": 395051008,
+      "heapSampling": "Debug-only; see separate Debug run"
+    },
+    {
+      "rounds": 25,
+      "rssBytes": 403501056,
+      "heapSampling": "Debug-only; see separate Debug run"
+    },
+    {
+      "rounds": 30,
+      "rssBytes": 408391680,
+      "heapSampling": "Debug-only; see separate Debug run"
+    },
+    {
+      "closed": true,
+      "inputHandoff": false,
+      "rssBytes": 405803008,
+      "heapSampling": "Debug-only; see separate Debug run"
+    }
+  ],
+  "coldCycles": false,
+  "settledFlashcardRoute": true,
+  "receipts": 60,
+  "history": 30,
+  "errors": 0,
+  "cancellations": 0,
+  "limitations": [
+    "Native timings include tester polling and forced frames; not Android device evidence.",
+    "Frame aggregate includes warmup/navigation/answer/settle; not per-action frame latency.",
+    "GC class count is targeted retention evidence, not whole heap leak proof.",
+    "Routes pushed by harness; actual answer buttons clicked. No TTS hardware."
+  ],
+  "rawArtifact": {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\visibility531-settled-240a1110cad04d049f5ef6fd581e3ecc\\page-profile.json",
+    "sha256": "c807bd772631f5792ec0cc4b59b268ad082c292f76a6a433bb5da51b348d5a83"
+  }
+}

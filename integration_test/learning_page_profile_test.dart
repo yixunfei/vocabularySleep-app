@@ -182,6 +182,8 @@ void main() {
           ),
           'heapObservations': heap,
           'coldCycles': Platform.environment['PROFILE_COLD_CYCLES'] == '1',
+          'settledFlashcardRoute':
+              Platform.environment['PROFILE_SETTLE_FLASHCARD_ROUTE'] == '1',
           'frames': frames
               .map(
                 (f) => {
@@ -246,6 +248,16 @@ Future<(int, int, int)> runProfileRound(
   await state.waitForPracticeSubmission();
   await tester.pump(const Duration(milliseconds: 16));
   final enterMicros = enter.elapsedMicroseconds;
+  if (Platform.environment['PROFILE_SETTLE_FLASHCARD_ROUTE'] == '1') {
+    // Separate the settled reading scenario from the existing rapid-answer run.
+    await tester.pump(const Duration(milliseconds: 400));
+    final card = find.byKey(
+      const ValueKey('practice-today-plan'),
+      skipOffstage: false,
+    );
+    expect(card, findsOneWidget);
+    expect(TickerMode.valuesOf(tester.element(card)).enabled, isFalse);
+  }
   final button = find.widgetWithText(FilledButton, 'Remembered');
   await tester.ensureVisible(button);
   await tester.pump(const Duration(milliseconds: 16));

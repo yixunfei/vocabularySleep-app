@@ -28,6 +28,7 @@ class _PracticeTodayPlanCardState extends State<PracticeTodayPlanCard>
   Timer? _timer;
   bool _changed = false;
   bool _loadFailed = false;
+  LearningTodayPlan? _lastVisiblePlan;
 
   LearningTodayPlan? _readPlan() {
     try {
@@ -85,7 +86,11 @@ class _PracticeTodayPlanCardState extends State<PracticeTodayPlanCard>
 
   @override
   Widget build(BuildContext context) {
-    final plan = _readPlan();
+    // Navigator disables tickers once an opaque route covers this card.
+    // Depend on that inherited state so returning always reads a fresh plan.
+    final plan = TickerMode.valuesOf(context).enabled
+        ? (_lastVisiblePlan = _readPlan())
+        : _lastVisiblePlan;
     final i18n = widget.i18n;
     final summary = _loadFailed
         ? i18n.t('practice.today.load_failed')

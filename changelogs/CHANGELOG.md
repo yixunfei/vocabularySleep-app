@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_531-VISIBILITY] - 2026-11-05
+
+- 今日计划卡在TickerMode禁用时跳过查询/派生，返回后重新读取，保持可见刷新和开始前校验。新增两项回归，联合12通过、全量1573通过3跳过（4:12），三文件分析/格式通过。
+- 真实50k等待入场动画场景同口径对照：查询181→121次、卡片累计1264.723→846.304ms，下一题p95 83.956→70.011ms；卡片构建次数181→241，不宣称减少Widget重建。原快速场景仍179次查询，结果独立保留。三组各30轮及SQLite/trace核对通过，详见PLAN_531。
+- i18n新增/退休0，16478 key/1075占位审计通过，维护3520未引用/417旧source/15 ready、fatal0，旧helper/插值扫描0；不清历史债务。原生Profile已验证，未在本切片重复正式发行构建或真机验收。
+
 ## [Unreleased-PLAN_530-ANDROID-VERIFY] - 2026-11-05
 
 - 补齐导入修复正式ARM64目标Android Debug构建。前两次Gradle退出0但QuickJS失败，均拒绝验收；通过本进程C_INCLUDE_PATH与CLANG_PATH指向NDK资源修复缺头文件，最终302.5秒成功且无SEVERE/fatal error。

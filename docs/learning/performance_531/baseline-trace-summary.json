@@ -1,0 +1,1912 @@
+{
+  "coverage": {
+    "learning.worker.commit_transaction": 60,
+    "learning.page.round": 30,
+    "learning.cold.backup": 1
+  },
+  "events": 292911,
+  "unmatchedEnds": 3,
+  "unfinishedLearningStages": [],
+  "unfinishedSync": 0,
+  "unfinishedAsync": 1,
+  "stages": {
+    "learning.wordbook.sql": {
+      "count": 1,
+      "minMicros": 197858,
+      "p50Micros": 197858,
+      "p95Micros": 197858,
+      "maxMicros": 197858
+    },
+    "learning.wordbook.decode": {
+      "count": 1,
+      "minMicros": 749163,
+      "p50Micros": 749163,
+      "p95Micros": 749163,
+      "maxMicros": 749163
+    },
+    "learning.wordbook.worker_load": {
+      "count": 1,
+      "minMicros": 956759,
+      "p50Micros": 956759,
+      "p95Micros": 956759,
+      "maxMicros": 956759
+    },
+    "learning.wordbook.progress_cache": {
+      "count": 1,
+      "minMicros": 102109,
+      "p50Micros": 102109,
+      "p95Micros": 102109,
+      "maxMicros": 102109
+    },
+    "learning.wordbook.publish": {
+      "count": 1,
+      "minMicros": 102114,
+      "p50Micros": 102114,
+      "p95Micros": 102114,
+      "maxMicros": 102114
+    },
+    "learning.wordbook.load": {
+      "count": 1,
+      "minMicros": 1058934,
+      "p50Micros": 1058934,
+      "p95Micros": 1058934,
+      "maxMicros": 1058934
+    },
+    "learning.today.counts": {
+      "count": 181,
+      "minMicros": 891,
+      "p50Micros": 1080,
+      "p95Micros": 1577,
+      "maxMicros": 2962
+    },
+    "learning.today.plan": {
+      "count": 181,
+      "minMicros": 4232,
+      "p50Micros": 4902,
+      "p95Micros": 8766,
+      "maxMicros": 10276
+    },
+    "learning.cold.backup": {
+      "count": 1,
+      "minMicros": 3196397,
+      "p50Micros": 3196397,
+      "p95Micros": 3196397,
+      "maxMicros": 3196397
+    },
+    "learning.cold.backup_check": {
+      "count": 1,
+      "minMicros": 391866,
+      "p50Micros": 391866,
+      "p95Micros": 391866,
+      "maxMicros": 391866
+    },
+    "learning.cold.worker_open": {
+      "count": 1,
+      "minMicros": 414249,
+      "p50Micros": 414249,
+      "p95Micros": 414249,
+      "maxMicros": 414249
+    },
+    "learning.legacy.flush": {
+      "count": 60,
+      "minMicros": 0,
+      "p50Micros": 1,
+      "p95Micros": 2,
+      "maxMicros": 2
+    },
+    "learning.writer.acquire": {
+      "count": 60,
+      "minMicros": 1017,
+      "p50Micros": 1457,
+      "p95Micros": 13757,
+      "maxMicros": 16025
+    },
+    "learning.worker.commit_transaction": {
+      "count": 60,
+      "minMicros": 7663,
+      "p50Micros": 9327,
+      "p95Micros": 13105,
+      "maxMicros": 17182
+    },
+    "learning.submit.roundtrip": {
+      "count": 60,
+      "minMicros": 7764,
+      "p50Micros": 9698,
+      "p95Micros": 13840,
+      "maxMicros": 17403
+    },
+    "learning.tasks.drain": {
+      "count": 60,
+      "minMicros": 394,
+      "p50Micros": 481,
+      "p95Micros": 912,
+      "maxMicros": 4171
+    },
+    "learning.publish.tasks": {
+      "count": 60,
+      "minMicros": 171,
+      "p50Micros": 195,
+      "p95Micros": 243,
+      "maxMicros": 601
+    },
+    "learning.publish.practice": {
+      "count": 60,
+      "minMicros": 6412,
+      "p50Micros": 7252,
+      "p95Micros": 9690,
+      "maxMicros": 11014
+    },
+    "learning.page.round": {
+      "count": 30,
+      "minMicros": 1371093,
+      "p50Micros": 1399950,
+      "p95Micros": 1477110,
+      "maxMicros": 5033357
+    }
+  },
+  "stagesAfterFiveWarmupRounds": {
+    "learning.today.counts": {
+      "count": 150,
+      "minMicros": 891,
+      "p50Micros": 1080,
+      "p95Micros": 1564,
+      "maxMicros": 2962
+    },
+    "learning.today.plan": {
+      "count": 150,
+      "minMicros": 4232,
+      "p50Micros": 4888,
+      "p95Micros": 8664,
+      "maxMicros": 9303
+    },
+    "learning.legacy.flush": {
+      "count": 50,
+      "minMicros": 0,
+      "p50Micros": 1,
+      "p95Micros": 2,
+      "maxMicros": 2
+    },
+    "learning.writer.acquire": {
+      "count": 50,
+      "minMicros": 1017,
+      "p50Micros": 1419,
+      "p95Micros": 13757,
+      "maxMicros": 16025
+    },
+    "learning.worker.commit_transaction": {
+      "count": 50,
+      "minMicros": 7763,
+      "p50Micros": 9329,
+      "p95Micros": 14500,
+      "maxMicros": 17182
+    },
+    "learning.submit.roundtrip": {
+      "count": 50,
+      "minMicros": 7858,
+      "p50Micros": 9729,
+      "p95Micros": 14708,
+      "maxMicros": 17403
+    },
+    "learning.tasks.drain": {
+      "count": 50,
+      "minMicros": 394,
+      "p50Micros": 481,
+      "p95Micros": 2936,
+      "maxMicros": 4171
+    },
+    "learning.publish.tasks": {
+      "count": 50,
+      "minMicros": 171,
+      "p50Micros": 188,
+      "p95Micros": 224,
+      "maxMicros": 409
+    },
+    "learning.publish.practice": {
+      "count": 50,
+      "minMicros": 6412,
+      "p50Micros": 7121,
+      "p95Micros": 9690,
+      "maxMicros": 10787
+    },
+    "learning.page.round": {
+      "count": 25,
+      "minMicros": 1371093,
+      "p50Micros": 1396299,
+      "p95Micros": 1436103,
+      "maxMicros": 1451665
+    }
+  },
+  "topInclusiveSpans": {
+    "Frame Request Pending": {
+      "count": 6277,
+      "minMicros": 270,
+      "p50Micros": 16421,
+      "p95Micros": 17911,
+      "maxMicros": 12534507,
+      "totalMicros": 106872395
+    },
+    "learning.page.round": {
+      "count": 30,
+      "minMicros": 1371093,
+      "p50Micros": 1399950,
+      "p95Micros": 1477110,
+      "maxMicros": 5033357,
+      "totalMicros": 45794709
+    },
+    "PipelineItem": {
+      "count": 872,
+      "minMicros": 388,
+      "p50Micros": 15100,
+      "p95Micros": 394225,
+      "maxMicros": 3437308,
+      "totalMicros": 38268095
+    },
+    "PipelineProduce": {
+      "count": 872,
+      "minMicros": 117,
+      "p50Micros": 14698,
+      "p95Micros": 393440,
+      "maxMicros": 3435891,
+      "totalMicros": 37586122
+    },
+    "ConcurrentMark": {
+      "count": 705,
+      "minMicros": 0,
+      "p50Micros": 19911,
+      "p95Micros": 41023,
+      "maxMicros": 45765,
+      "totalMicros": 12161410
+    },
+    "learning.cold.backup": {
+      "count": 1,
+      "minMicros": 3196397,
+      "p50Micros": 3196397,
+      "p95Micros": 3196397,
+      "maxMicros": 3196397,
+      "totalMicros": 3196397
+    },
+    "VsyncProcessCallback": {
+      "count": 6278,
+      "minMicros": 7,
+      "p50Micros": 50,
+      "p95Micros": 685,
+      "maxMicros": 39453,
+      "totalMicros": 2812483
+    },
+    "Animator::BeginFrame": {
+      "count": 6278,
+      "minMicros": 6,
+      "p50Micros": 46,
+      "p95Micros": 683,
+      "maxMicros": 39449,
+      "totalMicros": 2792175
+    },
+    "Frame": {
+      "count": 874,
+      "minMicros": 92,
+      "p50Micros": 275,
+      "p95Micros": 14940,
+      "maxMicros": 39433,
+      "totalMicros": 2469716
+    },
+    "Column": {
+      "count": 2085,
+      "minMicros": 5,
+      "p50Micros": 92,
+      "p95Micros": 7681,
+      "maxMicros": 12927,
+      "totalMicros": 2427815
+    },
+    "Sweep": {
+      "count": 1618,
+      "minMicros": 0,
+      "p50Micros": 61,
+      "p95Micros": 7011,
+      "maxMicros": 28211,
+      "totalMicros": 2128208
+    },
+    "ConcurrentSweep": {
+      "count": 235,
+      "minMicros": 1886,
+      "p50Micros": 5229,
+      "p95Micros": 20128,
+      "maxMicros": 28529,
+      "totalMicros": 2069562
+    },
+    "Expanded": {
+      "count": 1859,
+      "minMicros": 1,
+      "p50Micros": 16,
+      "p95Micros": 7736,
+      "maxMicros": 12807,
+      "totalMicros": 2012093
+    },
+    "BUILD": {
+      "count": 2852,
+      "minMicros": 0,
+      "p50Micros": 38,
+      "p95Micros": 6537,
+      "maxMicros": 19677,
+      "totalMicros": 1830052
+    },
+    "ListView": {
+      "count": 292,
+      "minMicros": 0,
+      "p50Micros": 6134,
+      "p95Micros": 10355,
+      "maxMicros": 12790,
+      "totalMicros": 1434039
+    },
+    "ValueListenableBuilder<int>": {
+      "count": 314,
+      "minMicros": 0,
+      "p50Micros": 6059,
+      "p95Micros": 10227,
+      "maxMicros": 12360,
+      "totalMicros": 1333264
+    },
+    "PracticeTodayPlanCard": {
+      "count": 181,
+      "minMicros": 5317,
+      "p50Micros": 6238,
+      "p95Micros": 10567,
+      "maxMicros": 11914,
+      "totalMicros": 1264723
+    },
+    "Stack": {
+      "count": 321,
+      "minMicros": 7,
+      "p50Micros": 308,
+      "p95Micros": 11625,
+      "maxMicros": 13125,
+      "totalMicros": 1153920
+    },
+    "learning.wordbook.load": {
+      "count": 1,
+      "minMicros": 1058934,
+      "p50Micros": 1058934,
+      "p95Micros": 1058934,
+      "maxMicros": 1058934,
+      "totalMicros": 1058934
+    },
+    "learning.today.plan": {
+      "count": 181,
+      "minMicros": 4232,
+      "p50Micros": 4902,
+      "p95Micros": 8766,
+      "maxMicros": 10276,
+      "totalMicros": 1012907
+    },
+    "learning.wordbook.worker_load": {
+      "count": 1,
+      "minMicros": 956759,
+      "p50Micros": 956759,
+      "p95Micros": 956759,
+      "maxMicros": 956759,
+      "totalMicros": 956759
+    },
+    "Scaffold": {
+      "count": 235,
+      "minMicros": 0,
+      "p50Micros": 1407,
+      "p95Micros": 11642,
+      "maxMicros": 13188,
+      "totalMicros": 956120
+    },
+    "Scavenge": {
+      "count": 1899,
+      "minMicros": 105,
+      "p50Micros": 164,
+      "p95Micros": 1628,
+      "maxMicros": 6746,
+      "totalMicros": 882874
+    },
+    "NotifyIdle": {
+      "count": 6208,
+      "minMicros": 0,
+      "p50Micros": 2,
+      "p95Micros": 802,
+      "maxMicros": 10685,
+      "totalMicros": 868914
+    },
+    "learning.wordbook.decode": {
+      "count": 1,
+      "minMicros": 749163,
+      "p50Micros": 749163,
+      "p95Micros": 749163,
+      "maxMicros": 749163,
+      "totalMicros": 749163
+    },
+    "IncrementalMarkWithSizeBudget": {
+      "count": 2624,
+      "minMicros": 0,
+      "p50Micros": 218,
+      "p95Micros": 545,
+      "maxMicros": 8670,
+      "totalMicros": 721913
+    },
+    "learning.submit.roundtrip": {
+      "count": 60,
+      "minMicros": 7764,
+      "p50Micros": 9698,
+      "p95Micros": 13840,
+      "maxMicros": 17403,
+      "totalMicros": 620895
+    },
+    "GPURasterizer::Draw": {
+      "count": 873,
+      "minMicros": 221,
+      "p50Micros": 389,
+      "p95Micros": 970,
+      "maxMicros": 89585,
+      "totalMicros": 614975
+    },
+    "Rasterizer::DoDraw": {
+      "count": 873,
+      "minMicros": 218,
+      "p50Micros": 384,
+      "p95Micros": 965,
+      "maxMicros": 89579,
+      "totalMicros": 611341
+    },
+    "Rasterizer::DrawToSurfaces": {
+      "count": 873,
+      "minMicros": 216,
+      "p50Micros": 382,
+      "p95Micros": 961,
+      "maxMicros": 89575,
+      "totalMicros": 608841
+    }
+  },
+  "slowBuildFrames": [
+    {
+      "number": 3571,
+      "buildStart": 7753810914,
+      "buildEnd": 7753831847,
+      "buildMicros": 20933,
+      "rasterMicros": 637,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7753810958,
+          "end": 7753830635,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7753810965,
+          "end": 7753824065,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7753811023,
+          "end": 7753824064,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7753811029,
+          "end": 7753824064,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7753811075,
+          "end": 7753823926,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7753811116,
+          "end": 7753823923,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7753811117,
+          "end": 7753823923,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7753811130,
+          "end": 7753823922,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7753811132,
+          "end": 7753823922,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7753812397,
+          "end": 7753823778,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7753812407,
+          "end": 7753823777,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7753812413,
+          "end": 7753823558,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "learning.today.plan",
+          "start": 7753813987,
+          "end": 7753823224,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7753824075,
+          "end": 7753830629,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7753824097,
+          "end": 7753830628,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4138,
+      "buildStart": 7762321157,
+      "buildEnd": 7762341848,
+      "buildMicros": 20691,
+      "rasterMicros": 577,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7762321227,
+          "end": 7762340635,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7762321234,
+          "end": 7762334127,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7762321294,
+          "end": 7762334127,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7762321300,
+          "end": 7762334126,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7762321351,
+          "end": 7762334019,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7762321389,
+          "end": 7762334018,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7762321391,
+          "end": 7762334017,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7762321402,
+          "end": 7762334015,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7762321404,
+          "end": 7762334015,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7762322601,
+          "end": 7762333800,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7762322611,
+          "end": 7762333798,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7762322620,
+          "end": 7762333451,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "learning.today.plan",
+          "start": 7762324317,
+          "end": 7762332981,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7762334138,
+          "end": 7762340632,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7762334175,
+          "end": 7762340631,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4886,
+      "buildStart": 7773412493,
+      "buildEnd": 7773431939,
+      "buildMicros": 19446,
+      "rasterMicros": 594,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7773412600,
+          "end": 7773430640,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7773412615,
+          "end": 7773424362,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7773412711,
+          "end": 7773424362,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7773412719,
+          "end": 7773424361,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7773412779,
+          "end": 7773424272,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7773412827,
+          "end": 7773424271,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7773412829,
+          "end": 7773424271,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7773412845,
+          "end": 7773424269,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7773412848,
+          "end": 7773424268,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7773414489,
+          "end": 7773424101,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7773414498,
+          "end": 7773424101,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7773414505,
+          "end": 7773423997,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "learning.today.plan",
+          "start": 7773415659,
+          "end": 7773423691,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7773424373,
+          "end": 7773430637,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7773424392,
+          "end": 7773430636,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5188,
+      "buildStart": 7777622938,
+      "buildEnd": 7777640820,
+      "buildMicros": 17882,
+      "rasterMicros": 576,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7777623011,
+          "end": 7777639682,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7777623018,
+          "end": 7777633662,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7777623082,
+          "end": 7777633662,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7777623089,
+          "end": 7777633661,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7777623141,
+          "end": 7777633561,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7777623187,
+          "end": 7777633561,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7777623188,
+          "end": 7777633560,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7777623202,
+          "end": 7777633559,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7777623204,
+          "end": 7777633559,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7777624499,
+          "end": 7777633336,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7777624508,
+          "end": 7777633335,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7777624516,
+          "end": 7777633115,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "learning.today.plan",
+          "start": 7777626060,
+          "end": 7777632814,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7777633673,
+          "end": 7777639679,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7777633694,
+          "end": 7777639679,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3477,
+      "buildStart": 7752398754,
+      "buildEnd": 7752416444,
+      "buildMicros": 17690,
+      "rasterMicros": 1085,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7752398807,
+          "end": 7752414511,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7752398816,
+          "end": 7752406891,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7752398893,
+          "end": 7752406890,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7752398898,
+          "end": 7752406890,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7752398980,
+          "end": 7752406821,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7752398984,
+          "end": 7752406819,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7752398987,
+          "end": 7752406819,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7752398996,
+          "end": 7752406817,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7752398998,
+          "end": 7752406817,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7752406896,
+          "end": 7752414508,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7752406913,
+          "end": 7752414507,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7752399972,
+          "end": 7752406678,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7752399985,
+          "end": 7752406677,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7752399993,
+          "end": 7752406569,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7752408400,
+          "end": 7752414507,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3954,
+      "buildStart": 7759510636,
+      "buildEnd": 7759528181,
+      "buildMicros": 17545,
+      "rasterMicros": 612,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7759510710,
+          "end": 7759527005,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7759510718,
+          "end": 7759521227,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7759510780,
+          "end": 7759521226,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7759510787,
+          "end": 7759521226,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7759510844,
+          "end": 7759521163,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7759510890,
+          "end": 7759521162,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7759510891,
+          "end": 7759521162,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7759510904,
+          "end": 7759521162,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7759510907,
+          "end": 7759521161,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7759512109,
+          "end": 7759521053,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7759512122,
+          "end": 7759521052,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7759512166,
+          "end": 7759520922,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "learning.today.plan",
+          "start": 7759514097,
+          "end": 7759520550,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7759521234,
+          "end": 7759527003,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7759521252,
+          "end": 7759527002,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6034,
+      "buildStart": 7790279271,
+      "buildEnd": 7790296617,
+      "buildMicros": 17346,
+      "rasterMicros": 694,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7790279320,
+          "end": 7790295479,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7790287354,
+          "end": 7790295476,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7790287374,
+          "end": 7790295475,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7790279327,
+          "end": 7790287345,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7790287464,
+          "end": 7790295475,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7790287467,
+          "end": 7790295475,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7790279387,
+          "end": 7790287345,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7790279394,
+          "end": 7790287344,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7790279447,
+          "end": 7790287258,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7790279492,
+          "end": 7790287257,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7790279494,
+          "end": 7790287257,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7790279507,
+          "end": 7790287256,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7790279510,
+          "end": 7790287255,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7790287628,
+          "end": 7790295339,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7790280415,
+          "end": 7790287086,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3863,
+      "buildStart": 7758093456,
+      "buildEnd": 7758110801,
+      "buildMicros": 17345,
+      "rasterMicros": 696,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7758093504,
+          "end": 7758108150,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7758093511,
+          "end": 7758100974,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7758093577,
+          "end": 7758100974,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7758093586,
+          "end": 7758100973,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7758093645,
+          "end": 7758100897,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7758093691,
+          "end": 7758100896,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7758093692,
+          "end": 7758100895,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7758093709,
+          "end": 7758100895,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7758093712,
+          "end": 7758100894,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7758100984,
+          "end": 7758108145,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7758101003,
+          "end": 7758108144,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7758101088,
+          "end": 7758108144,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7758101093,
+          "end": 7758108144,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7758101230,
+          "end": 7758108000,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7758094584,
+          "end": 7758100756,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3766,
+      "buildStart": 7756582677,
+      "buildEnd": 7756599884,
+      "buildMicros": 17207,
+      "rasterMicros": 802,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7756582722,
+          "end": 7756598388,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7756586025,
+          "end": 7756598385,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7756586045,
+          "end": 7756598383,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7756586117,
+          "end": 7756598383,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7756586120,
+          "end": 7756598382,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7756586319,
+          "end": 7756598233,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "learning.today.plan",
+          "start": 7756587762,
+          "end": 7756597953,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7756582730,
+          "end": 7756586017,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7756583380,
+          "end": 7756586017,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7756583387,
+          "end": 7756586016,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7756583440,
+          "end": 7756585956,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7756583486,
+          "end": 7756585955,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7756583488,
+          "end": 7756585954,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7756583499,
+          "end": 7756585954,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7756583502,
+          "end": 7756585953,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3769,
+      "buildStart": 7756651490,
+      "buildEnd": 7756668639,
+      "buildMicros": 17149,
+      "rasterMicros": 603,
+      "containedSpans": [
+        {
+          "name": "BUILD",
+          "start": 7756651527,
+          "end": 7756667513,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeSessionPage",
+          "start": 7756651533,
+          "end": 7756660279,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PopScope<dynamic>",
+          "start": 7756651589,
+          "end": 7756660278,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Scaffold",
+          "start": 7756651593,
+          "end": 7756660278,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7756651641,
+          "end": 7756660207,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7756651644,
+          "end": 7756660207,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ExcludeFocus",
+          "start": 7756651646,
+          "end": 7756660206,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "IgnorePointer",
+          "start": 7756651654,
+          "end": 7756660206,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ListView",
+          "start": 7756651656,
+          "end": 7756660205,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7756652521,
+          "end": 7756660074,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7756652529,
+          "end": 7756660073,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "PracticeTodayPlanCard",
+          "start": 7756652535,
+          "end": 7756659957,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "ValueListenableBuilder<int>",
+          "start": 7756660286,
+          "end": 7756667510,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Column",
+          "start": 7756660303,
+          "end": 7756667509,
+          "thread": [
+            28560,
+            49644
+          ]
+        },
+        {
+          "name": "Expanded",
+          "start": 7756660383,
+          "end": 7756667509,
+          "thread": [
+            28560,
+            49644
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Inclusive nested spans overlap; do not sum them as exclusive CPU costs. Frame matches require the same monotonic clock.",
+  "rawArtifact": {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\visibility531-baseline-fa4a4f5e161e4119be7bcad9d18aa57e\\trace-summary.json",
+    "sha256": "f43000da0b6d5c04ac6414c6a54c974c6d1ddac4660006c6e5428c72b6abd249"
+  },
+  "rawTimeline": {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\visibility531-baseline-fa4a4f5e161e4119be7bcad9d18aa57e\\timeline.json",
+    "sha256": "a2864eabe91416792ef6185795f794b59bd11da45f501978ddc0d438ed069a2e"
+  }
+}
