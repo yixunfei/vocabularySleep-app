@@ -21,10 +21,15 @@ const String _wordEntryLiteSelectColumns = '''
 ''';
 
 class WordbookSearchResult {
-  const WordbookSearchResult({required this.entries, required this.totalCount});
+  const WordbookSearchResult({
+    required this.entries,
+    required this.totalCount,
+    this.orderedIds,
+  });
 
   final List<WordEntry> entries;
   final int totalCount;
+  final List<int>? orderedIds;
 }
 
 /// Reads summary rows on a worker isolate so a large wordbook does not block
@@ -65,14 +70,14 @@ Future<List<WordEntry>> loadWordbookLiteEntriesInBackground({
   );
 }
 
-/// Searches and decodes the complete lite result on a short-lived read-only
-/// worker. [Isolate.run] transfers the final object graph when the worker exits.
+/// Returns complete ordered membership and at most 100 initial lite rows from
+/// one read transaction. Remaining rows are fetched in bounded ID pages.
 Future<WordbookSearchResult> searchWordbookLiteInBackground({
   required String databasePath,
   required int wordbookId,
   required String query,
   required String mode,
-  int limit = 100000,
+  int limit = 100,
 }) {
   return Isolate.run(
     () => _searchWordbookLite(
@@ -101,22 +106,34 @@ WordbookSearchResult _searchWordbookLite({
       query: query,
       mode: mode,
     );
-    final safeLimit = limit.clamp(0, 100000);
-    final where = orderedWordbookSearchWhere(database, plan, limit: safeLimit);
-    final rows = database.select(
-      '''
-      SELECT $_wordEntryLiteSelectColumns
-      FROM words
-      WHERE $where
-      ORDER BY sort_index ASC, id ASC
-      LIMIT ?
-      ''',
-      <Object?>[...plan.parameters, safeLimit],
-    );
+    final safeLimit = limit.clamp(0, 100);
+    database.execute('BEGIN');
+    final where = orderedWordbookSearchWhere(database, plan, limit: -1);
+    final ids = database
+        .select(
+          'SELECT id FROM words WHERE $where ORDER BY sort_index ASC, id ASC',
+          plan.parameters,
+        )
+        .map((row) => row['id'] as int)
+        .toList(growable: false);
+    final firstIds = ids.take(safeLimit).toList(growable: false);
+    final Iterable<Map<String, Object?>> rows = firstIds.isEmpty
+        ? const []
+        : database.select(
+            'SELECT $_wordEntryLiteSelectColumns FROM words '
+            'WHERE wordbook_id = ? AND id IN (${List.filled(firstIds.length, '?').join(',')}) '
+            'ORDER BY sort_index ASC, id ASC',
+            <Object?>[wordbookId, ...firstIds],
+          );
     final entries = rows
         .map((row) => wordEntryFromLiteRow(Map<String, Object?>.from(row)))
         .toList(growable: false);
-    return WordbookSearchResult(entries: entries, totalCount: entries.length);
+    database.execute('COMMIT');
+    return WordbookSearchResult(
+      entries: entries,
+      totalCount: ids.length,
+      orderedIds: ids,
+    );
   } finally {
     database.dispose();
   }

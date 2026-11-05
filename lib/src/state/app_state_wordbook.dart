@@ -83,10 +83,24 @@ extension _AppStateWordbook on AppState {
     WordbookSearchRequest request,
   ) async {
     try {
-      return await _wordbookRepository.searchWordsLiteAsync(
+      final result = await _wordbookRepository.searchWordsLiteAsync(
         request.wordbookId,
         query: request.query,
         mode: request.mode,
+        limit: 60,
+      );
+      final ids = result.orderedIds;
+      if (ids == null) return result;
+      return WordbookSearchResult(
+        entries: SearchWordEntries(
+          orderedIds: ids,
+          initialEntries: result.entries,
+          loadIds: (pageIds) => _wordbookRepository.getWordsLiteByIds(
+            request.wordbookId,
+            pageIds,
+          ),
+        ),
+        totalCount: ids.length,
       );
     } catch (error, stackTrace) {
       _log.e(

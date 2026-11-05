@@ -1,0 +1,10 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "type": "MemoryUsage",
+    "heapUsage": 94930064,
+    "heapCapacity": 98140160,
+    "externalUsage": 32960
+  },
+  "id": ""
+}

@@ -34,7 +34,7 @@ PLAN_521新增服务实测：关闭后的DELETE业务文件经生产init转WAL�
 
 [当前验收复核](LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md)汇总至PLAN_535的证据及边界。真实50k已取得、AI授权UI已实现、Android模拟器精确故障/备份/所有权已有专项结果；历史段落中的“尚未”须按对应切片交付时间理解。
 
-**窗口要求仍未完成**：LibraryPage按20条增加`_visibleItemCount`，每次从offset0读取并持有累计`_loadedWords`。AppState延迟页缓存单项上限240/最多8项，不会限制页面返回列表；已加载词库分支也返回累计sublist。数据库默认limit100与Sliver仅构建视口Widget，均不能证明页面数据窗口有界。下一切片需独立限制按需页/缓存、保留全结果可达与稳定顺序，同时核对游标/大OFFSET成本；不能只缩减测试观察范围。PLAN_453对应任务已恢复为未完成。
+**窗口与完整搜索范围（PLAN_537）**：LibraryPage逻辑可见数量继续按20增加，但词条通过WordEntryWindow按60条读取、最多4页LRU，不再持有累计前缀；搜索worker返回完整有序ID及有限首批，SearchWordEntries按ID取页，成员/定位不遍历解码全部结果。远端定位使用双向sliver锚点，查询切换隔离旧回调。真实50k word/fuzzy前300条正反滚动通过；已加载整书仍独立保留、ID/位置索引为O(n)，数据库无搜索路径的游标/大OFFSET成本、长时峰值/真机仍待验。PLAN_453阶段2组合任务保持未完成，不能将局部有界等同整页内存门禁通过。
 
 ## 一、当前基线
 

@@ -35,6 +35,7 @@ import '../models/todo_item.dart';
 import '../models/user_data_export.dart';
 import '../models/weather_snapshot.dart';
 import '../models/word_entry.dart';
+import '../models/search_word_entries.dart';
 import '../models/word_field.dart';
 import '../models/word_memory_progress.dart';
 import '../models/wordbook.dart';
@@ -1205,6 +1206,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       );
       return index < 0 ? null : index;
     }
+    final entries = visibleWords;
+    if (entries is SearchWordEntries) {
+      final index = entries.indexForId(wordId);
+      return index < 0 ? null : index;
+    }
     final offset = _wordbookRepository.findSearchOffsetByWordId(
       selectedWordbook.id,
       wordId: wordId,
@@ -1258,9 +1264,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         if (_words.isEmpty || _indexOfWordEntry(_words, transient) < 0) {
           return resolveHydrated(transient);
         }
-      } else if (visibleWords.any(
-        (item) => _isSameWordEntry(item, transient),
-      )) {
+      } else if (_indexOfWordEntry(visibleWords, transient) >= 0) {
         return resolveHydrated(transient);
       }
     }
@@ -1269,7 +1273,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     final current = _words[_currentWordIndex];
     if (!searchActive) return resolveHydrated(current);
-    if (visibleWords.any((item) => _isSameWordEntry(item, current))) {
+    if (_indexOfWordEntry(visibleWords, current) >= 0) {
       return resolveHydrated(current);
     }
     return resolveHydrated(_scopeWords.isEmpty ? null : _scopeWords.first);
@@ -3337,7 +3341,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (scoped.isEmpty) return;
 
     final currentEntry = _words[_currentWordIndex];
-    final inScope = scoped.any((item) => _isSameWordEntry(item, currentEntry));
+    final inScope = _indexOfWordEntry(scoped, currentEntry) >= 0;
     if (inScope) return;
     _setCurrentWordByEntry(scoped.first);
   }
@@ -3359,6 +3363,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   int _indexOfWordEntry(List<WordEntry> entries, WordEntry target) {
+    if (entries is SearchWordEntries) {
+      final id = target.id;
+      if (id != null && id > 0) return entries.indexForId(id);
+    }
     // [性能] 对主词表 _words 且 target 带稳定 id 时走 O(1) 索引；
     // sameEntryAs 在双方 id>0 时即为 id 相等判断，故按 id 命中与其语义一致。
     if (identical(entries, _words)) {

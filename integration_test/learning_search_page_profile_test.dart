@@ -111,6 +111,9 @@ void main() {
           rows,
           query,
           expectedId!,
+          mode == SearchMode.fuzzy
+              ? fuzzyRows.map((row) => row['id'] as int).toSet()
+              : {expectedId},
         );
         checkedModes.add(mode.name);
       }
@@ -182,6 +185,11 @@ void main() {
             !state.wordbookSearchInProgress &&
             rows.evaluate().isNotEmpty,
       );
+      final prefixLength = int.parse(
+        Platform.environment['SEARCH_PROFILE_PREFIX_LENGTH'] ?? '65',
+      );
+      expect(prefixLength, inInclusiveRange(65, 300));
+      final referenceLimit = prefixLength + 60;
       for (final mode in [SearchMode.word, SearchMode.fuzzy]) {
         debugPrint('SEARCH_PAGINATION ${mode.name}');
         await scrollSearchToTop(tester, library);
@@ -212,13 +220,13 @@ void main() {
         final expectedIds = reference
             .select(
               'SELECT id FROM words WHERE wordbook_id=? AND $predicate '
-              'ORDER BY sort_index,id LIMIT 100',
+              'ORDER BY sort_index,id LIMIT $referenceLimit',
               [book.id, pattern, if (mode == SearchMode.fuzzy) pattern],
             )
             .map((r) => r['id'] as int)
             .toList();
         reference.dispose();
-        expect(expectedIds.length, 100);
+        expect(expectedIds.length, referenceLimit);
         debugPrint('SEARCH_PAGE reference ready');
         await tester.enterText(input, query);
         debugPrint('SEARCH_PAGE query entered');
@@ -240,6 +248,7 @@ void main() {
           library,
           rows,
           expectedIds,
+          prefixLength: prefixLength,
         );
       }
       nav.pop();
@@ -259,7 +268,7 @@ void main() {
         'detailAndReturnVerified': true,
         'clearButtonVerified': true,
         'limitations':
-            'Windows Profile, harness navigation and test keyboard; four modes timed with tester polling; pagination checks first 65 rows only, not device/IME evidence.',
+            'Windows Profile, harness navigation and test keyboard; four modes timed with tester polling; pagination checks configured prefix in both directions only, not device/IME evidence.',
       };
       File(
         '${sandbox.root.path}/search-page-profile.json',

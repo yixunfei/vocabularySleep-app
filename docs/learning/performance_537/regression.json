@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-06",
+  "version": "1.0.2+3",
+  "fullTests": {
+    "passed": 1589,
+    "skipped": 3,
+    "exitCode": 0,
+    "elapsed": "4:33"
+  },
+  "finalTargetTests": {
+    "passed": 18,
+    "exitCode": 0
+  },
+  "analysis": {
+    "errors": 0,
+    "warnings": 0,
+    "existingInfo": 35,
+    "exitCode": 1,
+    "note": "14-file pass had 2 new widget infos; corrected widget recheck plus ui_smoke has only 30 existing infos; AppState has 5 existing infos."
+  },
+  "windowsRelease": {
+    "entry": "lib/main.dart",
+    "elapsedSeconds": 107.1,
+    "exitCode": 0
+  },
+  "nativeProfile": {
+    "elapsed": "9:06",
+    "buildSeconds": 99.5,
+    "exitCode": 0,
+    "resultCheckedAgainstIndependentSql": true,
+    "prefixPerMode": 300,
+    "modes": [
+      "word",
+      "fuzzy"
+    ],
+    "directions": [
+      "forward",
+      "reverse"
+    ],
+    "note": "Final source also extracted unchanged measurement widget and corrected negative coarse-scroll clamp; final widget/full tests and Release cover those changes."
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "catalogKeys": 16478,
+    "placeholderKeys": 1075,
+    "unreferenced": 3520,
+    "staleSources": 417,
+    "readyRetirements": 15,
+    "fatal": 0,
+    "oldHelpers": 0,
+    "dartInterpolation": 0
+  },
+  "failedRuns": [
+    {
+      "log": "build/learning-537-native.log",
+      "reason": "search truncated at 100",
+      "exitCode": 1
+    },
+    {
+      "log": "build/learning-537-ids.log",
+      "reason": "first-row visibility timeout with complete scope auto-follow",
+      "exitCode": 1
+    },
+    {
+      "log": "build/learning-537-follow.log",
+      "reason": "10-minute test timeout, excessive heap during distant layout",
+      "exitCode": 0,
+      "passed": false,
+      "note": "Driver misleading trailing success ignored; test assertion failure is authoritative."
+    }
+  ],
+  "memoryObservation": {
+    "failedHeapBytes": 4614194992,
+    "successfulReverseScrollHeapBytes": 94930064,
+    "isPeakMeasurement": false,
+    "isDeviceEvidence": false
+  },
+  "limitations": [
+    "Full loaded wordbook remains independent retained memory.",
+    "Complete ordered IDs and position map use O(n) scalar memory.",
+    "No-search deferred queries still require cursor/large OFFSET evaluation.",
+    "Only first 300 matching entries scrolled in each tested mode, not full 50k traversal.",
+    "Android physical device, IME, real audio and live AI not verified; canonical migration/old-owner compatibility remain deferred."
+  ],
+  "logs": [
+    {
+      "path": "build/learning-537-before.log",
+      "sha256": "6c06067cec9cede5466bf3d8a9c1c899136a0bcfe010b757cbc72100fa189be6"
+    },
+    {
+      "path": "build/learning-537-native.log",
+      "sha256": "7e110aea31e0fa83d05a9048a03b1f04d0168eeaf50428670f418c7543eed31f"
+    },
+    {
+      "path": "build/learning-537-ids.log",
+      "sha256": "7ac4ec8d12f0f16ebee59972a6223c64984ce647af9f38004ecf46e59c973988"
+    },
+    {
+      "path": "build/learning-537-follow.log",
+      "sha256": "508bd5afe9f2cbf35922afa94f7ec6cbf90c7dc937bd52a22a9376ef211e9fd4"
+    },
+    {
+      "path": "build/learning-537-anchor.log",
+      "sha256": "bf7441eaa6cb8f16589e5175bd43f42dfe3b44446ad8c3ca5446c59421652ef2"
+    },
+    {
+      "path": "build/learning-537-full-final.log",
+      "sha256": "035e5c2417f8eac7c61e8c1b87232164d7b2b8a7f1f78f93555a3e9078c1e9ac"
+    },
+    {
+      "path": "build/learning-537-target-final.log",
+      "sha256": "19a6493ba73095003a93863138148345e396c965bcee9e42e5ccde8c782194c8"
+    },
+    {
+      "path": "build/learning-537-final-analysis.log",
+      "sha256": "a5192922827d0be2b430149b2618bf3205396a72390be76450b06909026071d5"
+    },
+    {
+      "path": "build/learning-537-widget-analysis.log",
+      "sha256": "ee4bfd766efead101ae362fbb0e7d8c034f13aa43a3da44326a9d3be205fdac3"
+    },
+    {
+      "path": "build/learning-537-windows-release.log",
+      "sha256": "31d2b02e844e9ab754c9078d9729efc8901696c4ff02830de36bbfaf15ece4b0"
+    },
+    {
+      "path": "build/learning-537-i18n-final.log",
+      "sha256": "c4728002634c465159cf94a673eb930640c35b58aed7cbeb09cd10a6a29a3ba3"
+    },
+    {
+      "path": "build/learning-537-maintain-final.log",
+      "sha256": "0c7eddfbd2866490beb8307b055a8df74d26ba3938a64bbed7e760657804ea5d"
+    }
+  ]
+}

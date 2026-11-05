@@ -1,0 +1,9 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\search537-anchor-092a1da1c05e4c209ec2de19308ad7a5",
+  "rows": 50000,
+  "uniqueWords": 50000,
+  "integrity": "ok",
+  "rawProfileSha256": "4cb5821777ba15fdb2ff1775057402a6feb083526b18ba13b4fab7cc812d64d0",
+  "nativeExitCode": 0,
+  "paginationIndependentSqlVerified": true
+}

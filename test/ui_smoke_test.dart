@@ -5819,6 +5819,40 @@ void main() {
       expect(bottomSheet.enableDrag, isFalse);
     });
 
+    testWidgets('library distant jump uses bounded data pages', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 720));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final words = List<WordEntry>.generate(
+        50000,
+        (index) => WordEntry(
+          id: index + 1,
+          wordbookId: 1,
+          word: index == 49999 ? 'Zulu target' : 'Entry $index',
+          meaning: 'Item $index',
+          fields: const <WordFieldItem>[],
+        ),
+      );
+      final state = _FakeAppState.sample(words: words, uiLanguage: 'en');
+      await _pumpPage(tester, state: state, child: const LibraryPage());
+      await tester.tap(find.text('Prefix jump'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'Zulu');
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.text('Zulu target'), findsOneWidget);
+      expect(state.largestVisiblePageReadLimit, lessThanOrEqualTo(60));
+      expect(state.visibleWordsPageReadCount, lessThanOrEqualTo(10));
+      final scroll = find.byType(CustomScrollView).last;
+      await tester.drag(scroll, const Offset(0, 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Entry 49998'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.vertical_align_top_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Prefix jump'), findsOneWidget);
+      expect(find.text('Entry 0'), findsOneWidget);
+      expect(state.visibleWordsPageReadCount, lessThanOrEqualTo(15));
+    });
+
     testWidgets('library prefix jump scrolls lazy list to target word', (
       tester,
     ) async {
@@ -7289,6 +7323,7 @@ class _FakeAppState extends ChangeNotifier
   bool loadSelectedWordbookResult = true;
   int visibleWordsReadCount = 0;
   int visibleWordsPageReadCount = 0;
+  int largestVisiblePageReadLimit = 0;
   int _currentUnit = 0;
   int _totalUnits = 0;
   PlayUnit? _activeUnit;
@@ -8053,6 +8088,9 @@ class _FakeAppState extends ChangeNotifier
   @override
   List<WordEntry> getVisibleWordsPage({required int limit, int offset = 0}) {
     visibleWordsPageReadCount += 1;
+    if (limit > largestVisiblePageReadLimit) {
+      largestVisiblePageReadLimit = limit;
+    }
     final start = offset.clamp(0, _visibleWords.length).toInt();
     final end = (start + limit).clamp(start, _visibleWords.length).toInt();
     return _visibleWords.sublist(start, end);

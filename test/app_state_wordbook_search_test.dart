@@ -40,6 +40,13 @@ class _ControllableSearchRepository extends DatabaseWordbookRepository {
       <String, Completer<WordbookSearchResult>>{};
   int activeRequests = 0;
   int maxActiveRequests = 0;
+  final pageReads = <List<int>>[];
+
+  @override
+  List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
+    pageReads.add(List.of(ids));
+    return [for (final id in ids) _word(id, wordbookId, 'match$id')];
+  }
 
   String requestKey(int wordbookId, String query) => '$wordbookId|$query';
 
@@ -177,6 +184,42 @@ void main() {
       expect(state.visibleWords, isEmpty);
       expect(state.visibleWords, isNot(same(completedSnapshot)));
       expect(state.wordbookSearchRevision, greaterThan(completedRevision));
+    },
+  );
+
+  test(
+    'complete search scope pages beyond 100 without hydrating membership',
+    () async {
+      final book = state.selectedWordbook!;
+      final search = state.setSearchQuery('match');
+      repository.requests[repository.requestKey(book.id, 'match')]!.complete(
+        WordbookSearchResult(
+          entries: [
+            for (var id = 1; id <= 60; id++) _word(id, book.id, 'match$id'),
+          ],
+          totalCount: 305,
+          orderedIds: List.generate(305, (index) => index + 1),
+        ),
+      );
+      await search;
+      expect(state.visibleWordCount, 305);
+      expect(state.visibleWords.length, 305);
+      expect(repository.pageReads, isEmpty);
+      final last = _word(305, book.id, 'match305');
+      expect(state.findVisibleWordOffsetForEntry(last), 304);
+      expect(repository.pageReads, isEmpty);
+      expect(
+        state.getVisibleWordsPage(limit: 5, offset: 300).map((w) => w.id),
+        [301, 302, 303, 304, 305],
+      );
+      expect(repository.pageReads.single, [301, 302, 303, 304, 305]);
+      expect(state.visibleWords.first.id, 1);
+      expect(repository.pageReads.length, 1);
+      await state.selectWordEntry(last);
+      expect(state.currentWord?.id, 305);
+      expect(repository.pageReads.length, 1);
+      await state.setSearchQuery('');
+      expect(state.visibleWords, isEmpty);
     },
   );
 

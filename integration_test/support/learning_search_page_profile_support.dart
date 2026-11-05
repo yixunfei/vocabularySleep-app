@@ -12,6 +12,7 @@ Future<Map<String, Object?>> sampleSearchMode(
   Finder rows,
   String hitQuery,
   int expectedId,
+  Set<int> expectedIds,
 ) async {
   await profileUntil(tester, () => !state.wordbookSearchInProgress);
   await tester.pumpAndSettle();
@@ -28,11 +29,19 @@ Future<Map<String, Object?>> sampleSearchMode(
           return false;
         }
         final shown = tester.widgetList<WordRow>(rows).map((w) => w.word.id);
-        return hit ? shown.contains(expectedId) : shown.isEmpty;
+        // A complete scope can auto-follow the current word far from its first
+        // match. Verify visible membership here and first-row order after top.
+        return hit
+            ? shown.isNotEmpty && shown.every(expectedIds.contains)
+            : shown.isEmpty;
       });
       await tester.pump(const Duration(milliseconds: 16));
       watch.stop();
       if (round >= 5) (hit ? hits : misses).add(watch.elapsedMicroseconds);
+      if (hit) {
+        await scrollSearchToTop(tester, library);
+        expect(tester.widgetList<WordRow>(rows).first.word.id, expectedId);
+      }
     }
   }
   await scrollSearchToTop(tester, library);
@@ -50,67 +59,76 @@ Future<Map<String, Object?>> verifySearchPagination(
   WidgetTester tester,
   Finder library,
   Finder rows,
-  List<int> expectedIds,
-) async {
-  const prefixLength = 65;
-  final observed = <int>{};
+  List<int> expectedIds, {
+  int prefixLength = 65,
+}) async {
   final scroll = find.descendant(
     of: library,
     matching: find.byType(CustomScrollView),
   );
-  var drags = 0;
-  var stationary = 0;
   final controller = tester.widget<CustomScrollView>(scroll).controller!;
-  await scrollSearchToTop(tester, library);
-  for (; drags < 600; drags++) {
-    final window = tester
-        .widgetList<WordRow>(rows)
-        .map((r) => r.word.id!)
-        .toList();
-    expect(
-      window.toSet().length,
-      window.length,
-      reason: 'Duplicate built rows',
-    );
-    final indexes = window.map(expectedIds.indexOf).toList();
-    expect(indexes.every((i) => i >= 0), isTrue, reason: 'Unexpected result');
-    for (var i = 1; i < indexes.length; i++) {
-      expect(indexes[i], indexes[i - 1] + 1, reason: 'Missing/reordered row');
-    }
-    observed.addAll(window);
-    if (observed.contains(expectedIds[prefixLength - 1])) break;
-    // A small drag retains overlap across virtualized windows and page edges.
-    final before = controller.offset;
-    final rect = tester.getRect(scroll);
-    await tester.dragFrom(
-      Offset(rect.center.dx, rect.bottom - 120),
-      const Offset(0, -200),
-    );
-    // Ongoing decorations/caret need not settle to validate scrolling.
-    for (var frame = 0; frame < 4; frame++) {
-      await tester
-          .pump(const Duration(milliseconds: 50))
-          .timeout(const Duration(seconds: 5));
-    }
-    stationary = (controller.offset - before).abs() < 1 ? stationary + 1 : 0;
-    expect(stationary, lessThan(10), reason: 'Scroll gesture made no progress');
-    if (drags % 20 == 0) {
-      debugPrint(
-        'SEARCH_SCROLL drag=$drags offset=${controller.offset} '
-        'observed=${observed.length}',
-      );
-    }
-  }
-  expect(drags, lessThan(600), reason: 'Pagination stopped advancing');
   final prefix = expectedIds.take(prefixLength).toList();
-  expect(observed.containsAll(prefix), isTrue, reason: 'Skipped prefix rows');
+  final counts = <String, int>{};
+  await scrollSearchToTop(tester, library);
+  for (final reverse in [false, true]) {
+    final observed = <int>{};
+    var stationary = 0;
+    var drags = 0;
+    for (; drags < 600; drags++) {
+      final window = tester
+          .widgetList<WordRow>(rows)
+          .map((r) => r.word.id!)
+          .toList();
+      expect(
+        window.toSet().length,
+        window.length,
+        reason: 'Duplicate built rows',
+      );
+      final indexes = window.map(expectedIds.indexOf).toList();
+      expect(indexes.every((i) => i >= 0), isTrue, reason: 'Unexpected result');
+      for (var i = 1; i < indexes.length; i++) {
+        expect(indexes[i], indexes[i - 1] + 1, reason: 'Missing/reordered row');
+      }
+      observed.addAll(window);
+      if (observed.contains(reverse ? prefix.first : prefix.last)) break;
+      final before = controller.offset;
+      final rect = tester.getRect(scroll);
+      await tester.dragFrom(
+        Offset(rect.center.dx, reverse ? rect.top + 120 : rect.bottom - 120),
+        Offset(0, reverse ? 200 : -200),
+      );
+      for (var frame = 0; frame < 4; frame++) {
+        await tester
+            .pump(const Duration(milliseconds: 50))
+            .timeout(const Duration(seconds: 5));
+      }
+      stationary = (controller.offset - before).abs() < 1 ? stationary + 1 : 0;
+      expect(
+        stationary,
+        lessThan(10),
+        reason: 'Scroll gesture made no progress',
+      );
+      if (drags % 50 == 0) {
+        debugPrint(
+          'SEARCH_SCROLL reverse=$reverse drag=$drags offset=${controller.offset} observed=${observed.length}',
+        );
+      }
+    }
+    expect(drags, lessThan(600), reason: 'Pagination stopped advancing');
+    expect(observed.containsAll(prefix), isTrue, reason: 'Skipped prefix rows');
+    counts[reverse ? 'reverseDragCount' : 'dragCount'] = drags;
+    counts[reverse ? 'reverseObservedCount' : 'observedCount'] =
+        observed.length;
+  }
   return {
     'query': 'tion',
     'verifiedPrefixIds': prefix,
-    'observedCount': observed.length,
-    'dragCount': drags,
-    'pageBoundaries': [20, 40, 60],
+    ...counts,
+    'pageBoundaries': [
+      for (var edge = 20; edge < prefixLength; edge += 20) edge,
+    ],
     'windowOrderAndUniquenessVerified': true,
+    'reversePrefixVerified': true,
   };
 }
 
@@ -121,7 +139,15 @@ Future<void> scrollSearchToTop(WidgetTester tester, Finder library) async {
   // Search completion can schedule a current-word scroll in a later frame.
   // Let it finish, then verify top position rather than assuming one jump won.
   for (var attempt = 0; attempt < 10; attempt++) {
-    scroll.controller!.jumpTo(0);
+    final top = find.descendant(
+      of: library,
+      matching: find.byIcon(Icons.vertical_align_top_rounded),
+    );
+    if (top.evaluate().isNotEmpty) {
+      await tester.tap(top);
+    } else {
+      scroll.controller!.jumpTo(0);
+    }
     for (var frame = 0; frame < 4; frame++) {
       await tester
           .pump(const Duration(milliseconds: 50))

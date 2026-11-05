@@ -16,6 +16,8 @@ import '../widgets/page_header.dart';
 import '../widgets/study_wordbook_status.dart';
 import '../widgets/word_row.dart';
 import 'follow_along_page.dart';
+import 'library_row_measure.dart';
+import '../../models/word_entry_window.dart';
 import 'word_detail_page.dart';
 import 'word_editor_page.dart';
 import 'wordbook_management_page.dart';
@@ -42,9 +44,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _forwardListKey = GlobalKey(debugLabel: 'library_forward');
+  int _anchorIndex = 0;
+
   final GlobalKey _listTopKey = GlobalKey(debugLabel: 'library_list_top');
   final Map<String, GlobalKey> _rowKeys = <String, GlobalKey>{};
   final Map<String, double> _rowHeights = <String, double>{};
+  final Map<String, int> _rowIndexes = <String, int>{};
   Timer? _searchDebounce;
 
   bool _showScrollTopAnchor = false;
@@ -127,8 +133,9 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     return '${word.wordbookId}|${fallbackSeed.hashCode}';
   }
 
-  GlobalKey _rowKeyFor(WordEntry word) {
+  GlobalKey _rowKeyFor(WordEntry word, int index) {
     final identity = _wordIdentity(word);
+    _rowIndexes[identity] = index;
     final existing = _rowKeys[identity];
     if (existing != null) return existing;
     final key = GlobalKey(debugLabel: 'library_word_$identity');
@@ -153,11 +160,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     for (final identity in removable) {
       _rowKeys.remove(identity);
       _rowHeights.remove(identity);
+      _rowIndexes.remove(identity);
     }
   }
 
   void _recordRowExtent(WordEntry word, Size size) {
     final identity = _wordIdentity(word);
+    if (!_rowIndexes.containsKey(identity)) return;
     final nextHeight = size.height;
     final currentHeight = _rowHeights[identity];
     if (currentHeight != null && (currentHeight - nextHeight).abs() < 0.5) {
@@ -181,11 +190,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final scopeWordCount = totalWords;
     if (_paginationSignature != signature) {
       _paginationSignature = signature;
+      _anchorIndex = 0;
       _currentScopeWordCount = scopeWordCount;
       _visibleItemCount = scopeWordCount == 0
           ? 0
           : min(_pageSize, scopeWordCount);
       _rowHeights.clear();
+      _rowIndexes.clear();
       return;
     }
 
@@ -209,7 +220,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     _loadedWordsSignature = signature;
     _loadedWords = limit <= 0
         ? const <WordEntry>[]
-        : state.getVisibleWordsPage(limit: limit, offset: 0);
+        : WordEntryWindow(length: limit, loadPage: state.getVisibleWordsPage);
     return _loadedWords;
   }
 
@@ -223,6 +234,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       return;
     }
     _autoScrolledSignature = _paginationSignature;
+    final signature = _paginationSignature;
     if (targetIndex <= 1) {
       return;
     }
@@ -230,7 +242,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       if (!mounted) {
         return;
       }
-      _scrollToIndex(targetIndex);
+      _scrollToIndex(targetIndex, signature: signature);
     });
   }
 
@@ -239,6 +251,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final normalizedCount = requiredCount
         .clamp(0, _currentScopeWordCount)
         .toInt();
+    if (normalizedCount <= _visibleItemCount) return false;
     final nextCount = min(
       _currentScopeWordCount,
       max(normalizedCount, _visibleItemCount + _pageSize),
@@ -250,15 +263,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     return true;
   }
 
-  double _averageRowExtent(List<WordEntry> words) {
+  double _averageRowExtent() {
     if (_rowHeights.isEmpty) return 124;
-    final measured = words
-        .map((word) => _rowHeights[_wordIdentity(word)])
-        .whereType<double>()
-        .toList(growable: false);
-    if (measured.isEmpty) return 124;
-    final total = measured.fold<double>(0, (sum, height) => sum + height);
-    return total / measured.length;
+    final total = _rowHeights.values.fold<double>(
+      0,
+      (sum, height) => sum + height,
+    );
+    return total / _rowHeights.length;
   }
 
   double? _scrollOffsetForKey(GlobalKey key) {
@@ -270,7 +281,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   }
 
   double _estimateOffsetForIndex(List<WordEntry> words, int targetIndex) {
-    final averageExtent = _averageRowExtent(words);
+    final averageExtent = _averageRowExtent();
     final listTopOffset = _scrollOffsetForKey(_listTopKey) ?? 0;
 
     // Before any row has been laid out there is no useful anchor to inspect;
@@ -283,8 +294,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     double? nearestBuiltOffset;
     var nearestDistance = words.length + 1;
 
-    for (var index = 0; index < words.length; index += 1) {
-      final identity = _wordIdentity(words[index]);
+    for (final entry in _rowIndexes.entries) {
+      final index = entry.value;
+      if (index >= words.length) continue;
+      final identity = entry.key;
       final key = _rowKeys[identity];
       final offset = key == null ? null : _scrollOffsetForKey(key);
       if (offset == null) continue;
@@ -300,16 +313,16 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       return listTopOffset + averageExtent * targetIndex;
     }
 
-    var estimated = nearestBuiltOffset;
-    if (nearestBuiltIndex < targetIndex) {
-      for (var index = nearestBuiltIndex; index < targetIndex; index += 1) {
-        estimated += _rowHeights[_wordIdentity(words[index])] ?? averageExtent;
+    var estimated =
+        nearestBuiltOffset + (targetIndex - nearestBuiltIndex) * averageExtent;
+    final lower = min(nearestBuiltIndex, targetIndex);
+    final upper = max(nearestBuiltIndex, targetIndex);
+    final direction = targetIndex >= nearestBuiltIndex ? 1 : -1;
+    for (final entry in _rowHeights.entries) {
+      final index = _rowIndexes[entry.key];
+      if (index != null && index >= lower && index < upper) {
+        estimated += direction * (entry.value - averageExtent);
       }
-      return estimated;
-    }
-
-    for (var index = targetIndex; index < nearestBuiltIndex; index += 1) {
-      estimated -= _rowHeights[_wordIdentity(words[index])] ?? averageExtent;
     }
     return estimated;
   }
@@ -323,7 +336,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final desiredOffset =
         _estimateOffsetForIndex(words, targetIndex) -
         position.viewportDimension * 0.12;
-    final targetOffset = desiredOffset.clamp(0.0, position.maxScrollExtent);
+    final targetOffset = desiredOffset.clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
     final distance = (targetOffset - _scrollController.offset).abs();
     if (distance < 1) {
       _scrollController.jumpTo(targetOffset);
@@ -336,19 +352,47 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     );
   }
 
-  void _scrollToIndex(int targetIndex, {int attempt = 0}) {
+  void _scrollToIndex(int targetIndex, {int attempt = 0, String? signature}) {
+    final expectedSignature = signature ?? _paginationSignature;
+    if (expectedSignature != _paginationSignature) return;
     if (targetIndex < 0 || _currentScopeWordCount <= 0) return;
+    // Variable-height SliverList cannot skip tens of thousands of unknown
+    // preceding extents. Anchor the viewport at a distant target instead;
+    // preceding rows remain lazily accessible through a reverse sliver.
+    if (attempt == 0 && (targetIndex - _anchorIndex).abs() > 200) {
+      setState(() {
+        _anchorIndex = targetIndex;
+        _visibleItemCount = min(
+          _currentScopeWordCount,
+          targetIndex + _pageSize,
+        );
+        _showScrollTopAnchor = true;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted ||
+            expectedSignature != _paginationSignature ||
+            !_scrollController.hasClients) {
+          return;
+        }
+        _scrollController.jumpTo(0);
+      });
+      return;
+    }
     final loaded = _ensureVisibleItemCount(targetIndex + 1);
     if (loaded) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        _scrollToIndex(targetIndex, attempt: attempt);
+        if (!mounted || expectedSignature != _paginationSignature) return;
+        _scrollToIndex(
+          targetIndex,
+          attempt: attempt,
+          signature: expectedSignature,
+        );
       });
       return;
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!mounted || expectedSignature != _paginationSignature) return;
       if (targetIndex >= _loadedWords.length) return;
       final targetIdentity = _wordIdentity(_loadedWords[targetIndex]);
       final key = _rowKeys[targetIdentity];
@@ -365,10 +409,14 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       if (attempt >= 4 || !_scrollController.hasClients) return;
       unawaited(
         _coarseScrollToIndex(_loadedWords, targetIndex).whenComplete(() {
-          if (!mounted) return;
+          if (!mounted || expectedSignature != _paginationSignature) return;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) return;
-            _scrollToIndex(targetIndex, attempt: attempt + 1);
+            if (!mounted || expectedSignature != _paginationSignature) return;
+            _scrollToIndex(
+              targetIndex,
+              attempt: attempt + 1,
+              signature: expectedSignature,
+            );
           });
         }),
       );
@@ -377,6 +425,19 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 
   void _scrollToTop() {
     _searchDebounce?.cancel();
+    if (_anchorIndex != 0) {
+      setState(() {
+        _anchorIndex = 0;
+        _visibleItemCount = min(_pageSize, _currentScopeWordCount);
+        _showScrollTopAnchor = false;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _scrollController.hasClients) {
+          _scrollController.jumpTo(0);
+        }
+      });
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scrollController.hasClients) return;
       _scrollController
@@ -403,7 +464,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final nextVisibleCount = shouldLoadMore
         ? min(_currentScopeWordCount, _visibleItemCount + _pageSize)
         : _visibleItemCount;
-    final shouldShowTop = _scrollController.offset > 320;
+    final shouldShowTop = _anchorIndex > 0 || _scrollController.offset > 320;
     if (shouldShowTop == _showScrollTopAnchor &&
         nextVisibleCount == _visibleItemCount) {
       return;
@@ -490,10 +551,38 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final overlayBottom = mediaQuery.padding.bottom + 12;
     final bottomSpacer = showCompactAddWord ? 128.0 : 144.0;
 
+    Widget buildRow(BuildContext context, int index) {
+      final word = displayedWords[index];
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: LibraryRowMeasure(
+          onSizeChanged: (size) => _recordRowExtent(word, size),
+          child: KeyedSubtree(
+            key: _rowKeyFor(word, index),
+            child: WordRow(
+              word: word,
+              i18n: i18n,
+              selected: selectedIdentity == _wordIdentity(word),
+              showMeaning: previewVisible,
+              showFields: previewVisible,
+              isFavorite: state.isFavoriteEntry(word),
+              isTaskWord: state.isTaskEntry(word),
+              onTap: () => _openDetail(state, word),
+              onPlay: () => state.previewPronunciation(word.word),
+              onFollowAlong: () => _openFollowAlong(state, word),
+              onToggleFavorite: () => state.toggleFavorite(word),
+              onToggleTask: () => state.toggleTaskWord(word),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Stack(
       children: <Widget>[
         CustomScrollView(
           controller: _scrollController,
+          center: _anchorIndex > 0 ? _forwardListKey : null,
           slivers: <Widget>[
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -674,36 +763,26 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                   child: SizedBox(key: _listTopKey, height: 0),
                 ),
               ),
-            if (totalWords > 0)
+            if (totalWords > 0 && _anchorIndex > 0)
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate((context, index) {
-                    final word = displayedWords[index];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _MeasuredSize(
-                        onSizeChanged: (size) => _recordRowExtent(word, size),
-                        child: KeyedSubtree(
-                          key: _rowKeyFor(word),
-                          child: WordRow(
-                            word: word,
-                            i18n: i18n,
-                            selected: selectedIdentity == _wordIdentity(word),
-                            showMeaning: previewVisible,
-                            showFields: previewVisible,
-                            isFavorite: state.isFavoriteEntry(word),
-                            isTaskWord: state.isTaskEntry(word),
-                            onTap: () => _openDetail(state, word),
-                            onPlay: () => state.previewPronunciation(word.word),
-                            onFollowAlong: () => _openFollowAlong(state, word),
-                            onToggleFavorite: () => state.toggleFavorite(word),
-                            onToggleTask: () => state.toggleTaskWord(word),
-                          ),
-                        ),
-                      ),
-                    );
-                  }, childCount: displayedWords.length),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) =>
+                        buildRow(context, _anchorIndex - 1 - index),
+                    childCount: _anchorIndex,
+                  ),
+                ),
+              ),
+            if (totalWords > 0)
+              SliverPadding(
+                key: _forwardListKey,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => buildRow(context, index + _anchorIndex),
+                    childCount: displayedWords.length - _anchorIndex,
+                  ),
                 ),
               ),
             if (displayedWords.length < totalWords)
@@ -889,45 +968,5 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         builder: (_) => FollowAlongPage(word: updatedWord),
       ),
     );
-  }
-}
-
-class _MeasuredSize extends SingleChildRenderObjectWidget {
-  const _MeasuredSize({required Widget child, required this.onSizeChanged})
-    : super(child: child);
-
-  final ValueChanged<Size> onSizeChanged;
-
-  @override
-  RenderObject createRenderObject(BuildContext context) {
-    return _MeasuredSizeRenderObject(onSizeChanged);
-  }
-
-  @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant _MeasuredSizeRenderObject renderObject,
-  ) {
-    renderObject.onSizeChanged = onSizeChanged;
-  }
-}
-
-class _MeasuredSizeRenderObject extends RenderProxyBox {
-  _MeasuredSizeRenderObject(this.onSizeChanged);
-
-  ValueChanged<Size> onSizeChanged;
-  Size? _lastSize;
-
-  @override
-  void performLayout() {
-    super.performLayout();
-    final nextSize = size;
-    if (nextSize == _lastSize) return;
-    _lastSize = nextSize;
-    final callback = onSizeChanged;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!attached) return;
-      callback(nextSize);
-    });
   }
 }

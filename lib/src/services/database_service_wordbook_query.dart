@@ -26,6 +26,23 @@ const String _wordEntryFullSelectColumns = '''
 ''';
 
 extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
+  /// Bounded primary-key fetch preserving the caller's search order.
+  List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
+    if (ids.length > 100) throw ArgumentError.value(ids.length, 'ids.length');
+    if (ids.isEmpty) return const [];
+    final placeholders = List.filled(ids.length, '?').join(',');
+    final rows = _selectMaps(
+      'SELECT $_wordEntryLiteSelectColumns FROM words '
+      'WHERE wordbook_id = ? AND id IN ($placeholders)',
+      <Object?>[wordbookId, ...ids],
+    );
+    final entries = {
+      for (final row in rows)
+        (row['id'] as num).toInt(): _wordEntryLiteFromRow(row),
+    };
+    return [for (final id in ids) ?entries[id]];
+  }
+
   void ensureSpecialWordbooks() {
     for (final entry in AppDatabaseService._specialWordbooks.entries) {
       final existing = _selectOne(

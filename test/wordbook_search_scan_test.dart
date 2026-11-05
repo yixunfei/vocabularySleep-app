@@ -116,8 +116,10 @@ void main() {
           mode: 'word',
           limit: limit,
         );
-        expect(worker.entries.map((w) => w.id), expected);
-        expect(worker.totalCount, expected.length);
+        final allIds = reference(query, 'word', -1, 0);
+        expect(worker.entries.map((w) => w.id), expected.take(100));
+        expect(worker.totalCount, allIds.length);
+        expect(worker.orderedIds, allIds);
       }
       for (final offset in [-1, 1, 50, 5000]) {
         expect(
@@ -168,8 +170,21 @@ void main() {
         limit: 100,
       );
       expect(worker.entries.map((w) => w.id), expected);
+      expect(worker.orderedIds, reference('shared', mode, -1, 0));
+      expect(worker.totalCount, worker.orderedIds!.length);
     });
   }
+
+  test('ID pages preserve requested order and wordbook isolation', () {
+    final ids = reference('dense', 'word', 60, 300).reversed.toList();
+    expect(service.getWordsLiteByIds(bookId, ids).map((w) => w.id), ids);
+    expect(service.getWordsLiteByIds(-1, ids), isEmpty);
+    expect(service.getWordsLiteByIds(bookId, []), isEmpty);
+    expect(
+      () => service.getWordsLiteByIds(bookId, List.filled(101, ids.first)),
+      throwsArgumentError,
+    );
+  });
 
   test('probe does not freeze results across a concurrent change', () {
     final plan = buildWordbookSearchSqlPlan(

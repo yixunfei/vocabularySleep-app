@@ -21,6 +21,8 @@ abstract class WordbookRepository {
 
   List<WordEntry> getWordsLite(int wordbookId, {int limit, int offset});
 
+  List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids);
+
   /// Defaults to the synchronous repository path for non-database adapters.
   Future<List<WordEntry>> getWordsLiteAsync(
     int wordbookId, {
@@ -168,6 +170,10 @@ class DatabaseWordbookRepository implements WordbookRepository {
 
   @override
   String get databasePath => _database.dbPath;
+
+  @override
+  List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) =>
+      _database.getWordsLiteByIds(wordbookId, ids);
 
   @override
   bool isLazyBuiltInPath(String path) => _database.isLazyBuiltInPath(path);
