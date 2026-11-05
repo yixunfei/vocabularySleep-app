@@ -59,6 +59,19 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
     _preparingSession = true;
     _updatePreparationStatus(PracticePreparationStatus.loading);
     try {
+      if (!_contentPrepared) {
+        final policy = await ref.read(practiceContentPreparationProvider)(
+          _sessionWords,
+        );
+        if (!mounted ||
+            state.isDisposed ||
+            !state.isModuleEnabled(ModuleIds.practice) ||
+            sessionId != _sessionEngine.snapshot.sessionId) {
+          return;
+        }
+        _contentPolicy = policy;
+        _contentPrepared = true;
+      }
       await _ensureInitialRecoverySave(state);
       if (!mounted ||
           state.isDisposed ||

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
@@ -5,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry_lite_decoder.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/practice_content_policy.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/practice_content_preparation.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_question_type.dart';
 
 void main() {
   final path = Platform.environment['REAL_50K_DATABASE'];
@@ -50,6 +53,30 @@ void main() {
           expect(normalized.contains(correct), isTrue);
           expect(normalized.every(available.contains), isTrue);
         }
+        final heartbeat = <int>[];
+        final preparationWatch = Stopwatch()..start();
+        final timer = Timer.periodic(const Duration(milliseconds: 10), (_) {
+          heartbeat.add(preparationWatch.elapsedMicroseconds);
+        });
+        late PracticeContentPolicy prepared;
+        try {
+          prepared = await preparePracticeContent(words);
+        } finally {
+          preparationWatch.stop();
+          timer.cancel();
+        }
+        expect(heartbeat, isNotEmpty);
+        for (var i = 0; i < 100; i++) {
+          final word = words[i * 499];
+          for (final type in PracticeQuestionType.values) {
+            expect(prepared.gap(word, type), policy.gap(word, type));
+          }
+          final options = prepared
+              .meaningOptions(word)
+              .map(normalizePracticeText)
+              .toSet();
+          expect(options.every(available.contains), isTrue);
+        }
         expect((await sha256.bind(file.openRead()).first).toString(), before);
         final output = Platform.environment['CONTENT_PROFILE_REPORT'];
         if (output != null) {
@@ -61,6 +88,9 @@ void main() {
               'sourceSha256': before,
               'sourceUnchanged': true,
               'initializationMicros': initializationMicros,
+              'backgroundPreparationMicros':
+                  preparationWatch.elapsedMicroseconds,
+              'parentHeartbeatMicros': heartbeat,
               'samplesMicros': samples,
               'p95Micros': sorted[((sorted.length - 1) * .95).round()],
               'maxMicros': sorted.last,

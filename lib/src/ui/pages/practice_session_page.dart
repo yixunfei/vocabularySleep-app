@@ -29,6 +29,7 @@ import '../../services/app_log_service.dart';
 import '../../services/learning/practice_session_engine.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
+import '../../state/practice_content_provider.dart';
 import '../ai/ai_study_entry.dart';
 import '../module/module_access.dart';
 import '../widgets/empty_state_view.dart';
@@ -137,6 +138,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   late PracticeSessionEngine _sessionEngine;
   List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
   late PracticeContentPolicy _contentPolicy;
+  bool _contentPrepared = false;
   final TextEditingController _spellingController = TextEditingController();
   final FocusNode _spellingFocusNode = FocusNode();
   final Set<String> _selectedWeakReasons = <String>{};
@@ -1552,7 +1554,8 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   bool _isSameWord(WordEntry a, WordEntry b) => a.sameEntryAs(b);
 
   void _rebuildSessionDerivedCaches() {
-    _contentPolicy = PracticeContentPolicy(_sessionWords);
+    _contentPolicy = PracticeContentPolicy(const []);
+    _contentPrepared = false;
   }
 
   String _practiceMeaningForEntry(WordEntry entry) =>
