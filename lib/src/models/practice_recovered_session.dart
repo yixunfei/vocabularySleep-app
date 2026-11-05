@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'practice_content_index.dart';
 
 import 'practice_recovery_context.dart';
 import 'practice_question_type.dart';
@@ -69,6 +70,7 @@ final class PracticeRecoveredSession {
     required this.cursor,
     required List<WordEntry> words,
     required List<PracticeRecoveredAnswer> answers,
+    this.contentIndex,
   }) : view = PracticeRecoveryContext.validateView(view),
        words = List.unmodifiable(words),
        answers = List.unmodifiable(answers) {
@@ -110,6 +112,8 @@ final class PracticeRecoveredSession {
   final int cursor;
   final List<WordEntry> words;
   final List<PracticeRecoveredAnswer> answers;
+  // Optional derived content from the same validated worker queue, never disk data.
+  final PracticeContentIndex? contentIndex;
   Map<String, dynamic> get context =>
       PracticeRecoveryContext.validateDefinition(definition);
   String get sessionId => context['sessionId'] as String;

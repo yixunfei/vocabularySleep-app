@@ -6,6 +6,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 import '../services/learning/learning_performance_trace.dart';
 import '../models/practice_recovery_context.dart';
+import '../models/practice_content_index.dart';
 import '../models/practice_session_limits.dart';
 import '../models/practice_recovered_session.dart';
 import '../models/practice_persistence_batch.dart';

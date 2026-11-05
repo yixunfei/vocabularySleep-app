@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import '../../models/practice_session_submission.dart';
 import '../../models/practice_recovery_context.dart';
 import '../../models/practice_recovered_session.dart';
+import '../../models/practice_content_index.dart';
 import '../../models/word_entry.dart';
 import '../../repositories/native_practice_session_ledger.dart';
 import '../../repositories/practice_writer_ownership.dart';
@@ -141,6 +142,7 @@ final class PracticeSessionWriter {
       status: data['status'] as String,
       cursor: data['cursor'] as int,
       words: (data['words'] as List).cast<WordEntry>(),
+      contentIndex: data['contentIndex'] as PracticeContentIndex,
       answers: (data['answers'] as List)
           .map(
             (a) => PracticeRecoveredAnswer(

@@ -194,7 +194,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     } else {
       _startSessionEngine(widget.words, shuffle: widget.shuffle);
     }
-    _rebuildSessionDerivedCaches();
+    final index = widget.recoveredSession?.contentIndex;
+    _rebuildSessionDerivedCaches(
+      prepared: index == null ? null : PracticeContentPolicy.fromIndex(index),
+    );
   }
 
   @override
@@ -1558,9 +1561,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
   bool _isSameWord(WordEntry a, WordEntry b) => a.sameEntryAs(b);
 
-  void _rebuildSessionDerivedCaches() {
-    _contentPolicy = PracticeContentPolicy(const []);
-    _contentPrepared = false;
+  void _rebuildSessionDerivedCaches({PracticeContentPolicy? prepared}) {
+    _contentPolicy = prepared ?? PracticeContentPolicy(const []);
+    _contentPrepared = prepared != null;
   }
 
   String _practiceMeaningForEntry(WordEntry entry) =>

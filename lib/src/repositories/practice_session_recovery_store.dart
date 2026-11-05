@@ -190,6 +190,8 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
       // Internal isolate transport: preserve the already hydrated objects.
       // A JSON round-trip would reparse every field on the receiving isolate.
       'words': words,
+      // Hydration has already populated field caches on this worker.
+      'contentIndex': PracticeContentIndex(words.map((w) => w.displayMeaning)),
       'answers': answers
           .map((a) => {'index': a.index, 'payload': a.payload})
           .toList(),

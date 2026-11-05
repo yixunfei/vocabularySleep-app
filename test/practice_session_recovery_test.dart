@@ -162,6 +162,15 @@ void main() {
     );
     final recovered = await writer!.readRecovery('recovery');
     expect(recovered.words.single.toJsonMap(), expected.toJsonMap());
+    expect(recovered.contentIndex!.meanings, [expected.displayMeaning.trim()]);
+    expect(
+      () => recovered.contentIndex!.meanings.clear(),
+      throwsUnsupportedError,
+    );
+    expect(
+      () => recovered.contentIndex!.meaningIndexes.clear(),
+      throwsUnsupportedError,
+    );
   });
 
   test(

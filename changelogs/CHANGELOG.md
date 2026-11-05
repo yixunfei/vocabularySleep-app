@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_557-RECOVERED-CONTENT-INDEX] - 2026-11-06
+
+- 纯模型PracticeContentIndex保存不可变释义去重索引；恢复worker使用已经hydrate的词条生成索引并随内存结果返回，页面复用以避免第二次富词条跨isolate内容准备。所有定义/身份/回执和保存门禁保留，新一轮重新准备；索引不落盘。
+- 61专项（固定随机种子/题型回退、富字段传输、不可变性、复用但等待保存及重开失效）通过。真实50k实际保存列表续练28.815→22.002秒；进入6.050→7.489秒、RSS采样最大745676800→778264576 bytes，不宣称整体速度或内存改善。所有队列身份/两回执/事件/SQL/源SHA独立核验通过。
+- 全量1657通过/10跳过（4:10），10文件分析/格式、Windows Profile87.8秒/运行1:23及Release107.9秒通过。启动frame-time clamping提示保留，不称精确帧节奏达标。i18n新增/退休0，无catalog/AppI18n改动，审计未重跑；领域/版本/schema不变。22秒与约742MiB采样峰值仍待优化，真机门禁保留。见PLAN_557及performance_557。
+
 ## [Unreleased-PLAN_556-ASYNC-QUEUE-PREPARATION] - 2026-11-06
 
 - IndexedWordEntries新练习先显示既有准备页，通过已有snapshot loader后台读取完整队列，再初始化引擎/内容索引/恢复保存；避免initState同步遍历整书。快照ID/顺序校验、失败重试、退出/停用迟到隔离、完整shuffle保留；普通列表与恢复路径不变。

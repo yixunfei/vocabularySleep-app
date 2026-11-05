@@ -2,13 +2,9 @@ import 'dart:math';
 
 import '../../models/practice_question_type.dart';
 import '../../models/word_entry.dart';
+import '../../models/practice_content_index.dart';
 
-// Keep letters, digits and combining marks in every script. Accents remain
-// significant: changing a word's spelling must not silently become correct.
-String normalizePracticeText(String value) => value.toLowerCase().replaceAll(
-  RegExp(r'[^\p{L}\p{N}\p{M}]+', unicode: true),
-  '',
-);
+export '../../models/practice_content_index.dart' show normalizePracticeText;
 
 bool matchesPracticeSpelling(String answer, String expected) {
   final normalized = normalizePracticeText(expected);
@@ -21,20 +17,19 @@ enum PracticeContentGap { meaning, distractors, spelling }
 /// question preferences are changed when a particular question falls back.
 class PracticeContentPolicy {
   PracticeContentPolicy(Iterable<WordEntry> words, {Random? random})
-    : _random = random ?? Random() {
-    for (final word in words) {
-      final text = word.displayMeaning.trim();
-      final normalized = normalizePracticeText(text);
-      if (normalized.isNotEmpty && !_meaningIndexes.containsKey(normalized)) {
-        _meaningIndexes[normalized] = _meanings.length;
-        _meanings.add(text);
-      }
-    }
-  }
+    : this.fromIndex(
+        PracticeContentIndex(words.map((w) => w.displayMeaning)),
+        random: random,
+      );
+
+  PracticeContentPolicy.fromIndex(PracticeContentIndex index, {Random? random})
+    : _random = random ?? Random(),
+      _index = index;
 
   final Random _random;
-  final Map<String, int> _meaningIndexes = {};
-  final List<String> _meanings = [];
+  final PracticeContentIndex _index;
+  Map<String, int> get _meaningIndexes => _index.meaningIndexes;
+  List<String> get _meanings => _index.meanings;
 
   PracticeContentGap? gap(WordEntry word, PracticeQuestionType requested) {
     if (requested == PracticeQuestionType.flashcard ||
