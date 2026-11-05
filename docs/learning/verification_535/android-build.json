@@ -1,0 +1,22 @@
+{
+  "apkPath": "build\\app\\outputs\\flutter-apk\\app-debug.apk",
+  "apkSha256": "946d8526a09d1ff573f26cb5c5d8610a7d82655c69292c90273ef4ab253d64a0",
+  "backupPath": "L:\\workspace\\vocabularySleep-app-diagnostics\\recovery-535-before\\app-debug-before.apk",
+  "backupSha256": "394577e31ce28295cc129627ec14977110034349818d6b84442a366ccf74798e",
+  "elapsedSeconds": 83.3,
+  "exitCode": 0,
+  "abiDirectories": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "arm64ElfMachine": 183,
+  "packagedNativeMatchesStripped": true,
+  "previewAndAutoPlayGenerationsInKernel": true,
+  "testEntryAbsent": true,
+  "severeOrFatalErrors": false,
+  "versionName": "1.0.2",
+  "versionCode": 3,
+  "minSdk": 24,
+  "targetSdk": 36
+}

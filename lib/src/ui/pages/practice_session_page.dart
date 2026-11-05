@@ -161,6 +161,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   bool _objectiveCorrect = false;
   String? _objectiveSubmittedAnswer;
   String? _lastAutoPlayedKey;
+  int _autoPronunciationGeneration = 0;
   _PendingPracticeAnswerFeedback? _pendingAnswerFeedback;
 
   bool get _isCompleted => _sessionEngine.snapshot.isCompleted;
@@ -1529,8 +1530,17 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       return;
     }
     _lastAutoPlayedKey = currentKey;
+    final generation = ++_autoPronunciationGeneration;
+    final questionRevision = _questionRevision;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _currentWord == null) {
+      // Controls and question preparation can invalidate this queued request
+      // before the next frame, including off/on for the same word and index.
+      if (!mounted ||
+          !_autoPlayPronunciation ||
+          generation != _autoPronunciationGeneration ||
+          questionRevision != _questionRevision ||
+          _currentWord == null ||
+          !state.isModuleEnabled(ModuleIds.practice)) {
         return;
       }
       unawaited(state.previewPronunciation(current.word));

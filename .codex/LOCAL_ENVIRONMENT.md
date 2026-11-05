@@ -104,3 +104,7 @@ Windows Release99.2秒、正式入口ARM64目标Android Debug26.9秒通过；APK
 ## 2026-11-05 PLAN_530 Android补验
 
 当前libclang来自D:/env/libclang/clang/native，缺配套资源头；cargokit目标专用BINDGEN参数会覆盖通用参数。正式ARM64构建本进程设置C_INCLUDE_PATH=C:/Users/yixun/AppData/Local/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/19/include、CLANG_PATH=同prebuilt目录/bin/clang.exe，CARGO_BUILD_JOBS=2后302.5秒通过，原生新库哈希链核对通过。不能只看Gradle退出0，须排除SEVERE/fatal error及旧缓存。APK SHA256=394577e31ce28295cc129627ec14977110034349818d6b84442a366ccf74798e；证据verification_530。未改全局环境/依赖缓存，未操作5554模拟器。
+
+## 2026-11-05 PLAN_535 Android产物
+
+正式入口ARM64目标Debug83.3秒通过，沿用本进程NDK C_INCLUDE_PATH/CLANG_PATH，无SEVERE/fatal；APK SHA256=946d8526a09d1ff573f26cb5c5d8610a7d82655c69292c90273ef4ab253d64a0，含PLAN_534/535发音代次字段、无测试入口、ARM64库与stripped哈希一致，1.0.2+3/SDK24-36/Debug三ABI。旧包L:/workspace/vocabularySleep-app-diagnostics/recovery-535-before/app-debug-before.apk保留，旧SHA394577e31ce28295cc129627ec14977110034349818d6b84442a366ccf74798e。全量1582通过3跳过，目标分析无问题；未操作模拟器，不宣称真机发声或其他ABI运行，证据verification_535。
