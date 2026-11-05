@@ -438,7 +438,29 @@ final _displayHorizontalWhitespace = RegExp(r'[ \t]+');
 final _displayExtraNewlines = RegExp(r'\n{3,}');
 final _displayWhitelistedEscape = RegExp(r'''\\([nrt"'/])''');
 
+// Exact inputs only: nested escapes need not be idempotent. Bound retained text
+// independently of wordbook size; never retain mutable field/list objects here.
+final _displayTextResults = <String, String>{};
+var _displayTextResultUnits = 0;
+
 String sanitizeDisplayText(String raw) {
+  if (raw.isEmpty) return '';
+  if (raw.length > 4096) return _sanitizeDisplayTextUncached(raw);
+  final cached = _displayTextResults[raw];
+  if (cached != null) return cached;
+  final result = _sanitizeDisplayTextUncached(raw);
+  final units = raw.length + result.length;
+  if (_displayTextResults.length >= 128 ||
+      _displayTextResultUnits + units > 65536) {
+    _displayTextResults.clear();
+    _displayTextResultUnits = 0;
+  }
+  _displayTextResults[raw] = result;
+  _displayTextResultUnits += units;
+  return result;
+}
+
+String _sanitizeDisplayTextUncached(String raw) {
   var text = raw;
   if (text.isEmpty) return '';
   if (!_displayTextNeedsNormalization.hasMatch(text)) return text.trim();

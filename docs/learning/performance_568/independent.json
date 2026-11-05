@@ -1,0 +1,31 @@
+{
+  "rows": 50000,
+  "cursor": 2,
+  "status": "paused",
+  "allQueueDefinitionIdsAndReceiptsEventsMatch": true,
+  "integrity": "ok",
+  "leaseRows": 0,
+  "sourceSha256Unchanged": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "rss": {
+    "samples": 454,
+    "baselineBytes": 355405824,
+    "sampleMaxBytes": 624685056,
+    "maxGapMicros": 56697,
+    "processMaxRssBytes": 624881664
+  },
+  "frames": {
+    "count": 1571,
+    "buildMaxMicros": 15442,
+    "buildOver16667": 0,
+    "rasterMaxMicros": 17025
+  },
+  "comparison": {
+    "beforePlan": 567,
+    "enterBeforeMicros": 5801596,
+    "enterAfterMicros": 5716768,
+    "resumeBeforeMicros": 16303187,
+    "resumeAfterMicros": 11246530,
+    "rssMaxBeforeBytes": 613244928,
+    "rssMaxAfterBytes": 624685056
+  }
+}

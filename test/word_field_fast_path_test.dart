@@ -44,6 +44,33 @@ String frozenDecode(String raw) {
 }
 
 void main() {
+  test(
+    'exact input reuse preserves escapes across eviction and long inputs',
+    () {
+      final cases = [
+        r'\\\\n',
+        r'\\n',
+        r'\n',
+        '\u0000',
+        ' \t ',
+        List.filled(5000, r'\\n').join(),
+      ];
+      for (var round = 0; round < 3; round++) {
+        for (final raw in cases) {
+          expect(sanitizeDisplayText(raw), frozenSanitize(raw));
+          expect(
+            sanitizeDisplayText(sanitizeDisplayText(raw)),
+            frozenSanitize(frozenSanitize(raw)),
+          );
+        }
+        for (var i = 0; i < 256; i++) {
+          final raw = '$round/$i ${List.filled(400, 'word').join()}\n next';
+          expect(sanitizeDisplayText(raw), frozenSanitize(raw));
+        }
+      }
+    },
+  );
+
   test('multiline fast path preserves every BMP line-ending character', () {
     for (var code = 0; code <= 0xffff; code++) {
       final char = String.fromCharCode(code);
