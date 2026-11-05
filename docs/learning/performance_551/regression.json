@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-06",
+  "plan": 551,
+  "baseline": {
+    "exitCode": 1,
+    "error": "Recovery definition too large",
+    "realDefinitionBytes": 8680143
+  },
+  "runtimeLimits": {
+    "words": 50000,
+    "definitionBytes": 16777216,
+    "temporaryEntryBytesUnchanged": 16384,
+    "schemaChanged": false,
+    "format": 2
+  },
+  "targetTests": 42,
+  "real50k": {
+    "exitCode": 0,
+    "duration": "0:42",
+    "registeredAndRecovered": 50000,
+    "registerMicros": 411279,
+    "reopenReadMicros": 29629958,
+    "sourceUnchanged": true,
+    "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\queue551-3a9c720598bf431b9a0a2ad628c33cb8",
+    "independentSqlChecks": "all queue indexes/IDs/definition IDs, integrity, released lease",
+    "timingNote": "constructionAndVerificationMicros includes optional writer copy/register/reopen checks; not a pure constructor duration"
+  },
+  "fullSuite": {
+    "passed": 1644,
+    "skipped": 9,
+    "duration": "4:29",
+    "exitCode": 0
+  },
+  "analysis": "6 files, zero errors/warnings, 1 pre-existing unnecessary_const info in writer test",
+  "format": "6 files, zero changes",
+  "windowsRelease": {
+    "seconds": 103.2,
+    "target": "lib/main.dart",
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not rerun; no copy/catalog/AppI18n changes"
+  },
+  "limitations": [
+    "Higher but bounded per-request memory ceiling; heap peak not measured",
+    "Full recovery about 29.6 seconds is not a performance pass",
+    "Native writer/service proof, not actual full-queue page interaction or physical Android",
+    "Older binaries are not promised to accept newly larger format2 definitions",
+    "Historical standalone sqlite_practice_commit_trial still has its own 10000 trial limit; it has no production caller"
+  ],
+  "logs": {
+    "build\\learning-551-before.log": {
+      "sha256": "ea639152f2399bcebf885fe29fc45af4036917767ed1b8d4bdaaa885db6c892b"
+    },
+    "build\\learning-551-after.log": {
+      "sha256": "b1051a5413ab46f23cd1be5c9f0cd939e7dd0fb4c01d5f4967e312e6054f208a"
+    },
+    "build\\learning-551-target.log": {
+      "sha256": "39f31a955241a6c9ef941466e8158f14cd9b3590f259083b09976b1dd05aba5e"
+    },
+    "build\\learning-551-analysis.log": {
+      "sha256": "2ecaf6e853a20bfb3afa3345d8e1fad00fd13629b93e92d5420a0d2a866ab0f4"
+    },
+    "build\\learning-551-analysis-final.log": {
+      "sha256": "7cba587a49b7a7cd03e7de9dffd5f643001dc41fe8525f9c750a7bae5b19d67c"
+    },
+    "build\\learning-551-format.log": {
+      "sha256": "bbaafe114fcaf95fd9bfac8cf043a41c0bab9bf9a118ab32cd0ae97bb969f1ca"
+    },
+    "build\\learning-551-full.log": {
+      "sha256": "267631e1439c6f734edde57b887cf8b78fb3419dbfde18fa507e1b2b026b8861"
+    },
+    "build\\learning-551-release.log": {
+      "sha256": "4aa92674c438255df6bd973deffd07a72f0adaff51bfacc96b75a83ba362451d"
+    }
+  }
+}

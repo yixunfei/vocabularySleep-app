@@ -48,6 +48,48 @@ void main() {
     weakReasonIds: remembered ? const [] : const ['meaning'],
   );
 
+  test(
+    'full 50000-word queue registers in order and rejects overflow atomically',
+    () async {
+      await open();
+      final ids = List<int?>.generate(50000, (i) => words[i % words.length].id);
+      await start(ids, id: 'full-queue');
+      final stored = sql.select(
+        'SELECT question_index,word_id FROM practice_session_queue WHERE session_id=? ORDER BY question_index',
+        ['full-queue'],
+      );
+      expect(
+        stored.map((row) => row['question_index']),
+        List.generate(50000, (i) => i),
+      );
+      expect(stored.map((row) => row['word_id']), ids);
+      await expectLater(
+        start([...ids, ids.first], id: 'overflow'),
+        throwsA(isA<PracticeWriterException>()),
+      );
+      expect(
+        sql.select(
+          "SELECT * FROM practice_sessions WHERE session_id='overflow'",
+        ),
+        isEmpty,
+      );
+      expect(
+        sql.select(
+          "SELECT * FROM practice_session_queue WHERE session_id='overflow'",
+        ),
+        isEmpty,
+      );
+      expect(
+        sql
+            .select(
+              "SELECT total,cursor FROM practice_sessions WHERE session_id='full-queue'",
+            )
+            .single['total'],
+        50000,
+      );
+    },
+  );
+
   setUp(() async {
     temp = await Directory.systemTemp.createTemp('practice-writer-');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

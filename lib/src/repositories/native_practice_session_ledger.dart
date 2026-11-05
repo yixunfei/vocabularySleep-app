@@ -6,6 +6,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 import '../services/learning/learning_performance_trace.dart';
 import '../models/practice_recovery_context.dart';
+import '../models/practice_session_limits.dart';
 import '../models/practice_recovered_session.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/practice_session_record.dart';
@@ -149,7 +150,7 @@ final class NativePracticeSessionLedger {
     if (id.trim().isEmpty ||
         title.length > 512 ||
         wordIds.isEmpty ||
-        wordIds.length > 10000) {
+        wordIds.length > maxPracticeSessionWords) {
       throw ArgumentError('Invalid session metadata');
     }
     title = title.trim();

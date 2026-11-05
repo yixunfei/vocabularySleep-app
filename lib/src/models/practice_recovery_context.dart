@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'practice_question_type.dart';
+import 'practice_session_limits.dart';
 import 'settings_dto.dart';
 import 'word_entry.dart';
 
@@ -75,7 +76,7 @@ final class PracticeRecoveryContext {
   final String definition;
 
   static Map<String, dynamic> validateDefinition(String raw) {
-    if (utf8.encode(raw).length > 1024 * 1024) {
+    if (utf8.encode(raw).length > maxPracticeRecoveryDefinitionBytes) {
       throw const FormatException('Recovery definition too large');
     }
     final data = (jsonDecode(raw) as Map).cast<String, dynamic>();
@@ -91,7 +92,7 @@ final class PracticeRecoveryContext {
       throw const FormatException('Invalid recovery definition');
     }
     final queue = data['queue'] as List;
-    if (queue.isEmpty || queue.length > 10000) {
+    if (queue.isEmpty || queue.length > maxPracticeSessionWords) {
       throw const FormatException('Invalid recovery queue');
     }
     for (final rawEntry in queue) {

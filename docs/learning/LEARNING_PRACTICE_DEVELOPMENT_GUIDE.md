@@ -3,7 +3,7 @@
 ## 文档信息
 
 - **版本**：v1.0.2
-- **最近核对**：2026-11-05
+- **最近核对**：2026-11-06
 - **创建日期**：2026-09-27
 - **适用范围**：`study` 学习模块、`practice` 练习模块及其词库、学习记录、性能和 AI 接入边界
 - **配套计划**：[`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md)
@@ -14,6 +14,10 @@
 阶段 0 的首份静态画像见 [`LEARNING_PRACTICE_BASELINE_20260927`](./LEARNING_PRACTICE_BASELINE_20260927.md)，执行切片见 [`PLAN_454`](../../plans/PLAN_454_学习练习阶段0基线与数据画像.md)。该报告只覆盖仓库内 15k 词库，不替代 50k、SQLite 或真机测量。
 
 阶段 1 的首份 canonical 映射统计见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](./LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)，执行切片见 [`PLAN_455`](../../plans/PLAN_455_词库canonical映射统计试验.md)。候选 UID 和体积均为迁移前估算，不能直接用于真实用户库。
+
+## 完整练习队列容量（2026-11-06）
+
+运行时以`practice_session_limits.dart`为唯一数量/定义预算：最多50000题且UTF-8恢复定义不超过16MiB，两项同时满足；临时词条仍不得超过16KiB。定义校验与原生ledger不得各自保留不同上限，不允许静默截断或绕过恢复保存。format2/schema未迁移，旧owner兼容继续暂缓；不承诺旧二进制接受新大队列。PLAN_551的真实50k定义约8.28MiB，已在独立副本注册并完整恢复，但恢复约29.6秒及峰值/页面/设备门禁仍未完成，详见[容量证据](performance_551/regression.json)。
 
 ## SQLite日志模式边界（2026-11-02核实）
 
