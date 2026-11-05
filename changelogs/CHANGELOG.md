@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_555-FULL-QUEUE-PAGE-PROFILE] - 2026-11-06
+
+- 新增真实50k完整队列Windows Profile页面闭环：进入、首题提交、退出并关闭writer、保存列表续练、再次提交；全部50000题位/ID/定义与前两回执/事件、完整性/租约及源SHA独立检查通过。只答前两题，不称全书答完。
+- 单次进入5.612秒、保存列表续练28.966秒、两次答题59.310/81.265ms。独立isolate 50ms RSS采集802点、最大间隔66.817ms；基线354996224 bytes、采样最大707600384 bytes，进程高水位707665920 bytes（含启动导入）。2122帧最大构建704.573ms、2帧超过16.67ms；明确页面卡顿/内存缺口，非p95/真机通过。
+- 实际Profile构建80.3秒、测试1:30/driver exit0，最终2文件分析/格式通过；末次只补测试if花括号。仅测试/证据，不重跑生产全量/Release。i18n新增/退休0、无产品文案/catalog改动，审计未重跑；领域/版本不变。退出RSS受测试局部page引用影响，不作泄漏结论。见PLAN_555及performance_555。
+
 ## [Unreleased-PLAN_554-DECODED-FIELDS] - 2026-11-06
 
 - 完整词条entry_json每行解码一次；已解码entry/extension字段直接走原字段解析器，移除JSON往返。公开fromJsonMap继续保留自定义toJson语义，异常fallback、字段normalize/merge与恢复身份校验不变。
