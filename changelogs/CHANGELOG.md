@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_547-LIVE-SCROLL-FRAMES] - 2026-11-06
+
+- 新增独立真实50k Windows Profile滚动入口，fullyLive调度和250ms/60Hz测试拖动；正反向首300条顺序/完整性验证，分方向保留原始帧及构建/光栅/总跨度统计。旧搜索采样默认不启用此模式。
+- 原生4:01通过，Profile构建83.0秒；正向5453帧/反向5404帧，构建p95 0.942/0.867ms、光栅p95 0.542/0.416ms，超过16.67ms帧1/0，搜索缓存240。独立SQLite 1796结果/前300、integrity及帧统计复算通过。
+- 3文件分析、2文件格式/差异通过；首轮缺FramePhase导入已修正，日志保留。本轮仅测试/证据，不重跑全量/Release；i18n新增/退休0且无产品文案触达。包含测试检查及等待开销，不等于全书遍历、完整显示节奏、峰值内存、Android/IME/TTS验收。见PLAN_547及performance_547。
+
 ## [Unreleased-PLAN_546-RECORDED-HISTORY] - 2026-11-06
 
 - 历史完整身份已有记录代表时提前解析，仅未解析key进入scope/整书回退，避免已有代表的重复扫描；保持最后记录覆盖、输出次序与旧纯词头scope优先。
