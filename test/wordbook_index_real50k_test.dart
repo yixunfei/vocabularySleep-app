@@ -37,6 +37,21 @@ void main() {
         expect(entries.orderedIds, reference.map((row) => row['id']));
         expect(entries.retainedWordCount, lessThanOrEqualTo(60));
         final initialRetained = entries.retainedWordCount;
+        final targetText = reference.last['word'] as String;
+        final exactIds = repository.findWordIdsByExactText(bookId, targetText);
+        expect(
+          exactIds.toSet(),
+          reference
+              .where((row) => row['word'] == targetText)
+              .map((row) => row['id'])
+              .toSet(),
+        );
+        expect(
+          repository.findWordIdsByExactText(bookId, '__missing_541__'),
+          isEmpty,
+        );
+        expect(entries.retainedWordCount, initialRetained);
+
         var maxRetained = initialRetained;
         for (var i = 0; i < entries.length; i++) {
           expect(entries[i].word, reference[i]['word']);
@@ -73,6 +88,7 @@ void main() {
               'snapshotRows': snapshot.length,
               'loadMicrosSingleSample': loadMicros,
               'snapshotMicrosSingleSample': snapshotMicros,
+              'exactTextIdentityVerified': true,
               'sourceUnchanged': true,
               'limitations':
                   'Native SQLite service test, not UI/device or peak heap. ID index is O(n); playback snapshot intentionally retains all rows. Single timings are not p95 benchmarks.',

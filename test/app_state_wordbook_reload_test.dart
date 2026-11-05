@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:sqlite3/sqlite3.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/wordbook.dart';
@@ -142,6 +143,70 @@ void main() {
     messenger.setMockMethodCallHandler(channel, null);
     messenger.setMockMethodCallHandler(secure, null);
     await root.delete(recursive: true);
+  });
+
+  test(
+    'exact text focus reaches the last word without decoding its prefix',
+    () async {
+      await state.selectWordbook(book, focusWord: 'entry1999');
+      expect(state.currentWord?.word, 'entry1999');
+      expect(repository.idPageReads, lessThanOrEqualTo(1));
+      repository.idPageReads = 0;
+      state.selectWordByText('missing');
+      state.selectWordByText('ENTRY1999');
+      state.selectWordByText(' entry1999');
+      expect(state.currentWord?.word, 'entry1999');
+      expect(repository.idPageReads, 0);
+      state.selectWordByText('entry1200');
+      expect(state.currentWord?.word, 'entry1200');
+      expect(repository.idPageReads, 1);
+    },
+  );
+
+  test('exact text chooses first current sort position among homographs', () async {
+    final sql = sqlite3.open(database.dbPath);
+    try {
+      sql.execute(
+        "UPDATE words SET word='same',sort_index=-10 WHERE wordbook_id=? AND word='entry1500'",
+        [book.id],
+      );
+      sql.execute(
+        "UPDATE words SET word='same',sort_index=-20 WHERE wordbook_id=? AND word='entry1600'",
+        [book.id],
+      );
+      final expected = sql.select(
+        "SELECT id FROM words WHERE wordbook_id=? AND word='same' ORDER BY sort_index,id",
+        [book.id],
+      );
+      expect(expected, hasLength(2));
+      await state.selectWordbook(book, focusWord: 'same');
+      expect(state.currentWord?.id, expected.first['id']);
+      expect(repository.idPageReads, 0);
+      expect(
+        repository.findWordIdsByExactText(book.id, 'same').toSet(),
+        expected.map((r) => r['id']).toSet(),
+      );
+      expect(repository.findWordIdsByExactText(-1, 'same'), isEmpty);
+      expect(repository.findWordIdsByExactText(book.id, 'Same'), isEmpty);
+      expect(repository.findWordIdsByExactText(book.id, 'same%'), isEmpty);
+      await state.preparePlay();
+      await state.startPreparedPlay();
+      state.setSearchMode(SearchMode.word);
+      await state.setSearchQuery('entry1500');
+      expect(state.visibleWords.map((entry) => entry.id), [
+        expected.last['id'],
+      ]);
+      repository.idPageReads = 0;
+      await state.selectWordbook(book);
+      // The playing ID is outside this search, but its homograph is inside.
+      expect(state.searchQuery, 'entry1500');
+      expect(state.visibleWords.map((entry) => entry.id), [
+        expected.last['id'],
+      ]);
+      expect(repository.idPageReads, lessThanOrEqualTo(1));
+    } finally {
+      sql.dispose();
+    }
   });
 
   test('renaming a deferred book does not materialize its words', () async {

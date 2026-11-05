@@ -1,0 +1,14 @@
+{
+  "database": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\search537-anchor-092a1da1c05e4c209ec2de19308ad7a5\\support\\vocabulary.db",
+  "databaseSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "rows": 50000,
+  "initialRetainedWords": 60,
+  "maximumRetainedWords": 240,
+  "forwardAndReverseOrderVerified": true,
+  "snapshotRows": 50000,
+  "loadMicrosSingleSample": 44801,
+  "snapshotMicrosSingleSample": 1176046,
+  "exactTextIdentityVerified": true,
+  "sourceUnchanged": true,
+  "limitations": "Native SQLite service test, not UI/device or peak heap. ID index is O(n); playback snapshot intentionally retains all rows. Single timings are not p95 benchmarks."
+}

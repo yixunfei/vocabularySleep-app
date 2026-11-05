@@ -316,12 +316,16 @@ extension _AppStateWordbook on AppState {
         ? _playbackProgressIndexForWordbook(wordbook)
         : -1;
     if (shouldFollowPlayingWord && _searchQuery.trim().isNotEmpty) {
-      final matchesFocusedWord = _scopeWords.any(
-        (item) =>
-            (focusWordId != null && item.id == focusWordId) ||
-            ((normalizedFocusWord ?? '').isNotEmpty &&
-                item.word == normalizedFocusWord),
-      );
+      final scope = _scopeWords;
+      final idIndex = focusWordId == null
+          ? -1
+          : scope is IndexedWordEntries
+          ? scope.indexForId(focusWordId)
+          : scope.indexWhere((entry) => entry.id == focusWordId);
+      final matchesFocusedWord =
+          idIndex >= 0 ||
+          ((normalizedFocusWord ?? '').isNotEmpty &&
+              _indexOfExactWordText(scope, normalizedFocusWord!) >= 0);
       if (!matchesFocusedWord) {
         _searchQuery = '';
         _wordbookSearchStore.cancel();
@@ -347,9 +351,7 @@ extension _AppStateWordbook on AppState {
       }
     }
     if (_currentWordIndex == 0 && (normalizedFocusWord ?? '').isNotEmpty) {
-      final index = _words.indexWhere(
-        (item) => item.word == normalizedFocusWord,
-      );
+      final index = _indexOfExactWordText(_words, normalizedFocusWord!);
       if (index >= 0) {
         _currentWordIndex = index;
       }
@@ -369,8 +371,24 @@ extension _AppStateWordbook on AppState {
     _notifyStateChanged();
   }
 
+  int _indexOfExactWordText(List<WordEntry> entries, String word) {
+    final selected = _selectedWordbook;
+    if (entries is! IndexedWordEntries || selected == null) {
+      return entries.indexWhere((entry) => entry.word == word);
+    }
+    var first = -1;
+    for (final id in _wordbookRepository.findWordIdsByExactText(
+      selected.id,
+      word,
+    )) {
+      final index = entries.indexForId(id);
+      if (index >= 0 && (first < 0 || index < first)) first = index;
+    }
+    return first;
+  }
+
   void _selectWordByTextImpl(String word) {
-    final index = _words.indexWhere((item) => item.word == word);
+    final index = _indexOfExactWordText(_words, word);
     if (index >= 0) {
       _currentWordIndex = index;
       resetTestModeProgress();

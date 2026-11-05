@@ -506,9 +506,9 @@ extension _AppStatePlayback on AppState {
       focusWordId: focusEntry?.id,
     );
     final hasFocusedEntry = focusEntry != null
-        ? _scopeWords.any((item) => _isSameWordEntry(item, focusEntry))
+        ? _indexOfWordEntry(_scopeWords, focusEntry) >= 0
         : (focusWord != null
-              ? _scopeWords.any((item) => item.word == focusWord)
+              ? _indexOfExactWordText(_scopeWords, focusWord) >= 0
               : true);
     if (_searchQuery.trim().isNotEmpty && !hasFocusedEntry) {
       _searchQuery = '';

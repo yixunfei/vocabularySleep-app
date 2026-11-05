@@ -59,6 +59,8 @@ abstract class WordbookRepository {
     int limit = 100,
   });
 
+  List<int> findWordIdsByExactText(int wordbookId, String word);
+
   WordEntry? hydrateWordEntry(WordEntry entry);
 
   int countSearchWords(
@@ -303,6 +305,10 @@ class DatabaseWordbookRepository implements WordbookRepository {
     mode: mode,
     limit: limit,
   );
+
+  @override
+  List<int> findWordIdsByExactText(int wordbookId, String word) =>
+      _database.findWordIdsByExactText(wordbookId, word);
 
   @override
   WordEntry? hydrateWordEntry(WordEntry entry) {

@@ -698,6 +698,15 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     return (where, plan.parameters);
   }
 
+  /// Exact Dart string equality semantics: no case folding or trimming.
+  List<int> findWordIdsByExactText(int wordbookId, String word) => _db
+      .select(
+        'SELECT id FROM words WHERE wordbook_id = ? AND word = ? COLLATE BINARY',
+        <Object?>[wordbookId, word],
+      )
+      .map((row) => row['id'] as int)
+      .toList(growable: false);
+
   WordEntry? findJumpWordByPrefix(
     int wordbookId, {
     required String prefix,
