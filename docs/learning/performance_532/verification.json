@@ -1,0 +1,10 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\search532-corrected-b754cd9bd73c4ba6badd69da6f229a43",
+  "rows": 50000,
+  "uniqueWords": 50000,
+  "integrity": "ok",
+  "rawProfileSha256": "8010d6336e155f547c6fad35bbb1c73ca5ee8e28bb64498f20097f084bb66ff0",
+  "nativeExitCode": 0,
+  "nativeElapsed": "1:31",
+  "analysisIssues": 0
+}

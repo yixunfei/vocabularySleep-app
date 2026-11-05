@@ -1,0 +1,151 @@
+{
+  "dataset": {
+    "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+    "wordCount": 50000,
+    "importMicros": 54100715,
+    "queries": {
+      "context": "Same connection after import; warm caches, 5 warmup + 25 samples; includes result assertions. Hit/hydration use distinct entries.",
+      "samples": {
+        "first100": {
+          "count": 25,
+          "minMicros": 1277,
+          "p50Micros": 1478,
+          "p95Micros": 1745,
+          "maxMicros": 1921
+        },
+        "last100Offset49900": {
+          "count": 25,
+          "minMicros": 2661,
+          "p50Micros": 2799,
+          "p95Micros": 3098,
+          "maxMicros": 3241
+        },
+        "wordHit": {
+          "count": 25,
+          "minMicros": 5646,
+          "p50Micros": 6080,
+          "p95Micros": 6589,
+          "maxMicros": 7079
+        },
+        "wordMiss": {
+          "count": 25,
+          "minMicros": 5920,
+          "p50Micros": 6244,
+          "p95Micros": 7006,
+          "maxMicros": 7319
+        },
+        "meaningMiss": {
+          "count": 25,
+          "minMicros": 160768,
+          "p50Micros": 182855,
+          "p95Micros": 239902,
+          "maxMicros": 245151
+        },
+        "fuzzyMiss": {
+          "count": 25,
+          "minMicros": 137478,
+          "p50Micros": 161461,
+          "p95Micros": 225796,
+          "maxMicros": 241324
+        },
+        "allMiss": {
+          "count": 25,
+          "minMicros": 138596,
+          "p50Micros": 152036,
+          "p95Micros": 160235,
+          "maxMicros": 179236
+        },
+        "hydrateDistinctEntries": {
+          "count": 25,
+          "minMicros": 219,
+          "p50Micros": 372,
+          "p95Micros": 850,
+          "maxMicros": 875
+        }
+      }
+    }
+  },
+  "target": "youthfulness",
+  "wordCount": 50000,
+  "hitMicros": [
+    227773,
+    234598,
+    260838,
+    221742,
+    245935,
+    235673,
+    259512,
+    235353,
+    246377,
+    224354,
+    233837,
+    222284,
+    210855,
+    254622,
+    220111,
+    230167,
+    253185,
+    234770,
+    274325,
+    268809,
+    270857,
+    282612,
+    258735,
+    274226,
+    276077
+  ],
+  "missMicros": [
+    228905,
+    231686,
+    226335,
+    229797,
+    248746,
+    249534,
+    253435,
+    235316,
+    246532,
+    231975,
+    252831,
+    225429,
+    232586,
+    227471,
+    232851,
+    236381,
+    242850,
+    253652,
+    277509,
+    260620,
+    283197,
+    254617,
+    275930,
+    258642,
+    270065
+  ],
+  "hit": {
+    "count": 25,
+    "minMicros": 210855,
+    "p50Micros": 245935,
+    "p95Micros": 276077,
+    "maxMicros": 282612
+  },
+  "miss": {
+    "count": 25,
+    "minMicros": 225429,
+    "p50Micros": 246532,
+    "p95Micros": 277509,
+    "maxMicros": 283197
+  },
+  "includesDebounce": true,
+  "checkedModes": [
+    "all",
+    "word",
+    "meaning",
+    "fuzzy"
+  ],
+  "fuzzyMatchCount": 27881,
+  "fuzzyFirstId": 1,
+  "rapidInputFinalQueryVerified": true,
+  "detailAndReturnVerified": true,
+  "clearButtonVerified": true,
+  "limitations": "Windows Profile, harness navigation and test keyboard; timings for word mode; other modes functional checks only, not device/IME evidence."
+}
