@@ -1,0 +1,13 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "rows": 50000,
+  "receipts": 300000,
+  "minBytes": 597,
+  "medianBytes": 733,
+  "p95Bytes": 1091,
+  "maxBytes": 6090,
+  "largestWordId": 44879,
+  "budgetBytes": 16384,
+  "limitations": "Fixed dataset and six cases per word; model validation only, no per-receipt SQLite commit or page interaction. Not arbitrary imports, all preferences or AI inputs.",
+  "sourceUnchanged": true
+}
