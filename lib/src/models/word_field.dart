@@ -430,20 +430,29 @@ bool isContentKey(String key) =>
 
 // Only these inputs can change beyond trimming under the existing rules.
 final _displayTextNeedsNormalization = RegExp(r'[\x00\r\n\t\\]| {2}');
+final _repeatedDisplayBackslashes = RegExp(r'\\{2,}');
+final _displayHorizontalWhitespace = RegExp(r'[ \t]+');
+final _displayExtraNewlines = RegExp(r'\n{3,}');
+final _displayWhitelistedEscape = RegExp(r'''\\([nrt"'/])''');
 
 String sanitizeDisplayText(String raw) {
   var text = raw;
   if (text.isEmpty) return '';
   if (!_displayTextNeedsNormalization.hasMatch(text)) return text.trim();
 
-  text = text.replaceAll('\u0000', '');
-  text = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
-  text = _decodeWhitelistedEscapes(text);
-  text = text.replaceAll(RegExp(r'\\{2,}'), '\\');
+  if (text.contains('\u0000')) text = text.replaceAll('\u0000', '');
+  if (text.contains('\r')) {
+    text = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+  }
+  // Check after control-character removal, which may join an escape sequence.
+  if (text.contains('\\')) {
+    text = _decodeWhitelistedEscapes(text);
+    text = text.replaceAll(_repeatedDisplayBackslashes, '\\');
+  }
 
-  text = text.replaceAll(RegExp(r'[ \t]+'), ' ');
+  text = text.replaceAll(_displayHorizontalWhitespace, ' ');
   text = text.split('\n').map((line) => line.trimRight()).join('\n').trim();
-  text = text.replaceAll(RegExp(r'\n{3,}'), '\n\n');
+  text = text.replaceAll(_displayExtraNewlines, '\n\n');
   return text;
 }
 
@@ -458,7 +467,7 @@ String _decodeWhitelistedEscapes(String raw) {
       .replaceAll(r"\\'", r"\'")
       .replaceAll(r'\\/', r'\/');
 
-  return text.replaceAllMapped(RegExp(r'''\\([nrt"'/])'''), (match) {
+  return text.replaceAllMapped(_displayWhitelistedEscape, (match) {
     final code = match.group(1);
     return switch (code) {
       'n' => '\n',

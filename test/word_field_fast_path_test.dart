@@ -82,6 +82,10 @@ void main() {
     ];
     final random = Random(548);
     final cases = [
+      'first\nsecond\nthird',
+      '\\\u0000n',
+      '\\\\\u0000n',
+      'line\u00a0\nnext\u3000\n',
       for (var code = 0; code < 256; code++) String.fromCharCode(code),
       ...tokens,
       for (var i = 0; i < 10000; i++)

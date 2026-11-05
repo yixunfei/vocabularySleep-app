@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_560-CONDITIONAL-TEXT-CLEANING] - 2026-11-06
+
+- 文本清洗按NUL/CR/反斜杠命中才执行对应替换，固定正则复用；控制字符处理后再判定转义，保留原清洗顺序与嵌套转义语义。
+- 63联合/冻结10000随机对照通过，真实50k完整内容及源库SHA未变；独立阶段完整解码12.045→9.267秒、批量hydrate16.751→13.030秒。实际页面进入6.535→5.425秒、续练22.089→18.707秒，全队列/两回执事件/SQL/源SHA独立通过。
+- RSS采样最大631402496→620003328 bytes，但全进程高水位641359872→641708032 bytes未改善；2115帧最大构建19.230ms，1帧超过16.667ms。单次Windows、只答前两题，不称整体性能/真机通过。
+- 两文件分析/格式通过；Profile83.2秒/运行1:19通过（日志与报告确认，未捕获原driver退出码），Windows Release104.0秒/exit0。最终全量1660通过/10跳过（4:17，exit0），覆盖补充边界样例；见PLAN_560与performance_560/regression.json。i18n新增/退休0，无catalog/AppI18n/文案改动，审计未重跑；领域/版本/schema不变，Android真机/IME/TTS/真实AI与旧迁移暂缓保持。
+
 ## [Unreleased-PLAN_559-EQUIVALENT-FIELD-STORAGE] - 2026-11-06
 
 - 恢复DB词条在rawFieldsJson为空且原/派生fields逐成员完全等价时只保留派生存储，跨isolate后直接读取。保留key/label/value/style/tags/media及copyWith语义，不等价的转义/legacy覆盖继续旧路径。
