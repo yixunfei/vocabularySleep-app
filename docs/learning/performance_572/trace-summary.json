@@ -1,0 +1,552 @@
+{
+  "events": 365345,
+  "traceSha256": "b2768a99ca340d31ff0a5d4105f863efbd7c5eefdd415ec1f3d4becaa1ed899e",
+  "coverage": {
+    "learning.page.enterFullQueue": 1,
+    "learning.page.firstAnswer": 1,
+    "learning.page.exitAndCloseWriter": 1,
+    "learning.page.resumeThroughSavedList": 1,
+    "learning.page.secondAnswerAfterResume": 1,
+    "learning.page.finalExit": 1,
+    "learning.recovery.read_request": 1,
+    "learning.worker.read_recovery": 1,
+    "learning.recovery.register_request": 2,
+    "learning.worker.register_recovery": 2,
+    "learning.worker.commit_transaction": 2,
+    "learning.cold.backup": 2,
+    "learning.cold.worker_open": 2,
+    "learning.cold.backup_check": 2
+  },
+  "unfinishedLearning": [],
+  "unmatchedLearning": [],
+  "unmatchedEngineEnds": 1,
+  "durationsMicros": {
+    "learning.wordbook.worker_load": [
+      25718
+    ],
+    "learning.wordbook.progress_cache": [
+      102591
+    ],
+    "learning.wordbook.publish": [
+      102595
+    ],
+    "learning.wordbook.load": [
+      131264
+    ],
+    "learning.today.counts": [
+      207,
+      176,
+      122,
+      217,
+      360
+    ],
+    "learning.today.plan": [
+      8492,
+      4484,
+      4513,
+      5159,
+      5713
+    ],
+    "learning.cold.backup": [
+      3108257,
+      3283014
+    ],
+    "learning.cold.backup_check": [
+      406347,
+      407250
+    ],
+    "learning.cold.worker_open": [
+      413734,
+      413441
+    ],
+    "learning.worker.register_recovery": [
+      311326,
+      222648
+    ],
+    "learning.recovery.register_request": [
+      311418,
+      222900
+    ],
+    "learning.page.enterFullQueue": [
+      5329269
+    ],
+    "learning.legacy.flush": [
+      1,
+      4
+    ],
+    "learning.writer.acquire": [
+      1017,
+      1023
+    ],
+    "learning.worker.commit_transaction": [
+      50815,
+      64576
+    ],
+    "learning.submit.roundtrip": [
+      50972,
+      64705
+    ],
+    "learning.tasks.drain": [
+      476,
+      660
+    ],
+    "learning.publish.tasks": [
+      508,
+      199
+    ],
+    "learning.publish.practice": [
+      115,
+      138
+    ],
+    "learning.page.firstAnswer": [
+      83397
+    ],
+    "learning.page.exitAndCloseWriter": [
+      743147
+    ],
+    "learning.worker.read_recovery": [
+      5014896
+    ],
+    "learning.recovery.read_request": [
+      5494761
+    ],
+    "learning.page.resumeThroughSavedList": [
+      9487874
+    ],
+    "learning.page.secondAnswerAfterResume": [
+      104169
+    ],
+    "learning.barrier.wait": [
+      27390
+    ],
+    "learning.page.finalExit": [
+      722672
+    ]
+  },
+  "learningSpans": [
+    {
+      "name": "learning.wordbook.worker_load",
+      "start": 54719133949,
+      "end": 54719159667,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.wordbook.progress_cache",
+      "start": 54719159677,
+      "end": 54719262268,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.wordbook.publish",
+      "start": 54719159676,
+      "end": 54719262271,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.wordbook.load",
+      "start": 54719133936,
+      "end": 54719265200,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.counts",
+      "start": 54719269746,
+      "end": 54719269953,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.plan",
+      "start": 54719269954,
+      "end": 54719278446,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.counts",
+      "start": 54719304012,
+      "end": 54719304188,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.plan",
+      "start": 54719304189,
+      "end": 54719308673,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.counts",
+      "start": 54719327042,
+      "end": 54719327164,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.plan",
+      "start": 54719327165,
+      "end": 54719331678,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.cold.backup",
+      "start": 54720752515,
+      "end": 54723860772,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.cold.backup_check",
+      "start": 54723865808,
+      "end": 54724272155,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.cold.worker_open",
+      "start": 54723860776,
+      "end": 54724274510,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.worker.register_recovery",
+      "start": 54724274534,
+      "end": 54724585860,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.recovery.register_request",
+      "start": 54724274516,
+      "end": 54724585934,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.page.enterFullQueue",
+      "start": 54719287686,
+      "end": 54724616955,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.legacy.flush",
+      "start": 54724619573,
+      "end": 54724619574,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.writer.acquire",
+      "start": 54724619575,
+      "end": 54724620592,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.worker.commit_transaction",
+      "start": 54724631135,
+      "end": 54724681950,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.submit.roundtrip",
+      "start": 54724631111,
+      "end": 54724682083,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.tasks.drain",
+      "start": 54724682092,
+      "end": 54724682568,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.publish.tasks",
+      "start": 54724682945,
+      "end": 54724683453,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.publish.practice",
+      "start": 54724683455,
+      "end": 54724683570,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.page.firstAnswer",
+      "start": 54724616970,
+      "end": 54724700367,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.counts",
+      "start": 54724742104,
+      "end": 54724742321,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.plan",
+      "start": 54724742322,
+      "end": 54724747481,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.page.exitAndCloseWriter",
+      "start": 54724727355,
+      "end": 54725470502,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.counts",
+      "start": 54725486075,
+      "end": 54725486435,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.today.plan",
+      "start": 54725486437,
+      "end": 54725492150,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.cold.backup",
+      "start": 54725495557,
+      "end": 54728778571,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.cold.backup_check",
+      "start": 54728783104,
+      "end": 54729190354,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.cold.worker_open",
+      "start": 54728778574,
+      "end": 54729192015,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.worker.read_recovery",
+      "start": 54729218162,
+      "end": 54734233058,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.recovery.read_request",
+      "start": 54729218141,
+      "end": 54734712902,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.worker.register_recovery",
+      "start": 54734722401,
+      "end": 54734945049,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.recovery.register_request",
+      "start": 54734722383,
+      "end": 54734945283,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.page.resumeThroughSavedList",
+      "start": 54725470516,
+      "end": 54734958390,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.legacy.flush",
+      "start": 54734982090,
+      "end": 54734982094,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.writer.acquire",
+      "start": 54734982097,
+      "end": 54734983120,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.worker.commit_transaction",
+      "start": 54734989898,
+      "end": 54735054474,
+      "thread": [
+        43824,
+        40592
+      ]
+    },
+    {
+      "name": "learning.submit.roundtrip",
+      "start": 54734989867,
+      "end": 54735054572,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.tasks.drain",
+      "start": 54735054580,
+      "end": 54735055240,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.publish.tasks",
+      "start": 54735055685,
+      "end": 54735055884,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.publish.practice",
+      "start": 54735055885,
+      "end": 54735056023,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.page.secondAnswerAfterResume",
+      "start": 54734972858,
+      "end": 54735077027,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.barrier.wait",
+      "start": 54735388800,
+      "end": 54735416190,
+      "thread": [
+        43824,
+        15272
+      ]
+    },
+    {
+      "name": "learning.page.finalExit",
+      "start": 54735077042,
+      "end": 54735799714,
+      "thread": [
+        43824,
+        15272
+      ]
+    }
+  ],
+  "limitations": "Single traced Windows run. Nested spans overlap. Request includes scheduling, queueing and message copying, not pure transfer. Absolute trace timestamps share the VM monotonic clock. Full raw trace retained in marked diagnostic root."
+}

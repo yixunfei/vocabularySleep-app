@@ -1,0 +1,13 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full572-trace-2a27d6a7753a472299464789d5d5a28f",
+  "queueAndDefinitionIds": 50000,
+  "cursor": 2,
+  "receipts": 2,
+  "events": 2,
+  "integrity": "ok",
+  "leaseCount": 0,
+  "sourceUnchanged": true,
+  "nativeExitCode": 0,
+  "buildSeconds": 92.1,
+  "duration": "1:03"
+}

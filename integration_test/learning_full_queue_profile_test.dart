@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:developer' as developer;
 import 'dart:io';
+import 'dart:ui' show FramePhase;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,12 +59,20 @@ void main() {
       final third = words[2].word;
       final nav = Navigator.of(tester.element(find.byType(AppShell)));
       final stages = <String, int>{};
+      final stageIntervals = <Map<String, Object?>>[];
       final frames = <Map<String, Object?>>[];
       var phase = 'baseline';
       void collect(List<FrameTiming> values) {
+        final deliveredAt = developer.Timeline.now;
         for (final frame in values) {
           frames.add({
             'phaseAtDelivery': phase,
+            'deliveredAtMicros': deliveredAt,
+            'frameNumber': frame.frameNumber,
+            'timestampsMicros': {
+              for (final step in FramePhase.values)
+                step.name: frame.timestampInMicroseconds(step),
+            },
             'buildMicros': frame.buildDuration.inMicroseconds,
             'rasterMicros': frame.rasterDuration.inMicroseconds,
           });
@@ -72,13 +82,23 @@ void main() {
       final sampler = await LearningRssSampler.start();
       final baselineRss = ProcessInfo.currentRss;
       final baselineHighWater = ProcessInfo.maxRss;
+      final captureStartMicros = developer.Timeline.now;
       SchedulerBinding.instance.addTimingsCallback(collect);
       Future<void> stage(String name, Future<void> Function() action) async {
         phase = name;
         sampler.phase(name);
         final watch = Stopwatch()..start();
-        await LearningPerformanceTrace.async('page.$name', action);
-        stages[name] = watch.elapsedMicroseconds;
+        final start = developer.Timeline.now;
+        try {
+          await LearningPerformanceTrace.async('page.$name', action);
+          stages[name] = watch.elapsedMicroseconds;
+        } finally {
+          stageIntervals.add({
+            'name': name,
+            'startMicros': start,
+            'endMicros': developer.Timeline.now,
+          });
+        }
       }
 
       String? sessionId;
@@ -224,6 +244,8 @@ void main() {
             'rows': 50000,
             'failure': failure,
             'stagesMicros': stages,
+            'captureStartMicros': captureStartMicros,
+            'stageIntervals': stageIntervals,
             'frames': frames,
             'baselineRssBytes': baselineRss,
             'baselineProcessMaxRssBytes': baselineHighWater,
@@ -233,7 +255,9 @@ void main() {
                 'Windows Profile single full-queue lifecycle, first two answers only. '
                 'RSS sampled every 50ms by independent isolate; not exact peak or Dart heap. '
                 'Process high-water includes import/startup. Frames include harness work and '
-                'phase labels reflect callback delivery. Not Android, IME, TTS or p95 proof.',
+                'phase labels reflect callback delivery. Raw frame timestamps and Timeline '
+                'stage intervals permit independent clock/overlap checks; wall time is separate. '
+                'Not Android, IME, TTS or p95 proof.',
           }),
         );
       }
