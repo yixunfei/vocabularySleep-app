@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-06",
+  "plan": 553,
+  "real50k": {
+    "exitCode": 0,
+    "duration": "0:43",
+    "passed": 1,
+    "rows": 50000,
+    "allFullFieldsEquivalent": true,
+    "sourceUnchanged": true
+  },
+  "analysis": "one file, no issues",
+  "defaultOptOut": "one conditional skip, exit 0",
+  "format": "one file unchanged",
+  "productionChanged": false,
+  "fullSuite": "Not rerun for opt-in profiling test only; latest production full suite remains PLAN552 1646 passed/9 skipped",
+  "release": "Not rebuilt; production unchanged since PLAN552",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no UI/catalog changes"
+  },
+  "conclusion": "Full decoding and hydration dominate this host observation; prioritize redundant field parsing",
+  "limitations": [
+    "Independent sequential stage measurements; not additive and not p95",
+    "Host test, not actual worker transport or UI frame sampling",
+    "Full row and decoded/hydrated lists coexist; not an application heap-peak measurement",
+    "No device/IME/TTS or real AI gate completion"
+  ],
+  "logs": {
+    "build\\learning-553-analysis.log": {
+      "sha256": "7dc4babef43393b45cc621668c238f42c2effcca03137d8f6b2edc62cc588bbc"
+    },
+    "build\\learning-553-optout.log": {
+      "sha256": "0abee939f7ce3938f0b91bc235225ac004a3de11c04f1e758b4ce2b5910a336a"
+    },
+    "build\\learning-553-profile.log": {
+      "sha256": "ccdc6e799954c60db9f7d8ac44b87649537215eac027bdecbc51d2c5074ea3ab"
+    }
+  }
+}
