@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_530-ANDROID-VERIFY] - 2026-11-05
+
+- 补齐导入修复正式ARM64目标Android Debug构建。前两次Gradle退出0但QuickJS失败，均拒绝验收；通过本进程C_INCLUDE_PATH与CLANG_PATH指向NDK资源修复缺头文件，最终302.5秒成功且无SEVERE/fatal error。
+- 新生成/合并/剥离/APK内ARM64 libfjs哈希链及ELF、新导入代码和无测试入口核对通过；证据docs/learning/verification_530。真机运行、其他ABI原生重编译未宣称完成。
+
 ## [Unreleased-PLAN_530-IMPORT-ERROR] - 2026-11-05
 
 - 修复SQLite已自动结束事务后再次ROLLBACK覆盖原始错误；同步/异步路径共用autocommit检查，活动事务和嵌套savepoint继续正常回滚。

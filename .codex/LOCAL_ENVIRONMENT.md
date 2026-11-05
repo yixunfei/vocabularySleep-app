@@ -100,3 +100,7 @@ Windows Release124.0秒、正式入口ARM64目标Android Debug28.8秒通过，AP
 首次K盘空间耗尽导致50k原生导入/trace失败，保留build/learning-529-trace.log及failed-root指针。本轮三份诊断数据库SHA核对后移L:/workspace/vocabularySleep-app-diagnostics/learning529-query（映射performance_529/archive-moves.json），未删历史/用户数据；新原生前后对照根目录L:/workspace/vocabularySleep-app-diagnostics/practice_process_runs，两组30轮及库核对通过。后续大样本优先该独立诊断目录，使用前检查容量。
 
 Windows Release99.2秒、正式入口ARM64目标Android Debug26.9秒通过；APK SHA256=cebf2a92668477dd58215dadb0164ebb9f2bb75186fc3d57923520c6d5ae690c，版本1.0.2+3/SDK24/36/Debug三ABI与ELF/新索引/无测试入口核对通过。旧包在L:/workspace/vocabularySleep-app-diagnostics/recovery-529-before/app-debug-before.apk。全量1546通过3跳过，无模拟器或其他项目进程改动。主进度PLAN_453；导入回滚异常保真待下一切片。
+
+## 2026-11-05 PLAN_530 Android补验
+
+当前libclang来自D:/env/libclang/clang/native，缺配套资源头；cargokit目标专用BINDGEN参数会覆盖通用参数。正式ARM64构建本进程设置C_INCLUDE_PATH=C:/Users/yixun/AppData/Local/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/19/include、CLANG_PATH=同prebuilt目录/bin/clang.exe，CARGO_BUILD_JOBS=2后302.5秒通过，原生新库哈希链核对通过。不能只看Gradle退出0，须排除SEVERE/fatal error及旧缓存。APK SHA256=394577e31ce28295cc129627ec14977110034349818d6b84442a366ccf74798e；证据verification_530。未改全局环境/依赖缓存，未操作5554模拟器。
