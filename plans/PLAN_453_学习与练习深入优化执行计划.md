@@ -11,6 +11,8 @@
 
 ## 当前进度（2026-11-06，继续开发从这里开始）
 
+**2026-11-06 整体验收门禁复核**：[PLAN_590](PLAN_590_整体验收证据与剩余门禁复核.md)已将[验收总表](../docs/learning/LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md)更新至589，保留历史与失败记录，当前1721通过17跳过为589既有结果，本轮仅文档核查。20处当前引用存在、15个JSON解析及差异检查通过。**下一项明确为真实50k progress入口/密集集合/Review准备诊断**：589仅freePractice三收藏，不能由共享gate外推。完整恢复约10秒、首次raster、长时内存和真机/IME/TTS/真实AI门禁继续；不重复下载真实素材或再次优化同一已通过冷构建场景，canonical及旧owner兼容仍暂缓，整体未完成。
+
 **2026-11-06 练习子页异步集合与冷打开收口**：[PLAN_589](PLAN_589_练习子页异步集合加载.md)freePractice/progress移除build同步集合读取，串行刷新/隐藏过期拒绝/错误重试，保留展开与滚动；轮换完整内容成功后才推进游标，失败重试同一批。真实50k六次冷打开324帧，逐次最大build1.849–2.939ms、零慢build（对照586每次164–167ms），首轮raster29.332ms仍保留；[对照](../docs/learning/performance_589/comparison.json)。50000源词/三收藏/匹配ID/SQL/源SHA通过，Profile89.1秒/流程54秒、最终1721通过17跳过（4:11）、11文件分析/格式/i18n及Release79.5秒通过；[验证](../docs/learning/performance_589/regression.json)。新增1文案key/退休0，历史i18n债务不混清。**本场景同步构建阻塞已解决，整体未完成**：下一步逐项核对主计划剩余性能证据，重点首轮raster、完整恢复墙钟、其他页面/持续帧与跨端门禁；首页reload间隔不直接当阻塞归因，不重复已通过冷集合场景。
 
 **2026-11-06 集合AppState异步入口完成**：[PLAN_588](PLAN_588_集合AppState异步接入.md)scope/version/加载代次/loaded owner/集合身份及内容/生命周期校验，返回可重检有效性的分页集合，不写旧同步缓存；2000密集收藏初始读页0、缓存≤240。小完整scope按原对象compute保留raw身份；新集合完整snapshot复用完整词条批读，真实50k内容SHA/源SHA通过（2.770443秒宿主读取）。50联合、182冒烟、最终1704通过17跳过（3:58）、八文件分析/格式、Release71.6秒通过；[证据](../docs/learning/performance_588/regression.json)。**页面尚未接线，586冷慢帧仍待**。下一步freePractice/progress可见刷新合并/错误重试/结果过期与启动重检，同时移除轮换启动中的同步集合getter、限制推荐合并遍历并检查Indexed锚点查找，再按真实完成显示时刻复测586冷打开；主计划及外部门禁继续。
