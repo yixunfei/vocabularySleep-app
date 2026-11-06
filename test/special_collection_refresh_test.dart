@@ -38,7 +38,13 @@ class _Repository extends DatabaseWordbookRepository {
       taskBookId: taskBookId,
     );
     if (!hold) return result;
-    final read = _PendingRead(result);
+    // Exercise obsolete prepared bytes even when this fixture has few members.
+    final read = _PendingRead(
+      SpecialCollectionKeys.prepared(
+        favorites: result.favorites,
+        tasks: result.tasks,
+      ),
+    );
     pending.add(read);
     return read.completion.future;
   }
@@ -189,6 +195,9 @@ void main() {
       h.repository.pending[1].finish();
       await refreshing;
       expect(h.state.favorites, {'entry:external-new'});
+      expect(SettingsService(h.database).loadStringSet('favorites'), {
+        'entry:external-new',
+      });
       expect(h.state.error, isNot(contains('obsolete')));
     },
   );
@@ -210,6 +219,30 @@ void main() {
       h.repository.pending[1].finish();
       await retry;
       expect(h.state.favorites, favorites);
+    },
+  );
+
+  test(
+    'obsolete prepared success cannot overwrite a newer saved setting',
+    () async {
+      final refreshing = h.state.clearTaskWordbook();
+      await _until(() => h.repository.pending.length == 1);
+      h.sql.execute(
+        "UPDATE words SET entry_uid='saved-new' WHERE wordbook_id IN "
+        "(SELECT id FROM wordbooks WHERE path='builtin:favorites')",
+      );
+      h.sql.execute('UPDATE settings SET value=? WHERE key=?', [
+        '["entry:saved-new"]',
+        'favorites',
+      ]);
+      h.repository.pending[0].finish();
+      await _until(() => h.repository.pending.length == 2);
+      expect(SettingsService(h.database).loadStringSet('favorites'), {
+        'entry:saved-new',
+      });
+      h.repository.pending[1].finish();
+      await refreshing;
+      expect(h.state.favorites, {'entry:saved-new'});
     },
   );
 

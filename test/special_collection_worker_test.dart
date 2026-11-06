@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -49,6 +50,14 @@ void main() {
       expect(result.tasks, {for (var i = 0; i < 200; i++) 'entry:task$i'});
       expect(() => result.favorites.clear(), throwsUnsupportedError);
       expect(() => result.tasks.clear(), throwsUnsupportedError);
+      expect(
+        jsonDecode(utf8.decode(result.favoriteSetting!.utf8Bytes)),
+        (result.favorites.toList()..sort()),
+      );
+      expect(
+        () => result.favoriteSetting!.utf8Bytes[0] = 0,
+        throwsUnsupportedError,
+      );
       expect(sha256.convert(File(path).readAsBytesSync()), before);
     },
   );

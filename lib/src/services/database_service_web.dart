@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:typed_data';
 import '../models/todo_item.dart';
 import '../models/tomato_timer.dart';
 import '../models/wordbook.dart';
@@ -39,6 +41,8 @@ class AppDatabaseService {
 
   String? getSetting(String key) => _settings[key];
   void setSetting(String key, String value) => _settings[key] = value;
+  void setSettingUtf8(String key, Uint8List value) =>
+      _settings[key] = utf8.decode(value);
 
   List<TodoItem> getTodos() => List<TodoItem>.unmodifiable(_todos);
   List<PlanNote> getNotes() => List<PlanNote>.unmodifiable(_notes);

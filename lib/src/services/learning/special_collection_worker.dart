@@ -2,6 +2,8 @@ import 'dart:isolate';
 import 'package:sqlite3/sqlite3.dart';
 import '../../models/word_collection_reference.dart';
 import '../database_service_native.dart';
+import '../settings_string_set_codec.dart';
+import 'learning_performance_trace.dart';
 
 /// Complete membership of special books, not a projection onto a loaded scope.
 class SpecialCollectionKeys {
@@ -9,10 +11,26 @@ class SpecialCollectionKeys {
     required Set<String> favorites,
     required Set<String> tasks,
   }) : favorites = Set.unmodifiable(favorites),
-       tasks = Set.unmodifiable(tasks);
+       tasks = Set.unmodifiable(tasks),
+       favoriteSetting = null,
+       taskSetting = null;
+
+  SpecialCollectionKeys._prepared(this.favorites, this.tasks)
+    : favoriteSetting = PreparedStringSet.fromValues(favorites),
+      taskSetting = PreparedStringSet.fromValues(tasks);
+
+  factory SpecialCollectionKeys.prepared({
+    required Set<String> favorites,
+    required Set<String> tasks,
+  }) => SpecialCollectionKeys._prepared(
+    Set<String>.unmodifiable(favorites),
+    Set<String>.unmodifiable(tasks),
+  );
 
   final Set<String> favorites;
   final Set<String> tasks;
+  final PreparedStringSet? favoriteSetting;
+  final PreparedStringSet? taskSetting;
 }
 
 /// Both books share one read snapshot. Null means no book; a missing ID fails.
@@ -28,9 +46,11 @@ Future<SpecialCollectionKeys> readSpecialCollectionsInBackground({
     sql.execute('PRAGMA busy_timeout=5000');
     sql.execute('BEGIN');
     final database = AppDatabaseService.forPracticeWriter(sql, databasePath);
-    final result = SpecialCollectionKeys(
-      favorites: _readKeys(sql, database, favoriteBookId),
-      tasks: _readKeys(sql, database, taskBookId),
+    final favorites = _readKeys(sql, database, favoriteBookId);
+    final tasks = _readKeys(sql, database, taskBookId);
+    final result = LearningPerformanceTrace.sync(
+      'collections.prepare_settings',
+      () => SpecialCollectionKeys.prepared(favorites: favorites, tasks: tasks),
     );
     sql.execute('COMMIT');
     return result;

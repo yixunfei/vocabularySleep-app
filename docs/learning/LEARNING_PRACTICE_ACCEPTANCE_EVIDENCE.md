@@ -8,6 +8,8 @@
 
 ## 当前验收复核（2026-11-06，PLAN_590）
 
+PLAN_597补充：[后台设置准备](performance_597/regression.json)最终全量1754通过19条件跳过（4:51），13文件分析无问题、6项Python校验与Release74.8秒通过。三轮真实50k完整内容/SQL/源SHA及设置TEXT/字节一致通过；[三轮写入](performance_597/comparison.json)95.797/25.556/26.666ms保留首次反证，不能声称稳定25ms或无阻塞。595完整有效性与发布屏障保留；最终启动5.482秒、最大build32.160/raster81.011ms及Review3.191秒仍待，其他真机/峰值/完整恢复门禁不变。
+
 PLAN_596补充：[启动分段](performance_596/final_startup.json)最终105.513ms间隔与99.542ms收藏保存对齐，整理排序21.403/编码21.836/设置写入56.295ms；完整启动帧仍有30.913ms build/82.418ms raster。仅新增显式Trace诊断，尚未优化该保存路径；[验证](performance_596/regression.json)专项和三次真实50k内容校验通过、Release74.1秒，未重跑全量。ring截断、跨界规则修正及首稿编译失败保留；不能将样本差异当提速或追溯归因595未记录时间戳的间隔。
 
 PLAN_595补充：[异步恢复接线](performance_595/regression.json)8项竞争/重置/写锁专项及最终1750通过18跳过（5:12），分析0 error/warning与8既有info，Release77.3秒通过；[真实50k](performance_595/summary.json)完整收藏/Review/字段/SQL/源SHA通过。整体启动6.018秒，计时器最大间隔162ms仍需分段；七阶段629帧零慢build，progress raster31.055ms与Review等待3.750秒仍保留。当前已接AppState并保护过期结果，不能沿用594“未接线”为当前状态；仍不构成整个启动/真机/内存门禁通过。

@@ -45,7 +45,9 @@ def summarize(data, events):
     favorite = next(s for s in spans if s['name']=='learning.collections.persist_favorites')
     save_steps=[]
     if any(s['name'].startswith('learning.string_set.') for s in spans):
-        for name in ['normalize_sort','encode','write']:
+        prepared=any(s['name']=='learning.string_set.write_utf8'
+                     and favorite['start'] <= s['start'] <= s['end'] <= favorite['end'] for s in spans)
+        for name in (['write_utf8'] if prepared else ['normalize_sort','encode','write']):
             matches=[s for s in spans if s['name']=='learning.string_set.'+name
                      and favorite['start'] <= s['start'] <= s['end'] <= favorite['end']]
             assert len(matches)==1, ('Incomplete favorite save breakdown',name)

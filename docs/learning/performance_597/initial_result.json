@@ -1,0 +1,8 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\startup597-39ee75e39ded4127b0568f086bad4da9",
+  "settingsType": "text",
+  "settingsBytes": 5158699,
+  "settingsSha256": "457a06cc389dfafa1d30e02d4eda88f9ca1b6af0d172af474ea937765fb3a0c8",
+  "equalsPLAN596": true,
+  "result": "Functional pass, but write_utf8 95.797ms and max timer gap 101.483ms; not claimed as resolved."
+}

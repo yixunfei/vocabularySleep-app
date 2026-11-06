@@ -15,6 +15,7 @@ import 'app_log_service.dart';
 import 'database_service.dart';
 import 'secure_key_value_store.dart';
 import 'learning/learning_performance_trace.dart';
+import 'settings_string_set_codec.dart';
 
 class SettingsService {
   // [风险] SEC-02: 不能再用 const 构造——实例需持有安全存储缓存，
@@ -476,13 +477,7 @@ class SettingsService {
   void saveStringSet(String key, Set<String> values) {
     final sorted = LearningPerformanceTrace.sync(
       'string_set.normalize_sort',
-      () =>
-          values
-              .map((item) => item.trim())
-              .where((item) => item.isNotEmpty)
-              .toSet()
-              .toList(growable: false)
-            ..sort(),
+      () => normalizeStringSet(values),
     );
     final encoded = LearningPerformanceTrace.sync(
       'string_set.encode',
@@ -492,6 +487,17 @@ class SettingsService {
       'string_set.write',
       () => _store.setSetting(key, encoded),
     );
+  }
+
+  void savePreparedStringSet(String key, PreparedStringSet value) {
+    LearningPerformanceTrace.sync('string_set.write_utf8', () {
+      final store = _store;
+      if (store is DatabaseSettingsStoreRepository) {
+        store.setPreparedStringSet(key, value);
+      } else {
+        store.setSetting(key, utf8.decode(value.utf8Bytes));
+      }
+    });
   }
 
   Map<String, PlaybackProgressSnapshot> loadPlaybackProgressByWordbook() {

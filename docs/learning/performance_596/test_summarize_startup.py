@@ -51,6 +51,12 @@ class StartupTraceTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             summarize(data,events)
 
+    def test_prepared_utf8_write_is_reported_without_invented_encode_time(self):
+        data,events=self.fixture()
+        events.append(dict(name='learning.string_set.write_utf8',ph='X',ts=1500,dur=300,tid=1))
+        result=summarize(data,events)
+        self.assertEqual(result['favoriteSaveBreakdown'],[dict(name='write_utf8',durationMicros=300)])
+
 
 if __name__=='__main__':
     unittest.main()

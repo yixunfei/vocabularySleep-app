@@ -174,6 +174,8 @@ PLAN_595接入恢复：实际行数合计≤100走有界inline读取，不能依
 
 ### Review准备与排序（PLAN_593）
 
+PLAN_597将大集合的设置准备放在同一只读worker：共享StringSet规则（trim、去空、去重、排序）生成JSON和UTF-8，Set与字节都不可变并成对返回。595有效性检查通过后仍在原连接同步发布；预编码字节通过`CAST(? AS TEXT)`保持settings的TEXT类型和原JSON，不新增后台写者。小集合沿用原保存入口，custom/Web存储保持String语义。准备对象不能接受任意原始字节；不得把跳过必要写入或异步写旧结果当作性能优化。真实50k三轮写入95.797/25.556/26.666ms均保留，SQLite写入与冷绘制仍需独立验收。
+
 启动诊断（PLAN_596）复用`LEARNING_PERFORMANCE_TRACE=true`编译开关，默认及Release关闭；`learning_trace_driver.dart`用`LEARNING_TRACE_STREAM=1`保留早期事件，末尾ring补齐尾部。单独下载末尾ring可能丢失全部启动阶段，必须通过`performance_596/summarize_startup.py`必需跨度校验后才归因；非启动背景加载可跨就绪边界，应显式标记。原始Trace保留隔离目录与SHA，计时器间隔不等于CPU时间，不叠加嵌套/跨线程跨度。集合保存热点已定位，优化时仍遵守595状态发布约束。
 
 Review保留完整队列，预览仍只展示20条。每轮只读取一次词条进度并提取比较标量；重复身份沿用最后源位置的旧规则，字母相同比较键不另加排序规则。100条以内同步，超过100条先以512条块采集元数据并让出事件循环，再交worker排序/统计，仅传元数据及返回索引，完整词条不跨isolate复制。

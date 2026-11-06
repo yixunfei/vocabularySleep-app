@@ -79,16 +79,24 @@ extension _AppStateSpecialCollections on AppState {
         () => Set<String>.of(result.tasks),
       );
       if (favoriteId != null) {
-        LearningPerformanceTrace.sync(
-          'collections.persist_favorites',
-          () => _persistSpecialWordSet('favorites', nextFavorites),
-        );
+        LearningPerformanceTrace.sync('collections.persist_favorites', () {
+          final prepared = result.favoriteSetting;
+          if (prepared == null) {
+            _persistSpecialWordSet('favorites', nextFavorites);
+          } else {
+            _settings.savePreparedStringSet('favorites', prepared);
+          }
+        });
       }
       if (taskId != null) {
-        LearningPerformanceTrace.sync(
-          'collections.persist_tasks',
-          () => _persistSpecialWordSet('taskWords', nextTasks),
-        );
+        LearningPerformanceTrace.sync('collections.persist_tasks', () {
+          final prepared = result.taskSetting;
+          if (prepared == null) {
+            _persistSpecialWordSet('taskWords', nextTasks);
+          } else {
+            _settings.savePreparedStringSet('taskWords', prepared);
+          }
+        });
       }
       _favorites = nextFavorites;
       _taskWords = nextTasks;

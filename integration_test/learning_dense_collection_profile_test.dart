@@ -23,6 +23,7 @@ import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
 import 'support/learning_frame_capture.dart';
 import 'support/learning_profile_window.dart';
+import 'support/settings_binding_probe.dart';
 
 // Fixture only: clone all persisted fields before application startup. This
 // does not measure 50k toggleFavorite operations or change the source wordbook.
@@ -282,6 +283,25 @@ void main() {
               isTrue,
             );
           });
+        }
+        if (Platform.environment['RUN_SETTINGS_BINDING_PROBE'] == '1') {
+          final sql = sqlite3.open(
+            sandbox.databasePath,
+            mode: OpenMode.readOnly,
+          );
+          try {
+            report['settingsBindingProbe'] = probeSettingsBinding(
+              sandbox.root.path,
+              sql
+                      .select(
+                        "SELECT value FROM settings WHERE key='favorites'",
+                      )
+                      .single['value']
+                  as String,
+            );
+          } finally {
+            sql.dispose();
+          }
         }
         report['failure'] = null;
       } catch (error) {

@@ -1,6 +1,14 @@
 part of 'database_service_native.dart';
 
 extension AppDatabaseServiceCollectionKeys on AppDatabaseService {
+  /// Keep the settings storage class TEXT while binding already encoded bytes.
+  void setSettingUtf8(String key, Uint8List value) {
+    _db.execute(
+      'INSERT OR REPLACE INTO settings (key,value) VALUES (?,CAST(? AS TEXT))',
+      <Object?>[key, value],
+    );
+  }
+
   Object get collectionReadVersion => (
     _db,
     _db.select('PRAGMA data_version').single.values.single,

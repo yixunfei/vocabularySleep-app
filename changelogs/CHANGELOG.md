@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_597-PREPARED-SETTINGS] - 2026-11-06
+
+- 大集合在只读worker完成规范化排序、JSON与UTF-8准备，返回配对不可变成员和字节；595完整有效性检查后在原连接同步写入，CAST保持SQLite TEXT。小集合/custom/Web保留原String语义，无新写者、schema或任务屏障变更。
+- 三轮真实50k完整内容/收藏副本/字段/SQL/源SHA通过，收藏设置5,158,699字节与596逐字节一致。实际写入95.797/25.556/26.666ms，最大启动间隔101.483/41.322/34.154ms；首轮波动未归因，全部保留，不能只取后两轮或称p95/无阻塞。最终启动5.482秒，最大build32.160/raster81.011ms，完整Review就绪3.191秒仍待。
+- 原生四模式绑定探针不支持只读视图明显变慢，保留不可变契约。冻结编码/TEXT/失败传播与9项竞争专项通过；最终全量1754通过19条件跳过（4:51），13文件分析无问题、6项Python校验、格式/diff通过；正式Windows Release74.8秒通过。完整探针、首轮反证及日志SHA见performance_597/regression.json与comparison.json。
+- i18n新增/退休0，无文案调用变化，未重跑文案审计或清历史债务；PROJECT_DOMAIN范围/版本不变。下一项处理实际SQLite同步写入及可证明安全的冗余写入，保持过期/完整修复语义；冷绘制、完整恢复、峰值内存及外部门禁继续。
+
 ## [Unreleased-PLAN_596-STARTUP-TRACE] - 2026-11-06
 
 - 显式Profile Trace新增启动阶段、集合复制/持久化/通知与StringSet整理排序/编码/写入标签，默认及Release关闭，不改保存语义。计时器间隔记录绝对时间；driver可选流式Timeline保留早期事件并补齐尾部。
