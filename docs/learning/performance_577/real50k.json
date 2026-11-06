@@ -1,0 +1,14 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "rows": 50000,
+  "syntheticProgress": 50000,
+  "queueSize": 90,
+  "snapshotMicros": 5881,
+  "backgroundMicros": 255623,
+  "hostTicks": 46,
+  "maxHostTickGapMicros": 26779,
+  "frozenReferenceMatched": true,
+  "selectedMetadataMatched": true,
+  "limitations": "Host isolate event-loop evidence, not UI frames, AOT or device acceptance. Real words with synthetic dense progress; UI integration remains pending.",
+  "sourceUnchanged": true
+}

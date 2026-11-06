@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-06",
+  "targetTests": {
+    "passed": 5,
+    "exitCode": 0
+  },
+  "real50kCombinedTests": {
+    "passed": 6,
+    "seconds": 5,
+    "exitCode": 0
+  },
+  "fullSuite": {
+    "passed": 1672,
+    "skipped": 16,
+    "duration": "4:01",
+    "exitCode": 0
+  },
+  "analysis": "5 files; No issues found; exit0",
+  "format": "5 files unchanged; exit0",
+  "windowsRelease": {
+    "seconds": 14.4,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/UI/AppI18n changes"
+  },
+  "limits": [
+    "Backend contract only; UI integration pending",
+    "Host test uses real words and synthetic dense progress, not AOT/page/device acceptance",
+    "Release entry has no new worker call yet; build is not worker AOT coverage",
+    "Obsolete results are discarded; underlying worker is not cancelled"
+  ],
+  "logs": {
+    "build/learning-577-full-tests.log": "414d6a2207276ea1c55b6e8f41d417a28c3e5fb6a8fae2c176c167e2f4d01ef0",
+    "build/learning-577-release.log": "6d7eb25b4d5277ca3eb76f09daa3008f688d00d3d8d7a06d641e305a32417ec4"
+  }
+}
