@@ -17,6 +17,7 @@ import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
 import 'support/learning_frame_capture.dart';
 import 'support/answer_repeat_capture.dart';
+import 'support/meaning_repeat_capture.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -29,6 +30,10 @@ void main() {
       FlutterSecureStoragePlatform.instance = EmptyProcessSecureStorage();
       HttpOverrides.global = ProfileOfflineHttp();
       expect(profileReal50k, isTrue);
+      final requestedType =
+          Platform.environment['PROFILE_QUESTION_TYPE'] ?? 'flashcard';
+      expect(['flashcard', 'meaning_choice'], contains(requestedType));
+      final meaningMode = requestedType == 'meaning_choice';
       final dataset = await seedProfileDataset(sandbox);
       final errors = FlutterError.onError;
       application.main();
@@ -52,7 +57,7 @@ void main() {
       expect(words.length, 50000);
       final sql = sqlite3.open(sandbox.databasePath, mode: OpenMode.readOnly);
       final targets = sql.select(
-        'SELECT id,word FROM words WHERE wordbook_id=? '
+        'SELECT id,word,meaning,primary_gloss FROM words WHERE wordbook_id=? '
         'ORDER BY sort_index,id LIMIT 101',
         [book.id],
       ).toList();
@@ -75,7 +80,9 @@ void main() {
           await profileUntil(
             tester,
             () =>
-                answerEnabled(tester) &&
+                (meaningMode
+                    ? meaningReady(tester, targets.first)
+                    : answerEnabled(tester)) &&
                 find
                     .text(targets.first['word'] as String)
                     .hitTestable()
@@ -83,7 +90,7 @@ void main() {
                     .isNotEmpty,
           );
         });
-        await captureRepeatedAnswers(
+        await (meaningMode ? captureRepeatedMeanings : captureRepeatedAnswers)(
           tester: tester,
           state: state,
           sql: sql,
@@ -124,6 +131,7 @@ void main() {
             ...dataset,
             ...capture.toJson(),
             'failure': failure,
+            'questionType': meaningMode ? 'meaning_choice' : 'flashcard',
             'samples': samples,
             'expectedCount': 100,
             'initialRetainedWords': initialRetained,
@@ -134,9 +142,10 @@ void main() {
               'pixelRatio': tester.view.devicePixelRatio,
             },
             'limits':
-                'Windows Profile, English flashcard, feedback dialog disabled, first 100 '
+                'Windows Profile, English, feedback dialog disabled, first 100 '
                 'consecutive answers in one full50k session. All samples including first retained. '
-                'ensureVisible and SQL checks outside timing; readiness requires next text and enabled '
+                'SQL checks outside timing; pre-tap ensureVisible outside timing, objective post-response '
+                'ensureVisible inside timing. Readiness requires next identity rendered and enabled '
                 'button hit-testability. 16ms polling gives an observation upper bound. '
                 'Submission wait return is not exact commit time. No other-type/device/p95 population claim.',
           }),

@@ -62,3 +62,46 @@ class FrameValidation(unittest.TestCase):
     def test_early_delivery_rejected(self):
         p=self.page();p['frames'][0]['deliveredAtMicros']=130
         with self.assertRaises(AssertionError):validate_frames(p)
+
+
+def meaning_fixture():
+    p = fixture(); p['questionType'] = 'meaning_choice'
+    for i, sample in enumerate(p['samples']):
+        start = sample['startMicros']-1
+        p['stageIntervals'].append(dict(name=f'feedback-{i}', startMicros=start-50,endMicros=start-10))
+        p['stagesMicros'][f'feedback-{i}'] = 40
+        sample.update(feedbackStartMicros=start-49,feedbackRenderedMicros=20,
+                      feedbackReadyMicros=30,renderedMicros=40)
+    return p
+
+
+class MeaningValidation(unittest.TestCase):
+    def test_separate_feedback_and_next(self):
+        result=validate_samples(meaning_fixture(),list(range(1,102)))
+        self.assertEqual(result['feedback']['count'],100)
+        self.assertEqual(result['feedback']['p95Micros'],30)
+        self.assertTrue(result['feedbackP95Pass'])
+
+    def test_missing_feedback_rejected(self):
+        p=meaning_fixture();p['stageIntervals'].pop()
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_feedback_after_next_rejected(self):
+        p=meaning_fixture();p['stageIntervals'][-1]['endMicros'] += 100
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_feedback_time_outside_stage_rejected(self):
+        p=meaning_fixture();p['samples'][1]['feedbackReadyMicros']=41
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_render_after_ready_rejected(self):
+        p=meaning_fixture();p['samples'][1]['renderedMicros']=80
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_threshold_strict_and_outlier_retained(self):
+        p=meaning_fixture()
+        for i in range(6):
+            p['samples'][i]['feedbackRenderedMicros']=100000
+            p['samples'][i]['feedbackReadyMicros']=100000
+        # Statistics must retain all slow samples rather than trimming them.
+        self.assertEqual(stats([s['feedbackReadyMicros'] for s in p['samples']])['p95Micros'],100000)

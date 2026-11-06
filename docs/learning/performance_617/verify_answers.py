@@ -22,7 +22,11 @@ def validate_samples(page, ids):
     assert len(samples) == 100 and len(ids) >= 101
     intervals = {s['name']: s for s in page['stageIntervals']}
     assert len(intervals) == len(page['stageIntervals'])
-    assert set(intervals) == {'entry', 'exit'} | {f'answer-{i}' for i in range(100)}
+    mode = page.get('questionType', 'flashcard')
+    assert mode in ('flashcard', 'meaning_choice')
+    expected = {'entry', 'exit'} | {f'answer-{i}' for i in range(100)}
+    if mode == 'meaning_choice': expected |= {f'feedback-{i}' for i in range(100)}
+    assert set(intervals) == expected
     sessions = {s['sessionId'] for s in samples}
     assert len(sessions) == 1 and next(iter(sessions))
     for i, sample in enumerate(samples):
@@ -39,13 +43,25 @@ def validate_samples(page, ids):
         assert times[-1] <= end-start
         assert page['stagesMicros'][f'answer-{i}'] == end-start
         if i: assert intervals[f'answer-{i-1}']['endMicros'] <= start
+        if mode == 'meaning_choice':
+            feedback = intervals[f'feedback-{i}']
+            fs, fe = feedback['startMicros'], feedback['endMicros']
+            assert fs <= sample['feedbackStartMicros'] <= fe <= start
+            if i: assert intervals[f'answer-{i-1}']['endMicros'] <= fs
+            rendered, ready = sample['feedbackRenderedMicros'], sample['feedbackReadyMicros']
+            assert type(rendered) is int and type(ready) is int
+            assert 0 <= rendered <= ready <= fe-fs
+            assert page['stagesMicros'][f'feedback-{i}'] == fe-fs
+            assert times[0] <= sample['renderedMicros'] <= times[1]
     ready = stats([s['readyMicros'] for s in samples])
-    return dict(sessionId=next(iter(sessions)), ready=ready,
+    feedback = stats([s['feedbackReadyMicros'] for s in samples]) if mode == 'meaning_choice' else None
+    return dict(sessionId=next(iter(sessions)), questionType=mode, ready=ready,
+                feedback=feedback, feedbackP95Pass=feedback['p95Micros'] < 100000 if feedback else None,
                 submissionWaitReturned=stats([s['submissionWaitReturnedMicros'] for s in samples]),
                 thresholdMicros=100000, desktopSampleP95Pass=ready['p95Micros'] < 100000,
                 firstSample=samples[0], pageBoundarySamples=samples[58:62],
-                limits='Nearest-rank statistics, no warmup removal. Windows flashcard/no-dialog '
-                'sample only; not other question types or physical Android. 16ms readiness '
+                limits='Nearest-rank statistics, no warmup removal. Windows/no-dialog; flashcard '
+                'or meaning_choice according to questionType; no physical Android claim. 16ms readiness '
                 'polling is an observation upper bound; wait return is not exact commit time.')
 
 
@@ -87,6 +103,8 @@ def verify(root, source):
             data = json.loads(payload)
             assert owner == sid and index == i and data['entry']['id'] == ids[i]
             assert data['remembered'] is True
+            assert data['questionType'] == result['questionType']
+            if result['questionType'] == 'meaning_choice': assert data['objectiveCorrect'] is True
         events = db.execute('SELECT word_id FROM word_memory_events ORDER BY id').fetchall()
         assert [e[0] for e in events] == ids[:100]
         assert db.execute('SELECT count(*) FROM practice_writer_lease').fetchone() == (0,)
@@ -94,6 +112,10 @@ def verify(root, source):
     finally: db.close()
     sha = hashlib.sha256(source.read_bytes()).hexdigest()
     assert sha == page['sourceSha256'] == '33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d'
+    if result['questionType'] == 'meaning_choice':
+        feedback_page = dict(page, stageIntervals=[dict(s, name=s['name'].replace('feedback-', 'answer-'))
+            for s in page['stageIntervals'] if s['name'].startswith('feedback-')])
+        result['feedbackFrames'] = validate_frames(feedback_page)
     result.update(answerFrames=validate_frames(page), sourceSha256=sha,
                   durableAnswers=100, completeQueue=50000, integrity='ok',
                   viewport=page['viewport'], initialRetainedWords=page['initialRetainedWords'],
