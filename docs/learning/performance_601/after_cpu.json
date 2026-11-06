@@ -1,0 +1,909 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\decode601-candidate-8e7f6712c655474aaa483ca78aca62aa",
+  "runs": [
+    {
+      "round": 0,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+      "wallMicros": 1515820,
+      "sampleCount": 956,
+      "samplePeriodMicros": 1000,
+      "vmTags": {
+        "Dart": 519,
+        "StringBase_substringUnchecked": 81,
+        "StringBuffer_createStringFromUint16Array": 99,
+        "Unknown native entry": 177,
+        "String_getHashCode": 11,
+        "String_concatRange": 27,
+        "Timeline_reportTaskEvent": 4,
+        "DRT_AllocateArray": 13,
+        "DRT_AllocateObject": 18,
+        "Internal_allocateTwoByteString": 3,
+        "String_charAt": 1,
+        "DRT_AllocateClosure": 2,
+        "Internal_makeFixedListUnmodifiable": 1
+      },
+      "regexStackDepths": {},
+      "truncatedSamples": 0,
+      "topSelf": [
+        {
+          "name": "NtReadFile",
+          "url": "",
+          "selfTicks": 120,
+          "inclusiveTicks": 120
+        },
+        {
+          "name": "decode16",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 39,
+          "inclusiveTicks": 40
+        },
+        {
+          "name": "parseStringToBuffer",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 35,
+          "inclusiveTicks": 219
+        },
+        {
+          "name": "hashCode",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 29,
+          "inclusiveTicks": 29
+        },
+        {
+          "name": "_displayTextNeedsNormalization",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 27,
+          "inclusiveTicks": 27
+        },
+        {
+          "name": "_getValueOrData",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 21,
+          "inclusiveTicks": 70
+        },
+        {
+          "name": "_grow",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/growable_array.dart",
+          "selfTicks": 17,
+          "inclusiveTicks": 23
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x906bff",
+          "url": "",
+          "selfTicks": 13,
+          "inclusiveTicks": 13
+        },
+        {
+          "name": "_insert",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 12,
+          "inclusiveTicks": 37
+        },
+        {
+          "name": "[Stub] _iso_stub_AllocateObjectParameterizedStub",
+          "url": "",
+          "selfTicks": 12,
+          "inclusiveTicks": 12
+        },
+        {
+          "name": "[Stub] _iso_stub_AllocateArrayStub",
+          "url": "",
+          "selfTicks": 12,
+          "inclusiveTicks": 12
+        },
+        {
+          "name": "_set",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 11,
+          "inclusiveTicks": 50
+        },
+        {
+          "name": "==",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 11,
+          "inclusiveTicks": 11
+        },
+        {
+          "name": "parseString",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 10,
+          "inclusiveTicks": 260
+        },
+        {
+          "name": "_findValueOrInsertPoint",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 10,
+          "inclusiveTicks": 10
+        },
+        {
+          "name": "_hashCode",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 9,
+          "inclusiveTicks": 50
+        },
+        {
+          "name": "RtlAllocateHeap",
+          "url": "",
+          "selfTicks": 9,
+          "inclusiveTicks": 9
+        },
+        {
+          "name": "_addPart",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 8,
+          "inclusiveTicks": 20
+        },
+        {
+          "name": "writeCharCode",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 8,
+          "inclusiveTicks": 10
+        },
+        {
+          "name": "mergeFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 8,
+          "inclusiveTicks": 118
+        },
+        {
+          "name": "_init",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 8,
+          "inclusiveTicks": 22
+        },
+        {
+          "name": "_writeString",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 112
+        },
+        {
+          "name": "List.from",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/array_patch.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 7
+        },
+        {
+          "name": "moveNext",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/internal/iterable.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 17
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bb0",
+          "url": "",
+          "selfTicks": 6,
+          "inclusiveTicks": 6
+        },
+        {
+          "name": "addCharToString",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 15
+        },
+        {
+          "name": "parseStringEscape",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 20
+        },
+        {
+          "name": "_getKeyOrData",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 5
+        },
+        {
+          "name": "[]",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/growable_array.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 5
+        },
+        {
+          "name": "write",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 118
+        },
+        {
+          "name": "_getValueOrData",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 7
+        },
+        {
+          "name": "_consumeBuffer",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 104
+        },
+        {
+          "name": "#ffiClosure41",
+          "url": "file:///C:/Users/yixun/AppData/Local/Pub/Cache/hosted/pub.flutter-io.cn/sqlite3-2.9.4/lib/src/ffi/generated/dynamic_library.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 5
+        },
+        {
+          "name": "_lastNonWhitespace",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 4
+        },
+        {
+          "name": "parseDecodedFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 100
+        },
+        {
+          "name": "_populateUnsafe",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 21
+        },
+        {
+          "name": "parse",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 300
+        },
+        {
+          "name": "_substringUnchecked",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 64
+        },
+        {
+          "name": "substring",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 72
+        },
+        {
+          "name": "isEmpty",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/growable_array.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 4
+        }
+      ],
+      "applicationInclusive": [
+        {
+          "name": "sync",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/learning/learning_performance_trace.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 680
+        },
+        {
+          "name": "AppDatabaseServiceWordbookQuery.getFullWordsByIds",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_wordbook_query.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 680
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_wordbook_query.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 595
+        },
+        {
+          "name": "fromMap",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 3,
+          "inclusiveTicks": 524
+        },
+        {
+          "name": "parseExtensionFields",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 392
+        },
+        {
+          "name": "mergeFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 8,
+          "inclusiveTicks": 118
+        },
+        {
+          "name": "parseDecodedFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 100
+        },
+        {
+          "name": "AppDatabaseServiceCore._selectMaps",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_core.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 83
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_wordbook_query.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 83
+        },
+        {
+          "name": "sanitizeDisplayText",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 3,
+          "inclusiveTicks": 80
+        },
+        {
+          "name": "normalizeFieldValue",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 70
+        },
+        {
+          "name": "fields",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 58
+        },
+        {
+          "name": "_sanitizeDisplayTextUncached",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 33
+        },
+        {
+          "name": "buildFieldItemsFromRecord",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 29
+        },
+        {
+          "name": "_displayTextNeedsNormalization",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 27,
+          "inclusiveTicks": 27
+        },
+        {
+          "name": "sanitizeNullable",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 21
+        },
+        {
+          "name": "AppDatabaseServiceCore._rowsAsMaps",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_core.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 18
+        },
+        {
+          "name": "orderFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 17
+        },
+        {
+          "name": "normalizeFieldKey",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 2,
+          "inclusiveTicks": 11
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 9
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 9
+        },
+        {
+          "name": "_mergeFieldMedia",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 8
+        },
+        {
+          "name": "readRecoveryRawContent",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 8
+        },
+        {
+          "name": "_mergeFieldTags",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 7
+        },
+        {
+          "name": "compactFieldStorage",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 5
+        },
+        {
+          "name": "_legacyFieldRecord",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 4
+        },
+        {
+          "name": "isContentKey",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 4
+        },
+        {
+          "name": "equivalentWordFields",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field_equivalence.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 3
+        },
+        {
+          "name": "_decodeWhitelistedEscapes",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 3
+        },
+        {
+          "name": "isWordKey",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 3
+        }
+      ],
+      "limits": "Explicit AOT CPU probe on main isolate after all UI stages. Same production full reader, but not navigation or worker latency. Inclusive stack ticks overlap; native/GC and sampler overhead apply. Native one-frame stacks cannot be attributed to a Dart caller. Do not omit native VM tags or sum inclusive ticks."
+    },
+    {
+      "round": 1,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+      "wallMicros": 1633560,
+      "sampleCount": 944,
+      "samplePeriodMicros": 1000,
+      "vmTags": {
+        "Dart": 548,
+        "String_concatRange": 13,
+        "Unknown native entry": 161,
+        "DLRT_NewMarkingStackBlockProcess": 2,
+        "String_getHashCode": 11,
+        "Internal_allocateTwoByteString": 4,
+        "DRT_AllocateObject": 13,
+        "DRT_AllocateClosure": 1,
+        "DRT_AllocateTypedData": 3,
+        "DRT_AllocateArray": 14,
+        "StringBuffer_createStringFromUint16Array": 93,
+        "StringBase_substringUnchecked": 76,
+        "Timeline_reportTaskEvent": 5
+      },
+      "regexStackDepths": {},
+      "truncatedSamples": 0,
+      "topSelf": [
+        {
+          "name": "NtReadFile",
+          "url": "",
+          "selfTicks": 109,
+          "inclusiveTicks": 109
+        },
+        {
+          "name": "decode16",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 38,
+          "inclusiveTicks": 38
+        },
+        {
+          "name": "_getValueOrData",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 32,
+          "inclusiveTicks": 93
+        },
+        {
+          "name": "hashCode",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 30,
+          "inclusiveTicks": 30
+        },
+        {
+          "name": "_displayTextNeedsNormalization",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 28,
+          "inclusiveTicks": 28
+        },
+        {
+          "name": "parseStringToBuffer",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 23,
+          "inclusiveTicks": 213
+        },
+        {
+          "name": "[Stub] _iso_stub_AllocateObjectParameterizedStub",
+          "url": "",
+          "selfTicks": 20,
+          "inclusiveTicks": 20
+        },
+        {
+          "name": "_hashCode",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 17,
+          "inclusiveTicks": 60
+        },
+        {
+          "name": "_grow",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/growable_array.dart",
+          "selfTicks": 16,
+          "inclusiveTicks": 21
+        },
+        {
+          "name": "_insert",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 16,
+          "inclusiveTicks": 39
+        },
+        {
+          "name": "_addPart",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 14,
+          "inclusiveTicks": 30
+        },
+        {
+          "name": "_set",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 12,
+          "inclusiveTicks": 52
+        },
+        {
+          "name": "==",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 10,
+          "inclusiveTicks": 10
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x906bff",
+          "url": "",
+          "selfTicks": 10,
+          "inclusiveTicks": 10
+        },
+        {
+          "name": "convertSingle",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 9,
+          "inclusiveTicks": 50
+        },
+        {
+          "name": "parse",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 9,
+          "inclusiveTicks": 291
+        },
+        {
+          "name": "_findValueOrInsertPoint",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 9,
+          "inclusiveTicks": 9
+        },
+        {
+          "name": "_substringUncheckedNative",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 9,
+          "inclusiveTicks": 58
+        },
+        {
+          "name": "RtlAllocateHeap",
+          "url": "",
+          "selfTicks": 9,
+          "inclusiveTicks": 9
+        },
+        {
+          "name": "write",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 8,
+          "inclusiveTicks": 129
+        },
+        {
+          "name": "parseString",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 7,
+          "inclusiveTicks": 252
+        },
+        {
+          "name": "substring",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 7,
+          "inclusiveTicks": 70
+        },
+        {
+          "name": "[Stub] _iso_stub_AllocateArrayStub",
+          "url": "",
+          "selfTicks": 7,
+          "inclusiveTicks": 7
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x91a587",
+          "url": "",
+          "selfTicks": 7,
+          "inclusiveTicks": 7
+        },
+        {
+          "name": "mergeFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 138
+        },
+        {
+          "name": "normalizeFieldValue",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 75
+        },
+        {
+          "name": "_populateUnsafe",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 17
+        },
+        {
+          "name": "parseStringEscape",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 18
+        },
+        {
+          "name": "_getValueOrData",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 6
+        },
+        {
+          "name": "[Native] K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Profile\\flutter_windows.dll+0x7f7bb0",
+          "url": "",
+          "selfTicks": 6,
+          "inclusiveTicks": 6
+        },
+        {
+          "name": "_GrowableList",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/growable_array.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 8
+        },
+        {
+          "name": "writeCharCode",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/string_buffer_patch.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 7
+        },
+        {
+          "name": "_lastNonWhitespace",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/string_patch.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 5
+        },
+        {
+          "name": "addCharToString",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/convert_patch.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 12
+        },
+        {
+          "name": "AppDatabaseServiceCore._rowsAsMaps",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_core.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 22
+        },
+        {
+          "name": "_init",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 18
+        },
+        {
+          "name": "[]",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm_shared/lib/compact_hash.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 95
+        },
+        {
+          "name": "NtWaitForAlertByThreadId",
+          "url": "",
+          "selfTicks": 5,
+          "inclusiveTicks": 5
+        },
+        {
+          "name": "[]",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/expando_patch.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 4
+        },
+        {
+          "name": "add",
+          "url": "org-dartlang-sdk:///flutter/third_party/dart/sdk/lib/_internal/vm/lib/growable_array.dart",
+          "selfTicks": 4,
+          "inclusiveTicks": 37
+        }
+      ],
+      "applicationInclusive": [
+        {
+          "name": "sync",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/learning/learning_performance_trace.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 699
+        },
+        {
+          "name": "AppDatabaseServiceWordbookQuery.getFullWordsByIds",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_wordbook_query.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 699
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_wordbook_query.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 606
+        },
+        {
+          "name": "fromMap",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 526
+        },
+        {
+          "name": "parseExtensionFields",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 374
+        },
+        {
+          "name": "mergeFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 138
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_wordbook_query.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 91
+        },
+        {
+          "name": "AppDatabaseServiceCore._selectMaps",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_core.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 90
+        },
+        {
+          "name": "parseDecodedFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 3,
+          "inclusiveTicks": 88
+        },
+        {
+          "name": "sanitizeDisplayText",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 2,
+          "inclusiveTicks": 76
+        },
+        {
+          "name": "normalizeFieldValue",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 6,
+          "inclusiveTicks": 75
+        },
+        {
+          "name": "fields",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 71
+        },
+        {
+          "name": "buildFieldItemsFromRecord",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 3,
+          "inclusiveTicks": 37
+        },
+        {
+          "name": "_sanitizeDisplayTextUncached",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 30
+        },
+        {
+          "name": "_displayTextNeedsNormalization",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 28,
+          "inclusiveTicks": 28
+        },
+        {
+          "name": "orderFieldItems",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 22
+        },
+        {
+          "name": "AppDatabaseServiceCore._rowsAsMaps",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/services/database_service_core.dart",
+          "selfTicks": 5,
+          "inclusiveTicks": 22
+        },
+        {
+          "name": "sanitizeNullable",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 18
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 17
+        },
+        {
+          "name": "normalizeFieldKey",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 12
+        },
+        {
+          "name": "_mergeFieldTags",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 10
+        },
+        {
+          "name": "_mergeFieldMedia",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 6
+        },
+        {
+          "name": "_legacyFieldRecord",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 6
+        },
+        {
+          "name": "<anonymous closure>",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 1,
+          "inclusiveTicks": 6
+        },
+        {
+          "name": "readRecoveryRawContent",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 4
+        },
+        {
+          "name": "compactFieldStorage",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_entry.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 4
+        },
+        {
+          "name": "equivalentWordFields",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field_equivalence.dart",
+          "selfTicks": 2,
+          "inclusiveTicks": 3
+        },
+        {
+          "name": "isContentKey",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 2
+        },
+        {
+          "name": "isWordKey",
+          "url": "file:///K:/workspace/vocabularySleep-app/lib/src/models/word_field.dart",
+          "selfTicks": 0,
+          "inclusiveTicks": 2
+        }
+      ],
+      "limits": "Explicit AOT CPU probe on main isolate after all UI stages. Same production full reader, but not navigation or worker latency. Inclusive stack ticks overlap; native/GC and sampler overhead apply. Native one-frame stacks cannot be attributed to a Dart caller. Do not omit native VM tags or sum inclusive ticks."
+    }
+  ],
+  "rawArtifacts": [
+    {
+      "name": "decode-cpu-0.json",
+      "bytes": 85511784,
+      "sha256": "6510661f8afaa9eaeb9e9bee1c081ef0a1d3d971b4c20469ad06b665b22c2314"
+    },
+    {
+      "name": "decode-cpu-1.json",
+      "bytes": 85508310,
+      "sha256": "54cc57734c28ac6fd86228212e5d6b2d010f55e119f9c9b78f6feccbd7253bc4"
+    }
+  ]
+}

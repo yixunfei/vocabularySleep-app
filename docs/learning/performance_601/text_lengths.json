@@ -1,0 +1,31 @@
+{
+  "sourceDatabase": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\search537-anchor-092a1da1c05e4c209ec2de19308ad7a5\\support\\vocabulary.db",
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "fields": {
+    "normalized_word": {
+      "strings": 50000,
+      "totalUtf16Units": 392972,
+      "maxUtf16Units": 24,
+      "over4096": 0
+    },
+    "source": {
+      "strings": 50000,
+      "totalUtf16Units": 6244051,
+      "maxUtf16Units": 125,
+      "over4096": 0
+    },
+    "source_entry": {
+      "strings": 50000,
+      "totalUtf16Units": 14999636,
+      "maxUtf16Units": 2888,
+      "over4096": 0
+    },
+    "raw": {
+      "strings": 50000,
+      "totalUtf16Units": 4305801,
+      "maxUtf16Units": 2696,
+      "over4096": 0
+    }
+  },
+  "limits": "String fields only, UTF-16 code units matching Dart length. Lists/other values excluded."
+}

@@ -1,0 +1,30 @@
+{
+  "reviewReadyMicros": 2811333,
+  "loadSnapshotMicros": 2751088,
+  "workerMicros": 2522896,
+  "snapshotEnvelopeOutsideWorkerMicros": 228192,
+  "batchCount": 500,
+  "batchTotalMicros": 2506554,
+  "batchPhases": {
+    "select": {
+      "count": 500,
+      "totalMicros": 587114,
+      "maxMicros": 5158
+    },
+    "decode_compact": {
+      "count": 500,
+      "totalMicros": 1909067,
+      "maxMicros": 8995
+    },
+    "field_fallback": {
+      "count": 0,
+      "totalMicros": 0,
+      "maxMicros": 0
+    }
+  },
+  "preparationMicros": [
+    25033
+  ],
+  "eventCount": 400115,
+  "limits": "Inclusive wall spans, not CPU samples. Worker nests inside snapshot; SQL/decode nest inside batches. Envelope outside worker includes scheduling/transfer/order validation; it is not a direct measurement of transfer alone. Stage includes settle; reviewReadyMicros excludes settle. Trace overhead and single runs are not p95."
+}

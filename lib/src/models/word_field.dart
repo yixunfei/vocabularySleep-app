@@ -445,9 +445,32 @@ bool isContentKey(String key) =>
 
 // Stable multiline text needs only trim. NEL is trimmed by String.trimRight
 // but is not part of RegExp's whitespace class. Consecutive LF falls back too.
-final _displayTextNeedsNormalization = RegExp(
-  r'[\x00\r\t\\]| {2}|[\s\u0085]\n',
-);
+bool _displayTextNeedsNormalization(String text) {
+  var previous = -1;
+  for (var i = 0; i < text.length; i++) {
+    final code = text.codeUnitAt(i);
+    if (code == 0 || code == 13 || code == 9 || code == 92) return true;
+    if (code == 32 && previous == 32) return true;
+    if (code == 10 && _displayLineWhitespace(previous)) return true;
+    previous = code;
+  }
+  return false;
+}
+
+// RegExp whitespace plus NEL, matching the original multiline predicate.
+bool _displayLineWhitespace(int code) =>
+    (code >= 9 && code <= 13) ||
+    code == 32 ||
+    code == 0x85 ||
+    code == 0xa0 ||
+    code == 0x1680 ||
+    (code >= 0x2000 && code <= 0x200a) ||
+    code == 0x2028 ||
+    code == 0x2029 ||
+    code == 0x202f ||
+    code == 0x205f ||
+    code == 0x3000 ||
+    code == 0xfeff;
 final _repeatedDisplayBackslashes = RegExp(r'\\{2,}');
 final _displayHorizontalWhitespace = RegExp(r'[ \t]+');
 final _displayExtraNewlines = RegExp(r'\n{3,}');
@@ -478,7 +501,7 @@ String sanitizeDisplayText(String raw) {
 String _sanitizeDisplayTextUncached(String raw) {
   var text = raw;
   if (text.isEmpty) return '';
-  if (!_displayTextNeedsNormalization.hasMatch(text)) return text.trim();
+  if (!_displayTextNeedsNormalization(text)) return text.trim();
 
   if (text.contains('\u0000')) text = text.replaceAll('\u0000', '');
   if (text.contains('\r')) {
@@ -487,12 +510,21 @@ String _sanitizeDisplayTextUncached(String raw) {
   // Check after control-character removal, which may join an escape sequence.
   if (text.contains('\\')) {
     text = _decodeWhitelistedEscapes(text);
-    text = text.replaceAll(_repeatedDisplayBackslashes, '\\');
+    if (text.contains(r'\\')) {
+      text = text.replaceAll(_repeatedDisplayBackslashes, '\\');
+    }
   }
 
-  text = text.replaceAll(_displayHorizontalWhitespace, ' ');
-  text = text.split('\n').map((line) => line.trimRight()).join('\n').trim();
-  text = text.replaceAll(_displayExtraNewlines, '\n\n');
+  // A single space is already canonical; avoid scanning it with a replacer.
+  if (text.contains('\t') || text.contains('  ')) {
+    text = text.replaceAll(_displayHorizontalWhitespace, ' ');
+  }
+  text = text.contains('\n')
+      ? text.split('\n').map((line) => line.trimRight()).join('\n').trim()
+      : text.trim();
+  if (text.contains('\n\n\n')) {
+    text = text.replaceAll(_displayExtraNewlines, '\n\n');
+  }
   return text;
 }
 

@@ -1,0 +1,15 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\decode601-cpu-2d9ebcf89718469fb0b1161ccda27241",
+  "files": [
+    {
+      "name": "dense-collection-profile.json",
+      "bytes": 650193,
+      "sha256": "758d40acc80189e1f197ed85258fa2d2616c9d75122521e4e03ba7c37acf3989"
+    },
+    {
+      "name": "timeline.json",
+      "bytes": 5433573,
+      "sha256": "3dfdad03ac0321d88ddc2491bd07e66d878e4044161d6333f26ce7413ae67bae"
+    }
+  ]
+}

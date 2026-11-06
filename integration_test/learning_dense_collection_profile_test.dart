@@ -25,6 +25,7 @@ import 'support/learning_profile_window.dart';
 import 'support/settings_binding_probe.dart';
 import 'support/dense_settings_fixture.dart';
 import 'support/dense_review_retention.dart';
+import 'support/full_decode_cpu_probe.dart';
 
 // Fixture only: clone all persisted fields before application startup. This
 // does not measure 50k toggleFavorite operations or change the source wordbook.
@@ -293,6 +294,13 @@ void main() {
             title,
             sandbox.root.path,
             retentionRounds,
+          );
+        }
+        if (Platform.environment['RUN_FULL_DECODE_CPU_PROBE'] == '1') {
+          await probeFullDecodeCpu(
+            sandbox.root.path,
+            sandbox.databasePath,
+            bookId,
           );
         }
         final writes = denseSettingsWriteCounts(sandbox.databasePath);

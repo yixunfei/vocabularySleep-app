@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-06",
+  "scope": "Equivalent UTF-16 normalization predicate and no-op cleanup guards; full content preserved",
+  "targetedTests": 68,
+  "pythonVerifierTests": 3,
+  "analysis": {
+    "files": 4,
+    "issues": 0,
+    "exitCode": 0
+  },
+  "format": "4 files unchanged; diff check passed",
+  "fullSuite": {
+    "passed": 1757,
+    "skipped": 20,
+    "duration": "5:01",
+    "exitCode": 0
+  },
+  "release": {
+    "command": "flutter build windows --release --no-pub --target lib/main.dart",
+    "buildSeconds": 82.0,
+    "exitCode": 0,
+    "appSo": "build/windows/x64/runner/Release/data/app.so",
+    "appSoSha256": "468179a3481d115fe8158ad31a0fa2715d15a0a757c39535513b87bdc34d475d"
+  },
+  "native": [
+    {
+      "run": "before CPU",
+      "buildSeconds": 80.7,
+      "runtime": "1:23",
+      "passed": 2
+    },
+    {
+      "run": "candidate CPU",
+      "buildSeconds": 82.2,
+      "runtime": "1:33",
+      "passed": 2
+    },
+    {
+      "run": "candidate 20 rounds",
+      "buildSeconds": 17.0,
+      "runtime": "3:17",
+      "passed": 2
+    }
+  ],
+  "i18n": {
+    "new": 0,
+    "retired": 0,
+    "audit": "No UI/catalog/AppI18n changes; not rerun"
+  },
+  "limits": [
+    "Native Review p95 improves only slightly and spread increases; host microbenchmark does not imply matching navigation gain.",
+    "RSS ending checkpoint higher than PLAN599; no memory improvement or zero-leak claim.",
+    "Full session/recovery after this change, necessary repair writes, cold rendering and device gates remain."
+  ],
+  "logs": [
+    {
+      "path": "build/learning-601-after-rows.log",
+      "sha256": "bb43a951430ffe220d0695c43b4d49cb3179374690c0f46dedccc2cc77301fbf"
+    },
+    {
+      "path": "build/learning-601-analyze-candidate.log",
+      "sha256": "9b8a47c23a917e2c7a2cb48ba2646cf2adeb7bcd7144a9268307610ee8f4473c"
+    },
+    {
+      "path": "build/learning-601-analyze.log",
+      "sha256": "38a6e1684588476defa1d4fd3a2d15e69ea8e102fa8f77f576d8def30ed3d607"
+    },
+    {
+      "path": "build/learning-601-before-content.log",
+      "sha256": "97b57db1378b6a1e1b23bf747c58f1db42a051cfa6ec3b790ad472fbfc18ae82"
+    },
+    {
+      "path": "build/learning-601-before-rows.log",
+      "sha256": "dca5094ca9838f10ce37d9c63f5ae7fb00c37b443d8067f51844d39d6194dec1"
+    },
+    {
+      "path": "build/learning-601-candidate-content.log",
+      "sha256": "e208e01b9e105a9708b4d64fa44823619bd1e9f7fa0d0469713e0fd9b1402c72"
+    },
+    {
+      "path": "build/learning-601-candidate-native.log",
+      "sha256": "cc0952833f003ba05497c12d0e0de5a7d86b348da254122b40ac3e09feca3366"
+    },
+    {
+      "path": "build/learning-601-candidate-tests.log",
+      "sha256": "484e91ec220e6b0c32755aca4fe906e492435cb5cbb4f30325cd1d0965dcf545"
+    },
+    {
+      "path": "build/learning-601-candidate-wait.log",
+      "sha256": "72e209ba4259c04697b1d32167011cc7d6d8508c505b73780c48641aea67b660"
+    },
+    {
+      "path": "build/learning-601-cpu-native.log",
+      "sha256": "5402bbac5907e101f94789246ecb98bebf85b295f988fc049ef62dcee6a03cf8"
+    },
+    {
+      "path": "build/learning-601-decoder-probe.log",
+      "sha256": "f4b92d9cff18b2d24c34b1331ba5a9f3e38087eb335794bed537120984576127"
+    },
+    {
+      "path": "build/learning-601-full.log",
+      "sha256": "d339a8e7285394910d7ee48f10096c047d8412b1d27d19fbf90f7a16e765bac6"
+    },
+    {
+      "path": "build/learning-601-release.log",
+      "sha256": "2b1b6db943a43cfbadb54d224f0e1d6688cd51083a5c359a013cc09a55bdf686"
+    },
+    {
+      "path": "build/learning-601-repeat-content.log",
+      "sha256": "0123d98b097eed677bea2c7a389002049f20ad7f39d50ddf694fb8a0e8c5cf87"
+    },
+    {
+      "path": "build/learning-601-repeat-native.log",
+      "sha256": "e18ea2a3b3b160601041df23e3c1ecd1806803c7982a0e3082c88b2adb893a41"
+    },
+    {
+      "path": "build/learning-601-repeat-retention.log",
+      "sha256": "2f5e54315513809dd295dfc598797c93285f7e2bfcecd45ce4d6ae8172992dfb"
+    },
+    {
+      "path": "build/learning-601-scan-rows.log",
+      "sha256": "69a5c5433f6d6000211cd558b406ee85af802f7f8ca460d2b3cc0e8866d25e15"
+    },
+    {
+      "path": "build/learning-601-scan-tests.log",
+      "sha256": "6d09b02c138441e6aa79f3dd094cba7f5c5361f7eaee8ef77ae170b783ce04e0"
+    }
+  ]
+}
