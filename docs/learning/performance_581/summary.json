@@ -1,0 +1,254 @@
+{
+  "eventCount": 379776,
+  "pairedLearningSpans": 37,
+  "stages": {
+    "enterFullQueue": {
+      "durationMicros": 5894871,
+      "spans": [
+        {
+          "name": "learning.cold.backup",
+          "startOffsetMicros": 1348297,
+          "durationMicros": 3703604,
+          "overlapMicros": 3703604,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.cold.backup_check",
+          "startOffsetMicros": 5055058,
+          "durationMicros": 347197,
+          "overlapMicros": 347197,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.cold.worker_open",
+          "startOffsetMicros": 5051903,
+          "durationMicros": 367350,
+          "overlapMicros": 367350,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.worker.register_recovery",
+          "startOffsetMicros": 5419279,
+          "durationMicros": 462876,
+          "overlapMicros": 462876,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.recovery.register_request",
+          "startOffsetMicros": 5419259,
+          "durationMicros": 462947,
+          "overlapMicros": 462947,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.page.enterFullQueue",
+          "startOffsetMicros": 2,
+          "durationMicros": 5894867,
+          "overlapMicros": 5894867,
+          "crossesBoundary": false
+        }
+      ]
+    },
+    "firstAnswer": {
+      "durationMicros": 98671,
+      "spans": [
+        {
+          "name": "learning.writer.acquire",
+          "startOffsetMicros": 3816,
+          "durationMicros": 1039,
+          "overlapMicros": 1039,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.worker.commit_transaction",
+          "startOffsetMicros": 10842,
+          "durationMicros": 70865,
+          "overlapMicros": 70865,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.submit.roundtrip",
+          "startOffsetMicros": 10818,
+          "durationMicros": 70987,
+          "overlapMicros": 70987,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.tasks.drain",
+          "startOffsetMicros": 81832,
+          "durationMicros": 524,
+          "overlapMicros": 524,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.publish.tasks",
+          "startOffsetMicros": 82739,
+          "durationMicros": 497,
+          "overlapMicros": 497,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.publish.practice",
+          "startOffsetMicros": 83238,
+          "durationMicros": 130,
+          "overlapMicros": 130,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.page.firstAnswer",
+          "startOffsetMicros": 1,
+          "durationMicros": 98669,
+          "overlapMicros": 98669,
+          "crossesBoundary": false
+        }
+      ]
+    },
+    "exitAndCloseWriter": {
+      "durationMicros": 752505,
+      "spans": [
+        {
+          "name": "learning.page.exitAndCloseWriter",
+          "startOffsetMicros": 4,
+          "durationMicros": 752498,
+          "overlapMicros": 752498,
+          "crossesBoundary": false
+        }
+      ]
+    },
+    "resumeThroughSavedList": {
+      "durationMicros": 10071270,
+      "spans": [
+        {
+          "name": "learning.cold.backup",
+          "startOffsetMicros": 19497,
+          "durationMicros": 4752795,
+          "overlapMicros": 4752795,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.cold.backup_check",
+          "startOffsetMicros": 4775443,
+          "durationMicros": 367194,
+          "overlapMicros": 367194,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.cold.worker_open",
+          "startOffsetMicros": 4772294,
+          "durationMicros": 385250,
+          "overlapMicros": 385250,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.worker.read_recovery",
+          "startOffsetMicros": 5180775,
+          "durationMicros": 4358304,
+          "overlapMicros": 4358304,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.recovery.read_request",
+          "startOffsetMicros": 5180759,
+          "durationMicros": 4675686,
+          "overlapMicros": 4675686,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.worker.register_recovery",
+          "startOffsetMicros": 9875045,
+          "durationMicros": 174892,
+          "overlapMicros": 174892,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.recovery.register_request",
+          "startOffsetMicros": 9875018,
+          "durationMicros": 174964,
+          "overlapMicros": 174964,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.page.resumeThroughSavedList",
+          "startOffsetMicros": 2,
+          "durationMicros": 10071266,
+          "overlapMicros": 10071266,
+          "crossesBoundary": false
+        }
+      ]
+    },
+    "secondAnswerAfterResume": {
+      "durationMicros": 70264,
+      "spans": [
+        {
+          "name": "learning.writer.acquire",
+          "startOffsetMicros": 8812,
+          "durationMicros": 551,
+          "overlapMicros": 551,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.worker.commit_transaction",
+          "startOffsetMicros": 14223,
+          "durationMicros": 38687,
+          "overlapMicros": 38687,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.submit.roundtrip",
+          "startOffsetMicros": 14210,
+          "durationMicros": 38768,
+          "overlapMicros": 38768,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.tasks.drain",
+          "startOffsetMicros": 52982,
+          "durationMicros": 1998,
+          "overlapMicros": 1998,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.publish.tasks",
+          "startOffsetMicros": 55605,
+          "durationMicros": 229,
+          "overlapMicros": 229,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.publish.practice",
+          "startOffsetMicros": 55835,
+          "durationMicros": 140,
+          "overlapMicros": 140,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.page.secondAnswerAfterResume",
+          "startOffsetMicros": 1,
+          "durationMicros": 70260,
+          "overlapMicros": 70260,
+          "crossesBoundary": false
+        }
+      ]
+    },
+    "finalExit": {
+      "durationMicros": 711466,
+      "spans": [
+        {
+          "name": "learning.barrier.wait",
+          "startOffsetMicros": 309459,
+          "durationMicros": 6578,
+          "overlapMicros": 6578,
+          "crossesBoundary": false
+        },
+        {
+          "name": "learning.page.finalExit",
+          "startOffsetMicros": 3,
+          "durationMicros": 711461,
+          "overlapMicros": 711461,
+          "crossesBoundary": false
+        }
+      ]
+    }
+  },
+  "limits": "Nested spans overlap: do not add durations. Trace adds overhead; single Windows lifecycle is not operation p95 or CPU percentage."
+}

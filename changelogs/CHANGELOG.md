@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_581-RECOVERY-WALL-TIME] - 2026-11-06
+
+- 当前真实50k恢复Timeline：总10.071秒，安全备份4.753秒、worker打开0.385秒、读取请求4.676秒（worker内4.358秒）、重新注册0.175秒；嵌套区间不累加。下一步优先批量完整词条读取，保留备份完整检查与既有565缓存取舍。
+- 379776事件/37个learning区间完整配对，1473帧与Animator编号匹配最大差3us；进入/恢复无慢帧，采样前29.818ms构建/81.356ms栅格慢帧保留。Profile85.7秒、原生2项1:02及Python2项通过，完整队列/恢复/回执/租约/SQL/源SHA独立通过。
+- 仅诊断，证据见PLAN_581/performance_581；无生产或i18n改动，新增/退休key0，不重复579全量/Release与i18n。单次Windows带trace不作为优化收益或跨端达标。
+
 ## [Unreleased-PLAN_580-FULL-QUEUE-ASYNC-REGRESSION] - 2026-11-06
 
 - 异步卡片后真实50k完整进入/两次答题/退出/恢复Windows Profile通过，构建78.8秒、流程1:05；独立50000ID队列/定义、cursor2、两回执事件、租约0、SQL完整性及源SHA通过。
