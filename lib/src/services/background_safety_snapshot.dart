@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:developer' as developer;
 
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
@@ -17,12 +18,50 @@ Future<String> createBackgroundSafetySnapshot({
   if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(fileStem)) {
     throw ArgumentError.value(fileStem, 'fileStem');
   }
+  if (LearningPerformanceTrace.enabled) {
+    return _createProfiledSnapshot(sourcePath, backupDirectory, fileStem);
+  }
   return Isolate.run(
     () => _createSnapshot(sourcePath, backupDirectory, fileStem),
   );
 }
 
-String _createSnapshot(String sourcePath, String directory, String stem) {
+Future<String> _createProfiledSnapshot(
+  String sourcePath,
+  String directory,
+  String stem,
+) async {
+  final result = await Isolate.run(() {
+    final timings = <String, int>{};
+    final path = _createSnapshot(sourcePath, directory, stem, timings);
+    return (path: path, timings: timings);
+  });
+  // Emit from the surviving caller, not from a worker whose timeline buffer
+  // may vanish on exit. No paths, credentials or word content are included.
+  developer.postEvent('learning.snapshot.completed', result.timings);
+  return result.path;
+}
+
+T _snapshotStep<T>(
+  String name,
+  T Function() action,
+  Map<String, int>? timings,
+) {
+  if (timings == null) return action();
+  timings['${name}StartMicros'] = developer.Timeline.now;
+  try {
+    return LearningPerformanceTrace.sync('snapshot.$name', action);
+  } finally {
+    timings['${name}EndMicros'] = developer.Timeline.now;
+  }
+}
+
+String _createSnapshot(
+  String sourcePath,
+  String directory,
+  String stem, [
+  Map<String, int>? timings,
+]) {
   final parent = Directory(directory)..createSync(recursive: true);
   // A per-attempt directory prevents collisions and makes cleanup ownership
   // explicit. Only a verified and sanitized .db becomes visible in the parent.
@@ -32,10 +71,11 @@ String _createSnapshot(String sourcePath, String directory, String stem) {
     final source = sqlite3.open(sourcePath, mode: OpenMode.readOnly);
     try {
       source.execute('PRAGMA busy_timeout=5000');
-      LearningPerformanceTrace.sync(
-        'snapshot.vacuum',
+      _snapshotStep(
+        'vacuum',
         () =>
             source.execute("VACUUM INTO '${stagedPath.replaceAll("'", "''")}'"),
+        timings,
       );
     } finally {
       source.dispose();
@@ -71,9 +111,10 @@ String _createSnapshot(String sourcePath, String directory, String stem) {
       }
       // VACUUM INTO already omitted source free pages; secure_delete erases
       // replaced credential bytes without a second full-database compaction.
-      final integrity = LearningPerformanceTrace.sync(
-        'snapshot.integrity',
+      final integrity = _snapshotStep(
+        'integrity',
         () => snapshot.select('PRAGMA integrity_check'),
+        timings,
       );
       if (integrity.length != 1 || integrity.single.values.single != 'ok') {
         throw StateError('Snapshot integrity check failed');
@@ -86,9 +127,10 @@ String _createSnapshot(String sourcePath, String directory, String stem) {
       '${stem}_${p.basename(staging.path)}.db',
     );
     if (File(target).existsSync()) throw StateError('Snapshot target exists');
-    LearningPerformanceTrace.sync(
-      'snapshot.publish',
+    _snapshotStep(
+      'publish',
       () => File(stagedPath).renameSync(target),
+      timings,
     );
     return target;
   } finally {

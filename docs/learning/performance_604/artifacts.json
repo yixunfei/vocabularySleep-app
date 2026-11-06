@@ -1,0 +1,30 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full604-87fb4990977444bbb1b20ccd6156eb8a",
+  "files": [
+    {
+      "name": "full-queue-profile.json",
+      "bytes": 444113,
+      "sha256": "ba034fcabb6fd19762670e5899438d59edc208a2e650d1a0c1cde7d225ae4313"
+    },
+    {
+      "name": "timeline.json",
+      "bytes": 56237554,
+      "sha256": "e3a0444531b57e8ab8c3705db8f800562dc1ecf277364ce4697961a25b048444"
+    },
+    {
+      "name": "snapshot-timings.json",
+      "bytes": 393,
+      "sha256": "beafc88c4c5323fd414c9097f2bcb6849aaa790e4726a501c198767608fa4e93"
+    },
+    {
+      "name": "full-queue-independent.json",
+      "bytes": 402,
+      "sha256": "cfeabf83c3ae8a9fa72878d35eff623a05f0d09d287fb3fa092e1bc486d17609"
+    },
+    {
+      "name": "returned-backup-summary.json",
+      "bytes": 1303,
+      "sha256": "e0f83fb76f0f3bdb54affd05a94babb93681eacdf1edf792a126f0920b3f69f5"
+    }
+  ]
+}

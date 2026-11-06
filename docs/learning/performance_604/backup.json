@@ -1,0 +1,39 @@
+{
+  "stages": {
+    "enterFullQueue": {
+      "backupMicros": 3416293,
+      "phasesMicros": {
+        "vacuum": 1113722,
+        "integrity": 2291317,
+        "publish": 2072
+      },
+      "otherEnvelopeMicros": 9182,
+      "actualWorkerTimes": {
+        "vacuumStartMicros": 27443384102,
+        "vacuumEndMicros": 27444497824,
+        "integrityStartMicros": 27444499553,
+        "integrityEndMicros": 27446790870,
+        "publishStartMicros": 27446791199,
+        "publishEndMicros": 27446793271
+      }
+    },
+    "resumeThroughSavedList": {
+      "backupMicros": 4080458,
+      "phasesMicros": {
+        "vacuum": 1807343,
+        "integrity": 2263780,
+        "publish": 1536
+      },
+      "otherEnvelopeMicros": 7799,
+      "actualWorkerTimes": {
+        "vacuumStartMicros": 27448678923,
+        "vacuumEndMicros": 27450486266,
+        "integrityStartMicros": 27450487317,
+        "integrityEndMicros": 27452751097,
+        "publishStartMicros": 27452751436,
+        "publishEndMicros": 27452752972
+      }
+    }
+  },
+  "limits": "Actual worker clock readings transported with successful result and emitted by parent Extension event; not reconstructed Timeline samples. Other envelope includes scheduling, opens, sanitization, close and cleanup; not pure transfer. Single run is not p95."
+}

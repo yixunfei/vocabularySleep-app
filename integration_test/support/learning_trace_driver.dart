@@ -18,7 +18,19 @@ Future<void> main() async {
   final streamEnabled = Platform.environment['LEARNING_TRACE_STREAM'] == '1';
   final streamed = <Map<String, dynamic>>[];
   StreamSubscription<dynamic>? subscription;
+  StreamSubscription<dynamic>? extensionSubscription;
+  final snapshotTimings = <Map<String, dynamic>>[];
   try {
+    extensionSubscription = driver.serviceClient.onExtensionEvent.listen((
+      event,
+    ) {
+      if (event.extensionKind == 'learning.snapshot.completed') {
+        snapshotTimings.add(
+          Map<String, dynamic>.from(event.extensionData!.data),
+        );
+      }
+    });
+    await driver.serviceClient.streamListen('Extension');
     if (streamEnabled) {
       subscription = driver.serviceClient.onTimelineEvent.listen((event) {
         for (final item in event.timelineEvents ?? []) {
@@ -55,10 +67,15 @@ Future<void> main() async {
       output['tailEventCount'] = tail.length;
     }
     File('${root.path}/timeline.json').writeAsStringSync(jsonEncode(output));
+    File(
+      '${root.path}/snapshot-timings.json',
+    ).writeAsStringSync(jsonEncode(snapshotTimings));
     if (!response.allTestsPassed) {
       throw StateError(response.formattedFailureDetails);
     }
   } finally {
+    await extensionSubscription?.cancel();
+    await driver.serviceClient.streamCancel('Extension');
     await subscription?.cancel();
     if (streamEnabled) await driver.serviceClient.streamCancel('Timeline');
     await driver.close();

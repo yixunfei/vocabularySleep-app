@@ -1,0 +1,14 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full604-87fb4990977444bbb1b20ccd6156eb8a",
+  "words": 50000,
+  "queueAndDefinitionIds": 50000,
+  "cursor": 2,
+  "status": "paused",
+  "receipts": 2,
+  "events": 2,
+  "leaseCount": 0,
+  "integrity": "ok",
+  "sourceUnchanged": true,
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "recoveredContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+}

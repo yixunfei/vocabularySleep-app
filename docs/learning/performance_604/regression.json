@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-06",
+  "scope": "Explicit trace worker timestamps returned to parent; default/Release original string path",
+  "targetTests": {
+    "default": 25,
+    "traceEnabled": 25
+  },
+  "pythonVerifierTests": 3,
+  "analysis": "2 files no issues; format unchanged; diff passed",
+  "native": {
+    "buildSeconds": 83.5,
+    "duration": "1:00",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "release": {
+    "seconds": 76.7,
+    "exitCode": 0,
+    "appSoSha256": "994ca1cf8dd0d6cd0e75f7a1e426e24731705e37d119b5c058bf10e0aeb44a6f"
+  },
+  "fullSuite": "Not repeated for diagnostic-only changes; last actual PLAN601: 1757 passed/20 skipped",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "No UI/catalog/AppI18n change; not rerun"
+  },
+  "logs": [
+    {
+      "path": "build/learning-604-analyze.log",
+      "sha256": "a7409673bdb392347406d108f582bbe821166418099cdf523b89be1261919ac6"
+    },
+    {
+      "path": "build/learning-604-backup.log",
+      "sha256": "945a2149bc0d73fe0ab916cd83ee1990255df11c824cbc3cf0ed97ae32cbcfa2"
+    },
+    {
+      "path": "build/learning-604-native.log",
+      "sha256": "4d10eb4640816089e44a77646f9027cebec0c6b068fe19af48ec9d2cd858e175"
+    },
+    {
+      "path": "build/learning-604-release.log",
+      "sha256": "e33c7704e347597e2b71a08b606560c4d2cfbc7e9db421c2e23f593eadb9691a"
+    },
+    {
+      "path": "build/learning-604-summary.log",
+      "sha256": "06b7e9c96a31ffe8f27082200c9c95bfde8ea7aa5ccd509679d347c143d5a7f8"
+    },
+    {
+      "path": "build/learning-604-target.log",
+      "sha256": "66532791600cf90007a947d6ce3de657af8b48bced2618a55eaecffce8154cc6"
+    },
+    {
+      "path": "build/learning-604-trace-target.log",
+      "sha256": "df1971329e9ae7d82afd685b2bc621f813a8ee76a98e764a00199301c1191496"
+    },
+    {
+      "path": "build/learning-604-verify.log",
+      "sha256": "4b22e1109226428038ea1e077bbc42c0b04faa79914f7f63b946d4ed99b2c9f1"
+    }
+  ]
+}
