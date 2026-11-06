@@ -11,6 +11,8 @@
 
 ## 当前进度（2026-11-06，继续开发从这里开始）
 
+**2026-11-06 密集收藏成员完整性修复与Review诊断**：[PLAN_592](PLAN_592_真实50k密集收藏与Review诊断.md)真实50000收藏启动仅恢复100的缺陷已修复：特殊收藏/任务显式100条分批读完、只保留身份key。203条回归RED→GREEN、22联合、真实50000完整Review内容SHA/副本/字段/SQL/源SHA通过。最终全量1722通过17跳过（4并发5:13）、分析0 error/warning与5既有info、Release85秒；首次全量进程worker超时两失败及单独20项通过均保留，[证据](../docs/learning/performance_592/regression.json)。**下一项Review排序准备**：密集到期/弱项/字母排序build80.253/97.759/27.283ms，Review就绪3.207秒；同步成员扫描/OFFSET、首轮raster及真机等仍待，不能称整体完成。i18n新增/退休0。
+
 **2026-11-06 真实50k进度页冷打开诊断**：[PLAN_591](PLAN_591_真实50k进度页冷打开诊断.md)两次Windows原生各六次progress打开、各319帧，就绪201.821–228.638ms，最大build6.839/6.254ms、零慢build，首轮raster27.877/26.634ms各一慢帧。50000源词/三收藏副本/匹配ID/SQL/源SHA两次独立通过，[证据](../docs/learning/performance_591/regression.json)。首次45秒就绪超时未归因，补诊断后两次通过不等于修复；失败证据保留。仅诊断，无产品改动，不重跑全量/正式Release。**下一项密集集合与Review准备**，当前无历史进度的稀疏页不代表密集报表，主计划及外部门禁继续。
 
 **2026-11-06 整体验收门禁复核**：[PLAN_590](PLAN_590_整体验收证据与剩余门禁复核.md)已将[验收总表](../docs/learning/LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md)更新至589，保留历史与失败记录，当前1721通过17跳过为589既有结果，本轮仅文档核查。20处当前引用存在、15个JSON解析及差异检查通过。**下一项明确为真实50k progress入口/密集集合/Review准备诊断**：589仅freePractice三收藏，不能由共享gate外推。完整恢复约10秒、首次raster、长时内存和真机/IME/TTS/真实AI门禁继续；不重复下载真实素材或再次优化同一已通过冷构建场景，canonical及旧owner兼容仍暂缓，整体未完成。

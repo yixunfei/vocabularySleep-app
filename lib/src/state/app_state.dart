@@ -3243,10 +3243,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         .cast<Wordbook?>()
         .firstOrNull;
     if (favoritesBook != null) {
-      _favorites = _wordbookRepository
-          .getWords(favoritesBook.id)
-          .map((item) => item.collectionReferenceKey)
-          .toSet();
+      _favorites = _readSpecialCollectionKeys(favoritesBook.id);
       _persistSpecialWordSet('favorites', _favorites);
     } else {
       _favorites = <String>{};
@@ -3257,10 +3254,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         .cast<Wordbook?>()
         .firstOrNull;
     if (taskBook != null) {
-      _taskWords = _wordbookRepository
-          .getWords(taskBook.id)
-          .map((item) => item.collectionReferenceKey)
-          .toSet();
+      _taskWords = _readSpecialCollectionKeys(taskBook.id);
       _persistSpecialWordSet('taskWords', _taskWords);
     } else {
       _taskWords = <String>{};

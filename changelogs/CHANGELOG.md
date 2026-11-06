@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_592-COMPLETE-COLLECTION-MEMBERSHIP] - 2026-11-06
+
+- 修复启动/特殊词书刷新时收藏与任务成员仅恢复前100条：原getWords使用默认limit=100，现显式100条读至末尾，跨批只保留完整身份key，保留raw-only身份和既有同步发布时序。没有用整库词条物化替代分页；完整同步扫描与OFFSET成本仍待优化。
+- 203条磁盘启动/刷新回归先失败后通过，22项联合通过。真实50000收藏原生首次实证只恢复100；修复后完整50000源词+50000收藏副本、每库241895字段、全部Review内容冻结SHA、SQL与源SHA独立通过，Profile75.7秒/流程1:06/两项通过。
+- 密集progress/freePractice就绪609.884/540.686ms，Review3.206885秒；初始Review最大build15.722ms，随后到期/弱项/字母排序80.253/97.759/27.283ms各一慢帧。progress首轮raster30.557ms仍在；下一项修复Review排序准备，非整体性能通过。
+- 首次全量1720通过17跳过2失败（4:08）：进程恢复worker30秒超时及清理文件占用；单独20项7秒通过，再以4并发全量1722通过17跳过（5:13）。未改测试断言/超时，所有失败日志保留。
+- 四文件分析0 error/0 warning、5条未改构造函数既有info（命令退出1），格式/diff通过；正式Windows Release85秒通过。i18n新增/退休0，无运行时文案改动，不重跑审计；PROJECT_DOMAIN范围/版本/schema不变。见PLAN_592/performance_592，真机与其他未验项继续保留。
+
 ## [Unreleased-PLAN_591-PROGRESS-PROFILE] - 2026-11-06
 
 - 原生真实50k采样支持实际progress入口，单独记录点击至集合就绪（排除400ms停留），失败记录生命周期/加载状态/可见文本及gate可见性；不改产品逻辑。
