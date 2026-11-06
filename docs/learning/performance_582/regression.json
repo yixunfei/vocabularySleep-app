@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-06",
+  "medians": {
+    "True": {
+      "sqlMicros": 369113,
+      "copyMicros": 36719,
+      "decodeMicros": 2531113,
+      "fieldsMicros": 157676
+    },
+    "False": {
+      "sqlMicros": 385026,
+      "copyMicros": 2,
+      "decodeMicros": 2515002,
+      "fieldsMicros": 156381
+    }
+  },
+  "decision": "Keep production Map path: no clear material benefit from direct Row; prioritize JSON decoding and field construction.",
+  "realTest": {
+    "passed": 1,
+    "duration": "0:33",
+    "exitCode": 0
+  },
+  "defaultTest": "1 conditional skip, exit0",
+  "analysis": "No issues found, exit0",
+  "initialProbe": "Map.from approximation; replaced by production-equivalent column loop; initial logs retained",
+  "productionChanges": false,
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "No relevant changes; not repeated"
+  },
+  "fullSuiteAndRelease": "Not repeated: diagnostic-only, PLAN579 retained",
+  "logs": {
+    "build/learning-582-test.log": "27fcaac7b836eec3cf8b0e7a4e7432c4ee88e5734fd63aaf3a8acdadc71f08c9",
+    "build/learning-582-default.log": "43162ddf74d3a26422d0fa3b6f1bb0f38cedbe2861fabd2adc8bbb508086f928",
+    "build/learning-582-analysis.log": "61bf861cef7ca9f198f983b55b71ecde06cc8c99714f9d698ac69f026effecfc",
+    "build/learning-582-mapfrom-initial.log": "dca5094ca9838f10ce37d9c63f5ae7fb00c37b443d8067f51844d39d6194dec1"
+  }
+}
