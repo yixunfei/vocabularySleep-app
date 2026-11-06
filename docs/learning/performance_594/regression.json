@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-06",
+  "scope": "Standalone readonly special-collection scan; not wired to AppState",
+  "real50k": "native_host.json",
+  "intermediate": "deep_matcher_host.json",
+  "sourceUnchanged": true,
+  "queryPlan": "SEARCH words USING INDEX idx_words_wordbook (wordbook_id=? AND rowid>?)",
+  "failures": [
+    "Initial 30-second real50k timeout without phase diagnostics; later deep Set matcher costs exposed.",
+    "Initial fallback oracle expected raw prefix but original summary derives gloss.",
+    "Initial full run: 1741 passed, 18 skipped, 1 fixture failure; entry_json needed word to enter structured decode."
+  ],
+  "targeted": {
+    "passed": 16,
+    "structuredFixtureRetest": 2
+  },
+  "analysis": {
+    "files": 5,
+    "result": "No issues found"
+  },
+  "i18n": {
+    "new": 0,
+    "retired": 0,
+    "audit": "Not rerun: no UI text/catalog/call changes"
+  },
+  "build": "No native profile or release rebuild for standalone unused reader; latest actual application Release remains PLAN593.",
+  "limits": [
+    "No page responsiveness or Android claim",
+    "43195/50000 top-level UIDs absent; full identity fallback retained",
+    "Two reads of same real source book; synthetic tests cover distinct books",
+    "AppState coalescing, generation/barrier/database validity and disposal remain next step"
+  ],
+  "logs": [
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-real50k.log",
+      "sha256": "b02f971cc288635830407627f60b30f79b36ce362f326bd353e2bcda82488556"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-real50k-final.log",
+      "sha256": "cbcf05357602b7e44879293e1111fbc3f7f010c130c6ad4b555d814277a863f8"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-real50k-hashed.log",
+      "sha256": "93d669faecfcadf81aa5d67c7d7031b06bcc21c354e393f78142e646ac340e54"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-fallback.log",
+      "sha256": "5c4e3ceddb7e663efd78231c96a7c4946d4fc16403ac0ca7d15dd99ff04b88c8"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-fallback-final.log",
+      "sha256": "d7541d0cc75cbe3dd629d2eb026a61fd8a708dba6b71055b7d4afd51c191a18e"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-fallback-structured.log",
+      "sha256": "e64f6cc862a43825ecf4fb3e19d848c01222630c5ef81fb3187a1105a531043d"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-full.log",
+      "sha256": "8325cc129dd0e8fcfa926d8c8ad6e17c1a764c31662a5a117e6d6f2fd97d2ff0"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-targeted.log",
+      "sha256": "4c325ee41ab56946f42936d8146cdaa0945e31bf754aa7bed9e176daf5af2e48"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-analyze-final.log",
+      "sha256": "10166745ee81a5247f23b176eff8709d4f32df8c5e019a4a10c8f1b0eff01608"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-594-full-final.log",
+      "sha256": "b474b0dac69aab62316753bee8708256dd1801a0727b31b2070a5e3028aaf4a6"
+    }
+  ],
+  "fullSuite": {
+    "command": "flutter test --no-pub --concurrency=4",
+    "passed": 1742,
+    "skipped": 18,
+    "duration": "4:52",
+    "exitCode": 0
+  }
+}

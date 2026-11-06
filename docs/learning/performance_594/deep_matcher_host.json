@@ -1,0 +1,22 @@
+{
+  "source": "L:/workspace/vocabularySleep-app-diagnostics/practice_process_runs/search537-anchor-092a1da1c05e4c209ec2de19308ad7a5/support/vocabulary.db",
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "bookId": 4,
+  "keysPerBook": 50000,
+  "baselineOneBookMicros": 7119691,
+  "samples": [
+    {
+      "twoBookMicros": 11427577,
+      "timerTicks": 2285
+    },
+    {
+      "twoBookMicros": 12455797,
+      "timerTicks": 2490
+    },
+    {
+      "twoBookMicros": 12648190,
+      "timerTicks": 2529
+    }
+  ],
+  "limits": "Host readonly worker; two scans of same real book, not two independent special books. No AppState connection or frame/performance gate claim."
+}

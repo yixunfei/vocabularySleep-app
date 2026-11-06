@@ -41,6 +41,7 @@ part 'database_service_core.dart';
 part 'database_service_practice_persistence.dart';
 part 'database_service_schema.dart';
 part 'database_service_learning_plan.dart';
+part 'database_service_collection_keys.dart';
 
 class WordbookMergeResult {
   const WordbookMergeResult({
