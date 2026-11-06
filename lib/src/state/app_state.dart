@@ -360,6 +360,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // Deferred large books are paged synchronously by the library surface.
   // Keep a small LRU of already-read pages so unrelated state notifications
   // do not issue the same SQLite query again on the UI isolate.
+  static const int _maxVisibleWordsPageSize = 100;
   static const int _maxDeferredWordbookPageCacheEntries = 8;
   static const int _maxDeferredWordbookPageCacheWords = 240;
   final LinkedHashMap<String, List<WordEntry>> _deferredWordbookPageCache =
@@ -981,7 +982,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
+  /// Page reads are bounded; whole-book consumers use explicit load/snapshot APIs.
   List<WordEntry> getVisibleWordsPage({required int limit, int offset = 0}) {
+    if (limit <= 0) return const <WordEntry>[];
+    RangeError.checkValueInInterval(
+      limit,
+      1,
+      _maxVisibleWordsPageSize,
+      'limit',
+    );
+    offset = math.max(0, offset);
     final selectedWordbook = _selectedWordbook;
     if (selectedWordbook == null) {
       return const <WordEntry>[];
@@ -1028,25 +1038,19 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     required int limit,
     required int offset,
   }) {
-    final normalizedLimit = limit.clamp(0, 100000).toInt();
-    // A page coordinate must not alias earlier rows in a larger wordbook.
-    final normalizedOffset = math.max(0, offset);
-    if (normalizedLimit == 0) {
-      return const <WordEntry>[];
-    }
     final baseKey =
         '${wordbook.id}|$_wordsVersion|${_searchMode.name}|'
         '$_searchQuery';
-    if (normalizedOffset == 0) {
+    if (offset == 0) {
       final cached = _deferredWordbookPageCache[baseKey];
       if (cached != null &&
-          (cached.length >= normalizedLimit ||
+          (cached.length >= limit ||
               _deferredWordbookPageCompleteKeys.contains(baseKey))) {
         _touchDeferredWordbookPage(baseKey, cached);
-        return cached.sublist(0, normalizedLimit.clamp(0, cached.length));
+        return cached.sublist(0, limit.clamp(0, cached.length));
       }
       final existing = cached ?? const <WordEntry>[];
-      final requestedAdditional = normalizedLimit - existing.length;
+      final requestedAdditional = limit - existing.length;
       final additional = requestedAdditional <= 0
           ? const <WordEntry>[]
           : _queryDeferredWordbookEntries(
@@ -1065,12 +1069,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       } else {
         _deferredWordbookPageCompleteKeys.remove(baseKey);
       }
-      return merged.length <= normalizedLimit
-          ? merged
-          : merged.sublist(0, normalizedLimit);
+      return merged.length <= limit ? merged : merged.sublist(0, limit);
     }
 
-    final pageKey = '$baseKey|offset:$normalizedOffset|limit:$normalizedLimit';
+    final pageKey = '$baseKey|offset:$offset|limit:$limit';
     final cached = _deferredWordbookPageCache[pageKey];
     if (cached != null) {
       _touchDeferredWordbookPage(pageKey, cached);
@@ -1078,8 +1080,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     final page = _queryDeferredWordbookEntries(
       wordbook,
-      limit: normalizedLimit,
-      offset: normalizedOffset,
+      limit: limit,
+      offset: offset,
     );
     if (page.length <= _maxDeferredWordbookPageCacheWords) {
       _touchDeferredWordbookPage(pageKey, page);
@@ -1101,7 +1103,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         offset: offset,
       );
     }
-    if (_shouldUseLiteWordQueries(wordbook) && limit <= 100) {
+    if (_shouldUseLiteWordQueries(wordbook) &&
+        limit <= _maxVisibleWordsPageSize) {
       final cursor = _deferredWordbookCursors.find(wordbook.id, offset, limit);
       final anchor = offset > 0
           ? _deferredWordbookCursors.findAnchor(wordbook.id, offset, limit)

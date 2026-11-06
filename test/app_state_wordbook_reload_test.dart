@@ -22,6 +22,7 @@ class _ReloadRepository extends DatabaseWordbookRepository {
   _ReloadRepository(super.database);
   int wholeBookReads = 0;
   int idPageReads = 0;
+  int directPageReads = 0;
   int historyQueries = 0;
   int rankQueries = 0;
 
@@ -85,6 +86,16 @@ class _ReloadRepository extends DatabaseWordbookRepository {
 
   Future<void> Function()? beforeSnapshot;
   Future<void> Function(int)? beforeRead;
+
+  @override
+  List<WordEntry> getWordsLite(
+    int wordbookId, {
+    int limit = 100,
+    int offset = 0,
+  }) {
+    directPageReads++;
+    return super.getWordsLite(wordbookId, limit: limit, offset: offset);
+  }
 
   @override
   List<WordEntry> getWordsLiteByIds(int wordbookId, List<int> ids) {
@@ -624,6 +635,77 @@ void main() {
     await first;
     expect(playback.prepareCalls, 1);
   });
+
+  for (final scope in ['deferred', 'loaded', 'search', 'small-search']) {
+    test(
+      'visible page contract bounds $scope without silent truncation',
+      () async {
+        if (scope == 'loaded') await state.loadSelectedWordbook();
+        if (scope == 'small-search') {
+          await database.importWordbook(
+            sourcePath: 'custom:small-page',
+            name: 'Small',
+            entries: [
+              for (var i = 0; i < 3; i++)
+                WordEntryPayload(word: 'entry1-$i', fields: const []),
+            ],
+          );
+          final small = database.getWordbooks().singleWhere(
+            (b) => b.path == 'custom:small-page',
+          );
+          await state.selectWordbook(small);
+        }
+        final search = scope.contains('search');
+        if (search) {
+          await state.setSearchCriteria(query: 'entry1', mode: SearchMode.word);
+        }
+        final reads = (
+          repository.directPageReads,
+          repository.idPageReads,
+          repository.wholeBookReads,
+        );
+        for (final limit in [101, 100000]) {
+          expect(
+            () => state.getVisibleWordsPage(limit: limit),
+            throwsRangeError,
+          );
+        }
+        expect(state.getVisibleWordsPage(limit: 0), isEmpty);
+        expect(state.getVisibleWordsPage(limit: -1), isEmpty);
+        expect((
+          repository.directPageReads,
+          repository.idPageReads,
+          repository.wholeBookReads,
+        ), reads);
+        final id = state.selectedWordbook!.id;
+        for (final offset in [0, 100]) {
+          final expected = search
+              ? database.searchWordsLite(
+                  id,
+                  query: 'entry1',
+                  mode: 'word',
+                  limit: 100,
+                  offset: offset,
+                )
+              : database.getWordsLite(id, limit: 100, offset: offset);
+          expect(
+            state
+                .getVisibleWordsPage(limit: 100, offset: offset)
+                .map((w) => w.id),
+            expected.map((w) => w.id),
+          );
+        }
+        expect(
+          state.getVisibleWordsPage(limit: 100, offset: -1).map((w) => w.id),
+          state.getVisibleWordsPage(limit: 100).map((w) => w.id),
+        );
+        if (scope == 'deferred' || scope == 'search') {
+          expect(state.selectedWordbookLoaded, isFalse);
+          expect(state.words, isEmpty);
+        }
+      },
+    );
+  }
 
   for (final scope in ['deferred', 'loaded', 'search']) {
     test('prefix target position uses bounded $scope scope', () async {

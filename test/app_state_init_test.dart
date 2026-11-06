@@ -157,19 +157,6 @@ class _MemoryDatabaseService extends AppDatabaseService {
   List<DownloadedAmbientSoundInfo> getDownloadedAmbientSounds() {
     return const <DownloadedAmbientSoundInfo>[];
   }
-
-  List<String> getWordTexts(
-    int wordbookId, {
-    int limit = 100000,
-    int offset = 0,
-  }) {
-    final words = _wordsByWordbookId[wordbookId] ?? const <WordEntry>[];
-    return words
-        .skip(offset)
-        .take(limit)
-        .map((item) => item.word)
-        .toList(growable: false);
-  }
 }
 
 class _CountingPracticeRepository implements PracticeRepository {

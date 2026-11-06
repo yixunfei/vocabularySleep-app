@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-06",
+  "scope": "Visible page API max 100; explicit oversized rejection; unused wide default removed",
+  "beforeFailed": 4,
+  "targetTests": 75,
+  "libraryTests": 8,
+  "finalContractTests": 4,
+  "fullSuite": {
+    "passed": 1776,
+    "skipped": 21,
+    "duration": "5:17",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 4,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 7,
+    "exitCode": 0,
+    "flag": "--no-fatal-infos",
+    "fixedNewInfo": "Added braces around multiline test if; final contract tests rerun"
+  },
+  "format": "4 unchanged; diff check passed",
+  "removedGetWordTextsReferences": 0,
+  "wordPage100000Occurrences": 0,
+  "release": {
+    "seconds": 94.1,
+    "exitCode": 0,
+    "appSoSha256": "eaf548211d103c9dcd283e38ccac151a36bc7fdb5081abf026e23fbd44d2040d"
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "catalogKeys": 16479,
+    "placeholderKeys": 1075,
+    "auditErrors": 0,
+    "unreferenced": 3520,
+    "staleSources": 417,
+    "readyRetirements": 15,
+    "fatal": 0,
+    "oldHelpers": 0,
+    "dartInterpolations": 0
+  },
+  "limits": [
+    "This enforces page API bounds, not a new performance benchmark.",
+    "PLAN611 real50k/native samples retained, not rerun.",
+    "No-anchor OFFSET, rank COUNT, full recovery, cold frames, device/AI and paused migration requirements remain for requirement-level audit."
+  ]
+}

@@ -456,21 +456,6 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     return rows.map(_wordEntryLiteFromRow).toList(growable: false);
   }
 
-  List<String> getWordTexts(
-    int wordbookId, {
-    int limit = 100000,
-    int offset = 0,
-  }) {
-    final rows = _selectMaps(
-      'SELECT word FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause} LIMIT ? OFFSET ?',
-      <Object?>[wordbookId, limit, offset],
-    );
-    return rows
-        .map((row) => sanitizeDisplayText('${row['word'] ?? ''}'))
-        .where((word) => word.isNotEmpty)
-        .toList(growable: false);
-  }
-
   List<WordEntry> searchWords(
     int wordbookId, {
     required String query,
