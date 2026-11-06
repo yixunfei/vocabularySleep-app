@@ -6,7 +6,7 @@ import sqlite3
 import sys
 
 
-def summarize(data):
+def summarize(data, *, unindexed=False):
     assert data['failure'] is None
     samples, intervals = data['samples'], data['stageIntervals']
     assert len(samples) == len(intervals) == 40
@@ -29,7 +29,10 @@ def summarize(data):
         previous=end
         assert sample['id']==sample['observedId']
         assert 0<sample['readyMicros']<=end-start
-        assert 0<=sample['retainedWords']<=240
+        if unindexed:
+            assert sample['retainedWords'] is None
+        else:
+            assert 0<=sample['retainedWords']<=240
         frames=[f for f in data['frames'] if start<=f['timestampsMicros']['buildStart']<end]
         assert frames
         stages.append(dict(name=stage['name'],frames=len(frames),
@@ -43,7 +46,8 @@ def summarize(data):
         assert len(values)==20
         ready[str(offset)]=dict(n=20,p50=values[9],p95=values[18],maximum=values[-1])
     return dict(stages=stages,readyMicros=ready,
-        maxRetainedWords=max(s['retainedWords'] for s in samples),limits=data['limits'])
+        maxRetainedWords=None if unindexed else max(s['retainedWords'] for s in samples),
+        limits=data['limits'])
 
 
 if __name__=='__main__':

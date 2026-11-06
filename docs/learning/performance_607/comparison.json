@@ -1,0 +1,72 @@
+{
+  "runs": [
+    {
+      "scope": "deferred",
+      "buildSeconds": 86.7,
+      "duration": "01:40",
+      "passed": 2,
+      "scopeCount": 50000,
+      "nearP95Micros": 268889,
+      "farP95Micros": 36534,
+      "frames": 1337,
+      "slowBuilds": 0,
+      "slowRasters": 1,
+      "maxRetainedIndexedWords": null
+    },
+    {
+      "scope": "word",
+      "buildSeconds": 83.8,
+      "duration": "01:40",
+      "passed": 2,
+      "scopeCount": 26518,
+      "nearP95Micros": 269817,
+      "farP95Micros": 34766,
+      "frames": 1360,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxRetainedIndexedWords": 118
+    },
+    {
+      "scope": "meaning",
+      "buildSeconds": 16.4,
+      "duration": "01:39",
+      "passed": 2,
+      "scopeCount": 17355,
+      "nearP95Micros": 281994,
+      "farP95Micros": 34607,
+      "frames": 1314,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxRetainedIndexedWords": 75
+    },
+    {
+      "scope": "fuzzy",
+      "buildSeconds": 14.5,
+      "duration": "01:38",
+      "passed": 2,
+      "scopeCount": 50000,
+      "nearP95Micros": 269204,
+      "farP95Micros": 52787,
+      "frames": 1337,
+      "slowBuilds": 1,
+      "slowRasters": 0,
+      "maxRetainedIndexedWords": 120
+    },
+    {
+      "scope": "all",
+      "buildSeconds": 14.5,
+      "duration": "01:47",
+      "passed": 2,
+      "scopeCount": 50000,
+      "nearP95Micros": 268567,
+      "farP95Micros": 53051,
+      "frames": 1360,
+      "slowBuilds": 1,
+      "slowRasters": 1,
+      "maxRetainedIndexedWords": 120
+    }
+  ],
+  "totalJumps": 200,
+  "totalFrames": 6708,
+  "limits": "Each scope uses 20 alternating near/far jumps; far reference offset min(49000,scopeCount-1). Mostly repeated targets, not 20 distinct cold random pages. Null Indexed retention for deferred is not zero total decoded data or RSS."
+}

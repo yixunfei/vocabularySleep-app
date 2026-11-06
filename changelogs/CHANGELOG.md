@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_607-PREFIX-SCOPES] - 2026-11-06
+
+- 前缀原生诊断扩展deferred/word/meaning/fuzzy/all范围，默认loaded保持。每场景独立真实50k数据库，近/远各20轮实际对话框/回顶；最远参考位置min(49000,范围数-1)，完整筛选准备与跳转测量分开。未加载模式要求主词表0条且selectedWordbookLoaded=false，不能将无Indexed缓存误报为无解码数据。
+- 五场景共200次目标/可命中行与独立SQL/数量/integrity/素材SHA通过。范围数50000/26518/17355/50000/50000；近端p95约269–282ms、远端约35–53ms。Indexed最多118/75/120/120词；deferred始终未整库加载。6708操作帧保留2慢build、2慢raster：deferred首轮raster16.795ms、fuzzy末轮远端build19.097ms、all首轮raster16.788ms及远端build18.473ms，不宣称全程无掉帧。
+- 五原生流程各两项通过，1文件分析/格式无问题、6项Python及旧606真实帧摘要一致性复核通过。初始if括号info已修，仅诊断未重跑全量/正式构建；606的1762/21与Release72.1秒保持，app.so SHA核对未变。i18n新增/退休0，无文案触达，范围/schema/版本不变。
+- 本轮主要为两端重复目标，不替代多个不同冷随机页；下一步覆盖未加载词库的不同首次远端目标/窗口请求，依据实际成本判断剩余OFFSET路径，避免重复端点热样本。完整恢复、冷帧/长期内存、真实IME/TTS/Android及AI服务门禁继续。见PLAN_607/performance_607。
+
 ## [Unreleased-PLAN_606-PREFIX-COVERING-CANDIDATES] - 2026-11-06
 
 - 前缀目标/排名使用最多64条排序前段探测：前段有命中保留原扫描，否则通过现有search_word_compact覆盖索引候选子查询。探测仅选择计划，最终SQL重查全部当前匹配与原搜索范围/顺序，不截断或缓存身份；LIKE/规范化/schema不变。

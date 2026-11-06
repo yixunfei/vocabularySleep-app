@@ -1,0 +1,349 @@
+{
+  "stages": [
+    {
+      "name": "jump_0_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 1,
+      "maxBuildMicros": 11594,
+      "maxRasterMicros": 16795
+    },
+    {
+      "name": "jump_0_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 15939,
+      "maxRasterMicros": 1080
+    },
+    {
+      "name": "jump_1_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7795,
+      "maxRasterMicros": 1165
+    },
+    {
+      "name": "jump_1_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10478,
+      "maxRasterMicros": 829
+    },
+    {
+      "name": "jump_2_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7035,
+      "maxRasterMicros": 870
+    },
+    {
+      "name": "jump_2_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9659,
+      "maxRasterMicros": 921
+    },
+    {
+      "name": "jump_3_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7141,
+      "maxRasterMicros": 848
+    },
+    {
+      "name": "jump_3_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10764,
+      "maxRasterMicros": 849
+    },
+    {
+      "name": "jump_4_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 8586,
+      "maxRasterMicros": 915
+    },
+    {
+      "name": "jump_4_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10437,
+      "maxRasterMicros": 992
+    },
+    {
+      "name": "jump_5_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7558,
+      "maxRasterMicros": 913
+    },
+    {
+      "name": "jump_5_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10234,
+      "maxRasterMicros": 902
+    },
+    {
+      "name": "jump_6_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7944,
+      "maxRasterMicros": 978
+    },
+    {
+      "name": "jump_6_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10648,
+      "maxRasterMicros": 798
+    },
+    {
+      "name": "jump_7_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7778,
+      "maxRasterMicros": 917
+    },
+    {
+      "name": "jump_7_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10198,
+      "maxRasterMicros": 829
+    },
+    {
+      "name": "jump_8_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7868,
+      "maxRasterMicros": 905
+    },
+    {
+      "name": "jump_8_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 11451,
+      "maxRasterMicros": 960
+    },
+    {
+      "name": "jump_9_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6767,
+      "maxRasterMicros": 884
+    },
+    {
+      "name": "jump_9_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9840,
+      "maxRasterMicros": 748
+    },
+    {
+      "name": "jump_10_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6783,
+      "maxRasterMicros": 883
+    },
+    {
+      "name": "jump_10_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9781,
+      "maxRasterMicros": 786
+    },
+    {
+      "name": "jump_11_0",
+      "frames": 18,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7285,
+      "maxRasterMicros": 795
+    },
+    {
+      "name": "jump_11_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10736,
+      "maxRasterMicros": 750
+    },
+    {
+      "name": "jump_12_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7828,
+      "maxRasterMicros": 1017
+    },
+    {
+      "name": "jump_12_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9156,
+      "maxRasterMicros": 730
+    },
+    {
+      "name": "jump_13_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6435,
+      "maxRasterMicros": 828
+    },
+    {
+      "name": "jump_13_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9350,
+      "maxRasterMicros": 764
+    },
+    {
+      "name": "jump_14_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6744,
+      "maxRasterMicros": 949
+    },
+    {
+      "name": "jump_14_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 10035,
+      "maxRasterMicros": 735
+    },
+    {
+      "name": "jump_15_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6715,
+      "maxRasterMicros": 888
+    },
+    {
+      "name": "jump_15_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9466,
+      "maxRasterMicros": 753
+    },
+    {
+      "name": "jump_16_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 7413,
+      "maxRasterMicros": 830
+    },
+    {
+      "name": "jump_16_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9892,
+      "maxRasterMicros": 776
+    },
+    {
+      "name": "jump_17_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6434,
+      "maxRasterMicros": 931
+    },
+    {
+      "name": "jump_17_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9786,
+      "maxRasterMicros": 942
+    },
+    {
+      "name": "jump_18_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6737,
+      "maxRasterMicros": 908
+    },
+    {
+      "name": "jump_18_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9526,
+      "maxRasterMicros": 768
+    },
+    {
+      "name": "jump_19_0",
+      "frames": 41,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 6725,
+      "maxRasterMicros": 799
+    },
+    {
+      "name": "jump_19_49000",
+      "frames": 27,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildMicros": 9387,
+      "maxRasterMicros": 716
+    }
+  ],
+  "readyMicros": {
+    "0": {
+      "n": 20,
+      "p50": 267674,
+      "p95": 268889,
+      "maximum": 283848
+    },
+    "49000": {
+      "n": 20,
+      "p50": 35018,
+      "p95": 36534,
+      "maximum": 53231
+    }
+  },
+  "maxRetainedWords": null,
+  "limits": "Windows Profile actual dialog/selected ID/visible row. 20 samples per near/far target; text input is injected, not real IME. Ready excludes the following 400ms settle; frames include transitions. Scope is explicit; target reference offset is bounded by scopeCount. Deferred null retainedWords means no Indexed scope, not zero decoded rows. No Android/heap/peak-memory or arbitrary OFFSET claim.",
+  "scope": "deferred",
+  "query": "",
+  "mode": "word",
+  "scopeCount": 50000,
+  "deferredStayedUnloaded": true,
+  "words": 50000,
+  "sqlTargetsVerified": 40,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d"
+}

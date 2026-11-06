@@ -10,6 +10,8 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:vocabulary_sleep_app/main_native.dart' as application;
 import 'package:vocabulary_sleep_app/src/models/indexed_word_entries.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
+import 'package:vocabulary_sleep_app/src/state/app_state.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_search_query.dart';
 import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/library_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/widgets/word_row.dart';
@@ -47,29 +49,67 @@ void main() {
       final book = state.wordbooks.firstWhere(
         (b) => b.path == profileSourcePath,
       );
+      final scope = Platform.environment['PREFIX_PROFILE_SCOPE'] ?? 'loaded';
+      if (![
+        'loaded',
+        'deferred',
+        'word',
+        'meaning',
+        'fuzzy',
+        'all',
+      ].contains(scope)) {
+        throw StateError('Unknown prefix profile scope');
+      }
       await state.selectWordbook(book);
-      await state.loadSelectedWordbook();
-      final indexed = state.words as IndexedWordEntries;
-      expect(indexed.length, 50000);
+      if (scope != 'deferred') await state.loadSelectedWordbook();
+      final query = scope == 'meaning'
+          ? '的'
+          : ['word', 'fuzzy', 'all'].contains(scope)
+          ? 'a'
+          : '';
+      final mode = SearchMode.values.firstWhere(
+        (mode) => mode.name == scope,
+        orElse: () => SearchMode.word,
+      );
+      if (query.isNotEmpty) {
+        await state.setSearchCriteria(query: query, mode: mode);
+      }
+      final indexed = state.visibleWords is IndexedWordEntries
+          ? state.visibleWords as IndexedWordEntries
+          : null;
+      final scopeCount = state.visibleWordCount;
+      expect(scopeCount, greaterThan(100));
+      expect(state.selectedWordbookLoaded, scope != 'deferred');
+      final plan = buildWordbookSearchSqlPlan(
+        wordbookId: book.id,
+        query: query,
+        mode: mode.name,
+      );
       final sql = sqlite3.open(sandbox.databasePath, mode: OpenMode.readOnly);
       final targets = <Map<String, Object?>>[];
       try {
         for (final offset in [0, 49000]) {
+          final referenceOffset = offset.clamp(0, scopeCount - 1);
           final prefix =
               sql.select(
                     'SELECT search_word_compact FROM words '
-                    'WHERE wordbook_id=? ORDER BY sort_index,id LIMIT 1 OFFSET ?',
-                    [book.id, offset],
+                    'WHERE ${plan.whereClause} ORDER BY sort_index,id LIMIT 1 OFFSET ?',
+                    [...plan.parameters, referenceOffset],
                   ).single['search_word_compact']
                   as String;
           final id =
               sql.select(
-                    'SELECT id FROM words WHERE wordbook_id=? '
+                    'SELECT id FROM words WHERE ${plan.whereClause} '
                     'AND search_word_compact LIKE ? ORDER BY sort_index,id LIMIT 1',
-                    [book.id, '$prefix%'],
+                    [...plan.parameters, '$prefix%'],
                   ).single['id']
                   as int;
-          targets.add({'offset': offset, 'prefix': prefix, 'id': id});
+          targets.add({
+            'offset': offset,
+            'referenceOffset': referenceOffset,
+            'prefix': prefix,
+            'id': id,
+          });
         }
       } finally {
         sql.dispose();
@@ -123,14 +163,22 @@ void main() {
               ready = watch.elapsedMicroseconds;
               await tester.pump(const Duration(milliseconds: 400));
             });
-            expect(indexed.retainedWordCount, lessThanOrEqualTo(240));
+            expect(state.selectedWordbookLoaded, scope != 'deferred');
+            if (indexed != null) {
+              expect(indexed.retainedWordCount, lessThanOrEqualTo(240));
+            } else {
+              expect(scope, 'deferred');
+              expect(state.words, isEmpty);
+            }
             samples.add({
               ...target,
               'round': round,
               'stage': name,
               'readyMicros': ready,
               'observedId': state.currentWord?.id,
-              'retainedWords': indexed.retainedWordCount,
+              'retainedWords': indexed?.retainedWordCount,
+              'mainWordCount': state.words.length,
+              'bookLoaded': state.selectedWordbookLoaded,
             });
           }
         }
@@ -144,6 +192,10 @@ void main() {
           jsonEncode({
             'dataset': dataset,
             'wordbookId': book.id,
+            'scope': scope,
+            'query': query,
+            'mode': mode.name,
+            'scopeCount': scopeCount,
             'failure': failure,
             'samples': samples,
             ...capture.toJson(),
@@ -151,6 +203,8 @@ void main() {
                 'Windows Profile actual dialog/selected ID/visible row. '
                 '20 samples per near/far target; text input is injected, not real IME. '
                 'Ready excludes the following 400ms settle; frames include transitions. '
+                'Scope is explicit; target reference offset is bounded by scopeCount. '
+                'Deferred null retainedWords means no Indexed scope, not zero decoded rows. '
                 'No Android/heap/peak-memory or arbitrary OFFSET claim.',
           }),
         );
