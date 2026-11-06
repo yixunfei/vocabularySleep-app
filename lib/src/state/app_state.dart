@@ -1103,9 +1103,21 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     if (_shouldUseLiteWordQueries(wordbook) && limit <= 100) {
       final cursor = _deferredWordbookCursors.find(wordbook.id, offset, limit);
-      final page = cursor == null
-          ? _queryWordbookEntries(wordbook, limit: limit, offset: offset)
-          : _wordbookRepository.getWordsLiteAtCursor(cursor, limit: limit);
+      final anchor = offset > 0
+          ? _deferredWordbookCursors.findAnchor(wordbook.id, offset, limit)
+          : null;
+      final anchoredPage = cursor == null && anchor != null
+          ? _wordbookRepository.getWordsLiteAroundId(
+              wordbook.id,
+              wordId: anchor.wordId,
+              beforeCount: anchor.beforeCount,
+              limit: limit,
+            )
+          : null;
+      final page = cursor != null
+          ? _wordbookRepository.getWordsLiteAtCursor(cursor, limit: limit)
+          : anchoredPage ??
+                _queryWordbookEntries(wordbook, limit: limit, offset: offset);
       _deferredWordbookCursors.record(offset, page);
       return page;
     }
@@ -1247,6 +1259,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       mode: _searchMode.name,
     );
     if (offset != null) {
+      if (!selectedWordbookLoaded && _searchQuery.trim().isEmpty) {
+        _deferredWordbookCursors.recordAnchor(
+          selectedWordbook.id,
+          wordId,
+          offset,
+        );
+      }
       return offset;
     }
     final fallbackIndex = visibleWords.indexWhere(

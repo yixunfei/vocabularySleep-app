@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-06",
+  "scope": "One known-ID rank anchor supplies bounded first deferred window; adjacent cursor still preferred",
+  "targetTests": 54,
+  "fullSuite": {
+    "passed": 1772,
+    "skipped": 21,
+    "duration": "4:46",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 9,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 5,
+    "exitCode": 0,
+    "flag": "--no-fatal-infos"
+  },
+  "format": "9 unchanged; diff check passed",
+  "real50k": {
+    "passed": 1,
+    "duration": "0:09",
+    "forwardPages": 834,
+    "reversePages": 834,
+    "anchorWindows": 834,
+    "liteMapsEqual": true,
+    "sourceUnchanged": true
+  },
+  "native": {
+    "buildSeconds": 81.8,
+    "duration": "1:10",
+    "passed": 2,
+    "sqlTargetsVerified": 25,
+    "frames": 842,
+    "slowBuilds": 0,
+    "slowRasters": 0
+  },
+  "release": {
+    "seconds": 76.9,
+    "exitCode": 0,
+    "appSoSha256": "d4ec0504b5210d4b70952d92f437b0ce7c50e073ddebeef27d49a1bd7a254290"
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "catalogKeys": 16479,
+    "placeholderKeys": 1075,
+    "auditErrors": 0,
+    "unreferenced": 3520,
+    "staleSources": 417,
+    "readyRetirements": 15,
+    "fatal": 0,
+    "oldHelpers": 0,
+    "dartInterpolations": 0
+  },
+  "limits": [
+    "Shallow anchor SQL can cost more; AppState offset0 retains direct query.",
+    "Native page p95 change is small; deep SQL gain does not imply significant page or device improvement.",
+    "No valid anchor still falls back to OFFSET; rank COUNT remains.",
+    "Existing cache generation rules apply; arbitrary external writes are not automatically observed.",
+    "Full recovery, cold frames and external device/AI gates remain."
+  ]
+}

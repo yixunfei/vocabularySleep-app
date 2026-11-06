@@ -5,10 +5,36 @@ import '../models/wordbook_page_cursor.dart';
 class WordbookPageCursorStore {
   static const maxBoundaries = 64;
   final _boundaries = <(int, bool), WordbookPageCursor>{};
+  ({int wordbookId, int wordId, int offset})? _anchor;
 
   int get length => _boundaries.length;
 
-  void clear() => _boundaries.clear();
+  void clear() {
+    _boundaries.clear();
+    _anchor = null;
+  }
+
+  void recordAnchor(int wordbookId, int wordId, int offset) {
+    _anchor = wordId > 0 && offset >= 0
+        ? (wordbookId: wordbookId, wordId: wordId, offset: offset)
+        : null;
+  }
+
+  ({int wordId, int beforeCount})? findAnchor(
+    int wordbookId,
+    int offset,
+    int limit,
+  ) {
+    final anchor = _anchor;
+    if (anchor == null ||
+        anchor.wordbookId != wordbookId ||
+        limit <= 0 ||
+        anchor.offset < offset ||
+        anchor.offset - offset >= limit) {
+      return null;
+    }
+    return (wordId: anchor.wordId, beforeCount: anchor.offset - offset);
+  }
 
   WordbookPageCursor? find(int wordbookId, int offset, int limit) {
     for (final key in [(offset, false), (offset + limit, true)]) {

@@ -37,6 +37,13 @@ abstract class WordbookRepository {
 
   List<WordEntry> getWordsLiteAtCursor(WordbookPageCursor cursor, {int limit});
 
+  List<WordEntry>? getWordsLiteAroundId(
+    int wordbookId, {
+    required int wordId,
+    required int beforeCount,
+    required int limit,
+  });
+
   /// Defaults to the synchronous repository path for non-database adapters.
   Future<List<WordEntry>> getWordsLiteAsync(
     int wordbookId, {
@@ -236,6 +243,19 @@ class DatabaseWordbookRepository implements WordbookRepository {
     WordbookPageCursor cursor, {
     int limit = 60,
   }) => _database.getWordsLiteAtCursor(cursor, limit: limit);
+
+  @override
+  List<WordEntry>? getWordsLiteAroundId(
+    int wordbookId, {
+    required int wordId,
+    required int beforeCount,
+    required int limit,
+  }) => _database.getWordsLiteAroundId(
+    wordbookId,
+    wordId: wordId,
+    beforeCount: beforeCount,
+    limit: limit,
+  );
 
   @override
   bool isLazyBuiltInPath(String path) => _database.isLazyBuiltInPath(path);

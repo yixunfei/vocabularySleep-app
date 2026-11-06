@@ -86,6 +86,53 @@ void main() {
         });
       }
     }
+    var anchorWindows = 0;
+    for (var offset = 0; offset < reference.length; offset += 60) {
+      final remaining = reference.length - offset;
+      final before = remaining > 29 ? 29 : remaining - 1;
+      final anchored = service.getWordsLiteAroundId(
+        bookId,
+        wordId: reference[offset + before],
+        beforeCount: before,
+        limit: 60,
+      );
+      expect(anchored, isNotNull);
+      expect(
+        anchored!.map((w) => w.toJsonMap()).toList(),
+        service
+            .getWordsLite(bookId, limit: 60, offset: offset)
+            .map((w) => w.toJsonMap())
+            .toList(),
+      );
+      anchorWindows++;
+    }
+    final anchorProfiles = <Map<String, Object?>>[];
+    for (final offset in [0, 24000, 48000]) {
+      for (final anchored in [false, true]) {
+        final samples = <int>[];
+        for (var i = 0; i < 30; i++) {
+          final watch = Stopwatch()..start();
+          final rows = anchored
+              ? service.getWordsLiteAroundId(
+                  bookId,
+                  wordId: reference[offset + 29],
+                  beforeCount: 29,
+                  limit: 60,
+                )!
+              : service.getWordsLite(bookId, limit: 60, offset: offset);
+          watch.stop();
+          expect(rows.map((w) => w.id), reference.skip(offset).take(60));
+          if (i >= 5) samples.add(watch.elapsedMicroseconds);
+        }
+        final sorted = [...samples]..sort();
+        anchorProfiles.add({
+          'offset': offset,
+          'anchored': anchored,
+          'samplesMicros': samples,
+          'p95Micros': sorted[23],
+        });
+      }
+    }
     expect(sql.select('PRAGMA integrity_check').single.values.single, 'ok');
     expect((await sha256.bind(source.openRead()).first).toString(), beforeHash);
     final report = Platform.environment['CURSOR_PROFILE_REPORT'];
@@ -101,6 +148,8 @@ void main() {
           'sourceUnchanged': true,
           'sqliteVersion': sqlite3.version.toString(),
           'profiles': profiles,
+          'anchorWindows': anchorWindows,
+          'anchorProfiles': anchorProfiles,
           'limitations':
               'Flutter test native SQLite service, not rendered UI or device timing; warm samples include row decoding.',
         }),

@@ -3,6 +3,23 @@ import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/state/wordbook_page_cursor_store.dart';
 
 void main() {
+  test('one scalar anchor is scope-bound, replaced and cleared', () {
+    final store = WordbookPageCursorStore();
+    store.recordAnchor(7, 1501, 1500);
+    expect(store.findAnchor(7, 1480, 60), (wordId: 1501, beforeCount: 20));
+    expect(store.findAnchor(7, 1500, 60), (wordId: 1501, beforeCount: 0));
+    expect(store.findAnchor(7, 1440, 60), isNull);
+    expect(store.findAnchor(7, 1501, 60), isNull);
+    expect(store.findAnchor(8, 1480, 60), isNull);
+    expect(store.findAnchor(7, 1480, 0), isNull);
+    store.recordAnchor(7, 2001, 2000);
+    expect(store.findAnchor(7, 1480, 60), isNull);
+    store.clear();
+    expect(store.findAnchor(7, 1980, 60), isNull);
+    store.recordAnchor(7, 0, 2000);
+    expect(store.findAnchor(7, 1980, 60), isNull);
+  });
+
   List<WordEntry> page(int offset) => List.generate(
     60,
     (i) => WordEntry(

@@ -26,26 +26,6 @@ const String _wordEntryFullSelectColumns = '''
 ''';
 
 extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
-  List<WordEntry> getWordsLiteAtCursor(
-    WordbookPageCursor cursor, {
-    int limit = 60,
-  }) {
-    RangeError.checkValueInInterval(limit, 0, 100, 'limit');
-    if (limit == 0) return const [];
-    final direction = cursor.before ? 'DESC' : 'ASC';
-    final comparison = cursor.before ? '<' : '>';
-    final rows = _selectMaps(
-      'SELECT $_wordEntryLiteSelectColumns FROM words '
-      'WHERE wordbook_id = ? AND (sort_index, id) $comparison (?, ?) '
-      'ORDER BY sort_index $direction, id $direction LIMIT ?',
-      <Object?>[cursor.wordbookId, cursor.sortIndex, cursor.wordId, limit],
-    );
-    final entries = rows.map(_wordEntryLiteFromRow);
-    return cursor.before
-        ? entries.toList(growable: false).reversed.toList(growable: false)
-        : entries.toList(growable: false);
-  }
-
   /// Bounded primary-key fetch preserving the caller's search order.
   List<int> findWordIdsByCollectionKeys(
     int wordbookId,

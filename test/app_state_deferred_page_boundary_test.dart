@@ -21,7 +21,25 @@ class _PageRepository extends DatabaseWordbookRepository {
   int fullReads = 0;
   int pageReads = 0;
   int cursorReads = 0;
+  int anchorReads = 0;
   int maxLimit = 0;
+
+  @override
+  List<WordEntry>? getWordsLiteAroundId(
+    int id, {
+    required int wordId,
+    required int beforeCount,
+    required int limit,
+  }) {
+    anchorReads++;
+    maxLimit = math.max(maxLimit, limit);
+    return super.getWordsLiteAroundId(
+      id,
+      wordId: wordId,
+      beforeCount: beforeCount,
+      limit: limit,
+    );
+  }
 
   @override
   List<WordEntry> getWords(int id, {int limit = 100, int offset = 0}) {
@@ -134,6 +152,159 @@ void main() {
     expect(repository.fullReads, 0);
     expect(repository.maxLimit, lessThanOrEqualTo(60));
   }
+
+  test(
+    'known rank supplies first window then adjacent cursors; criteria clears anchor',
+    () async {
+      final target = database
+          .getWordsLite(bookId, limit: 1, offset: 100041)
+          .single;
+      expect(state.findVisibleWordOffsetForEntry(target), 100041);
+      final reads = repository.pageReads;
+      expect(
+        state.getVisibleWordsPage(limit: 60, offset: 100020).map((w) => w.id),
+        expected(100020, 60),
+      );
+      expect(repository.anchorReads, 1);
+      expect(repository.pageReads, reads);
+      expect(
+        state.getVisibleWordsPage(limit: 60, offset: 100080).map((w) => w.id),
+        expected(100080, 60),
+      );
+      expect(repository.cursorReads, 1);
+      await state.setSearchCriteria(query: '', mode: SearchMode.word);
+      expect(
+        state.getVisibleWordsPage(limit: 60, offset: 100020).map((w) => w.id),
+        expected(100020, 60),
+      );
+      expect(repository.anchorReads, 1);
+      expect(repository.pageReads, reads + 1);
+      expectUnloaded();
+    },
+  );
+
+  test(
+    'anchor SQL matches rank windows with tied ordering and partial tail',
+    () {
+      for (final rank in [0, 1, 59, 60, 100041, 100180]) {
+        final offset = rank ~/ 60 * 60;
+        final id = expected(rank, 1).single;
+        final result = database.getWordsLiteAroundId(
+          bookId,
+          wordId: id,
+          beforeCount: rank - offset,
+          limit: 60,
+        );
+        expect(result?.map((w) => w.id), expected(offset, 60));
+      }
+      expect(
+        database.getWordsLiteAroundId(
+          bookId + 1,
+          wordId: expected(60, 1).single,
+          beforeCount: 0,
+          limit: 60,
+        ),
+        isNull,
+      );
+      expect(
+        database.getWordsLiteAroundId(
+          bookId,
+          wordId: -1,
+          beforeCount: 0,
+          limit: 60,
+        ),
+        isNull,
+      );
+      expect(
+        database.getWordsLiteAroundId(
+          bookId,
+          wordId: expected(0, 1).single,
+          beforeCount: 20,
+          limit: 60,
+        ),
+        isNull,
+      );
+      expect(
+        () => database.getWordsLiteAroundId(
+          bookId,
+          wordId: 1,
+          beforeCount: 60,
+          limit: 60,
+        ),
+        throwsRangeError,
+      );
+      expect(
+        () => database.getWordsLiteAroundId(
+          bookId,
+          wordId: 1,
+          beforeCount: 0,
+          limit: 101,
+        ),
+        throwsRangeError,
+      );
+      expectUnloaded();
+    },
+  );
+
+  test(
+    'ranked anchor reads current database sort instead of stale entry sort',
+    () {
+      final stale = database
+          .getWordsLite(bookId, limit: 1, offset: 100041)
+          .single;
+      final writer = sqlite3.open(database.dbPath);
+      try {
+        writer.execute('UPDATE words SET sort_index=999999 WHERE id=?', [
+          stale.id,
+        ]);
+      } finally {
+        writer.dispose();
+      }
+      expect(state.findVisibleWordOffsetForEntry(stale), count - 1);
+      final reads = repository.pageReads;
+      expect(
+        state.getVisibleWordsPage(limit: 60, offset: 100140).map((w) => w.id),
+        expected(100140, 60),
+      );
+      expect(repository.anchorReads, 1);
+      expect(repository.pageReads, reads);
+      expectUnloaded();
+    },
+  );
+
+  test('zero-offset first page keeps direct query despite a known anchor', () {
+    final target = database.getWordsLite(bookId, limit: 1, offset: 20).single;
+    expect(state.findVisibleWordOffsetForEntry(target), 20);
+    final reads = repository.pageReads;
+    expect(
+      state.getVisibleWordsPage(limit: 60).map((w) => w.id),
+      expected(0, 60),
+    );
+    expect(repository.anchorReads, 0);
+    expect(repository.pageReads, reads + 1);
+    expectUnloaded();
+  });
+
+  test('deleted target falls back to current rank query', () {
+    final target = database
+        .getWordsLite(bookId, limit: 1, offset: 100041)
+        .single;
+    state.findVisibleWordOffsetForEntry(target);
+    final writer = sqlite3.open(database.dbPath);
+    try {
+      writer.execute('DELETE FROM words WHERE id=?', [target.id]);
+    } finally {
+      writer.dispose();
+    }
+    final reads = repository.pageReads;
+    expect(
+      state.getVisibleWordsPage(limit: 60, offset: 100020).map((w) => w.id),
+      expected(100020, 60),
+    );
+    expect(repository.anchorReads, 1);
+    expect(repository.pageReads, reads + 1);
+    expectUnloaded();
+  });
 
   test(
     'deferred pages preserve offsets beyond 100000 and cached identities',

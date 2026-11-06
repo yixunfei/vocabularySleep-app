@@ -1,0 +1,97 @@
+[
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-analyze.log",
+    "bytes": 1281,
+    "sha256": "19763ad90a869773e85df5bc4ac0e2c30ad3f5f8c0ddd873537e6000bbacac87"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-final-target.log",
+    "bytes": 22518,
+    "sha256": "1edfd64a755d56db75661c405847fd3e5cb9fb722bee93bf1f3ab9db15d984a9"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-full.log",
+    "bytes": 1039391,
+    "sha256": "447022925186176d1a8a72873d815df904eef09db2cdd4c137b9c0819bd8ebc1"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-helpers.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-i18n.log",
+    "bytes": 143,
+    "sha256": "024800bdd8108cb828f43d8a460d80258b485a651bbee62ab3aafa769ae51cfe"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-initial-analyze.log",
+    "bytes": 1476,
+    "sha256": "d044019071e6f86d1e6b0c530bb9d43aed7c7289dad503f374dba4a2ce78418b"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-interpolation.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-maintenance.log",
+    "bytes": 3891,
+    "sha256": "ed6c739582e63b2a88adeaa5af6f58ac37ced1745519ce649b6fa36079e555b7"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-native-readiness.log",
+    "bytes": 8384,
+    "sha256": "297d62a202d1e456daa6bea5670dfedb8b940f52904ba44f9a981e00fc8d3b86"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-native-summary.log",
+    "bytes": 5361,
+    "sha256": "41a6d1329bf49a4868043cdc5eb12631f8c55c47bc77d5fdd875bc4bb36a48f3"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-native.log",
+    "bytes": 1303,
+    "sha256": "9a0b359c7207c26f8deaa9e6e6618070b278dc0651bca541bea733c1d8d35d31"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-real50k.log",
+    "bytes": 289,
+    "sha256": "289ab1edafb6ef27b8d5e14415653babce511b8a67c48e63901dcf88923256b0"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-release.log",
+    "bytes": 240,
+    "sha256": "291fe57271f4e3a8101dfb9eca1fbd89ea1f69685da2845af082183a5fb1f725"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-target.log",
+    "bytes": 22008,
+    "sha256": "f3be0fb90212262c0ceb761d935891ca61207076c98c9c09d427ed8ca8b805b3"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-611-real50k.json",
+    "bytes": 2653,
+    "sha256": "7ba712e1ee33eb2ef93f8783ede22b736b0fb094c0a1902944574dc0560c63b2"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\prefix611-55b910df216c48ae9561afc1de2fe811\\prefix-jump-profile.json",
+    "bytes": 661779,
+    "sha256": "812f41dc5bdd126bebfdf1be6c9a317310240982b80190c644f64f557fd808a4"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\prefix611-55b910df216c48ae9561afc1de2fe811\\prefix-jump-summary.json",
+    "bytes": 5145,
+    "sha256": "8d58841e8d35dc563dfed3997f2d64ab7e25d1ca4bf5d916d13236e0f555c8f6"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\prefix611-55b910df216c48ae9561afc1de2fe811\\prefix-readiness.json",
+    "bytes": 8104,
+    "sha256": "e0e56cc8c5bb91cb7c78ba235c02bcf9a412bb7bcf76aa307f1989177363c0b4"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\prefix611-55b910df216c48ae9561afc1de2fe811\\timeline.json",
+    "bytes": 68151103,
+    "sha256": "51e30ab9e17eaf17232e108272cd71387f918acc4a5ebfb0d3ed789558c279d1"
+  }
+]

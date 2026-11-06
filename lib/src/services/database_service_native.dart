@@ -35,6 +35,7 @@ import 'wordbook_search_scan.dart';
 
 part 'database_service_maintenance.dart';
 part 'database_service_wordbook_query.dart';
+part 'database_service_wordbook_page.dart';
 part 'database_service_wordbook_import.dart';
 part 'database_service_wordbook_import_worker.dart';
 part 'database_service_tasks.dart';
