@@ -1,0 +1,16 @@
+{
+  "stages": {
+    "enterFullQueue": {
+      "stageMicros": 4725147,
+      "backupMicros": 2925639,
+      "phasesMicros": {
+        "learning.snapshot.vacuum": 952808,
+        "learning.snapshot.integrity": 1963432,
+        "learning.snapshot.publish": 1558
+      },
+      "remainingEnvelopeMicros": 7841
+    }
+  },
+  "eventCount": 8,
+  "limits": "Sequential subspans are contained in inclusive backup wall time; remaining envelope includes isolate/open/sanitize/close/cleanup overhead. It is not pure sanitization or transfer. Single run is not p95."
+}

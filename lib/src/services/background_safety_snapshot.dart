@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
 import '../utils/play_config_api_key_persistence.dart';
+import 'learning/learning_performance_trace.dart';
 
 /// Creates a verified snapshot off the caller isolate. The database service
 /// coordinates restore/disposal and refuses caller transactions before entry.
@@ -31,7 +32,11 @@ String _createSnapshot(String sourcePath, String directory, String stem) {
     final source = sqlite3.open(sourcePath, mode: OpenMode.readOnly);
     try {
       source.execute('PRAGMA busy_timeout=5000');
-      source.execute("VACUUM INTO '${stagedPath.replaceAll("'", "''")}'");
+      LearningPerformanceTrace.sync(
+        'snapshot.vacuum',
+        () =>
+            source.execute("VACUUM INTO '${stagedPath.replaceAll("'", "''")}'"),
+      );
     } finally {
       source.dispose();
     }
@@ -66,7 +71,10 @@ String _createSnapshot(String sourcePath, String directory, String stem) {
       }
       // VACUUM INTO already omitted source free pages; secure_delete erases
       // replaced credential bytes without a second full-database compaction.
-      final integrity = snapshot.select('PRAGMA integrity_check');
+      final integrity = LearningPerformanceTrace.sync(
+        'snapshot.integrity',
+        () => snapshot.select('PRAGMA integrity_check'),
+      );
       if (integrity.length != 1 || integrity.single.values.single != 'ok') {
         throw StateError('Snapshot integrity check failed');
       }
@@ -78,7 +86,10 @@ String _createSnapshot(String sourcePath, String directory, String stem) {
       '${stem}_${p.basename(staging.path)}.db',
     );
     if (File(target).existsSync()) throw StateError('Snapshot target exists');
-    File(stagedPath).renameSync(target);
+    LearningPerformanceTrace.sync(
+      'snapshot.publish',
+      () => File(stagedPath).renameSync(target),
+    );
     return target;
   } finally {
     staging.deleteSync(recursive: true);

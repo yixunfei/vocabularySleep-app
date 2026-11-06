@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-06",
+  "scope": "Default/Release disabled snapshot substage traces only",
+  "targetTests": 25,
+  "pythonVerifierTests": 4,
+  "analysis": "1 file no issues; format unchanged; diff passed",
+  "native": {
+    "buildSeconds": 79.6,
+    "duration": "0:58",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "release": {
+    "seconds": 77.0,
+    "exitCode": 0,
+    "appSoSha256": "aaf5fe623562dcbb76ad7f680cb0818a75dc93871c8654f2fdba214a7aa00f58"
+  },
+  "fullSuite": "Not repeated; last actual PLAN601: 1757 passed/20 skipped",
+  "traceLimitation": "Both-stage parser rejects missing recovery worker spans. Explicit --entry-only validates first complete stage. Recovery envelope exists, its child spans do not; no inferred split.",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "No UI/catalog/AppI18n change; not rerun"
+  },
+  "logs": [
+    {
+      "path": "build/learning-603-analyze.log",
+      "sha256": "eb31ae01bffb9474f6a488eac9643926b758fb216800fc4aaab5903c5989c55d"
+    },
+    {
+      "path": "build/learning-603-backup-final-rejected.log",
+      "sha256": "c39ec421a9f35e09e0aa8b9731cbe96d71ac4ace1a58ca45601b41df894fe116"
+    },
+    {
+      "path": "build/learning-603-backup.log",
+      "sha256": "3673944fbbc722c8e260f3622bdddb9dd7e4478ebe830baa62544f8ef780fa16"
+    },
+    {
+      "path": "build/learning-603-entry-backup.log",
+      "sha256": "be05b77e360ea07de573e8559c8144206904d18d1600072661abcf4ab11bc71b"
+    },
+    {
+      "path": "build/learning-603-native.log",
+      "sha256": "005a4ce452b85e6d11675e6f441897e91dda91975d59a730b85ba02c09cdaabe"
+    },
+    {
+      "path": "build/learning-603-release.log",
+      "sha256": "642d5868220740f59e6737ac8c222233ce9ee0926a4e9d5b87f9081f40b527e8"
+    },
+    {
+      "path": "build/learning-603-summary.log",
+      "sha256": "a4d3aa834205e302d5732ce579583cbc12aad070395ff0e576f25c9f9e386988"
+    },
+    {
+      "path": "build/learning-603-target.log",
+      "sha256": "66532791600cf90007a947d6ce3de657af8b48bced2618a55eaecffce8154cc6"
+    },
+    {
+      "path": "build/learning-603-verify.log",
+      "sha256": "0db46000a391f69b7a6d4e4c08c5b96e633e6cb3b17c3fa73b17da8fc5e8149f"
+    }
+  ]
+}
