@@ -1,0 +1,17 @@
+[
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-626-rank.log",
+    "bytes": 958,
+    "sha256": "10a66711be671dce9e99491fe07456e2a5c8374c3b81b52a7eeb3f4b2ae6dc36"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\docs\\learning\\performance_626\\result.json",
+    "bytes": 58051,
+    "sha256": "ed121a810af2b69cdf4aa297e61d264d7dcfa2a8395febc74b1ba016edec2719"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\docs\\learning\\performance_626\\compare_rank.py",
+    "bytes": 3916,
+    "sha256": "7e75f89cc0a91488206f8b9278d4fdf45adff9d9eaf79640bae135d6c889cc57"
+  }
+]

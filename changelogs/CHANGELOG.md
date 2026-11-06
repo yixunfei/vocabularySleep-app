@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_626-RANK-QUERY-AUDIT] - 2026-11-06
+
+### 实验与边界
+- 真实50k只读比较未知排名原OFFSET与覆盖索引ID子查询，834页八字段一致、完整性/源SHA保持。四位置各25次交替采样及EXPLAIN/VDBE保留。
+- 两方案均线性扫描；子查询尾部约少25%指令、宿主暖缓存省0.4–0.6ms，但浅页更慢。未将改写当消除OFFSET，本轮不改生产查询/缓存/schema；目标手机数据再决定取舍。
+- 证据：`docs/learning/performance_626/README.md`。不重复已达标桌面原生/全量/打包；i18n新增退休0、623审计保持，版本范围不变。原2.2未知排名限制、真机/峰值和暂停迁移仍待。
+
 ## [Unreleased-PLAN_625-WINDOW-DIAGNOSTICS] - 2026-11-06
 
 ### 新增与验证
