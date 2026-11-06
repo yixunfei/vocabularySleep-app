@@ -116,6 +116,21 @@ void main() {
             ...dataset,
             ...capture.toJson(),
             'failure': failure,
+            if (failure != null)
+              'failureState': {
+                'initialized': state.initialized,
+                'busy': state.busy,
+                'loaded': state.selectedWordbookLoaded,
+                'version': state.wordsVersion,
+                'lifecycle': '${tester.binding.lifecycleState}',
+                'visibleTexts': find
+                    .byType(Text)
+                    .hitTestable()
+                    .evaluate()
+                    .map((e) => (e.widget as Text).data)
+                    .whereType<String>()
+                    .toList(),
+              },
             'bookId': book.id,
             'wordsVersion': version,
             'practiceRevision': revision,

@@ -15,6 +15,10 @@
 
 阶段 1 的首份 canonical 映射统计见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](./LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)，执行切片见 [`PLAN_455`](../../plans/PLAN_455_词库canonical映射统计试验.md)。候选 UID 和体积均为迁移前估算，不能直接用于真实用户库。
 
+## 学习入口今日计划读取（2026-11-06）
+
+Widget构建不得调用同步learningTodayPlan；StudyPracticeEntry复用LearningTodayPlanLoader与learningTodayPlanAsync。外层监听词书/加载/版本和practiceRevision，内层拥有loader，避免loader自身通知触发新读。目标修改通过现有revision失效，不在启动selector读取未初始化settings。页面隐藏/应用后台停止新读取并丢弃旧回包，分钟/恢复/显示重新读取；不得跨日期、词书或revision复用陈旧计划。原生异步worker保持只读与代际校验，不能用同步fallback绕过。8项Widget回归及真实50k结果见[PLAN623证据](performance_623/README.md)，结果仅属已加载桌面首页。
+
 ## 完整练习队列容量（2026-11-06）
 
 运行时以`practice_session_limits.dart`为唯一数量/定义预算：最多50000题且UTF-8恢复定义不超过16MiB，两项同时满足；临时词条仍不得超过16KiB。定义校验与原生ledger不得各自保留不同上限，不允许静默截断或绕过恢复保存。format2/schema未迁移，旧owner兼容继续暂缓；不承诺旧二进制接受新大队列。PLAN_551的真实50k定义约8.28MiB，已在独立副本注册并完整恢复，但恢复约29.6秒及峰值/页面/设备门禁仍未完成，详见[容量证据](performance_551/regression.json)。
