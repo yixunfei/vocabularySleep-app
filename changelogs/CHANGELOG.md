@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_617-REPEATED-ANSWERS] - 2026-11-06
+
+- 新增真实50k Windows Profile连续100题诊断，实际tap到下一词文本及可用按钮可命中，保留首题/全部慢样本，逐题计时外SQL验证；不改变业务代码或阈值。
+- 当前flashcard/无反馈弹窗/1264×681桌面样本p50 71.506ms、p95 85.626ms、max114.294ms，满足该样本p95<100ms；第18题超100ms保留，不推广其他题型/真机。16ms轮询是上界，提交等待返回不是精确commit时刻。
+- 534答题帧0慢build/raster，最大build6.280/raster15.194ms；独立全部50000队列/定义、100题位回执/事件、游标100、暂停、零租约、integrity与素材SHA通过。
+- 原生构建78.1秒/0:52两项通过，两Dart文件分析/格式通过，9项Python验证器正负例通过。初稿Row冲突和新info修复，不列为业务缺陷；615正式Windows/Android SHA不变，未重复全量/正式构建。
+- 下一项客观题真实反馈/切题边界及缓存首屏原指标；完整恢复11.794秒、真机与暂停迁移仍保留。i18n新增退休0，612审计/维护债务保持，范围/schema/版本不变。见PLAN_617/performance_617。
+
 ## [Unreleased-PLAN_616-FULL-CONTENT-PROFILE] - 2026-11-06
 
 - 在615源码上新隔离库完成真实50k Windows Profile流程，92.3秒构建/1:08两项通过；50000队列/定义/完整内容SHA、2回执/2事件、零租约、SQLite完整性和素材SHA独立通过。

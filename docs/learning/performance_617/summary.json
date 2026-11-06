@@ -1,0 +1,100 @@
+{
+  "sessionId": "0dadbc6b-0aa5-4758-9271-abb4d0b02b36",
+  "ready": {
+    "count": 100,
+    "minMicros": 58150,
+    "p50Micros": 71506,
+    "p95Micros": 85626,
+    "maxMicros": 114294
+  },
+  "submissionWaitReturned": {
+    "count": 100,
+    "minMicros": 58152,
+    "p50Micros": 71508,
+    "p95Micros": 85629,
+    "maxMicros": 114296
+  },
+  "thresholdMicros": 100000,
+  "desktopSampleP95Pass": true,
+  "firstSample": {
+    "index": 0,
+    "wordId": 1,
+    "nextWordId": 2,
+    "startMicros": 39172676682,
+    "tapReturnedMicros": 2046,
+    "readyMicros": 69880,
+    "submissionWaitReturnedMicros": 69881,
+    "observedCursor": 1,
+    "observedReceipts": 1,
+    "sessionId": "0dadbc6b-0aa5-4758-9271-abb4d0b02b36"
+  },
+  "pageBoundarySamples": [
+    {
+      "index": 58,
+      "wordId": 59,
+      "nextWordId": 60,
+      "startMicros": 39177058420,
+      "tapReturnedMicros": 1976,
+      "readyMicros": 83862,
+      "submissionWaitReturnedMicros": 83864,
+      "observedCursor": 59,
+      "observedReceipts": 59,
+      "sessionId": "0dadbc6b-0aa5-4758-9271-abb4d0b02b36"
+    },
+    {
+      "index": 59,
+      "wordId": 60,
+      "nextWordId": 61,
+      "startMicros": 39177143503,
+      "tapReturnedMicros": 1994,
+      "readyMicros": 87473,
+      "submissionWaitReturnedMicros": 87475,
+      "observedCursor": 60,
+      "observedReceipts": 60,
+      "sessionId": "0dadbc6b-0aa5-4758-9271-abb4d0b02b36"
+    },
+    {
+      "index": 60,
+      "wordId": 61,
+      "nextWordId": 62,
+      "startMicros": 39177232177,
+      "tapReturnedMicros": 2123,
+      "readyMicros": 68973,
+      "submissionWaitReturnedMicros": 68975,
+      "observedCursor": 61,
+      "observedReceipts": 61,
+      "sessionId": "0dadbc6b-0aa5-4758-9271-abb4d0b02b36"
+    },
+    {
+      "index": 61,
+      "wordId": 62,
+      "nextWordId": 63,
+      "startMicros": 39177302395,
+      "tapReturnedMicros": 2015,
+      "readyMicros": 71781,
+      "submissionWaitReturnedMicros": 71782,
+      "observedCursor": 62,
+      "observedReceipts": 62,
+      "sessionId": "0dadbc6b-0aa5-4758-9271-abb4d0b02b36"
+    }
+  ],
+  "limits": "Nearest-rank statistics, no warmup removal. Windows flashcard/no-dialog sample only; not other question types or physical Android. 16ms readiness polling is an observation upper bound; wait return is not exact commit time.",
+  "answerFrames": {
+    "count": 534,
+    "slowBuild": 0,
+    "slowRaster": 0,
+    "maxBuildMicros": 6280,
+    "maxRasterMicros": 15194
+  },
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "durableAnswers": 100,
+  "completeQueue": 50000,
+  "integrity": "ok",
+  "viewport": {
+    "width": 1264.0,
+    "height": 681.0,
+    "pixelRatio": 1.0
+  },
+  "initialRetainedWords": 60,
+  "finalRetainedWords": 60
+}

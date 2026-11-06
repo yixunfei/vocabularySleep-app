@@ -1,0 +1,47 @@
+[
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-617-analyze-final.log",
+    "bytes": 101,
+    "sha256": "a4e871db3f11829a9563e0ed878e3c5af4836db999e68e42b5a64786771748ec"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-617-analyze.log",
+    "bytes": 708,
+    "sha256": "d1742f0f252d41b9295688b189427c7b1c2a016260e538a2246a77b60b16bc0a"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-617-native.log",
+    "bytes": 1303,
+    "sha256": "40eb44277b0e021b5b53bb582d9c1e6733de4b3a01a49635893915b4bfb276ad"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-617-python.log",
+    "bytes": 112,
+    "sha256": "f18d65baf99ae215e614d0870c74c1ec4e56546756f73058af668f717d84da3c"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-617-root.txt",
+    "bytes": 112,
+    "sha256": "fef2290c50e8508ce2f0690aa3f409e0a9b9cc714285db9b778794c99a352aca"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-617-verify.log",
+    "bytes": 2857,
+    "sha256": "10681d5aa479c449182e716605772abec060222908a89ccee5d36469d46b5d1b"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\answers617-c5c56b01bedf4a25bf5c8f3a5307d9ff\\answer-repeat-profile.json",
+    "bytes": 337929,
+    "sha256": "9857a2c96e3cdd4f1237073676f7214ee8781e42ce3247e26d37df64e699a817"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\answers617-c5c56b01bedf4a25bf5c8f3a5307d9ff\\timeline.json",
+    "bytes": 50746771,
+    "sha256": "a3b6bfdaa2dcb8b1bd3be9dfebecc049d2de7bcce9f642b8692abceae7a95f0f"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\answers617-c5c56b01bedf4a25bf5c8f3a5307d9ff\\snapshot-timings.json",
+    "bytes": 197,
+    "sha256": "5d9fd4dc63c861d2f33619262290978d180cddd6102e0f302b09a5bbedcd9944"
+  }
+]
