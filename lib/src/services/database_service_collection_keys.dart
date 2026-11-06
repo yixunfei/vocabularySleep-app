@@ -2,9 +2,13 @@ part of 'database_service_native.dart';
 
 extension AppDatabaseServiceCollectionKeys on AppDatabaseService {
   /// Keep the settings storage class TEXT while binding already encoded bytes.
+  /// Compare inside this statement: only identical TEXT may avoid the write.
   void setSettingUtf8(String key, Uint8List value) {
     _db.execute(
-      'INSERT OR REPLACE INTO settings (key,value) VALUES (?,CAST(? AS TEXT))',
+      'INSERT OR REPLACE INTO settings (key,value) '
+      'SELECT ?1,CAST(?2 AS TEXT) WHERE NOT EXISTS ('
+      'SELECT 1 FROM settings WHERE key=?1 AND typeof(value)=\'text\' '
+      'AND CAST(value AS BLOB)=?2)',
       <Object?>[key, value],
     );
   }

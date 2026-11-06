@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/repositories/settings_store_repository.dart';
@@ -85,5 +86,103 @@ void main() {
       PreparedStringSet.fromValues(source),
     );
     expect(store.values['prepared'], jsonEncode(expected));
+  });
+
+  test('identical canonical TEXT causes no write or insert trigger', () {
+    final sql = sqlite3.openInMemory();
+    try {
+      sql.execute('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT)');
+      final settings = SettingsService(
+        AppDatabaseService.forPracticeWriter(sql, ':memory:'),
+      );
+      final prepared = PreparedStringSet.fromValues(source);
+      settings.savePreparedStringSet('favorites', prepared);
+      final changes = sql.select('SELECT total_changes() AS n').single['n'];
+      sql.execute(
+        "CREATE TRIGGER reject_settings BEFORE INSERT ON settings BEGIN SELECT RAISE(ABORT,'unexpected write'); END",
+      );
+      settings.savePreparedStringSet('favorites', prepared);
+      expect(sql.select('SELECT total_changes() AS n').single['n'], changes);
+      expect(settings.loadStringSet('favorites'), expected.toSet());
+      expect(
+        () => settings.savePreparedStringSet(
+          'favorites',
+          PreparedStringSet.fromValues({'changed'}),
+        ),
+        throwsA(isA<SqliteException>()),
+      );
+    } finally {
+      sql.dispose();
+    }
+  });
+
+  test('missing, changed, malformed, noncanonical and BLOB values repair', () {
+    final sql = sqlite3.openInMemory();
+    try {
+      sql.execute('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT)');
+      final settings = SettingsService(
+        AppDatabaseService.forPracticeWriter(sql, ':memory:'),
+      );
+      final prepared = PreparedStringSet.fromValues({'a', 'b'});
+      final cases = <Object?>[
+        null,
+        '["a"]',
+        '[broken',
+        '["b","a"]',
+        '[ "a", "b" ]',
+        utf8.encode('["a","b"]'),
+      ];
+      for (final value in cases) {
+        sql.execute('DELETE FROM settings');
+        sql.execute('INSERT INTO settings VALUES (?,?)', ['favorites', value]);
+        final before =
+            sql.select('SELECT total_changes() AS n').single['n'] as int;
+        settings.savePreparedStringSet('favorites', prepared);
+        expect(
+          sql.select('SELECT total_changes() AS n').single['n'],
+          before + 1,
+        );
+        final row = sql
+            .select('SELECT value,typeof(value) AS type FROM settings')
+            .single;
+        expect(row['value'], '["a","b"]');
+        expect(row['type'], 'text');
+      }
+      sql.execute('DELETE FROM settings');
+      settings.savePreparedStringSet('favorites', prepared);
+      expect(settings.loadStringSet('favorites'), {'a', 'b'});
+    } finally {
+      sql.dispose();
+    }
+  });
+
+  test('reused preparation rechecks writes from another connection', () {
+    final root = Directory.systemTemp.createTempSync('prepared-recheck-');
+    final path = '${root.path}/settings.db';
+    final sql = sqlite3.open(path);
+    final external = sqlite3.open(path);
+    try {
+      sql.execute('PRAGMA journal_mode=WAL');
+      sql.execute('CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT)');
+      final settings = SettingsService(
+        AppDatabaseService.forPracticeWriter(sql, path),
+      );
+      final prepared = PreparedStringSet.fromValues({'a'});
+      settings.savePreparedStringSet('favorites', prepared);
+      settings.savePreparedStringSet('favorites', prepared);
+      external.execute(
+        "UPDATE settings SET value='corrupt' WHERE key='favorites'",
+      );
+      settings.savePreparedStringSet('favorites', prepared);
+      expect(
+        external.select('SELECT value FROM settings').single['value'],
+        '["a"]',
+      );
+      expect(sql.select('SELECT total_changes() AS n').single['n'], 2);
+    } finally {
+      external.dispose();
+      sql.dispose();
+      root.deleteSync(recursive: true);
+    }
   });
 }

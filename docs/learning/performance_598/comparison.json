@@ -1,0 +1,122 @@
+{
+  "samples": [
+    {
+      "scenario": "repair",
+      "settingsWrites": {
+        "favorites": 1,
+        "taskWords": 1
+      },
+      "settingsBytes": 5158699,
+      "settingsSha256": "457a06cc389dfafa1d30e02d4eda88f9ca1b6af0d172af474ea937765fb3a0c8",
+      "equalsPLAN597": true,
+      "startupMicros": 5608935,
+      "maxTimerGapMicros": 84496,
+      "favoriteCheckOrWriteMicros": 75894,
+      "maxStartupBuildMicros": 28010,
+      "maxStartupRasterMicros": 81557,
+      "contentValidated": true,
+      "readyMicros": {
+        "progressReadyMicros": 657570,
+        "freePracticeReadyMicros": 681562,
+        "reviewReadyMicros": 3661524
+      }
+    },
+    {
+      "scenario": "existing",
+      "settingsWrites": {},
+      "settingsBytes": 5158699,
+      "settingsSha256": "457a06cc389dfafa1d30e02d4eda88f9ca1b6af0d172af474ea937765fb3a0c8",
+      "equalsPLAN597": true,
+      "startupMicros": 5630886,
+      "maxTimerGapMicros": 46626,
+      "favoriteCheckOrWriteMicros": 6649,
+      "maxStartupBuildMicros": 37892,
+      "maxStartupRasterMicros": 86751,
+      "contentValidated": true,
+      "readyMicros": {
+        "progressReadyMicros": 573828,
+        "freePracticeReadyMicros": 554637,
+        "reviewReadyMicros": 3325666
+      }
+    }
+  ],
+  "limits": [
+    "Two independent native scenarios, one run each; not p95.",
+    "Identical settings avoid writes; necessary repair and cold frames still block.",
+    "Probe runs after measured UI stages in a separate database; encoding excluded."
+  ],
+  "bindingProbe": {
+    "utf8Bytes": 5158699,
+    "samplesMicros": {
+      "string": [
+        35344,
+        39955,
+        37110,
+        46839,
+        42169,
+        53477,
+        35747,
+        41390
+      ],
+      "bytes": [
+        28113,
+        30676,
+        28193,
+        28201,
+        31551,
+        29915,
+        27116,
+        29028
+      ],
+      "readonly": [
+        30996,
+        26549,
+        25856,
+        30092,
+        30061,
+        28127,
+        28795,
+        29241
+      ],
+      "copy_mutable": [
+        32321,
+        27125,
+        32694,
+        28689,
+        40782,
+        31989,
+        41639,
+        30325
+      ],
+      "conditional_same": [
+        5607,
+        5411,
+        5981,
+        5517,
+        8218,
+        5862,
+        5590,
+        5754
+      ],
+      "conditional_repair": [
+        34986,
+        38893,
+        33253,
+        33704,
+        43794,
+        33135,
+        33257,
+        43676
+      ]
+    },
+    "limits": "AOT Profile isolated WAL/NORMAL probe after all measured UI stages; encoding excluded."
+  },
+  "bindingMediansMicros": {
+    "string": 40672.5,
+    "bytes": 28614.5,
+    "readonly": 29018.0,
+    "copy_mutable": 32155.0,
+    "conditional_same": 5680.5,
+    "conditional_repair": 34345.0
+  }
+}

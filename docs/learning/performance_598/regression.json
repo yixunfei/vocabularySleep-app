@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-06",
+  "scope": "Atomic identical-TEXT byte check skips redundant prepared collection writes",
+  "fullSuite": {
+    "command": "flutter test --no-pub --concurrency=4",
+    "passed": 1757,
+    "skipped": 19,
+    "duration": "4:55",
+    "exitCode": 0
+  },
+  "targeted": {
+    "initialPreparedAndRaces": 14,
+    "finalPreparedRacesWorker": 18
+  },
+  "analysis": {
+    "files": 5,
+    "issues": 0,
+    "exitCode": 0
+  },
+  "format": {
+    "files": 5,
+    "changed": 0
+  },
+  "native": [
+    {
+      "scenario": "repair",
+      "buildSeconds": 79.9,
+      "runtime": "1:11",
+      "passed": 2
+    },
+    {
+      "scenario": "existing_text",
+      "buildSeconds": 48.4,
+      "runtime": "1:14",
+      "passed": 2
+    }
+  ],
+  "release": {
+    "command": "flutter build windows --release --no-pub --target lib/main.dart",
+    "buildSeconds": 81.4,
+    "exitCode": 0,
+    "appSo": "K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Release\\data\\app.so",
+    "appSoSha256": "0ff27c35f53db04c42e533da17a2837a948b487128cf67b21a2993ded0864b5b"
+  },
+  "i18n": {
+    "new": 0,
+    "retired": 0,
+    "audit": "No UI text/catalog/call changes; not rerun"
+  },
+  "limits": [
+    "First repair is still synchronous and measured 75.894ms.",
+    "Existing-settings check 6.649ms is one native run, not p95.",
+    "Cold frames, full recovery, memory and physical device gates remain."
+  ],
+  "logs": [
+    {
+      "path": "build/learning-598-analyze-final.log",
+      "sha256": "ff389f48bf81925e0de2b9d9d617b9f3b631a53d79b91482ee70f4c8e807c567"
+    },
+    {
+      "path": "build/learning-598-analyze.log",
+      "sha256": "da3373cfdaad58924bb2bbfbd909a7abb7a3bdcb3600fd42f8cc96caa145e12e"
+    },
+    {
+      "path": "build/learning-598-existing-content.log",
+      "sha256": "d671e938ac41f1e8f7e49efb59dd0ced72f9992adcdcd5099f538f9b4501d053"
+    },
+    {
+      "path": "build/learning-598-existing-native.log",
+      "sha256": "e673400d11918a22f13113adeb2e83d25fd0c50b18f4a477d434fea08387da2b"
+    },
+    {
+      "path": "build/learning-598-existing-startup.log",
+      "sha256": "d3e2b631aad2b8e4df4b1244523351fa52ef0e015dd0d29ad4ac765cf1f42277"
+    },
+    {
+      "path": "build/learning-598-final-targeted.log",
+      "sha256": "4c1ce92422ac7a1dfb60566223eca4393eb16ecd9d9f130255a264f658a94a79"
+    },
+    {
+      "path": "build/learning-598-full.log",
+      "sha256": "8e16cbadf02ea3253134fb5c12e9a8cefbc82bd4f8fb9b174ebbf32ad3df1ff7"
+    },
+    {
+      "path": "build/learning-598-release.log",
+      "sha256": "495ee68df5c96f709a000ec8c83dd3f8b72ef43e934987968de74e4ef648aafe"
+    },
+    {
+      "path": "build/learning-598-repair-content.log",
+      "sha256": "df26cd6c32b7ae1408730ffaf4d9e4199a22387288e3592858a8f3b400f0ac22"
+    },
+    {
+      "path": "build/learning-598-repair-native.log",
+      "sha256": "ef6f24ceb1c913924f74a5b9dcc19efb69aa52cad840219ed3970e5c76b53163"
+    },
+    {
+      "path": "build/learning-598-repair-startup.log",
+      "sha256": "0461c940d110ecfe1f3be161dcb599e8403917e78f2fdaae6cd4c1a511c428b0"
+    },
+    {
+      "path": "build/learning-598-targeted.log",
+      "sha256": "87592bf04cf2114db626c1997b1fdb49395d0f287597e2602d829305f2a6c640"
+    }
+  ]
+}

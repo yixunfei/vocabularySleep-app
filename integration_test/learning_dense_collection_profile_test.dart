@@ -24,6 +24,7 @@ import 'support/learning_page_profile_support.dart';
 import 'support/learning_frame_capture.dart';
 import 'support/learning_profile_window.dart';
 import 'support/settings_binding_probe.dart';
+import 'support/dense_settings_fixture.dart';
 
 // Fixture only: clone all persisted fields before application startup. This
 // does not measure 50k toggleFavorite operations or change the source wordbook.
@@ -84,9 +85,11 @@ void main() {
       expect(profileReal50k, isTrue);
       final dataset = await seedProfileDataset(sandbox);
       final bookId = seedDenseFavorites(sandbox.databasePath);
+      final settingsFixture = configureDenseSettings(sandbox.databasePath);
       final report = <String, Object?>{
         'dataset': dataset,
         'wordbookId': bookId,
+        'settingsFixture': settingsFixture,
       };
       final capture = LearningFrameCapture()..start();
       AppState? state;
@@ -303,6 +306,9 @@ void main() {
             sql.dispose();
           }
         }
+        final writes = denseSettingsWriteCounts(sandbox.databasePath);
+        report['settingsWrites'] = writes;
+        expect(writes['favorites'] ?? 0, settingsFixture == 'repair' ? 1 : 0);
         report['failure'] = null;
       } catch (error) {
         report['failure'] = '$error';

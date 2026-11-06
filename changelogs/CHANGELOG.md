@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_598-IDENTICAL-SETTINGS] - 2026-11-06
+
+- 预编码集合设置在同一SQLite语句中检查TEXT类型及精确字节相同，省去重复INSERT OR REPLACE；缺失、NULL、BLOB、损坏和非规范内容仍修复。不缓存worker的旧相等结论，不改595过期/任务屏障、连接、schema或SQLite配置。
+- 冻结零写入/触发器、必要修复、跨连接修改后重新判断与9项竞争测试；18项联合、最终全量1757通过19条件跳过（4:55）、5文件分析/格式/diff通过，Windows Release81.4秒通过。
+- 两种真实50k原生场景完整词条/收藏副本/字段/Review内容/SQL/源SHA通过，设置与597的5,158,699字节一致。已有正确设置时收藏/任务均零写入，收藏检查6.649ms；首次修复实际75.894ms仍在。原生8样本探针中位相同检查5.681ms、直接readonly写入29.018ms、条件修复34.345ms，额外比较成本及首次修复停顿均保留。
+- 两场景启动5.609/5.631秒，最大间隔84.496/46.626ms；已有设置启动仍有37.892ms build/86.751ms raster，不宣称完整启动无阻塞或p95达标。详见PLAN_598与performance_598；完整恢复/冷绘制/峰值及外部门禁继续。i18n新增/退休0，无文案调用变更，未重跑审计或清历史债务；PROJECT_DOMAIN范围/版本不变。
+
 ## [Unreleased-PLAN_597-PREPARED-SETTINGS] - 2026-11-06
 
 - 大集合在只读worker完成规范化排序、JSON与UTF-8准备，返回配对不可变成员和字节；595完整有效性检查后在原连接同步写入，CAST保持SQLite TEXT。小集合/custom/Web保留原String语义，无新写者、schema或任务屏障变更。
