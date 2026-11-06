@@ -1,0 +1,79 @@
+{
+  "sourceWords": 50000,
+  "favoriteCopies": 50000,
+  "fieldsPerBook": 241895,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+  "readyMicros": {
+    "progressReadyMicros": 674526,
+    "freePracticeReadyMicros": 590911,
+    "reviewReadyMicros": 3672453
+  },
+  "stages": [
+    {
+      "name": "open_progress",
+      "durationMicros": 1078868,
+      "frames": 88,
+      "maxBuildMicros": 11530,
+      "maxRasterMicros": 32781,
+      "slowBuilds": 0,
+      "slowRasters": 1
+    },
+    {
+      "name": "open_freePractice",
+      "durationMicros": 999112,
+      "frames": 50,
+      "maxBuildMicros": 5125,
+      "maxRasterMicros": 8536,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "open_favorite_review",
+      "durationMicros": 4084654,
+      "frames": 310,
+      "maxBuildMicros": 8125,
+      "maxRasterMicros": 16575,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_1",
+      "durationMicros": 417139,
+      "frames": 30,
+      "maxBuildMicros": 16251,
+      "maxRasterMicros": 14383,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_2",
+      "durationMicros": 408084,
+      "frames": 32,
+      "maxBuildMicros": 22399,
+      "maxRasterMicros": 946,
+      "slowBuilds": 1,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_3",
+      "durationMicros": 407870,
+      "frames": 35,
+      "maxBuildMicros": 16706,
+      "maxRasterMicros": 1282,
+      "slowBuilds": 1,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_0",
+      "durationMicros": 417734,
+      "frames": 34,
+      "maxBuildMicros": 4172,
+      "maxRasterMicros": 864,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    }
+  ],
+  "limits": "Real 50k words, synthetic dense favorites, no memory history. Single Windows run; excludes fixture setup and full content digest from stage timing. Not p95, device or peak memory proof."
+}

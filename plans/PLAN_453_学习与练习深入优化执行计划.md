@@ -11,6 +11,8 @@
 
 ## 当前进度（2026-11-06，继续开发从这里开始）
 
+**2026-11-06 Review大集合排序准备收口**：[PLAN_593](PLAN_593_Review排序准备与慢帧修复.md)一次标量/512条分块采集及后台排序，>100条串行刷新/隐藏销毁拒绝旧结果/错误重试，101条实际进度与完整启动验证。真实50k四排序158帧，最大build1.770–3.511ms（592到期80.253/弱项97.759/字母27.283ms），最终排序零慢build/raster，就绪41.556–75.136ms；全内容/副本/字段/SQL/源SHA通过，[对照](../docs/learning/performance_593/comparison.json)。全量1738通过17跳过（4:46）、8文件分析/格式/i18n及Release77.2秒通过，[验证](../docs/learning/performance_593/regression.json)。inactive/null测试前置失败及中间raster仍保留，未假定591旧超时同因。**下一项592特殊集合成员恢复的同步扫描/OFFSET与有效性**；Review完整准备3.120秒、首个progress raster27.320ms/完整会话/峰值与真机等门禁仍待，不重复已通过排序场景。新增/退休key均0，整体未完成。
+
 **2026-11-06 密集收藏成员完整性修复与Review诊断**：[PLAN_592](PLAN_592_真实50k密集收藏与Review诊断.md)真实50000收藏启动仅恢复100的缺陷已修复：特殊收藏/任务显式100条分批读完、只保留身份key。203条回归RED→GREEN、22联合、真实50000完整Review内容SHA/副本/字段/SQL/源SHA通过。最终全量1722通过17跳过（4并发5:13）、分析0 error/warning与5既有info、Release85秒；首次全量进程worker超时两失败及单独20项通过均保留，[证据](../docs/learning/performance_592/regression.json)。**下一项Review排序准备**：密集到期/弱项/字母排序build80.253/97.759/27.283ms，Review就绪3.207秒；同步成员扫描/OFFSET、首轮raster及真机等仍待，不能称整体完成。i18n新增/退休0。
 
 **2026-11-06 真实50k进度页冷打开诊断**：[PLAN_591](PLAN_591_真实50k进度页冷打开诊断.md)两次Windows原生各六次progress打开、各319帧，就绪201.821–228.638ms，最大build6.839/6.254ms、零慢build，首轮raster27.877/26.634ms各一慢帧。50000源词/三收藏副本/匹配ID/SQL/源SHA两次独立通过，[证据](../docs/learning/performance_591/regression.json)。首次45秒就绪超时未归因，补诊断后两次通过不等于修复；失败证据保留。仅诊断，无产品改动，不重跑全量/正式Release。**下一项密集集合与Review准备**，当前无历史进度的稀疏页不代表密集报表，主计划及外部门禁继续。

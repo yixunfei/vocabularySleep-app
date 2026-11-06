@@ -1,0 +1,8 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\review593-async-8311509a52914fdd87ca554b3fd851d8",
+  "rawSha256": "f5b1f5f5167a3e9c34223899579f70aaee6e6c24d7379fb0552157cd92c2fddd",
+  "failure": null,
+  "lifecycle": null,
+  "limits": "Intermediate run retained, not final readiness evidence.",
+  "reason": "Async sorting passed; first switch had two raster stalls. Per-sort readiness fields were not yet connected; final run records them explicitly."
+}

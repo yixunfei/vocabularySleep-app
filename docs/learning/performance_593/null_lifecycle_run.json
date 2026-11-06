@@ -1,0 +1,8 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\review593-focus-d3a6dbfa3207441192ee7a1e0c9bb5f8",
+  "rawSha256": "cc31cfd9271ab1d52993cfb2b27b25274a63ffe268f20e642e702ba73c3ecdc4",
+  "failure": "Bad state: Timed out waiting for real page readiness",
+  "lifecycle": null,
+  "limits": "Intermediate run retained, not final readiness evidence.",
+  "reason": "Over-strict test expected resumed despite null initial lifecycle and ready page; foreground check plus null handling fixed in test helper."
+}

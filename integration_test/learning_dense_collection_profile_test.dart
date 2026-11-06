@@ -20,6 +20,7 @@ import 'support/practice_process_sandbox.dart';
 import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
 import 'support/learning_frame_capture.dart';
+import 'support/learning_profile_window.dart';
 
 // Fixture only: clone all persisted fields before application startup. This
 // does not measure 50k toggleFavorite operations or change the source wordbook.
@@ -106,6 +107,7 @@ void main() {
           app.wordbooks.singleWhere((b) => b.id == bookId),
         );
         await app.loadSelectedWordbook();
+        await focusProfileWindow(tester);
         await profileUntil(tester, () {
           final start = find.byKey(const ValueKey('practice-today-start'));
           return start.evaluate().length == 1 &&
@@ -174,6 +176,15 @@ void main() {
             tester,
             () => find.byType(ReviewSessionPage).evaluate().length == 1,
           );
+          await profileUntil(
+            tester,
+            () =>
+                find
+                    .byKey(const ValueKey('review-preparation-ready'))
+                    .evaluate()
+                    .length ==
+                1,
+          );
           report['reviewReadyMicros'] = watch.elapsedMicroseconds;
           await tester.pump(const Duration(milliseconds: 400));
         });
@@ -206,7 +217,21 @@ void main() {
           await capture.stage('review_order_$chipIndex', () async {
             final chips = find.byType(ChoiceChip);
             expect(chips, findsNWidgets(4));
+            final watch = Stopwatch()..start();
             await tester.tap(chips.at(chipIndex));
+            // Apply the new order before checking readiness, so the previous
+            // visible result cannot satisfy the asynchronous completion gate.
+            await tester.pump(Duration.zero);
+            await profileUntil(
+              tester,
+              () =>
+                  find
+                      .byKey(const ValueKey('review-preparation-ready'))
+                      .evaluate()
+                      .length ==
+                  1,
+            );
+            report['order${chipIndex}ReadyMicros'] = watch.elapsedMicroseconds;
             await tester.pump(const Duration(milliseconds: 400));
             expect(
               tester.widget<ChoiceChip>(chips.at(chipIndex)).selected,

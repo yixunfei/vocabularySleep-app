@@ -1,0 +1,29 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\review593-fd336857a7214922b720a68e96d04a47",
+  "rawSha256": "23c1d01935908f875072f197af49fb4ac28942ff225f91d09ae9e2f020568e0d",
+  "failure": "Bad state: Timed out waiting for real page readiness",
+  "lifecycle": "inactive",
+  "visibleText": [
+    "Continue saved practice",
+    "Profile",
+    "Current wordbook loaded: 50000 words",
+    "Switch wordbook",
+    "Today’s plan",
+    "Processing...",
+    "Uses the whole current wordbook, ignoring search filters. Each completed word counts once.",
+    "Start today’s plan",
+    "Set goal",
+    "No learning goal yet. Set a word goal and we will plan your daily new words and reviews.\nGoal follows the current wordbook: Profile",
+    "Free practice and settings",
+    "Quick start",
+    "Progress and details",
+    "Learning goal & progress",
+    "Study",
+    "Practice",
+    "Focus / Relax",
+    "Toolbox",
+    "More"
+  ],
+  "stages": [],
+  "interpretation": "No measured Review stages. Inactive lifecycle correctly paused today-plan preparation; profile now focuses its own window and requires real resumed lifecycle, without injected lifecycle events. Does not prove cause of PLAN591 earlier timeout."
+}

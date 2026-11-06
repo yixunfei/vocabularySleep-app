@@ -26,6 +26,8 @@ PLAN_591补充：[progress冷打开](performance_591/regression.json)已采两�
 
 PLAN_592补充：[密集收藏与Review](performance_592/regression.json)发现并修复启动/刷新仅恢复100成员（默认查询限制）；现100条分批完整读取，203回归和实际50000成员/全内容SHA通过。产品基线更新至592，最终全量1722通过17跳过、Release85秒；首次全量两项进程测试失败、专项复核与4并发全量通过均记录。密集Review就绪3.207秒，到期/弱项/字母排序仍有80.253/97.759/27.283ms慢build，下一项处理排序；本切片不证明同步成员扫描成本、历史密集报表或真机门禁完成。
 
+PLAN_593补充：[Review后台准备对照](performance_593/comparison.json)保留全内容，最终四排序158帧最大build1.770–3.511ms/零慢build及raster，就绪41.556–75.136ms。产品基线更新至593，[全量1738通过17跳过/Release77.2秒](performance_593/regression.json)；中间样本首轮两raster慢帧、当前progress首轮27.320ms仍保留，不能声称所有冷帧达标。Review完整准备3.120秒不作墙钟改善结论；下一项同步特殊集合成员恢复扫描/OFFSET，原整体与外部门禁继续。
+
 ### 阈值与证据口径
 
 [开发指南](LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)要求缓存命中首屏<300ms、15k搜索p95<250ms（至少20次）、下一题p95<100ms、写入不阻塞主isolate、有限hydrate窗口、导入不超过设备安全内存余量及真机无持续掉帧。当前证据不能替代这些目标的真机验收：

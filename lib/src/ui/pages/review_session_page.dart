@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/word_entry.dart';
-import '../../models/word_memory_progress.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../module/module_access.dart';
@@ -13,9 +12,8 @@ import '../widgets/page_header.dart';
 import '../widgets/word_row.dart';
 import 'follow_along_page.dart';
 import 'practice_session_page.dart';
-import 'practice_support.dart';
-
-enum _ReviewOrder { source, dueFirst, weakFirst, alphabetical }
+import 'review_session_preparation.dart';
+import 'review_preparation_gate.dart';
 
 class ReviewSessionPage extends ConsumerStatefulWidget {
   const ReviewSessionPage({
@@ -34,7 +32,7 @@ class ReviewSessionPage extends ConsumerStatefulWidget {
 }
 
 class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
-  _ReviewOrder _order = _ReviewOrder.source;
+  ReviewOrder _order = ReviewOrder.source;
 
   @override
   Widget build(BuildContext context) {
@@ -68,21 +66,44 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
       );
     }
 
-    final orderedWords = _orderedWords(state, widget.words);
+    if (widget.words.length > 100) {
+      final words = widget.words, order = _order;
+      return ReviewPreparationGate(
+        title: widget.title,
+        i18n: i18n,
+        prepare: (current) => prepareReviewAsync(
+          words: words,
+          order: order,
+          now: DateTime.now(),
+          progressFor: state.memoryProgressForWordEntry,
+          isCurrent: () => current() && !state.isDisposed,
+        ),
+        builder: (context, prepared) =>
+            _buildPrepared(context, state, prepared),
+      );
+    }
+    return _buildPrepared(
+      context,
+      state,
+      prepareReview(
+        words: widget.words,
+        order: _order,
+        now: DateTime.now(),
+        progressFor: state.memoryProgressForWordEntry,
+      ),
+    );
+  }
+
+  Widget _buildPrepared(
+    BuildContext context,
+    AppState state,
+    ReviewPreparation prepared,
+  ) {
+    final i18n = AppI18n(state.uiLanguage);
+    final orderedWords = prepared.words;
     final previewWords = orderedWords.take(20).toList(growable: false);
-    final now = DateTime.now();
-    final dueCount = orderedWords
-        .where(
-          (word) =>
-              isPracticeReviewDue(state.memoryProgressForWordEntry(word), now),
-        )
-        .length;
-    final trackedCount = orderedWords
-        .where(
-          (word) =>
-              (state.memoryProgressForWordEntry(word)?.timesPlayed ?? 0) > 0,
-        )
-        .length;
+    final dueCount = prepared.dueCount;
+    final trackedCount = prepared.trackedCount;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
@@ -118,7 +139,7 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: _ReviewOrder.values
+                    children: ReviewOrder.values
                         .map(
                           (order) => ChoiceChip(
                             label: Text(_orderLabel(i18n, order)),
@@ -241,88 +262,6 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
     );
   }
 
-  List<WordEntry> _orderedWords(AppState state, List<WordEntry> source) {
-    if (source.length <= 1) {
-      return source;
-    }
-
-    final ordered = List<WordEntry>.from(source);
-    final sourceIndex = <String, int>{
-      for (var index = 0; index < source.length; index += 1)
-        _entryKey(source[index]): index,
-    };
-    final now = DateTime.now();
-
-    int compareBySource(WordEntry left, WordEntry right) {
-      final leftIndex = sourceIndex[_entryKey(left)] ?? source.length;
-      final rightIndex = sourceIndex[_entryKey(right)] ?? source.length;
-      return leftIndex.compareTo(rightIndex);
-    }
-
-    int compareByDue(WordEntry left, WordEntry right) {
-      final leftProgress = state.memoryProgressForWordEntry(left);
-      final rightProgress = state.memoryProgressForWordEntry(right);
-      final leftDue = isPracticeReviewDue(leftProgress, now);
-      final rightDue = isPracticeReviewDue(rightProgress, now);
-      if (leftDue != rightDue) {
-        return leftDue ? -1 : 1;
-      }
-
-      final leftNext = leftProgress?.nextReview;
-      final rightNext = rightProgress?.nextReview;
-      if (leftNext == null && rightNext != null) {
-        return -1;
-      }
-      if (leftNext != null && rightNext == null) {
-        return 1;
-      }
-      if (leftNext != null && rightNext != null) {
-        final nextOrder = leftNext.compareTo(rightNext);
-        if (nextOrder != 0) {
-          return nextOrder;
-        }
-      }
-
-      return compareBySource(left, right);
-    }
-
-    int compareByWeakness(WordEntry left, WordEntry right) {
-      final leftProgress = state.memoryProgressForWordEntry(left);
-      final rightProgress = state.memoryProgressForWordEntry(right);
-      final accuracyOrder = _accuracy(
-        leftProgress,
-      ).compareTo(_accuracy(rightProgress));
-      if (accuracyOrder != 0) {
-        return accuracyOrder;
-      }
-
-      final leftPlayed = leftProgress?.timesPlayed ?? 0;
-      final rightPlayed = rightProgress?.timesPlayed ?? 0;
-      if (leftPlayed != rightPlayed) {
-        return rightPlayed.compareTo(leftPlayed);
-      }
-
-      return compareByDue(left, right);
-    }
-
-    switch (_order) {
-      case _ReviewOrder.source:
-        return ordered;
-      case _ReviewOrder.dueFirst:
-        ordered.sort(compareByDue);
-        return ordered;
-      case _ReviewOrder.weakFirst:
-        ordered.sort(compareByWeakness);
-        return ordered;
-      case _ReviewOrder.alphabetical:
-        ordered.sort(
-          (left, right) =>
-              left.word.toLowerCase().compareTo(right.word.toLowerCase()),
-        );
-        return ordered;
-    }
-  }
-
   Widget _buildStatChip(
     BuildContext context, {
     required IconData icon,
@@ -357,18 +296,18 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
     );
   }
 
-  String _orderLabel(AppI18n i18n, _ReviewOrder order) {
+  String _orderLabel(AppI18n i18n, ReviewOrder order) {
     return switch (order) {
-      _ReviewOrder.source => i18n.t(
+      ReviewOrder.source => i18n.t(
         'inline.ui.pages.review_session_page.source_order_ac6f03',
       ),
-      _ReviewOrder.dueFirst => i18n.t(
+      ReviewOrder.dueFirst => i18n.t(
         'inline.ui.pages.practice_notebook_page.due_first_f4f1fa',
       ),
-      _ReviewOrder.weakFirst => i18n.t(
+      ReviewOrder.weakFirst => i18n.t(
         'inline.ui.pages.practice_notebook_page.weak_first_220485',
       ),
-      _ReviewOrder.alphabetical => i18n.t(
+      ReviewOrder.alphabetical => i18n.t(
         'inline.ui.pages.practice_notebook_page.a_z_db02f0',
       ),
     };
@@ -407,20 +346,5 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
         builder: (_) => FollowAlongPage(word: resolvedWord),
       ),
     );
-  }
-
-  double _accuracy(WordMemoryProgress? progress) {
-    if (progress == null || progress.timesPlayed <= 0) {
-      return 0;
-    }
-    return (progress.timesCorrect / progress.timesPlayed).clamp(0.0, 1.0);
-  }
-
-  String _entryKey(WordEntry entry) {
-    final id = entry.id;
-    if (id != null && id > 0) {
-      return 'id:$id';
-    }
-    return 'wordbook:${entry.wordbookId}:${entry.word.trim().toLowerCase()}';
   }
 }
