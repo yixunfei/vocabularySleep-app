@@ -2246,7 +2246,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final previousFavorites = Set<String>.from(_favorites);
     final previousWordbooks = List<Wordbook>.from(_wordbooks);
     final previousSelectedWordbook = _selectedWordbook;
-    final previousWords = List<WordEntry>.from(_words);
+    final previousWords = _wordsBeforeCollectionMutation(favoritesBook.id);
+    final previousLoadedWordbookId = _loadedWordbookId;
     final previousCurrentWordIndex = _currentWordIndex;
 
     final nextFavorites = Set<String>.from(_favorites);
@@ -2281,6 +2282,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         wordbooks: previousWordbooks,
         selectedWordbook: previousSelectedWordbook,
         words: previousWords,
+        loadedWordbookId: previousLoadedWordbookId,
         currentWordIndex: previousCurrentWordIndex,
       );
       _setMessage(
@@ -2307,7 +2309,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final previousTaskWords = Set<String>.from(_taskWords);
     final previousWordbooks = List<Wordbook>.from(_wordbooks);
     final previousSelectedWordbook = _selectedWordbook;
-    final previousWords = List<WordEntry>.from(_words);
+    final previousWords = _wordsBeforeCollectionMutation(taskBook.id);
+    final previousLoadedWordbookId = _loadedWordbookId;
     final previousCurrentWordIndex = _currentWordIndex;
 
     final nextTaskWords = Set<String>.from(_taskWords);
@@ -2342,6 +2345,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         wordbooks: previousWordbooks,
         selectedWordbook: previousSelectedWordbook,
         words: previousWords,
+        loadedWordbookId: previousLoadedWordbookId,
         currentWordIndex: previousCurrentWordIndex,
       );
       _setMessage(
@@ -3323,11 +3327,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     required List<Wordbook> wordbooks,
     required Wordbook? selectedWordbook,
     required List<WordEntry> words,
+    required int? loadedWordbookId,
     required int currentWordIndex,
   }) {
     _wordbooks = wordbooks;
     _selectedWordbook = selectedWordbook;
     _setWords(words);
+    // A selection may already point at a new book whose read is still pending.
+    _loadedWordbookId = loadedWordbookId;
     _currentWordIndex = currentWordIndex;
     if (_currentWordIndex >= _words.length) {
       _currentWordIndex = _words.isEmpty ? 0 : (_words.length - 1);

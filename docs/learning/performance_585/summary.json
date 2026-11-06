@@ -1,0 +1,119 @@
+{
+  "stages": [
+    {
+      "name": "reload_0",
+      "frames": 37,
+      "durationMicros": 852008,
+      "maxBuildMicros": 6912,
+      "maxRasterMicros": 852,
+      "maxBuildStartGapMicros": 228643,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_1",
+      "frames": 40,
+      "durationMicros": 834735,
+      "maxBuildMicros": 4361,
+      "maxRasterMicros": 910,
+      "maxBuildStartGapMicros": 188460,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_2",
+      "frames": 40,
+      "durationMicros": 788585,
+      "maxBuildMicros": 4899,
+      "maxRasterMicros": 868,
+      "maxBuildStartGapMicros": 177841,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_3",
+      "frames": 36,
+      "durationMicros": 837819,
+      "maxBuildMicros": 4049,
+      "maxRasterMicros": 791,
+      "maxBuildStartGapMicros": 227822,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_4",
+      "frames": 42,
+      "durationMicros": 741829,
+      "maxBuildMicros": 4309,
+      "maxRasterMicros": 907,
+      "maxBuildStartGapMicros": 169662,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_5",
+      "frames": 37,
+      "durationMicros": 800077,
+      "maxBuildMicros": 3907,
+      "maxRasterMicros": 735,
+      "maxBuildStartGapMicros": 17094,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    }
+  ],
+  "matchedIds": [
+    1,
+    25001,
+    50000
+  ],
+  "sourceWords": 50000,
+  "favorites": 3,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "limits": "Single native run, first stage warmup. Includes loading and settle; frames grouped by buildStart, not delivery. Build-start gaps include idle/scheduling and cannot prove dropped frames alone. No operation p95 or device proof. Mutation intervals include 400ms settle; no prior native mutation baseline. Zero-page-read assertions are AppState unit evidence. Home-page flow and direct AppState getters do not cover the free-practice subpage cold bucket build.",
+  "mutations": [
+    {
+      "name": "toggle_favorite_0",
+      "durationMicros": 415853,
+      "frames": 37,
+      "maxBuildMicros": 3990,
+      "maxRasterMicros": 663,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 20002
+    },
+    {
+      "name": "toggle_favorite_1",
+      "durationMicros": 406033,
+      "frames": 32,
+      "maxBuildMicros": 4059,
+      "maxRasterMicros": 641,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 19975
+    },
+    {
+      "name": "toggle_task_0",
+      "durationMicros": 406989,
+      "frames": 33,
+      "maxBuildMicros": 3874,
+      "maxRasterMicros": 747,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 17996
+    },
+    {
+      "name": "toggle_task_1",
+      "durationMicros": 417022,
+      "frames": 31,
+      "maxBuildMicros": 4501,
+      "maxRasterMicros": 698,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 25027
+    }
+  ],
+  "sourceScopeRetained": true,
+  "finalTaskWords": 0,
+  "finalFavoriteSettingCount": 3
+}

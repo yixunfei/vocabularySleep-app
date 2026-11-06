@@ -100,6 +100,34 @@ void main() {
             await tester.pump(const Duration(milliseconds: 400));
           });
         }
+        if (Platform.environment['RUN_COLLECTION_MUTATION_PROFILE'] == '1') {
+          final scope = app.words;
+          for (final task in [false, true]) {
+            for (var repeat = 0; repeat < 2; repeat++) {
+              await capture.stage(
+                'toggle_${task ? 'task' : 'favorite'}_$repeat',
+                () async {
+                  if (task) {
+                    await app.toggleTaskWord(picked.first);
+                  } else {
+                    await app.toggleFavorite(picked.first);
+                  }
+                  expect(identical(app.words, scope), true);
+                  expect(
+                    task
+                        ? app.isTaskEntry(picked.first)
+                        : app.isFavoriteEntry(picked.first),
+                    task ? repeat == 0 : repeat == 1,
+                  );
+                  await tester.pump(const Duration(milliseconds: 400));
+                },
+              );
+            }
+          }
+          report['mutationStagesCompleted'] = 4;
+          report['sourceScopeRetained'] = true;
+          expect(app.practiceTaskEntries, isEmpty);
+        }
         report['favoritesCount'] = app.favorites.length;
         report['matchedIds'] = app.practiceFavoriteEntries
             .map((w) => w.id)

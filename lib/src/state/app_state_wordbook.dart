@@ -1,6 +1,17 @@
 part of 'app_state.dart';
 
 extension _AppStateWordbook on AppState {
+  List<WordEntry> _wordsBeforeCollectionMutation(int targetWordbookId) {
+    // This operation writes only its special book. An unrelated indexed scope
+    // keeps immutable membership and need not decode every row for rollback.
+    if (_words is IndexedWordEntries &&
+        _loadedWordbookId != null &&
+        _loadedWordbookId != targetWordbookId) {
+      return _words;
+    }
+    return List<WordEntry>.from(_words);
+  }
+
   Future<void> _setSearchCriteriaImpl({
     required String query,
     required SearchMode mode,

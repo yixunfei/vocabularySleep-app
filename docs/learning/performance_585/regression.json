@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-06",
+  "jointTests": 54,
+  "initialRed": "Two scope-retention failures and two loaded-owner failures reproduced before fixes",
+  "fullSuite": {
+    "passed": 1693,
+    "skipped": 17,
+    "duration": "3:57",
+    "exitCode": 0
+  },
+  "analysis": "4 files, 0 error/warning; 5 existing constructor infos, --no-fatal-infos exit0",
+  "format": "4 files unchanged",
+  "native": {
+    "buildSeconds": 77.7,
+    "duration": "0:48",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "release": {
+    "seconds": 71.3,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not repeated: no catalog/UI text/AppI18n call changes"
+  },
+  "limits": [
+    "Native Home-page actions and direct getters; freePractice cold build not covered",
+    "Zero additional page reads proved by controlled AppState tests; no before native mutation timing baseline",
+    "Synchronous collection matching, full recovery latency and external gates remain"
+  ],
+  "logs": {
+    "build/learning-585-red.log": "183ccff8a48b7df0936a597a4baed78e6d7f330749429dd48b43cc97625cf8f0",
+    "build/learning-585-owner-red.log": "b296c4995953638b7a82cce6e00e4538c07df70c8fd2b0c1cef21949a29ef136",
+    "build/learning-585-final-joint.log": "26352f01458c27295cbea7cc6f64b861ca8e3651f27e34dc2f86a6d2f01ab008",
+    "build/learning-585-final-analysis.log": "02146f216e08e05bfd19a55f6e92a1185b6a63a6db710a15c8c211fc2be0ace3",
+    "build/learning-585-full.log": "b3aea81341070c5dbf8ac0dfa036d3f64e22e084797390e70a4880a79e222282",
+    "build/learning-585-native.log": "a3fb8e2b236f17fe88c8dc069807d21c82b5ee656384ade43c041991f7f951d6",
+    "build/learning-585-independent.log": "dc54a8c4aef650ce8ce4286312707c11fdc5bf7b1a8865be7a058520c58d7f90",
+    "build/learning-585-release.log": "441eccec3fbf61e60134dcf575be559174fd2d3e1fb39537a001551a4c46b39f"
+  }
+}

@@ -31,3 +31,7 @@ Release session33638已exit0，78.4秒；四文件格式、diff检查通过，�
 i18n新增/退休0，无UI/catalog/AppI18n调用变化，不重跑审计或历史清理。范围/schema/版本1.0.2+3不变。原生阶段零上报慢帧不作为无阻塞声明，下一步处理收藏/任务回滚时整书复制，再复核同步派生/帧间隔；主计划保持进行中。
 
 证据：[改前](../docs/learning/performance_584/before.json)、[改后](../docs/learning/performance_584/after.json)、[页面与独立SQL](../docs/learning/performance_584/summary.json)、[验证](../docs/learning/performance_584/regression.json)。
+
+## PLAN585覆盖补注（2026-11-06）
+
+源码确认PracticePage.home分支在集合分组之前返回；584原生流程验证首页重载与直接AppState getter，未打开freePractice子页，不覆盖该子页的冷集合分组build。已有帧/SQL数据保持原事实，不能把首页零上报慢帧扩展为全部练习页面达标；后续专门补该路径。

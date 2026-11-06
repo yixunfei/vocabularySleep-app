@@ -23,6 +23,31 @@ class _ReloadRepository extends DatabaseWordbookRepository {
   int wholeBookReads = 0;
   int idPageReads = 0;
   int historyQueries = 0;
+  bool failCollectionWrite = false;
+
+  @override
+  bool upsertWord(
+    int wordbookId,
+    WordEntryPayload payload, {
+    bool refreshWordbookCount = true,
+  }) {
+    if (failCollectionWrite) {
+      throw StateError('Injected collection write failure');
+    }
+    return super.upsertWord(
+      wordbookId,
+      payload,
+      refreshWordbookCount: refreshWordbookCount,
+    );
+  }
+
+  @override
+  void deleteWordByEntryIdentity(int wordbookId, WordEntry entry) {
+    if (failCollectionWrite) {
+      throw StateError('Injected collection write failure');
+    }
+    super.deleteWordByEntryIdentity(wordbookId, entry);
+  }
 
   @override
   List<int> findWordIdsByCollectionKeys(
@@ -366,6 +391,141 @@ void main() {
       expect(state.practiceFavoriteEntries, isEmpty);
     },
   );
+
+  for (final task in [false, true]) {
+    test(
+      'collection rollback keeps loaded owner during selection: task=$task',
+      () async {
+        await database.importWordbook(
+          sourcePath: 'custom:pending585',
+          name: 'Pending',
+          entries: [
+            for (var i = 0; i < 2000; i++)
+              WordEntryPayload(
+                word: 'pending$i',
+                sortIndex: i,
+                fields: const [],
+              ),
+          ],
+        );
+        await state.refreshBuiltInWordbookCatalog();
+        await state.loadSelectedWordbook();
+        final scope = state.words;
+        final target = database
+            .getWordsLite(book.id, limit: 1, offset: 1999)
+            .single;
+        Future<void> toggle() =>
+            task ? state.toggleTaskWord(target) : state.toggleFavorite(target);
+        await toggle();
+        final other = state.wordbooks.firstWhere(
+          (b) => b.path == 'custom:pending585',
+        );
+        final entered = Completer<void>(), release = Completer<void>();
+        repository.beforeRead = (id) async {
+          if (id == other.id) {
+            entered.complete();
+            await release.future;
+          }
+        };
+        final pending = state.selectWordbook(other, focusWord: 'pending1999');
+        await entered.future;
+        try {
+          repository.failCollectionWrite = true;
+          await toggle();
+          expect(state.selectedWordbook?.id, other.id);
+          expect(identical(state.words, scope), true);
+          expect(
+            (task ? state.practiceTaskEntries : state.practiceFavoriteEntries)
+                .map((w) => w.id),
+            [target.id],
+          );
+        } finally {
+          release.complete();
+          await pending;
+        }
+        expect(state.currentWord?.word, 'pending1999');
+      },
+    );
+
+    test(
+      'selected collection rolls back its own changed view: task=$task',
+      () async {
+        final target = database
+            .getWordsLite(book.id, limit: 1, offset: 1999)
+            .single;
+        final other = database
+            .getWordsLite(book.id, limit: 1, offset: 1998)
+            .single;
+        Future<void> toggle(WordEntry word) =>
+            task ? state.toggleTaskWord(word) : state.toggleFavorite(word);
+        await toggle(target);
+        final special = state.wordbooks.firstWhere(
+          (b) => b.path == (task ? 'builtin:task' : 'builtin:favorites'),
+        );
+        await state.selectWordbook(special);
+        await state.loadSelectedWordbook();
+        final before = state.words.map((w) => w.toJsonMap()).toList();
+        final current = state.currentWord?.id;
+        repository.failCollectionWrite = true;
+        await toggle(target);
+        expect(state.words.map((w) => w.toJsonMap()), before);
+        expect(state.currentWord?.id, current);
+        expect(state.selectedWordbook?.id, special.id);
+        await toggle(other);
+        expect(state.words.map((w) => w.toJsonMap()), before);
+        expect(
+          task ? state.isTaskEntry(other) : state.isFavoriteEntry(other),
+          false,
+        );
+        expect(
+          task ? state.isTaskEntry(target) : state.isFavoriteEntry(target),
+          true,
+        );
+        repository.failCollectionWrite = false;
+        await toggle(target);
+        expect(state.words, isEmpty);
+      },
+    );
+
+    test(
+      'collection mutation retains unrelated indexed scope: task=$task',
+      () async {
+        await state.loadSelectedWordbook();
+        final scope = state.words;
+        expect(scope, isA<IndexedWordEntries>());
+        final target = database
+            .getWordsLite(book.id, limit: 1, offset: 1999)
+            .single;
+        final previousCurrent = state.currentWord?.id;
+        Future<void> toggle() =>
+            task ? state.toggleTaskWord(target) : state.toggleFavorite(target);
+        bool contains() =>
+            task ? state.isTaskEntry(target) : state.isFavoriteEntry(target);
+        repository.idPageReads = 0;
+        repository.failCollectionWrite = true;
+        await toggle();
+        expect(contains(), false);
+        expect(identical(state.words, scope), true);
+        expect(state.currentWord?.id, previousCurrent);
+        expect(state.selectedWordbook?.id, book.id);
+        expect(repository.idPageReads, 0);
+        repository.failCollectionWrite = false;
+        await toggle();
+        expect(contains(), true);
+        expect(identical(state.words, scope), true);
+        expect(repository.idPageReads, 0);
+        repository.failCollectionWrite = true;
+        await toggle();
+        expect(contains(), true);
+        expect(identical(state.words, scope), true);
+        expect(repository.idPageReads, 0);
+        repository.failCollectionWrite = false;
+        await toggle();
+        expect(contains(), false);
+        expect(repository.idPageReads, 0);
+      },
+    );
+  }
 
   test('renaming a deferred book does not materialize its words', () async {
     await state.renameWordbook(book, 'Renamed');
