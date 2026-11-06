@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_586-COLD-COLLECTION-SUBPAGE] - 2026-11-06
+
+- 原生目标新增真实自由练习入口冷打开：每轮重新加载scope、禁止提前读取集合getter，首次构建后验证三收藏匹配。六轮220帧，每轮一个164–167ms build慢帧，首次raster31.939ms；确认首页结果不能代表子页冷构建。
+- 真实50k源词/三副本/匹配ID/SQL完整性与源SHA独立通过；Profile77.4秒/原生0:51、单文件分析/格式通过。仅诊断，复用585全量/Release；i18n新增/退休0、无相关改动不重跑审计。
+- 下一步异步准备集合并拒绝过期结果，保留语义/顺序/范围及错误状态，不以预热掩盖阻塞；见PLAN_586/performance_586，主计划及外部门禁继续。
+
 ## [Unreleased-PLAN_585-COLLECTION-ROLLBACK-SCOPE] - 2026-11-06
 
 - 收藏/任务修改仅对未被写入的Indexed源作用域保留引用，避免为回滚整书解码；目标特殊书自身和普通List仍复制。失败回滚同时保存loadedWordbookId，修复切书挂起时旧词表被误归属新词书、集合匹配报错。

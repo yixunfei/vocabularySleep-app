@@ -12,6 +12,7 @@ import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
 import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_page.dart';
 import 'support/practice_process_sandbox.dart';
 import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
@@ -87,19 +88,46 @@ void main() {
           picked.map((w) => w.collectionReferenceKey).toSet(),
         );
         final book = app.wordbooks.firstWhere((b) => b.id == bookId);
+        final coldSubpage =
+            Platform.environment['RUN_COLLECTION_COLD_SUBPAGE'] == '1';
         for (var round = 0; round < 6; round++) {
           await capture.stage('reload_$round', () async {
             await app.selectWordbook(book);
             await app.loadSelectedWordbook();
             await profileUntil(tester, () => _ready(tester));
-            expect(
-              app.practiceFavoriteEntries.map((w) => w.id),
-              picked.map((w) => w.id),
-            );
-            expect(app.practiceTaskEntries, isEmpty);
+            if (!coldSubpage) {
+              expect(
+                app.practiceFavoriteEntries.map((w) => w.id),
+                picked.map((w) => w.id),
+              );
+              expect(app.practiceTaskEntries, isEmpty);
+            }
             await tester.pump(const Duration(milliseconds: 400));
           });
+          if (coldSubpage) {
+            final entry = find.byKey(const ValueKey('practice-free-entry'));
+            await tester.ensureVisible(entry);
+            final page = find.byWidgetPredicate(
+              (w) =>
+                  w is PracticePage &&
+                  w.section == PracticeHubSection.freePractice,
+            );
+            await capture.stage('cold_subpage_$round', () async {
+              await tester.tap(entry);
+              await profileUntil(tester, () => page.evaluate().length == 1);
+              await tester.pump(const Duration(milliseconds: 400));
+              expect(
+                app.practiceFavoriteEntries.map((w) => w.id),
+                picked.map((w) => w.id),
+              );
+              expect(app.practiceTaskEntries, isEmpty);
+            });
+            Navigator.of(tester.element(page)).pop();
+            await tester.pump(const Duration(milliseconds: 400));
+            await profileUntil(tester, () => page.evaluate().isEmpty);
+          }
         }
+        if (coldSubpage) report['coldSubpageOpens'] = 6;
         if (Platform.environment['RUN_COLLECTION_MUTATION_PROFILE'] == '1') {
           final scope = app.words;
           for (final task in [false, true]) {

@@ -1,0 +1,253 @@
+{
+  "stages": [
+    {
+      "name": "reload_0",
+      "frames": 39,
+      "durationMicros": 580772,
+      "maxBuildMicros": 10852,
+      "maxRasterMicros": 15396,
+      "maxBuildStartGapMicros": 17063,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_1",
+      "frames": 41,
+      "durationMicros": 671907,
+      "maxBuildMicros": 4357,
+      "maxRasterMicros": 5266,
+      "maxBuildStartGapMicros": 217149,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_2",
+      "frames": 37,
+      "durationMicros": 617590,
+      "maxBuildMicros": 4127,
+      "maxRasterMicros": 892,
+      "maxBuildStartGapMicros": 180366,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_3",
+      "frames": 39,
+      "durationMicros": 598048,
+      "maxBuildMicros": 4330,
+      "maxRasterMicros": 808,
+      "maxBuildStartGapMicros": 157932,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_4",
+      "frames": 40,
+      "durationMicros": 671757,
+      "maxBuildMicros": 5644,
+      "maxRasterMicros": 799,
+      "maxBuildStartGapMicros": 228966,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_5",
+      "frames": 39,
+      "durationMicros": 567814,
+      "maxBuildMicros": 4313,
+      "maxRasterMicros": 701,
+      "maxBuildStartGapMicros": 128930,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    }
+  ],
+  "matchedIds": [
+    1,
+    25001,
+    50000
+  ],
+  "sourceWords": 50000,
+  "favorites": 3,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "limits": "Six real freePractice route opens after scope reload; no direct collection getter before first route build. Includes 400ms animation wait; not pure CPU or operation p95. No Timeline cause attribution; Windows is not Android acceptance.",
+  "coldSubpages": [
+    {
+      "name": "cold_subpage_0",
+      "frames": 35,
+      "durationMicros": 596240,
+      "maxBuildMicros": 166498,
+      "maxRasterMicros": 31939,
+      "slowBuilds": 1,
+      "slowRasters": 1,
+      "maxBuildStartGapMicros": 174728,
+      "slowFrames": [
+        {
+          "frameNumber": 2339,
+          "phaseAtDelivery": "cold_subpage_0",
+          "deliveredAtMicros": 5443905825,
+          "buildMicros": 166498,
+          "rasterMicros": 638,
+          "timestampsMicros": {
+            "vsyncStart": 5443636143,
+            "buildStart": 5443638083,
+            "buildFinish": 5443804581,
+            "rasterStart": 5443804606,
+            "rasterFinish": 5443805244,
+            "rasterFinishWallTime": 1793935139951345
+          }
+        },
+        {
+          "frameNumber": 2340,
+          "phaseAtDelivery": "cold_subpage_0",
+          "deliveredAtMicros": 5443905825,
+          "buildMicros": 637,
+          "rasterMicros": 31939,
+          "timestampsMicros": {
+            "vsyncStart": 5443812311,
+            "buildStart": 5443812811,
+            "buildFinish": 5443813448,
+            "rasterStart": 5443814433,
+            "rasterFinish": 5443846372,
+            "rasterFinishWallTime": 1793935139992472
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold_subpage_1",
+      "frames": 38,
+      "durationMicros": 594709,
+      "maxBuildMicros": 165361,
+      "maxRasterMicros": 751,
+      "slowBuilds": 1,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 170134,
+      "slowFrames": [
+        {
+          "frameNumber": 2449,
+          "phaseAtDelivery": "cold_subpage_1",
+          "deliveredAtMicros": 5445580183,
+          "buildMicros": 165361,
+          "rasterMicros": 690,
+          "timestampsMicros": {
+            "vsyncStart": 5445312996,
+            "buildStart": 5445313319,
+            "buildFinish": 5445478680,
+            "rasterStart": 5445478714,
+            "rasterFinish": 5445479404,
+            "rasterFinishWallTime": 1793935141625504
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold_subpage_2",
+      "frames": 39,
+      "durationMicros": 595874,
+      "maxBuildMicros": 167255,
+      "maxRasterMicros": 792,
+      "slowBuilds": 1,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 174988,
+      "slowFrames": [
+        {
+          "frameNumber": 2559,
+          "phaseAtDelivery": "cold_subpage_2",
+          "deliveredAtMicros": 5447203175,
+          "buildMicros": 167255,
+          "rasterMicros": 677,
+          "timestampsMicros": {
+            "vsyncStart": 5446934200,
+            "buildStart": 5446934639,
+            "buildFinish": 5447101894,
+            "rasterStart": 5447101926,
+            "rasterFinish": 5447102603,
+            "rasterFinishWallTime": 1793935143248704
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold_subpage_3",
+      "frames": 36,
+      "durationMicros": 604726,
+      "maxBuildMicros": 164069,
+      "maxRasterMicros": 804,
+      "slowBuilds": 1,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 176477,
+      "slowFrames": [
+        {
+          "frameNumber": 2673,
+          "phaseAtDelivery": "cold_subpage_3",
+          "deliveredAtMicros": 5448823819,
+          "buildMicros": 164069,
+          "rasterMicros": 650,
+          "timestampsMicros": {
+            "vsyncStart": 5448558136,
+            "buildStart": 5448558343,
+            "buildFinish": 5448722412,
+            "rasterStart": 5448722436,
+            "rasterFinish": 5448723086,
+            "rasterFinishWallTime": 1793935144869187
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold_subpage_4",
+      "frames": 36,
+      "durationMicros": 601291,
+      "maxBuildMicros": 166504,
+      "maxRasterMicros": 829,
+      "slowBuilds": 1,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 178532,
+      "slowFrames": [
+        {
+          "frameNumber": 2782,
+          "phaseAtDelivery": "cold_subpage_4",
+          "deliveredAtMicros": 5450509710,
+          "buildMicros": 166504,
+          "rasterMicros": 645,
+          "timestampsMicros": {
+            "vsyncStart": 5450240786,
+            "buildStart": 5450242056,
+            "buildFinish": 5450408560,
+            "rasterStart": 5450408582,
+            "rasterFinish": 5450409227,
+            "rasterFinishWallTime": 1793935146555327
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold_subpage_5",
+      "frames": 36,
+      "durationMicros": 599301,
+      "maxBuildMicros": 167425,
+      "maxRasterMicros": 786,
+      "slowBuilds": 1,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 172878,
+      "slowFrames": [
+        {
+          "frameNumber": 2889,
+          "phaseAtDelivery": "cold_subpage_5",
+          "deliveredAtMicros": 5452079149,
+          "buildMicros": 167425,
+          "rasterMicros": 664,
+          "timestampsMicros": {
+            "vsyncStart": 5451809370,
+            "buildStart": 5451810218,
+            "buildFinish": 5451977643,
+            "rasterStart": 5451977667,
+            "rasterFinish": 5451978331,
+            "rasterFinishWallTime": 1793935148124432
+          }
+        }
+      ]
+    }
+  ]
+}

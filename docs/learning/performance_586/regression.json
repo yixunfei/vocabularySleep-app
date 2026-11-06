@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-06",
+  "native": {
+    "buildSeconds": 77.4,
+    "duration": "0:51",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "analysis": "Integration target: no issues, exit0",
+  "productionChanges": false,
+  "fullSuiteAndRelease": "Not repeated: diagnostic-only, PLAN585 final evidence retained",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "No related changes; not repeated"
+  },
+  "finding": "Each of six cold freePractice route builds has a 164-167ms build frame; initial raster 31.939ms.",
+  "logs": {
+    "build/learning-586-analysis.log": "0403e404715d7cb8d2fb4c54a3606fc1f06a843da58f8cad40889f4b9b5e65bb",
+    "build/learning-586-native.log": "934c22ec49a049b232bb47ca7e8b915f251e2ae8c330b0c4a2eb02a368f0803b",
+    "build/learning-586-independent.log": "eaee2006fa661d061777bdd0308dfb574af0de886de18737163203dd0141d446"
+  }
+}
