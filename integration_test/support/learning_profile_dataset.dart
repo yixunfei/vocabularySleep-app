@@ -21,8 +21,9 @@ const real50kSha256 =
     '33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d';
 
 Future<Map<String, Object?>> seedProfileDataset(
-  PracticeProcessSandbox sandbox,
-) async {
+  PracticeProcessSandbox sandbox, {
+  bool allowMixed = false,
+}) async {
   if (File(sandbox.databasePath).existsSync()) {
     throw StateError('Refusing existing DB');
   }
@@ -56,7 +57,7 @@ Future<Map<String, Object?>> seedProfileDataset(
     settings.savePracticeDashboard(
       PracticeDashboardState(
         sessionPrefs: PracticeSessionPreferences(
-          defaultQuestionType: profileQuestionType(),
+          defaultQuestionType: profileQuestionType(allowMixed: allowMixed),
           showAnswerFeedbackDialog: false,
         ),
       ),

@@ -1,0 +1,97 @@
+[
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-analyze-final.log",
+    "bytes": 202,
+    "sha256": "2002e2fdb576b3e9b6e734b2e109c2f3fe51b459621826370c447a33579a2fa2"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-analyze.log",
+    "bytes": 202,
+    "sha256": "b57d89857c28f8aa6eecd76674245a6c966a09f0fa9c5a785d9c36463e32c665"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-format-final.log",
+    "bytes": 48,
+    "sha256": "0c984af3739d61a010c473bb8c53e4b8b1cef09551d5682f6e9d0829f23cd79d"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-format.log",
+    "bytes": 247,
+    "sha256": "92ce9d60ca4521638c7bbaae96b05723eebd808a4a474478491c86ecd4b8f2ce"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-native-final.log",
+    "bytes": 1303,
+    "sha256": "ad5c1e519150dabfaa3bae66fabdde20c3dade7e7f2132ad44a2af51612bff8d"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-native.log",
+    "bytes": 2710,
+    "sha256": "953ccb62b772a578018969d2087e071b059eee42924b71d061a1d6d7c581ab35"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-previous-verify.log",
+    "bytes": 477,
+    "sha256": "43580a876ed2e9759b47e7b18fcd1c1e06ee2fa0301519ef6229b9c0478ae18d"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-python.log",
+    "bytes": 2928,
+    "sha256": "2d88e276e19547716084fe11d354fb04549cad2a24e8c8cc539c51b31dcfd7d2"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-trace-tests.log",
+    "bytes": 605,
+    "sha256": "8e59a4e9d22dacb0fede39e951c1da1cb1977df7168efd5d1e8071a11727c838"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-trace.log",
+    "bytes": 3824,
+    "sha256": "fccd53db898643f8ce45b4ddfdbe20a5e3df4436b594b3c2aadbf2317ee6b210"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-verify.log",
+    "bytes": 5427,
+    "sha256": "a1fdbb9e9e4bd3f80f358adf7169481a62303287b14f96246ea6818e3498a3a5"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-root.txt",
+    "bytes": 110,
+    "sha256": "416af802ec0e0c73884916f318c269c29f339f211fc710c7160655ae27cbe913"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-final-root.txt",
+    "bytes": 116,
+    "sha256": "d4c2c4cefc3068fcf7f3f25d5d5c3ca3820666a9268b1c206f31e4fea2f84756"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-620-formal-hashes.json",
+    "bytes": 390,
+    "sha256": "8960bb3f5ed0a5267e713269627b36489854b6222b830d46621e5c649e59d57c"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\mixed620-fixed-296ea26ae93e40de82782230fa660273\\answer-repeat-profile.json",
+    "bytes": 474553,
+    "sha256": "492737581c258e3f4081fc650a2c84949769cf3a551924107858459595007dc4"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\mixed620-fixed-296ea26ae93e40de82782230fa660273\\timeline.json",
+    "bytes": 58737711,
+    "sha256": "e2e67c0ad8ac1c1082404fcc01a86d652e025caa8f021fbec388a4f14aee041b"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\mixed620-fixed-296ea26ae93e40de82782230fa660273\\snapshot-timings.json",
+    "bytes": 197,
+    "sha256": "5e31687d61ea4859a0e531ce2f8a9ecf058011867694ad13a448614dc386fdc4"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\mixed620-67954cdbbb3b437f976ad3f00baf8085\\timeline.json",
+    "bytes": 32959,
+    "sha256": "485d992c95578dd9f63f9c08fa569c9ba6c16da724c0844db94800a913a977f5"
+  },
+  {
+    "path": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\mixed620-67954cdbbb3b437f976ad3f00baf8085\\snapshot-timings.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+]

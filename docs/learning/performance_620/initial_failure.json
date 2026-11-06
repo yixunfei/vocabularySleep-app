@@ -1,0 +1,10 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\mixed620-67954cdbbb3b437f976ad3f00baf8085",
+  "buildSeconds": 81.1,
+  "testDuration": "0:00",
+  "exitCode": 1,
+  "samples": 0,
+  "cause": "Diagnostic entry allowed-type list omitted mixed; assertion failed before dataset import.",
+  "fix": "Add mixed to diagnostic allowed-type list; existing helpers default to rejecting mixed unless explicitly opted in.",
+  "databaseCreated": false
+}

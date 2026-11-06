@@ -1,5 +1,5 @@
 import unittest
-from verify_answers import validate_samples, validate_frames, stats
+from verify_answers import validate_samples, validate_frames, stats, validate_receipt
 
 
 def fixture():
@@ -121,3 +121,48 @@ class SpellingValidation(unittest.TestCase):
     def test_unknown_type_rejected(self):
         p=meaning_fixture();p['questionType']='unknown'
         with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+
+def mixed_fixture():
+    p=meaning_fixture();p['questionType']='mixed'
+    types=('flashcard','meaning_choice','spelling')
+    for i,s in enumerate(p['samples']):
+        s.update(resolvedQuestionType=types[i%3],nextQuestionType=types[(i+1)%3])
+        if i%3 == 0:
+            for k in ['feedbackStartMicros','feedbackRenderedMicros','feedbackReadyMicros']: del s[k]
+            p['stageIntervals']=[a for a in p['stageIntervals'] if a['name'] != f'feedback-{i}']
+            del p['stagesMicros'][f'feedback-{i}']
+    return p
+
+
+class MixedValidation(unittest.TestCase):
+    def test_each_transition_group_has_enough_samples(self):
+        r=validate_samples(mixed_fixture(),list(range(1,102)))
+        self.assertEqual(r['feedback']['count'],66)
+        self.assertEqual([g['ready']['count'] for g in r['bySourceType'].values()],[34,33,33])
+        self.assertEqual(r['bySourceType']['spelling']['nextType'],'flashcard')
+
+    def test_wrong_resolved_type_rejected(self):
+        p=mixed_fixture();p['samples'][1]['resolvedQuestionType']='flashcard'
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_wrong_next_type_rejected(self):
+        p=mixed_fixture();p['samples'][1]['nextQuestionType']='flashcard'
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_receipt_resolved_type_and_preference(self):
+        for i,kind in enumerate(['flashcard','meaning_choice','spelling']):
+            p=dict(entry=dict(id=4),remembered=True,questionType=kind,
+                   objectiveCorrect=None if i==0 else True,
+                   recoveryView=dict(defaultQuestionType='mixed'))
+            validate_receipt(p,'mixed',i,4)
+
+    def test_receipt_cannot_store_mixed_as_actual_type(self):
+        p=dict(entry=dict(id=4),remembered=True,questionType='mixed',
+               objectiveCorrect=True,recoveryView=dict(defaultQuestionType='mixed'))
+        with self.assertRaises(AssertionError):validate_receipt(p,'mixed',1,4)
+
+    def test_wrong_objective_result_rejected(self):
+        p=dict(entry=dict(id=4),remembered=True,questionType='spelling',
+               objectiveCorrect=False,recoveryView=dict(defaultQuestionType='mixed'))
+        with self.assertRaises(AssertionError):validate_receipt(p,'mixed',2,4)

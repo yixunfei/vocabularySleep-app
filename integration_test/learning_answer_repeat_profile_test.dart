@@ -18,6 +18,7 @@ import 'support/learning_page_profile_support.dart';
 import 'support/learning_frame_capture.dart';
 import 'support/answer_repeat_capture.dart';
 import 'support/objective_repeat_capture.dart';
+import 'support/mixed_repeat_capture.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -36,15 +37,17 @@ void main() {
         'flashcard',
         'meaning_choice',
         'spelling',
+        'mixed',
       ], contains(requestedType));
       final objectiveMode = requestedType != 'flashcard';
       final spelling = requestedType == 'spelling';
-      if (spelling) {
+      final mixed = requestedType == 'mixed';
+      if (spelling || mixed) {
         // Profile needs the actual client ID; the Debug-only -1 shortcut is ignored.
         tester.testTextInput.register();
         addTearDown(tester.testTextInput.unregister);
       }
-      final dataset = await seedProfileDataset(sandbox);
+      final dataset = await seedProfileDataset(sandbox, allowMixed: mixed);
       final errors = FlutterError.onError;
       application.main();
       await profileUntil(
@@ -89,7 +92,9 @@ void main() {
           );
           await profileUntil(
             tester,
-            () => spelling
+            () => mixed
+                ? mixedReady(tester, targets.first, 0)
+                : spelling
                 ? spellingReady(tester, targets.first)
                 : (objectiveMode
                           ? meaningReady(tester, targets.first)
@@ -101,7 +106,16 @@ void main() {
                           .isNotEmpty,
           );
         });
-        if (objectiveMode) {
+        if (mixed) {
+          await captureRepeatedMixed(
+            tester: tester,
+            state: state,
+            sql: sql,
+            capture: capture,
+            targets: targets,
+            samples: samples,
+          );
+        } else if (objectiveMode) {
           await captureRepeatedObjectives(
             tester: tester,
             state: state,
@@ -145,7 +159,8 @@ void main() {
       } finally {
         await tester.pump(const Duration(seconds: 1));
         capture.stop();
-        if (spelling && !(tester.binding.focusedEditable?.mounted ?? false)) {
+        if ((spelling || mixed) &&
+            !(tester.binding.focusedEditable?.mounted ?? false)) {
           tester.binding.focusedEditable = null;
         }
         await state.closePracticePersistence();

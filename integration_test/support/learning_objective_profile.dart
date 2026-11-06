@@ -27,10 +27,12 @@ class _HeapProbeTextInputClient implements TextInputClient {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-PracticeQuestionType profileQuestionType() {
+PracticeQuestionType profileQuestionType({bool allowMixed = false}) {
   final raw = Platform.environment['PROFILE_QUESTION_TYPE'] ?? 'flashcard';
   return PracticeQuestionType.values.firstWhere(
-    (type) => type.storageValue == raw && type != PracticeQuestionType.mixed,
+    (type) =>
+        type.storageValue == raw &&
+        (allowMixed || type != PracticeQuestionType.mixed),
     orElse: () => throw StateError('Unsupported profile question type: $raw'),
   );
 }
