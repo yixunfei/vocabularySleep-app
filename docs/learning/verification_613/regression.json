@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-06",
+  "businessBaseline": "PLAN_612",
+  "originalCheckboxes": 46,
+  "node": {
+    "passed": 24,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "analysis": {
+    "scope": "whole repository",
+    "errors": 0,
+    "warnings": 4,
+    "infos": 134,
+    "exitCode": 1,
+    "seconds": 51.3,
+    "warningsLocation": "untracked tool/list_s3_wordbooks.dart; preserved"
+  },
+  "verified612LogHashes": 12,
+  "verifiedWindowsAppSoSha256": "eaf548211d103c9dcd283e38ccac151a36bc7fdb5081abf026e23fbd44d2040d",
+  "android": {
+    "exitCode": 0,
+    "seconds": 42,
+    "formalEntry": "lib/main.dart",
+    "versionName": "1.0.2",
+    "versionCode": 3,
+    "minSdk": 24,
+    "targetSdk": 36,
+    "installed": false,
+    "physicalDevice": false,
+    "initialFlutterExit": 1,
+    "offlineGradleExit": 1
+  },
+  "deviceInventory": [
+    "emulator-5554 x86_64"
+  ],
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "reference": "../performance_612/regression.json",
+    "rerun": false
+  },
+  "flutterFullRerun": false,
+  "windowsReleaseRebuild": false,
+  "documentLinks": {
+    "checked": 404,
+    "missing": 0
+  },
+  "diffCheck": "passed"
+}

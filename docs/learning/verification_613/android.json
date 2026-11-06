@@ -1,0 +1,42 @@
+{
+  "apk": "K:\\workspace\\vocabularySleep-app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+  "sha256": "32c456b36e56c7e907025d13ab67c19a4c13d819fc27eca708ee5d89f8186155",
+  "bytes": 362267064,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "arm64ElfMachines": {
+    "lib/arm64-v8a/libVkLayer_khronos_validation.so": 183,
+    "lib/arm64-v8a/libc++_shared.so": 183,
+    "lib/arm64-v8a/libdartjni.so": 183,
+    "lib/arm64-v8a/libflutter.so": 183,
+    "lib/arm64-v8a/libimage_processing_util_jni.so": 183,
+    "lib/arm64-v8a/libmidi.so": 183,
+    "lib/arm64-v8a/liboboe.so": 183,
+    "lib/arm64-v8a/libonnxruntime.so": 183,
+    "lib/arm64-v8a/libsherpa-onnx-c-api.so": 183,
+    "lib/arm64-v8a/libsherpa-onnx-cxx-api.so": 183,
+    "lib/arm64-v8a/libsqlite3.so": 183,
+    "lib/arm64-v8a/libsurface_util_jni.so": 183,
+    "lib/arm64-v8a/libfjs.so": 183
+  },
+  "kernelMarkers": {
+    "lib/main.dart": true,
+    "getWordsLiteAroundId": true,
+    "_maxVisibleWordsPageSize": true
+  },
+  "absentDiagnosticEntries": [],
+  "preservedBackup": {
+    "sha256": "946d8526a09d1ff573f26cb5c5d8610a7d82655c69292c90273ef4ab253d64a0",
+    "backup": "L:/workspace/vocabularySleep-app-diagnostics/recovery-613-before-e4a07defbda34f10b58fc70a16d1dbaf"
+  },
+  "command": "gradlew assembleDebug, formal main.dart, android-arm64 target, per-command proxy bypass",
+  "seconds": 42,
+  "limitations": [
+    "Debug package contains multiple ABIs; not a single-ABI release",
+    "No installation or physical-device run",
+    "Initial Flutter and offline builds failed; logs retained"
+  ]
+}

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_613-ACCEPTANCE-AUDIT] - 2026-11-06
+
+- 对照PLAN453阶段0–6的46个原始条目及七项性能指标建立verification_613逐项证据矩阵；更新权威验收表当前基线至612，保留历史报告，不按勾选比例判完成。
+- 收回“所有运行时查询均显式列”的过宽勾选：详情分页已满足，导出/导入合并/目录同步/账本仍有星号投影；后续按字段契约分类处理，不恢复用户暂停的迁移。495已完成学习Tab入口与窄屏Widget，更新原462过期注记。
+- 正式main.dart Android目标ARM64 Debug构建42秒成功；初次失效代理和离线索引缺失失败留证，最终仅本命令绕过代理。APK 32c456b36e56c7e907025d13ab67c19a4c13d819fc27eca708ee5d89f8186155，版本1.0.2+3/SDK24–36、三ABI/ARM64 ELF/kernel新符号核对；旧535 APK备份哈希保持，未操作模拟器或真机。
+- Node24通过；全仓analyze退出1，0 error/4 warning/134 info，4 warning来自用户未跟踪tool文件，不改无关文件。612全部12份日志及Windows Release SHA核对通过；不重复全量Flutter/Windows构建。
+- i18n新增/退休0，612审计与维护结果保留（16479/1075、3520未引用/417旧source/15待退休/fatal0）；不清历史债务。真实50k已具备，范围/schema/版本不变；无物理设备、缓存命中/持续下一题/完整恢复成本等门禁保留。fake满足原AI测试验收，不擅自新增真实服务调用要求。
+
+
 ## [Unreleased-PLAN_612-PAGE-CONTRACT] - 2026-11-06
 
 - 统一getVisibleWordsPage单次正limit最多100，超额立即抛RangeError，≤0空且不查询，负offset归零；位置/词库总量不截断。LibraryPage继续60行窗口，显式整书/播放/恢复入口保持。
