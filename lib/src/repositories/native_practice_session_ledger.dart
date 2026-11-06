@@ -248,13 +248,13 @@ final class NativePracticeSessionLedger {
         throw StateError('Answer content was deleted or replaced');
       }
     }
-    if (input['recoveryView'] != null) {
-      updateRecoveryView(
-        id,
-        index,
-        (input['recoveryView'] as Map).cast<String, Object?>(),
-      );
-    }
+    final recoveryViewJson = input['recoveryView'] == null
+        ? null
+        : _validatedRecoveryView(
+            id,
+            index,
+            (input['recoveryView'] as Map).cast<String, Object?>(),
+          );
     final now = DateTime.parse(input['createdAt'] as String).toLocal();
     final date = input['dateKey'] as String;
     final before = _dashboard();
@@ -290,9 +290,13 @@ final class NativePracticeSessionLedger {
       'UPDATE practice_sessions SET cursor=cursor+1,remembered=remembered+? WHERE session_id=?',
       [remembered ? 1 : 0, id],
     );
+    // Keep the complete recovery definition untouched while updating its row
+    // only once. Validation above still observes the pre-answer cursor.
+    final viewColumn = recoveryViewJson == null ? '' : 'view_json=?,';
     db.execute(
-      'UPDATE practice_session_recovery SET status=?,updated_at=? WHERE session_id=?',
+      'UPDATE practice_session_recovery SET ${viewColumn}status=?,updated_at=? WHERE session_id=?',
       [
+        ?recoveryViewJson,
         index + 1 == total ? 'completed' : 'active',
         DateTime.now().toUtc().toIso8601String(),
         id,

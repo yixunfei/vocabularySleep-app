@@ -1,0 +1,63 @@
+{
+  "beforePlan": 620,
+  "afterPlan": 621,
+  "readyP95Micros": [
+    110022,
+    71764
+  ],
+  "commitP95Micros": [
+    64969,
+    34173
+  ],
+  "groups": {
+    "flashcard": {
+      "before": {
+        "count": 34,
+        "minMicros": 66993,
+        "p50Micros": 83752,
+        "p95Micros": 107993,
+        "maxMicros": 130505
+      },
+      "after": {
+        "count": 34,
+        "minMicros": 47752,
+        "p50Micros": 61749,
+        "p95Micros": 77663,
+        "maxMicros": 77822
+      }
+    },
+    "meaning_choice": {
+      "before": {
+        "count": 33,
+        "minMicros": 61075,
+        "p50Micros": 80539,
+        "p95Micros": 110022,
+        "maxMicros": 119840
+      },
+      "after": {
+        "count": 33,
+        "minMicros": 51264,
+        "p50Micros": 66651,
+        "p95Micros": 70236,
+        "maxMicros": 72268
+      }
+    },
+    "spelling": {
+      "before": {
+        "count": 33,
+        "minMicros": 58516,
+        "p50Micros": 87099,
+        "p95Micros": 132764,
+        "maxMicros": 133991
+      },
+      "after": {
+        "count": 33,
+        "minMicros": 52050,
+        "p50Micros": 65936,
+        "p95Micros": 69315,
+        "maxMicros": 71764
+      }
+    }
+  },
+  "limits": "Separate native runs under same scripted conditions. All samples retained; not controlled physical device population. SQL rollback experiment and regression counter independently establish duplicate row update removal."
+}

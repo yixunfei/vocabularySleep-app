@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_621-RECOVERY-METADATA] - 2026-11-06
+
+### 修复与验证
+- 答题恢复元数据由两次UPDATE合并为一次，先校验原游标/偏好，再随回执/投影原子提交；无view及重复回执语义保持，完整定义/schema/租约/备份/同步级别不变。真实50k约8.6MB大行重复更新是已验证成本点，SQL隔离实验及旧代码2失败回归留证。
+- 真实50k混合100题p95 110.022→71.764ms，三类均低于100ms；事务p95 64.969→34.173ms，完整队列/恢复定义queue SHA/回执/事件/SQL/源SHA通过，1慢raster16.697ms保留。
+- 79联合、全量1788通过/22跳过（4:55）、3文件分析/格式、原生93.0秒/0:58两项通过；正式Windows Release87.5秒/Android Debug48秒及入口/版本/SDK/ELF/catalog/旧包备份检查通过。证据：`docs/learning/performance_621/README.md`。
+- i18n新增退休0，未改UI文案，沿用612审计和历史债务；无范围/schema/版本变化，开发指南同步。缓存首屏/真机/暂停迁移待，未重跑完整恢复或声称真机性能通过。
+
+
 ## [Unreleased-PLAN_620-MIXED-ANSWERS] - 2026-11-06
 
 ### 验证与未通过项

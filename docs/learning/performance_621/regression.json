@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-06",
+  "productionFiles": 2,
+  "newTests": 3,
+  "oldCode": {
+    "passed": 1,
+    "failed": 2,
+    "reason": "two recovery row updates instead of one"
+  },
+  "targetedPassed": 79,
+  "full": {
+    "passed": 1788,
+    "skipped": 22,
+    "duration": "4:55",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 3,
+    "issues": 0,
+    "initialNullAwareInfoFixed": true
+  },
+  "format": "3 unchanged",
+  "native": {
+    "buildSeconds": 93.0,
+    "duration": "0:58",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "mixedReadyP95Micros": 71764,
+  "mixedGatePassed": true,
+  "windows": {
+    "seconds": 87.5,
+    "sha256": "c74b8bf226c2b4b4d919f9aebe3e3b4ce2ce4accf6268fb9cd4edb00c196fb20"
+  },
+  "android": "android.json",
+  "schemaChange": false,
+  "version": "1.0.2+3",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "rerun": false,
+    "reference": "../performance_612/regression.json"
+  },
+  "limits": "Desktop Profile only. 1 raster frame 16.697ms. No physical device, IME, memory peak or full restore performance rerun.",
+  "documentLinks": {
+    "checked": 411,
+    "missing": 0
+  },
+  "diffCheck": "passed"
+}

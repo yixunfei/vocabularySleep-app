@@ -52,6 +52,7 @@ void main() {
     List<WordEntry>? queue,
     String id = 'recovery',
     bool remembered = false,
+    bool withRecoveryView = true,
   }) => PracticeSessionSubmission(
     question: PracticeQuestionIdentity(sessionId: id, index: i),
     entry: (queue ?? words)[i],
@@ -60,7 +61,7 @@ void main() {
     weakReasonIds: remembered ? [] : ['meaning'],
     addToWrongNotebook: !remembered,
     addToTask: !remembered,
-    recoveryView: view.toJsonMap(),
+    recoveryView: withRecoveryView ? view.toJsonMap() : null,
     questionType: 'flashcard',
   );
 
@@ -97,6 +98,112 @@ void main() {
         .setMockMethodCallHandler(channel, null);
     await temp.delete(recursive: true);
   });
+
+  void trackRecoveryWrites() {
+    sql.execute('CREATE TABLE recovery_write_audit(n INTEGER)');
+    sql.execute(
+      'CREATE TRIGGER track_recovery_update AFTER UPDATE ON practice_session_recovery '
+      'BEGIN INSERT INTO recovery_write_audit VALUES(1); END',
+    );
+  }
+
+  int recoveryWrites() =>
+      sql.select('SELECT count(*) n FROM recovery_write_audit').single['n']
+          as int;
+
+  test(
+    'recovery metadata updates once per new answer and never on replay',
+    () async {
+      await open();
+      final mixed = {...view.toJsonMap(), 'defaultQuestionType': 'mixed'};
+      await writer!.registerRecovery(context(), mixed);
+      trackRecoveryWrites();
+      final input = answer(0, remembered: true);
+      await writer!.submit(input);
+      expect(recoveryWrites(), 1);
+      final recovered = await writer!.readRecovery('recovery');
+      expect(recovered.status, 'active');
+      expect(recovered.view['defaultQuestionType'], 'flashcard');
+      await writer!.updateRecoveryView('recovery', 1, mixed);
+      final beforeReplay = recoveryWrites();
+      await writer!.submit(input);
+      expect(recoveryWrites(), beforeReplay);
+      expect(
+        (await writer!.readRecovery('recovery')).view['defaultQuestionType'],
+        'mixed',
+      );
+      await writer!.submit(answer(1, remembered: true));
+      expect(recoveryWrites(), beforeReplay + 1);
+      expect((await writer!.readRecovery('recovery')).status, 'completed');
+      expect(
+        sql.select('SELECT question_index FROM practice_answer_receipts'),
+        hasLength(2),
+      );
+      expect(sql.select('SELECT id FROM word_memory_events'), hasLength(2));
+    },
+  );
+
+  test(
+    'recovery metadata failure rolls back view status receipt and projection',
+    () async {
+      await open();
+      final mixed = {...view.toJsonMap(), 'defaultQuestionType': 'mixed'};
+      await writer!.registerRecovery(context(), mixed);
+      await writer!.setRecoveryStatus('recovery', 'paused');
+      trackRecoveryWrites();
+      final before = Map<String, Object?>.from(
+        sql.select('SELECT * FROM practice_session_recovery').single,
+      );
+      sql.execute(
+        "CREATE TRIGGER reject_event BEFORE INSERT ON word_memory_events BEGIN SELECT RAISE(ABORT,'injected'); END",
+      );
+      final input = answer(0, remembered: true);
+      await expectLater(
+        writer!.submit(input),
+        throwsA(isA<PracticeWriterException>()),
+      );
+      expect(
+        Map<String, Object?>.from(
+          sql.select('SELECT * FROM practice_session_recovery').single,
+        ),
+        before,
+      );
+      expect(
+        sql.select('SELECT cursor FROM practice_sessions').single['cursor'],
+        0,
+      );
+      expect(
+        sql.select('SELECT question_index FROM practice_answer_receipts'),
+        isEmpty,
+      );
+      expect(sql.select('SELECT id FROM word_memory_events'), isEmpty);
+      expect(recoveryWrites(), 0);
+      sql.execute('DROP TRIGGER reject_event');
+      await writer!.submit(input);
+      expect(recoveryWrites(), 1);
+      expect(
+        (await writer!.readRecovery('recovery')).view['defaultQuestionType'],
+        'flashcard',
+      );
+    },
+  );
+
+  test(
+    'recovery metadata without payload view preserves existing preferences',
+    () async {
+      await open();
+      final mixed = {...view.toJsonMap(), 'defaultQuestionType': 'mixed'};
+      await writer!.registerRecovery(context(), mixed);
+      trackRecoveryWrites();
+      await writer!.submit(
+        answer(0, remembered: true, withRecoveryView: false),
+      );
+      expect(recoveryWrites(), 1);
+      final recovered = await writer!.readRecovery('recovery');
+      expect(recovered.view['defaultQuestionType'], 'mixed');
+      expect(recovered.status, 'active');
+    },
+  );
 
   test('bounded full reads preserve child fields and exact IDs', () {
     final id = words.first.id!;

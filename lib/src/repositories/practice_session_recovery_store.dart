@@ -43,6 +43,20 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
     int cursor,
     Map<String, Object?> view,
   ) => _owned(() {
+    final encoded = _validatedRecoveryView(id, cursor, view);
+    db.execute(
+      'UPDATE practice_session_recovery SET view_json=?,updated_at=? WHERE session_id=?',
+      [encoded, DateTime.now().toUtc().toIso8601String(), id],
+    );
+  });
+
+  // Answer commits validate before changing the cursor, then persist view and
+  // status together: rewriting this row also copies its large queue definition.
+  String _validatedRecoveryView(
+    String id,
+    int cursor,
+    Map<String, Object?> view,
+  ) {
     final preferences = PracticeRecoveryContext.validateView(view);
     final rows = db.select(
       'SELECT s.cursor,r.status FROM practice_sessions s JOIN practice_session_recovery r USING(session_id) WHERE session_id=?',
@@ -53,11 +67,8 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
         rows.single['status'] == 'abandoned') {
       throw StateError('Stale recovery view');
     }
-    db.execute(
-      'UPDATE practice_session_recovery SET view_json=?,updated_at=? WHERE session_id=?',
-      [jsonEncode(preferences), DateTime.now().toUtc().toIso8601String(), id],
-    );
-  });
+    return jsonEncode(preferences);
+  }
 
   void setRecoveryStatus(String id, String status) => _owned(() {
     if (!['active', 'paused', 'abandoned'].contains(status)) {

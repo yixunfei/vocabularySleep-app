@@ -1,0 +1,951 @@
+{
+  "selectedPairedSpans": 400,
+  "stats": {
+    "readyMicros": {
+      "count": 100,
+      "minMicros": 47752,
+      "p50Micros": 65854,
+      "p95Micros": 71764,
+      "maxMicros": 77822
+    },
+    "acquireMicros": {
+      "count": 100,
+      "minMicros": 565,
+      "p50Micros": 839,
+      "p95Micros": 2358,
+      "maxMicros": 17277
+    },
+    "acquireToSubmitMicros": {
+      "count": 100,
+      "minMicros": 2009,
+      "p50Micros": 2245,
+      "p95Micros": 4559,
+      "maxMicros": 11963
+    },
+    "roundtripMicros": {
+      "count": 100,
+      "minMicros": 28012,
+      "p50Micros": 30653,
+      "p95Micros": 34626,
+      "maxMicros": 36525
+    },
+    "commitMicros": {
+      "count": 100,
+      "minMicros": 27938,
+      "p50Micros": 30479,
+      "p95Micros": 34173,
+      "maxMicros": 36054
+    },
+    "publishToReadyMicros": {
+      "count": 100,
+      "minMicros": 8980,
+      "p50Micros": 25270,
+      "p95Micros": 32826,
+      "maxMicros": 35769
+    }
+  },
+  "slowSamples": [],
+  "samples": [
+    {
+      "index": 0,
+      "readyMicros": 77663,
+      "acquireMicros": 2861,
+      "acquireToSubmitMicros": 11963,
+      "roundtripMicros": 29994,
+      "commitMicros": 29861,
+      "publishToReadyMicros": 28968
+    },
+    {
+      "index": 1,
+      "readyMicros": 52721,
+      "acquireMicros": 682,
+      "acquireToSubmitMicros": 2301,
+      "roundtripMicros": 30768,
+      "commitMicros": 30648,
+      "publishToReadyMicros": 15780
+    },
+    {
+      "index": 2,
+      "readyMicros": 64916,
+      "acquireMicros": 593,
+      "acquireToSubmitMicros": 2204,
+      "roundtripMicros": 29434,
+      "commitMicros": 29335,
+      "publishToReadyMicros": 29081
+    },
+    {
+      "index": 3,
+      "readyMicros": 53841,
+      "acquireMicros": 565,
+      "acquireToSubmitMicros": 2218,
+      "roundtripMicros": 29084,
+      "commitMicros": 29009,
+      "publishToReadyMicros": 16685
+    },
+    {
+      "index": 4,
+      "readyMicros": 67061,
+      "acquireMicros": 959,
+      "acquireToSubmitMicros": 2223,
+      "roundtripMicros": 28012,
+      "commitMicros": 27938,
+      "publishToReadyMicros": 32821
+    },
+    {
+      "index": 5,
+      "readyMicros": 67131,
+      "acquireMicros": 613,
+      "acquireToSubmitMicros": 2227,
+      "roundtripMicros": 28383,
+      "commitMicros": 28300,
+      "publishToReadyMicros": 32826
+    },
+    {
+      "index": 6,
+      "readyMicros": 53369,
+      "acquireMicros": 830,
+      "acquireToSubmitMicros": 3826,
+      "roundtripMicros": 29517,
+      "commitMicros": 29424,
+      "publishToReadyMicros": 14399
+    },
+    {
+      "index": 7,
+      "readyMicros": 67571,
+      "acquireMicros": 896,
+      "acquireToSubmitMicros": 4607,
+      "roundtripMicros": 31169,
+      "commitMicros": 31074,
+      "publishToReadyMicros": 27665
+    },
+    {
+      "index": 8,
+      "readyMicros": 52050,
+      "acquireMicros": 786,
+      "acquireToSubmitMicros": 2224,
+      "roundtripMicros": 31828,
+      "commitMicros": 31691,
+      "publishToReadyMicros": 11946
+    },
+    {
+      "index": 9,
+      "readyMicros": 60688,
+      "acquireMicros": 966,
+      "acquireToSubmitMicros": 2128,
+      "roundtripMicros": 32061,
+      "commitMicros": 31976,
+      "publishToReadyMicros": 22041
+    },
+    {
+      "index": 10,
+      "readyMicros": 64441,
+      "acquireMicros": 657,
+      "acquireToSubmitMicros": 2233,
+      "roundtripMicros": 30581,
+      "commitMicros": 30479,
+      "publishToReadyMicros": 27543
+    },
+    {
+      "index": 11,
+      "readyMicros": 66891,
+      "acquireMicros": 890,
+      "acquireToSubmitMicros": 2227,
+      "roundtripMicros": 30284,
+      "commitMicros": 30116,
+      "publishToReadyMicros": 30271
+    },
+    {
+      "index": 12,
+      "readyMicros": 49237,
+      "acquireMicros": 1083,
+      "acquireToSubmitMicros": 2763,
+      "roundtripMicros": 29701,
+      "commitMicros": 29604,
+      "publishToReadyMicros": 10090
+    },
+    {
+      "index": 13,
+      "readyMicros": 65665,
+      "acquireMicros": 833,
+      "acquireToSubmitMicros": 3902,
+      "roundtripMicros": 32166,
+      "commitMicros": 31973,
+      "publishToReadyMicros": 25649
+    },
+    {
+      "index": 14,
+      "readyMicros": 67120,
+      "acquireMicros": 636,
+      "acquireToSubmitMicros": 2222,
+      "roundtripMicros": 30581,
+      "commitMicros": 30450,
+      "publishToReadyMicros": 30124
+    },
+    {
+      "index": 15,
+      "readyMicros": 51655,
+      "acquireMicros": 696,
+      "acquireToSubmitMicros": 2307,
+      "roundtripMicros": 30889,
+      "commitMicros": 30805,
+      "publishToReadyMicros": 14447
+    },
+    {
+      "index": 16,
+      "readyMicros": 66356,
+      "acquireMicros": 1507,
+      "acquireToSubmitMicros": 2223,
+      "roundtripMicros": 28746,
+      "commitMicros": 28669,
+      "publishToReadyMicros": 30691
+    },
+    {
+      "index": 17,
+      "readyMicros": 67673,
+      "acquireMicros": 751,
+      "acquireToSubmitMicros": 2432,
+      "roundtripMicros": 29838,
+      "commitMicros": 29744,
+      "publishToReadyMicros": 31167
+    },
+    {
+      "index": 18,
+      "readyMicros": 61224,
+      "acquireMicros": 1643,
+      "acquireToSubmitMicros": 2563,
+      "roundtripMicros": 29265,
+      "commitMicros": 29154,
+      "publishToReadyMicros": 21358
+    },
+    {
+      "index": 19,
+      "readyMicros": 66783,
+      "acquireMicros": 1076,
+      "acquireToSubmitMicros": 3721,
+      "roundtripMicros": 32621,
+      "commitMicros": 32519,
+      "publishToReadyMicros": 25574
+    },
+    {
+      "index": 20,
+      "readyMicros": 53558,
+      "acquireMicros": 642,
+      "acquireToSubmitMicros": 2230,
+      "roundtripMicros": 31435,
+      "commitMicros": 31329,
+      "publishToReadyMicros": 15531
+    },
+    {
+      "index": 21,
+      "readyMicros": 47752,
+      "acquireMicros": 870,
+      "acquireToSubmitMicros": 2193,
+      "roundtripMicros": 29000,
+      "commitMicros": 28903,
+      "publishToReadyMicros": 12252
+    },
+    {
+      "index": 22,
+      "readyMicros": 68009,
+      "acquireMicros": 679,
+      "acquireToSubmitMicros": 2312,
+      "roundtripMicros": 30584,
+      "commitMicros": 30485,
+      "publishToReadyMicros": 31053
+    },
+    {
+      "index": 23,
+      "readyMicros": 68006,
+      "acquireMicros": 727,
+      "acquireToSubmitMicros": 2216,
+      "roundtripMicros": 29954,
+      "commitMicros": 29848,
+      "publishToReadyMicros": 32045
+    },
+    {
+      "index": 24,
+      "readyMicros": 65908,
+      "acquireMicros": 758,
+      "acquireToSubmitMicros": 3449,
+      "roundtripMicros": 32782,
+      "commitMicros": 31056,
+      "publishToReadyMicros": 20481
+    },
+    {
+      "index": 25,
+      "readyMicros": 67467,
+      "acquireMicros": 749,
+      "acquireToSubmitMicros": 2237,
+      "roundtripMicros": 31661,
+      "commitMicros": 31543,
+      "publishToReadyMicros": 29355
+    },
+    {
+      "index": 26,
+      "readyMicros": 65854,
+      "acquireMicros": 802,
+      "acquireToSubmitMicros": 2213,
+      "roundtripMicros": 31699,
+      "commitMicros": 31601,
+      "publishToReadyMicros": 27621
+    },
+    {
+      "index": 27,
+      "readyMicros": 72668,
+      "acquireMicros": 17277,
+      "acquireToSubmitMicros": 2263,
+      "roundtripMicros": 29551,
+      "commitMicros": 29465,
+      "publishToReadyMicros": 19905
+    },
+    {
+      "index": 28,
+      "readyMicros": 53187,
+      "acquireMicros": 1396,
+      "acquireToSubmitMicros": 2207,
+      "roundtripMicros": 28908,
+      "commitMicros": 28829,
+      "publishToReadyMicros": 17017
+    },
+    {
+      "index": 29,
+      "readyMicros": 54334,
+      "acquireMicros": 841,
+      "acquireToSubmitMicros": 2644,
+      "roundtripMicros": 29190,
+      "commitMicros": 29087,
+      "publishToReadyMicros": 17431
+    },
+    {
+      "index": 30,
+      "readyMicros": 67291,
+      "acquireMicros": 1174,
+      "acquireToSubmitMicros": 3647,
+      "roundtripMicros": 34272,
+      "commitMicros": 34173,
+      "publishToReadyMicros": 22950
+    },
+    {
+      "index": 31,
+      "readyMicros": 66541,
+      "acquireMicros": 800,
+      "acquireToSubmitMicros": 2009,
+      "roundtripMicros": 30206,
+      "commitMicros": 29968,
+      "publishToReadyMicros": 29997
+    },
+    {
+      "index": 32,
+      "readyMicros": 56178,
+      "acquireMicros": 810,
+      "acquireToSubmitMicros": 2238,
+      "roundtripMicros": 29924,
+      "commitMicros": 29829,
+      "publishToReadyMicros": 19941
+    },
+    {
+      "index": 33,
+      "readyMicros": 77822,
+      "acquireMicros": 1312,
+      "acquireToSubmitMicros": 4284,
+      "roundtripMicros": 34834,
+      "commitMicros": 34385,
+      "publishToReadyMicros": 32238
+    },
+    {
+      "index": 34,
+      "readyMicros": 54833,
+      "acquireMicros": 921,
+      "acquireToSubmitMicros": 2212,
+      "roundtripMicros": 30988,
+      "commitMicros": 30792,
+      "publishToReadyMicros": 17402
+    },
+    {
+      "index": 35,
+      "readyMicros": 56000,
+      "acquireMicros": 1093,
+      "acquireToSubmitMicros": 2230,
+      "roundtripMicros": 32819,
+      "commitMicros": 30066,
+      "publishToReadyMicros": 16492
+    },
+    {
+      "index": 36,
+      "readyMicros": 76648,
+      "acquireMicros": 1234,
+      "acquireToSubmitMicros": 4501,
+      "roundtripMicros": 32648,
+      "commitMicros": 32437,
+      "publishToReadyMicros": 32978
+    },
+    {
+      "index": 37,
+      "readyMicros": 67479,
+      "acquireMicros": 718,
+      "acquireToSubmitMicros": 2275,
+      "roundtripMicros": 32868,
+      "commitMicros": 32752,
+      "publishToReadyMicros": 28203
+    },
+    {
+      "index": 38,
+      "readyMicros": 66231,
+      "acquireMicros": 782,
+      "acquireToSubmitMicros": 2260,
+      "roundtripMicros": 36212,
+      "commitMicros": 36054,
+      "publishToReadyMicros": 21215
+    },
+    {
+      "index": 39,
+      "readyMicros": 66668,
+      "acquireMicros": 996,
+      "acquireToSubmitMicros": 2477,
+      "roundtripMicros": 33023,
+      "commitMicros": 32901,
+      "publishToReadyMicros": 26394
+    },
+    {
+      "index": 40,
+      "readyMicros": 72268,
+      "acquireMicros": 1656,
+      "acquireToSubmitMicros": 2227,
+      "roundtripMicros": 29245,
+      "commitMicros": 29160,
+      "publishToReadyMicros": 35769
+    },
+    {
+      "index": 41,
+      "readyMicros": 71764,
+      "acquireMicros": 817,
+      "acquireToSubmitMicros": 2182,
+      "roundtripMicros": 31509,
+      "commitMicros": 31344,
+      "publishToReadyMicros": 33233
+    },
+    {
+      "index": 42,
+      "readyMicros": 62994,
+      "acquireMicros": 738,
+      "acquireToSubmitMicros": 3870,
+      "roundtripMicros": 31928,
+      "commitMicros": 31768,
+      "publishToReadyMicros": 19623
+    },
+    {
+      "index": 43,
+      "readyMicros": 54894,
+      "acquireMicros": 779,
+      "acquireToSubmitMicros": 2203,
+      "roundtripMicros": 31160,
+      "commitMicros": 31065,
+      "publishToReadyMicros": 16996
+    },
+    {
+      "index": 44,
+      "readyMicros": 67274,
+      "acquireMicros": 758,
+      "acquireToSubmitMicros": 2227,
+      "roundtripMicros": 32764,
+      "commitMicros": 30701,
+      "publishToReadyMicros": 27916
+    },
+    {
+      "index": 45,
+      "readyMicros": 50556,
+      "acquireMicros": 1396,
+      "acquireToSubmitMicros": 2722,
+      "roundtripMicros": 29320,
+      "commitMicros": 29210,
+      "publishToReadyMicros": 8980
+    },
+    {
+      "index": 46,
+      "readyMicros": 68415,
+      "acquireMicros": 897,
+      "acquireToSubmitMicros": 4962,
+      "roundtripMicros": 36525,
+      "commitMicros": 32404,
+      "publishToReadyMicros": 22703
+    },
+    {
+      "index": 47,
+      "readyMicros": 65936,
+      "acquireMicros": 774,
+      "acquireToSubmitMicros": 2255,
+      "roundtripMicros": 31578,
+      "commitMicros": 31444,
+      "publishToReadyMicros": 27112
+    },
+    {
+      "index": 48,
+      "readyMicros": 65682,
+      "acquireMicros": 781,
+      "acquireToSubmitMicros": 2204,
+      "roundtripMicros": 29171,
+      "commitMicros": 29084,
+      "publishToReadyMicros": 30027
+    },
+    {
+      "index": 49,
+      "readyMicros": 69333,
+      "acquireMicros": 1606,
+      "acquireToSubmitMicros": 2179,
+      "roundtripMicros": 29061,
+      "commitMicros": 28794,
+      "publishToReadyMicros": 33208
+    },
+    {
+      "index": 50,
+      "readyMicros": 53120,
+      "acquireMicros": 839,
+      "acquireToSubmitMicros": 2297,
+      "roundtripMicros": 29804,
+      "commitMicros": 29707,
+      "publishToReadyMicros": 16183
+    },
+    {
+      "index": 51,
+      "readyMicros": 60586,
+      "acquireMicros": 1367,
+      "acquireToSubmitMicros": 3599,
+      "roundtripMicros": 32654,
+      "commitMicros": 32526,
+      "publishToReadyMicros": 17624
+    },
+    {
+      "index": 52,
+      "readyMicros": 66474,
+      "acquireMicros": 686,
+      "acquireToSubmitMicros": 2223,
+      "roundtripMicros": 30858,
+      "commitMicros": 30774,
+      "publishToReadyMicros": 29366
+    },
+    {
+      "index": 53,
+      "readyMicros": 52692,
+      "acquireMicros": 764,
+      "acquireToSubmitMicros": 2228,
+      "roundtripMicros": 29265,
+      "commitMicros": 29175,
+      "publishToReadyMicros": 17100
+    },
+    {
+      "index": 54,
+      "readyMicros": 60071,
+      "acquireMicros": 1133,
+      "acquireToSubmitMicros": 4678,
+      "roundtripMicros": 31499,
+      "commitMicros": 31399,
+      "publishToReadyMicros": 18995
+    },
+    {
+      "index": 55,
+      "readyMicros": 68199,
+      "acquireMicros": 836,
+      "acquireToSubmitMicros": 2182,
+      "roundtripMicros": 31623,
+      "commitMicros": 31521,
+      "publishToReadyMicros": 29991
+    },
+    {
+      "index": 56,
+      "readyMicros": 54187,
+      "acquireMicros": 825,
+      "acquireToSubmitMicros": 2245,
+      "roundtripMicros": 28992,
+      "commitMicros": 28825,
+      "publishToReadyMicros": 18741
+    },
+    {
+      "index": 57,
+      "readyMicros": 58179,
+      "acquireMicros": 1439,
+      "acquireToSubmitMicros": 3537,
+      "roundtripMicros": 31383,
+      "commitMicros": 31257,
+      "publishToReadyMicros": 18080
+    },
+    {
+      "index": 58,
+      "readyMicros": 70236,
+      "acquireMicros": 687,
+      "acquireToSubmitMicros": 2175,
+      "roundtripMicros": 30555,
+      "commitMicros": 30470,
+      "publishToReadyMicros": 33305
+    },
+    {
+      "index": 59,
+      "readyMicros": 54798,
+      "acquireMicros": 1007,
+      "acquireToSubmitMicros": 2294,
+      "roundtripMicros": 29908,
+      "commitMicros": 29814,
+      "publishToReadyMicros": 18257
+    },
+    {
+      "index": 60,
+      "readyMicros": 63164,
+      "acquireMicros": 1348,
+      "acquireToSubmitMicros": 3600,
+      "roundtripMicros": 34145,
+      "commitMicros": 34027,
+      "publishToReadyMicros": 20303
+    },
+    {
+      "index": 61,
+      "readyMicros": 68408,
+      "acquireMicros": 804,
+      "acquireToSubmitMicros": 2307,
+      "roundtripMicros": 30578,
+      "commitMicros": 30470,
+      "publishToReadyMicros": 30823
+    },
+    {
+      "index": 62,
+      "readyMicros": 68431,
+      "acquireMicros": 739,
+      "acquireToSubmitMicros": 2228,
+      "roundtripMicros": 30421,
+      "commitMicros": 30312,
+      "publishToReadyMicros": 31442
+    },
+    {
+      "index": 63,
+      "readyMicros": 58578,
+      "acquireMicros": 892,
+      "acquireToSubmitMicros": 2680,
+      "roundtripMicros": 30022,
+      "commitMicros": 29910,
+      "publishToReadyMicros": 18518
+    },
+    {
+      "index": 64,
+      "readyMicros": 67372,
+      "acquireMicros": 1276,
+      "acquireToSubmitMicros": 4516,
+      "roundtripMicros": 32694,
+      "commitMicros": 32585,
+      "publishToReadyMicros": 25270
+    },
+    {
+      "index": 65,
+      "readyMicros": 65821,
+      "acquireMicros": 1891,
+      "acquireToSubmitMicros": 2231,
+      "roundtripMicros": 31441,
+      "commitMicros": 31304,
+      "publishToReadyMicros": 25915
+    },
+    {
+      "index": 66,
+      "readyMicros": 63756,
+      "acquireMicros": 1984,
+      "acquireToSubmitMicros": 2200,
+      "roundtripMicros": 31304,
+      "commitMicros": 31204,
+      "publishToReadyMicros": 24564
+    },
+    {
+      "index": 67,
+      "readyMicros": 68071,
+      "acquireMicros": 852,
+      "acquireToSubmitMicros": 2257,
+      "roundtripMicros": 29423,
+      "commitMicros": 29335,
+      "publishToReadyMicros": 31385
+    },
+    {
+      "index": 68,
+      "readyMicros": 66432,
+      "acquireMicros": 7790,
+      "acquireToSubmitMicros": 2227,
+      "roundtripMicros": 31052,
+      "commitMicros": 30909,
+      "publishToReadyMicros": 21619
+    },
+    {
+      "index": 69,
+      "readyMicros": 65332,
+      "acquireMicros": 781,
+      "acquireToSubmitMicros": 4198,
+      "roundtripMicros": 34626,
+      "commitMicros": 34525,
+      "publishToReadyMicros": 19820
+    },
+    {
+      "index": 70,
+      "readyMicros": 67571,
+      "acquireMicros": 694,
+      "acquireToSubmitMicros": 2380,
+      "roundtripMicros": 30591,
+      "commitMicros": 30495,
+      "publishToReadyMicros": 30268
+    },
+    {
+      "index": 71,
+      "readyMicros": 69315,
+      "acquireMicros": 700,
+      "acquireToSubmitMicros": 2199,
+      "roundtripMicros": 31922,
+      "commitMicros": 31711,
+      "publishToReadyMicros": 30347
+    },
+    {
+      "index": 72,
+      "readyMicros": 65492,
+      "acquireMicros": 745,
+      "acquireToSubmitMicros": 2232,
+      "roundtripMicros": 30946,
+      "commitMicros": 30837,
+      "publishToReadyMicros": 27698
+    },
+    {
+      "index": 73,
+      "readyMicros": 66383,
+      "acquireMicros": 1603,
+      "acquireToSubmitMicros": 2229,
+      "roundtripMicros": 29952,
+      "commitMicros": 29837,
+      "publishToReadyMicros": 29147
+    },
+    {
+      "index": 74,
+      "readyMicros": 67404,
+      "acquireMicros": 854,
+      "acquireToSubmitMicros": 2244,
+      "roundtripMicros": 30188,
+      "commitMicros": 30101,
+      "publishToReadyMicros": 29760
+    },
+    {
+      "index": 75,
+      "readyMicros": 62370,
+      "acquireMicros": 1788,
+      "acquireToSubmitMicros": 2688,
+      "roundtripMicros": 29614,
+      "commitMicros": 29468,
+      "publishToReadyMicros": 20666
+    },
+    {
+      "index": 76,
+      "readyMicros": 65435,
+      "acquireMicros": 944,
+      "acquireToSubmitMicros": 3227,
+      "roundtripMicros": 31787,
+      "commitMicros": 31678,
+      "publishToReadyMicros": 23619
+    },
+    {
+      "index": 77,
+      "readyMicros": 62982,
+      "acquireMicros": 782,
+      "acquireToSubmitMicros": 2382,
+      "roundtripMicros": 31625,
+      "commitMicros": 31519,
+      "publishToReadyMicros": 24483
+    },
+    {
+      "index": 78,
+      "readyMicros": 69569,
+      "acquireMicros": 940,
+      "acquireToSubmitMicros": 2301,
+      "roundtripMicros": 30471,
+      "commitMicros": 30374,
+      "publishToReadyMicros": 31631
+    },
+    {
+      "index": 79,
+      "readyMicros": 65860,
+      "acquireMicros": 686,
+      "acquireToSubmitMicros": 2271,
+      "roundtripMicros": 31152,
+      "commitMicros": 31042,
+      "publishToReadyMicros": 28204
+    },
+    {
+      "index": 80,
+      "readyMicros": 66417,
+      "acquireMicros": 1789,
+      "acquireToSubmitMicros": 2226,
+      "roundtripMicros": 31505,
+      "commitMicros": 31409,
+      "publishToReadyMicros": 27762
+    },
+    {
+      "index": 81,
+      "readyMicros": 52145,
+      "acquireMicros": 2702,
+      "acquireToSubmitMicros": 2541,
+      "roundtripMicros": 29338,
+      "commitMicros": 29209,
+      "publishToReadyMicros": 8995
+    },
+    {
+      "index": 82,
+      "readyMicros": 66107,
+      "acquireMicros": 1030,
+      "acquireToSubmitMicros": 4559,
+      "roundtripMicros": 32548,
+      "commitMicros": 32444,
+      "publishToReadyMicros": 24020
+    },
+    {
+      "index": 83,
+      "readyMicros": 65292,
+      "acquireMicros": 736,
+      "acquireToSubmitMicros": 2221,
+      "roundtripMicros": 30796,
+      "commitMicros": 30687,
+      "publishToReadyMicros": 27758
+    },
+    {
+      "index": 84,
+      "readyMicros": 54681,
+      "acquireMicros": 676,
+      "acquireToSubmitMicros": 2215,
+      "roundtripMicros": 29880,
+      "commitMicros": 29775,
+      "publishToReadyMicros": 17445
+    },
+    {
+      "index": 85,
+      "readyMicros": 66651,
+      "acquireMicros": 856,
+      "acquireToSubmitMicros": 2234,
+      "roundtripMicros": 29833,
+      "commitMicros": 29733,
+      "publishToReadyMicros": 29480
+    },
+    {
+      "index": 86,
+      "readyMicros": 64319,
+      "acquireMicros": 760,
+      "acquireToSubmitMicros": 2236,
+      "roundtripMicros": 32144,
+      "commitMicros": 31994,
+      "publishToReadyMicros": 25765
+    },
+    {
+      "index": 87,
+      "readyMicros": 54296,
+      "acquireMicros": 852,
+      "acquireToSubmitMicros": 2196,
+      "roundtripMicros": 30691,
+      "commitMicros": 30602,
+      "publishToReadyMicros": 16987
+    },
+    {
+      "index": 88,
+      "readyMicros": 66365,
+      "acquireMicros": 2211,
+      "acquireToSubmitMicros": 3500,
+      "roundtripMicros": 29765,
+      "commitMicros": 29543,
+      "publishToReadyMicros": 25643
+    },
+    {
+      "index": 89,
+      "readyMicros": 65282,
+      "acquireMicros": 712,
+      "acquireToSubmitMicros": 4780,
+      "roundtripMicros": 34487,
+      "commitMicros": 34363,
+      "publishToReadyMicros": 21311
+    },
+    {
+      "index": 90,
+      "readyMicros": 68267,
+      "acquireMicros": 1192,
+      "acquireToSubmitMicros": 2123,
+      "roundtripMicros": 34791,
+      "commitMicros": 31642,
+      "publishToReadyMicros": 24502
+    },
+    {
+      "index": 91,
+      "readyMicros": 69535,
+      "acquireMicros": 770,
+      "acquireToSubmitMicros": 2180,
+      "roundtripMicros": 30343,
+      "commitMicros": 30235,
+      "publishToReadyMicros": 32337
+    },
+    {
+      "index": 92,
+      "readyMicros": 67774,
+      "acquireMicros": 721,
+      "acquireToSubmitMicros": 2233,
+      "roundtripMicros": 28750,
+      "commitMicros": 28636,
+      "publishToReadyMicros": 32617
+    },
+    {
+      "index": 93,
+      "readyMicros": 60947,
+      "acquireMicros": 742,
+      "acquireToSubmitMicros": 2585,
+      "roundtripMicros": 29045,
+      "commitMicros": 28933,
+      "publishToReadyMicros": 21341
+    },
+    {
+      "index": 94,
+      "readyMicros": 51264,
+      "acquireMicros": 721,
+      "acquireToSubmitMicros": 2258,
+      "roundtripMicros": 30255,
+      "commitMicros": 30134,
+      "publishToReadyMicros": 14542
+    },
+    {
+      "index": 95,
+      "readyMicros": 67217,
+      "acquireMicros": 1644,
+      "acquireToSubmitMicros": 2218,
+      "roundtripMicros": 30653,
+      "commitMicros": 30458,
+      "publishToReadyMicros": 29331
+    },
+    {
+      "index": 96,
+      "readyMicros": 64519,
+      "acquireMicros": 2358,
+      "acquireToSubmitMicros": 2598,
+      "roundtripMicros": 34133,
+      "commitMicros": 29524,
+      "publishToReadyMicros": 19044
+    },
+    {
+      "index": 97,
+      "readyMicros": 64705,
+      "acquireMicros": 981,
+      "acquireToSubmitMicros": 2497,
+      "roundtripMicros": 34876,
+      "commitMicros": 34672,
+      "publishToReadyMicros": 20736
+    },
+    {
+      "index": 98,
+      "readyMicros": 68126,
+      "acquireMicros": 839,
+      "acquireToSubmitMicros": 2230,
+      "roundtripMicros": 30012,
+      "commitMicros": 29899,
+      "publishToReadyMicros": 31386
+    },
+    {
+      "index": 99,
+      "readyMicros": 61749,
+      "acquireMicros": 5254,
+      "acquireToSubmitMicros": 2735,
+      "roundtripMicros": 30014,
+      "commitMicros": 29897,
+      "publishToReadyMicros": 17933
+    }
+  ],
+  "limits": "Selected four names only, strict 100 complete groups. Worker commit is nested inside roundtrip; do not sum. Gaps include scheduling and uninstrumented work; not CPU attribution or disk root-cause proof."
+}

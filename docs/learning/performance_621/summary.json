@@ -1,0 +1,193 @@
+{
+  "sessionId": "2b088148-0a62-4b7f-97de-8eadbd936cc9",
+  "questionType": "mixed",
+  "ready": {
+    "count": 100,
+    "minMicros": 47752,
+    "p50Micros": 65854,
+    "p95Micros": 71764,
+    "maxMicros": 77822
+  },
+  "bySourceType": {
+    "flashcard": {
+      "nextType": "meaning_choice",
+      "ready": {
+        "count": 34,
+        "minMicros": 47752,
+        "p50Micros": 61749,
+        "p95Micros": 77663,
+        "maxMicros": 77822
+      },
+      "readyP95Pass": true,
+      "feedback": null,
+      "feedbackP95Pass": null
+    },
+    "meaning_choice": {
+      "nextType": "spelling",
+      "ready": {
+        "count": 33,
+        "minMicros": 51264,
+        "p50Micros": 66651,
+        "p95Micros": 70236,
+        "maxMicros": 72268
+      },
+      "readyP95Pass": true,
+      "feedback": {
+        "count": 33,
+        "minMicros": 23957,
+        "p50Micros": 29718,
+        "p95Micros": 33582,
+        "maxMicros": 35738
+      },
+      "feedbackP95Pass": true
+    },
+    "spelling": {
+      "nextType": "flashcard",
+      "ready": {
+        "count": 33,
+        "minMicros": 52050,
+        "p50Micros": 65936,
+        "p95Micros": 69315,
+        "maxMicros": 71764
+      },
+      "readyP95Pass": true,
+      "feedback": {
+        "count": 33,
+        "minMicros": 19273,
+        "p50Micros": 33483,
+        "p95Micros": 35642,
+        "maxMicros": 37196
+      },
+      "feedbackP95Pass": true
+    }
+  },
+  "feedback": {
+    "count": 66,
+    "minMicros": 19273,
+    "p50Micros": 32344,
+    "p95Micros": 35577,
+    "maxMicros": 37196
+  },
+  "feedbackP95Pass": true,
+  "submissionWaitReturned": {
+    "count": 100,
+    "minMicros": 47755,
+    "p50Micros": 65855,
+    "p95Micros": 71767,
+    "maxMicros": 77825
+  },
+  "thresholdMicros": 100000,
+  "desktopSampleP95Pass": true,
+  "firstSample": {
+    "index": 0,
+    "wordId": 1,
+    "nextWordId": 2,
+    "resolvedQuestionType": "flashcard",
+    "nextQuestionType": "meaning_choice",
+    "startMicros": 41683978143,
+    "tapReturnedMicros": 2439,
+    "renderedMicros": 77284,
+    "readyMicros": 77663,
+    "submissionWaitReturnedMicros": 77665,
+    "observedCursor": 1,
+    "observedReceipts": 1,
+    "sessionId": "2b088148-0a62-4b7f-97de-8eadbd936cc9"
+  },
+  "pageBoundarySamples": [
+    {
+      "index": 58,
+      "wordId": 59,
+      "nextWordId": 60,
+      "resolvedQuestionType": "meaning_choice",
+      "nextQuestionType": "spelling",
+      "feedbackStartMicros": 41689175488,
+      "feedbackRenderedMicros": 33190,
+      "feedbackReadyMicros": 33582,
+      "startMicros": 41689209444,
+      "tapReturnedMicros": 1851,
+      "renderedMicros": 69918,
+      "readyMicros": 70236,
+      "submissionWaitReturnedMicros": 70237,
+      "observedCursor": 59,
+      "observedReceipts": 59,
+      "sessionId": "2b088148-0a62-4b7f-97de-8eadbd936cc9"
+    },
+    {
+      "index": 59,
+      "wordId": 60,
+      "nextWordId": 61,
+      "resolvedQuestionType": "spelling",
+      "nextQuestionType": "flashcard",
+      "feedbackStartMicros": 41689293393,
+      "feedbackRenderedMicros": 33835,
+      "feedbackReadyMicros": 34174,
+      "startMicros": 41689328006,
+      "tapReturnedMicros": 1767,
+      "renderedMicros": 53171,
+      "readyMicros": 54798,
+      "submissionWaitReturnedMicros": 54800,
+      "observedCursor": 60,
+      "observedReceipts": 60,
+      "sessionId": "2b088148-0a62-4b7f-97de-8eadbd936cc9"
+    },
+    {
+      "index": 60,
+      "wordId": 61,
+      "nextWordId": 62,
+      "resolvedQuestionType": "flashcard",
+      "nextQuestionType": "meaning_choice",
+      "startMicros": 41689383838,
+      "tapReturnedMicros": 2142,
+      "renderedMicros": 62768,
+      "readyMicros": 63164,
+      "submissionWaitReturnedMicros": 63166,
+      "observedCursor": 61,
+      "observedReceipts": 61,
+      "sessionId": "2b088148-0a62-4b7f-97de-8eadbd936cc9"
+    },
+    {
+      "index": 61,
+      "wordId": 62,
+      "nextWordId": 63,
+      "resolvedQuestionType": "meaning_choice",
+      "nextQuestionType": "spelling",
+      "feedbackStartMicros": 41689448091,
+      "feedbackRenderedMicros": 26739,
+      "feedbackReadyMicros": 27192,
+      "startMicros": 41689475817,
+      "tapReturnedMicros": 2005,
+      "renderedMicros": 68215,
+      "readyMicros": 68408,
+      "submissionWaitReturnedMicros": 68409,
+      "observedCursor": 62,
+      "observedReceipts": 62,
+      "sessionId": "2b088148-0a62-4b7f-97de-8eadbd936cc9"
+    }
+  ],
+  "limits": "Nearest-rank statistics, no warmup removal. Windows/no-dialog; flashcard or objective according to questionType; no physical Android claim. 16ms readiness polling is an observation upper bound; wait return is not exact commit time.",
+  "feedbackFrames": {
+    "count": 133,
+    "slowBuild": 0,
+    "slowRaster": 0,
+    "maxBuildMicros": 2813,
+    "maxRasterMicros": 4822
+  },
+  "answerFrames": {
+    "count": 386,
+    "slowBuild": 0,
+    "slowRaster": 1,
+    "maxBuildMicros": 6232,
+    "maxRasterMicros": 16697
+  },
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "durableAnswers": 100,
+  "completeQueue": 50000,
+  "integrity": "ok",
+  "viewport": {
+    "width": 1264.0,
+    "height": 681.0,
+    "pixelRatio": 1.0
+  },
+  "initialRetainedWords": 60,
+  "finalRetainedWords": 60
+}
