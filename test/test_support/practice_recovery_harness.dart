@@ -16,6 +16,7 @@ import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/learning_today_plan.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
@@ -32,6 +33,17 @@ class RecoveryUiState extends AppState {
     required super.focusService,
   });
   int pronunciationRequests = 0;
+  int pendingTodayReads = 0;
+  @override
+  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async {
+    pendingTodayReads++;
+    try {
+      return await super.learningTodayPlanAsync(now: now);
+    } finally {
+      pendingTodayReads--;
+    }
+  }
+
   @override
   Future<void> previewPronunciation(String word) async {
     pronunciationRequests++;
@@ -299,6 +311,19 @@ class PracticeRecoveryHarness {
         await tester.pump();
         await tester.tap(finder);
       }, settle: settle);
-  Future<void> disposeUi(WidgetTester tester) =>
-      drive(tester, () async => tester.pumpWidget(const SizedBox.shrink()));
+  Future<void> disposeUi(WidgetTester tester) async {
+    await drive(tester, () async => tester.pumpWidget(const SizedBox.shrink()));
+    // Widget disposal invalidates a read but cannot cancel its native DB handle.
+    // Advance both event loops so its completion runs before deleting the DB.
+    final deadline = DateTime.now().add(const Duration(seconds: 10));
+    while (state.pendingTodayReads > 0) {
+      if (DateTime.now().isAfter(deadline)) {
+        throw StateError('Today-plan reads did not finish during UI disposal');
+      }
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+  }
 }

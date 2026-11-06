@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:async';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry_lite_decoder.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_collection_request.dart';
+import 'package:vocabulary_sleep_app/src/services/learning/practice_collection_worker.dart';
 
 void main() {
   final path = Platform.environment['REAL_50K_DATABASE'];
@@ -90,6 +93,50 @@ void main() {
           ),
           expected.reversed,
         );
+        final workerReport =
+            Platform.environment['COLLECTION_WORKER_PROFILE_REPORT'];
+        if (workerReport != null) {
+          final snapshotWatch = Stopwatch()..start();
+          final request = PracticeCollectionRequest(
+            databasePath: path,
+            wordbookId: bookId,
+            orderedIds: [...ids.reversed, ids.first],
+            taskKeys: keys,
+            favoriteKeys: keys,
+          );
+          snapshotWatch.stop();
+          var ticks = 0;
+          final timer = Timer.periodic(
+            const Duration(milliseconds: 5),
+            (_) => ticks++,
+          );
+          final watch = Stopwatch()..start();
+          late PracticeCollectionIds result;
+          try {
+            result = await runPracticeCollectionsInBackground(request);
+          } finally {
+            timer.cancel();
+            watch.stop();
+          }
+          final ordered = [...expected.reversed, expected.first];
+          expect(result.taskIds, ordered);
+          expect(result.favoriteIds, ordered);
+          File(workerReport).writeAsStringSync(
+            jsonEncode({
+              'rows': 50000,
+              'scopeIds': 50001,
+              'taskIds': result.taskIds,
+              'favoriteIds': result.favoriteIds,
+              'requestSnapshotMicros': snapshotWatch.elapsedMicroseconds,
+              'asyncMicros': watch.elapsedMicroseconds,
+              'timerTicks': ticks,
+              'sourceSha256': before,
+              'limits':
+                  'Native readonly host worker, both nonempty sets each scan scope; '
+                  'timer ticks do not prove page frame rate. Not yet connected to UI.',
+            }),
+          );
+        }
         expect((await sha256.bind(source.openRead()).first).toString(), before);
         final report = Platform.environment['COLLECTION_PROFILE_REPORT'];
         if (report != null) {
