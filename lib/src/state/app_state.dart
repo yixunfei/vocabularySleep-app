@@ -58,6 +58,10 @@ import '../services/memory_lane_selector.dart';
 import '../services/learning/learning_progress_service.dart';
 import '../services/learning/learning_scheduler.dart';
 import '../services/learning/learning_today_plan.dart';
+import '../models/learning_today_plan_request.dart';
+import '../services/learning/learning_today_plan_preparation.dart'
+    as today_preparation;
+import '../services/learning/learning_today_plan_memory_worker.dart';
 import '../services/learning/practice_answer_draft.dart';
 import '../services/learning/practice_session_writer.dart';
 import '../models/learning_goal.dart';
@@ -79,6 +83,7 @@ import 'startup_store.dart';
 import '../utils/search_text_normalizer.dart' as search_text;
 
 part 'app_state_practice.dart';
+part 'app_state_today_plan.dart';
 part 'app_state_practice_persistence.dart';
 part 'app_state_practice_commit.dart';
 part 'app_state_practice_recovery.dart';
@@ -712,6 +717,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// Current whole book only. Caller keeps this immutable result for launch.
+  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) =>
+      _prepareTodayPlan(now: now);
+
+  /// Synchronous reference; widget consumers should use the async API.
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {
     final book = selectedWordbook;
     if (book == null ||

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_578-TODAY-PLAN-APPSTATE-ASYNC] - 2026-11-06
+
+- 新增AppState异步今日计划入口，捕获并复核范围/加载代次、dashboard与独立memory revision、目标/日期、待写事件队列及disposed/busy/import/提交屏障；flush不改变dashboard revision时也拒绝旧结果，避免重复计数。native文件库复用只读isolate，内存存储显式快照compute，无读取失败同步fallback。
+- 小词书后台选词后使用原加载范围的完整词条，保留例句和自定义字段，避免lite结果降低启动内容；不向worker传整书富文本，Indexed范围保持原行为。真实AppState换书/重载/销毁/进度替换与原地修改/SQL失败重试、内容完整性与内存快照联合37项通过。
+- 最终全量1681通过/16跳过（4:03，exit0），六文件格式通过，分析0 error/0 warning及35条已核对的既有info；Windows正式Release76.2秒通过。首次全量测试替身缺接口、追加测试夹具误判调度和完整内容RED测试均记录并修复，失败日志保留，见PLAN_578与performance_578。
+- 本轮仍未改卡片接线，不宣称原生页面卡顿已消除。下一步合并可见刷新、异步启动重检及真实50k帧复测。i18n新增/退休0，无catalog/UI文案/AppI18n调用变化，不重跑审计；产品范围/版本/schema及外部门禁保持。
+
 ## [Unreleased-PLAN_577-TODAY-PLAN-BACKGROUND-CONTRACT] - 2026-11-06
 
 - 为密集今日计划新增不可变输入快照、native只读事务isolate和必须提供有效性检查的准备入口；过期成功/错误均丢弃，当前错误透传，失败不退回UI同步计算。复用原调度、500ID词面与60行窗口，只返回选中队列，不改持久化/schema。

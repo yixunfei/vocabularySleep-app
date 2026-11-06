@@ -7858,6 +7858,10 @@ class _FakeAppState extends ChangeNotifier
       qualityReasonEvidence;
 
   @override
+  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async =>
+      learningTodayPlan(now: now);
+
+  @override
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {
     todayPlanReadCount++;
     if (selectedWordbook == null || !selectedWordbookLoaded || busy) {

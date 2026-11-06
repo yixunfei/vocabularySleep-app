@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-06",
+  "combinedTests": {
+    "passed": 37,
+    "seconds": 4,
+    "exitCode": 0
+  },
+  "fullSuite": {
+    "passed": 1681,
+    "skipped": 16,
+    "duration": "4:03",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 6,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 35,
+    "exitCode": 0,
+    "option": "--no-fatal-infos",
+    "verification": "All diagnostic source lines exist unchanged in prior HEAD"
+  },
+  "format": "6 files unchanged; exit0",
+  "windowsRelease": {
+    "seconds": 76.2,
+    "exitCode": 0
+  },
+  "earlierRuns": [
+    {
+      "log": "build/learning-578-full.log",
+      "passed": 1496,
+      "skipped": 16,
+      "failed": 1,
+      "duration": "3:59",
+      "exitCode": 1,
+      "reason": "ui_smoke_test full AppState fake missing new async method"
+    },
+    {
+      "log": "build/learning-578-full-final.log",
+      "passed": 1679,
+      "skipped": 16,
+      "duration": "3:59",
+      "exitCode": 0,
+      "scope": "Before independent memory revision guard"
+    },
+    {
+      "log": "build/learning-578-full-memory-guard.log",
+      "passed": 1679,
+      "skipped": 16,
+      "failed": 1,
+      "duration": "4:03",
+      "exitCode": 1,
+      "reason": "Future review fixture had zero correct answers; existing scheduler still considers it due; corrected fixture"
+    },
+    {
+      "log": "build/learning-578-full-verified.log",
+      "passed": 1680,
+      "skipped": 16,
+      "duration": "4:01",
+      "exitCode": 0,
+      "scope": "Before full content preservation"
+    },
+    {
+      "log": "build/learning-578-content-before.log",
+      "failed": 1,
+      "exitCode": 1,
+      "reason": "RED: native lite result loses full examples/custom fields; fixed by restoring selected entries from loaded scope"
+    }
+  ],
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "not rerun; no catalog/UI copy/AppI18n call changes"
+  },
+  "limits": [
+    "Card integration remains pending; synchronous widget work is not fixed yet",
+    "No new native page or real50k timing run in this AppState slice",
+    "Web compute has no isolate; browser performance is not claimed",
+    "Native Indexed scopes preserve existing lite entries; small loaded scopes retain exact full content"
+  ],
+  "logs": {
+    "build/learning-578-full.log": "ba367c448e65f47a8680cd19585ea0f4c8bf9609d5c262b0e7e895898ecc29b2",
+    "build/learning-578-full-final.log": "26636b081e89697f66d792cb2ca99857653a5007b662ae8f3eb4a80d4a59a024",
+    "build/learning-578-full-memory-guard.log": "4555f97d2203cc3f58a5f1373329feacebe096cb7a6421ae28b3bc659d61aef4",
+    "build/learning-578-full-verified.log": "d1b29f0dc72c8b66ce4c4853d19150150d2d2386f8a3d8ccaecd1bb81e742b17",
+    "build/learning-578-content-before.log": "8b58013fa14a57ed09190cecd4081103df410257f5a38b73a148136da0e20471",
+    "build/learning-578-combined-final.log": "6620ec310f3f1b0a120f484f22d375a0f464aaef5d43a96e3f97c678ff88d9db",
+    "build/learning-578-full-content-verified.log": "184f84febd9bcbe1e6dd4516e87a80f5d2111b4c94b9fa891aab8d33a1ebb666",
+    "build/learning-578-analysis-final.log": "16d369f3b5fec8da1bdfc1c2bf5ac42d9e3cc62e0738d43a73a89708ed59883d",
+    "build/learning-578-release.log": "dda095f128b8230534e0f0fda4711473c90b4d2de0ad1d2674b9dade11bf4696"
+  }
+}
