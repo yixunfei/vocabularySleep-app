@@ -78,6 +78,7 @@ List<WordEntry> _mergeWordCollections(
   int limit = 12,
 }) {
   final merged = <WordEntry>[];
+  if (limit <= 0) return merged;
   final seen = <String>{};
 
   void addWord(WordEntry word) {
@@ -91,9 +92,11 @@ List<WordEntry> _mergeWordCollections(
 
   for (final word in primary) {
     addWord(word);
+    if (merged.length >= limit) return merged;
   }
   for (final word in secondary) {
     addWord(word);
+    if (merged.length >= limit) return merged;
   }
   if (merged.length <= limit) {
     return merged;
@@ -127,6 +130,9 @@ String _buildPracticeRoundRotationKey(
 }
 
 bool _containsWordEntry(List<WordEntry> words, WordEntry target) {
+  if (words is IndexedWordEntries && target.id != null && target.id! > 0) {
+    return words.indexForId(target.id!) >= 0;
+  }
   return words.any((entry) => _isSameWordEntry(entry, target));
 }
 
@@ -144,17 +150,13 @@ class _PracticeWordBuckets {
   });
 
   factory _PracticeWordBuckets.build({
-    required AppState state,
+    required PracticeCollectionEntries collections,
     required List<WordEntry> wordbookWords,
     required List<WordEntry> scopedWords,
     required WordEntry current,
   }) {
-    final taskWords = identical(wordbookWords, state.words)
-        ? state.practiceTaskEntries
-        : wordbookWords.where(state.isTaskEntry).toList(growable: false);
-    final favoriteWords = identical(wordbookWords, state.words)
-        ? state.practiceFavoriteEntries
-        : wordbookWords.where(state.isFavoriteEntry).toList(growable: false);
+    final taskWords = collections.taskWords;
+    final favoriteWords = collections.favoriteWords;
 
     final warmupWords = scopedWords.length <= 7
         ? scopedWords
@@ -204,57 +206,100 @@ Future<void> _openPracticeSession(
   WordEntry? rotationAnchorWord,
   int? rotationCursorAdvance,
 }) async {
-  if (words.isEmpty) return;
-  final appState = ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).read(appStateProvider);
-  if (!appState.isModuleEnabled(ModuleIds.practice)) {
-    ensureModuleRouteAccess(
+  final prepared = PracticeCollectionsScope.of(context);
+  Future<void> launch() async {
+    if (words.isEmpty) return;
+    final appState = ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(appStateProvider);
+    if (!appState.isModuleEnabled(ModuleIds.practice)) {
+      ensureModuleRouteAccess(
+        context,
+        state: appState,
+        moduleId: ModuleIds.practice,
+      );
+      return;
+    }
+    var sessionWords = words;
+    final canRotate =
+        rotationKey != null &&
+        rotationSource != null &&
+        rotationSourceCount != null &&
+        rotationBatchSize != null;
+    if (canRotate) {
+      final source = rotationSource;
+      final key = rotationKey;
+      final batchSize = rotationBatchSize;
+      final sourceWords = switch (source) {
+        PracticeRoundSource.taskWords when prepared != null =>
+          prepared.entries.taskWords,
+        PracticeRoundSource.favorites when prepared != null =>
+          prepared.entries.favoriteWords,
+        _ => appState.practiceBatchSourceWords(source),
+      };
+      List<WordEntry>? fullSelection;
+      final loadFull = prepared?.entries.loadFullIds;
+      if (loadFull != null &&
+          sourceWords is IndexedWordEntries &&
+          (source == PracticeRoundSource.taskWords ||
+              source == PracticeRoundSource.favorites)) {
+        int startIndex() => appState.previewPracticeBatchStartIndex(
+          cursorKey: key,
+          sourceWords: sourceWords,
+          startMode: rotationAnchorWord == null
+              ? PracticeRoundStartMode.resumeCursor
+              : PracticeRoundStartMode.currentWord,
+          anchorWord: rotationAnchorWord,
+        );
+        final start = startIndex();
+        final ids = [
+          for (var i = 0; i < batchSize.clamp(0, sourceWords.length); i++)
+            sourceWords.orderedIds[(start + i) % sourceWords.length],
+        ];
+        fullSelection = await loadFull(ids);
+        if (!context.mounted ||
+            !prepared!.canLaunch() ||
+            startIndex() != start) {
+          return;
+        }
+      }
+      // Advance only after full content is ready; a failed read must not skip a round.
+      sessionWords = appState.beginPracticeBatch(
+        cursorKey: key,
+        sourceWords: sourceWords,
+        batchSize: batchSize,
+        anchorWord: rotationAnchorWord,
+        cursorAdvance: rotationCursorAdvance,
+      );
+      if (sessionWords.isEmpty) {
+        return;
+      }
+      if (fullSelection != null) sessionWords = fullSelection;
+    }
+    await pushModuleRoute<void>(
       context,
       state: appState,
       moduleId: ModuleIds.practice,
+      builder: (_) => PracticeSessionPage(
+        title: title,
+        subtitle: subtitle,
+        words: sessionWords,
+        shuffle: shuffle,
+        rotationKey: rotationKey,
+        rotationSource: rotationSource,
+        rotationSourceCount: rotationSourceCount,
+        rotationBatchSize: rotationBatchSize,
+        rotationCursorAdvance: rotationCursorAdvance,
+      ),
     );
-    return;
   }
-  var sessionWords = words;
-  final canRotate =
-      rotationKey != null &&
-      rotationSource != null &&
-      rotationSourceCount != null &&
-      rotationBatchSize != null;
-  if (canRotate) {
-    final source = rotationSource;
-    final key = rotationKey;
-    final batchSize = rotationBatchSize;
-    final sourceWords = appState.practiceBatchSourceWords(source);
-    sessionWords = appState.beginPracticeBatch(
-      cursorKey: key,
-      sourceWords: sourceWords,
-      batchSize: batchSize,
-      anchorWord: rotationAnchorWord,
-      cursorAdvance: rotationCursorAdvance,
-    );
-    if (sessionWords.isEmpty) {
-      return;
-    }
+
+  if (prepared == null) {
+    await launch();
+  } else {
+    await prepared.run(launch);
   }
-  await pushModuleRoute<void>(
-    context,
-    state: appState,
-    moduleId: ModuleIds.practice,
-    builder: (_) => PracticeSessionPage(
-      title: title,
-      subtitle: subtitle,
-      words: sessionWords,
-      shuffle: shuffle,
-      rotationKey: rotationKey,
-      rotationSource: rotationSource,
-      rotationSourceCount: rotationSourceCount,
-      rotationBatchSize: rotationBatchSize,
-      rotationCursorAdvance: rotationCursorAdvance,
-    ),
-  );
 }
 
 Future<void> _openReviewSession(
@@ -264,21 +309,34 @@ Future<void> _openReviewSession(
   required String subtitle,
   required List<WordEntry> words,
 }) async {
-  if (words.isEmpty) {
-    _showNoWordsSnack(context, i18n);
-    return;
+  final prepared = PracticeCollectionsScope.of(context);
+  Future<void> launch() async {
+    if (words.isEmpty) {
+      _showNoWordsSnack(context, i18n);
+      return;
+    }
+    final appState = ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(appStateProvider);
+    final loaded = words is IndexedWordEntries ? await words.snapshot() : words;
+    if (!context.mounted || (prepared != null && !prepared.canLaunch())) {
+      return;
+    }
+    await pushModuleRoute<void>(
+      context,
+      state: appState,
+      moduleId: ModuleIds.practice,
+      builder: (_) =>
+          ReviewSessionPage(title: title, subtitle: subtitle, words: loaded),
+    );
   }
-  final appState = ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).read(appStateProvider);
-  await pushModuleRoute<void>(
-    context,
-    state: appState,
-    moduleId: ModuleIds.practice,
-    builder: (_) =>
-        ReviewSessionPage(title: title, subtitle: subtitle, words: words),
-  );
+
+  if (prepared == null) {
+    await launch();
+  } else {
+    await prepared.run(launch);
+  }
 }
 
 void _showNoWordsSnack(BuildContext context, AppI18n i18n) {

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_collections_gate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -115,12 +116,30 @@ void main() {
             await capture.stage('cold_subpage_$round', () async {
               await tester.tap(entry);
               await profileUntil(tester, () => page.evaluate().length == 1);
+              await profileUntil(
+                tester,
+                () =>
+                    find
+                        .byKey(const ValueKey('practice-collections-ready'))
+                        .evaluate()
+                        .length ==
+                    1,
+              );
               await tester.pump(const Duration(milliseconds: 400));
+              final prepared = tester
+                  .widget<PracticeCollectionsScope>(
+                    find.byType(PracticeCollectionsScope),
+                  )
+                  .entries;
               expect(
-                app.practiceFavoriteEntries.map((w) => w.id),
+                prepared.favoriteWords.map((w) => w.id),
                 picked.map((w) => w.id),
               );
-              expect(app.practiceTaskEntries, isEmpty);
+              expect(prepared.taskWords, isEmpty);
+              expect(prepared.isCurrent(), isTrue);
+              report['matchedIds'] = prepared.favoriteWords
+                  .map((w) => w.id)
+                  .toList();
             });
             Navigator.of(tester.element(page)).pop();
             await tester.pump(const Duration(milliseconds: 400));
@@ -157,9 +176,11 @@ void main() {
           expect(app.practiceTaskEntries, isEmpty);
         }
         report['favoritesCount'] = app.favorites.length;
-        report['matchedIds'] = app.practiceFavoriteEntries
-            .map((w) => w.id)
-            .toList();
+        if (!coldSubpage) {
+          report['matchedIds'] = app.practiceFavoriteEntries
+              .map((w) => w.id)
+              .toList();
+        }
       } catch (error) {
         failure = '$error';
         rethrow;

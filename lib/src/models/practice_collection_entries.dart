@@ -8,10 +8,14 @@ class PracticeCollectionEntries {
     required this.taskWords,
     required this.favoriteWords,
     required this.isCurrent,
+    this.loadFullIds,
   });
 
   final int wordbookId;
   final List<WordEntry> taskWords;
   final List<WordEntry> favoriteWords;
   final bool Function() isCurrent;
+
+  /// Native Indexed selections need full content before entering a session.
+  final Future<List<WordEntry>> Function(List<int>)? loadFullIds;
 }

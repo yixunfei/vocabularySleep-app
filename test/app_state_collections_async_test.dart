@@ -259,6 +259,14 @@ void main() {
         );
         expect(repo.pages, 20);
         expect(result.taskWords.single.id, full.last.id);
+        final selected = await result.loadFullIds!([
+          full.last.id!,
+          full.first.id!,
+        ]);
+        expect(
+          selected.map((w) => w.toJsonMap()),
+          [full.last, full.first].map((w) => w.toJsonMap()),
+        );
       } finally {
         await state.closePracticePersistence();
         state.dispose();

@@ -17065,3 +17065,4 @@ practice.learning.forecast_hint,按当前记忆进度统计，今天含积压；
 practice.learning.forecast_date,{month}月{day}日,{month}/{day},{month}月{day}日,{day}.{month}.,{day}/{month},{day}/{month},{day}.{month}
 practice.learning.forecast_today,今天 · {date},Today · {date},今日 · {date},Heute · {date},Aujourd’hui · {date},Hoy · {date},Сегодня · {date}
 practice.learning.forecast_count,{count} 词到期,{count} words due,{count}語の復習,{count} Wörter fällig,{count} mots à réviser,{count} palabras para repasar,{count} слов к повторению
+practice.collections.load_failed,暂时无法准备练习内容，请重试。,Practice content could not be prepared. Please retry.,練習内容を準備できませんでした。再試行してください。,Die Übungsinhalte konnten nicht vorbereitet werden. Bitte erneut versuchen.,Impossible de préparer le contenu de l’exercice. Réessayez.,No se pudo preparar el contenido de la práctica. Reinténtalo.,Не удалось подготовить материалы для практики. Повторите попытку.

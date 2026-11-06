@@ -1,0 +1,158 @@
+{
+  "stages": [
+    {
+      "name": "reload_0",
+      "frames": 39,
+      "durationMicros": 682620,
+      "maxBuildMicros": 6182,
+      "maxRasterMicros": 4788,
+      "maxBuildStartGapMicros": 243654,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_1",
+      "frames": 40,
+      "durationMicros": 643863,
+      "maxBuildMicros": 6752,
+      "maxRasterMicros": 972,
+      "maxBuildStartGapMicros": 198559,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_2",
+      "frames": 34,
+      "durationMicros": 579756,
+      "maxBuildMicros": 4017,
+      "maxRasterMicros": 1537,
+      "maxBuildStartGapMicros": 18044,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_3",
+      "frames": 36,
+      "durationMicros": 690229,
+      "maxBuildMicros": 7526,
+      "maxRasterMicros": 1390,
+      "maxBuildStartGapMicros": 242891,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_4",
+      "frames": 39,
+      "durationMicros": 586219,
+      "maxBuildMicros": 4780,
+      "maxRasterMicros": 851,
+      "maxBuildStartGapMicros": 142561,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_5",
+      "frames": 35,
+      "durationMicros": 679509,
+      "maxBuildMicros": 7343,
+      "maxRasterMicros": 754,
+      "maxBuildStartGapMicros": 245038,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    }
+  ],
+  "matchedIds": [
+    1,
+    25001,
+    50000
+  ],
+  "sourceWords": 50000,
+  "favorites": 3,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "limits": "Six real freePractice route opens after scope reload; no direct collection getter before first route build. Includes 400ms animation wait; not pure CPU or operation p95. No Timeline cause attribution; Windows is not Android acceptance.",
+  "coldSubpages": [
+    {
+      "name": "cold_subpage_0",
+      "frames": 54,
+      "durationMicros": 639800,
+      "maxBuildMicros": 2901,
+      "maxRasterMicros": 29332,
+      "slowBuilds": 0,
+      "slowRasters": 1,
+      "maxBuildStartGapMicros": 26950,
+      "slowFrames": [
+        {
+          "frameNumber": 2604,
+          "phaseAtDelivery": "cold_subpage_0",
+          "deliveredAtMicros": 9460681231,
+          "buildMicros": 814,
+          "rasterMicros": 29332,
+          "timestampsMicros": {
+            "vsyncStart": 9460595760,
+            "buildStart": 9460596174,
+            "buildFinish": 9460596988,
+            "rasterStart": 9460597385,
+            "rasterFinish": 9460626717,
+            "rasterFinishWallTime": 1793939156772817
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold_subpage_1",
+      "frames": 56,
+      "durationMicros": 656181,
+      "maxBuildMicros": 2939,
+      "maxRasterMicros": 783,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 17995,
+      "slowFrames": []
+    },
+    {
+      "name": "cold_subpage_2",
+      "frames": 52,
+      "durationMicros": 634830,
+      "maxBuildMicros": 2428,
+      "maxRasterMicros": 1931,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 18076,
+      "slowFrames": []
+    },
+    {
+      "name": "cold_subpage_3",
+      "frames": 55,
+      "durationMicros": 640412,
+      "maxBuildMicros": 2335,
+      "maxRasterMicros": 752,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 18016,
+      "slowFrames": []
+    },
+    {
+      "name": "cold_subpage_4",
+      "frames": 53,
+      "durationMicros": 604415,
+      "maxBuildMicros": 1849,
+      "maxRasterMicros": 854,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 18264,
+      "slowFrames": []
+    },
+    {
+      "name": "cold_subpage_5",
+      "frames": 54,
+      "durationMicros": 628571,
+      "maxBuildMicros": 2006,
+      "maxRasterMicros": 794,
+      "slowBuilds": 0,
+      "slowRasters": 0,
+      "maxBuildStartGapMicros": 18009,
+      "slowFrames": []
+    }
+  ]
+}

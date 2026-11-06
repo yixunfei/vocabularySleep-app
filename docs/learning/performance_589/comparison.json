@@ -1,0 +1,49 @@
+{
+  "before": {
+    "frames": 220,
+    "maxBuildMicros": [
+      166498,
+      165361,
+      167255,
+      164069,
+      166504,
+      167425
+    ],
+    "slowBuilds": 6,
+    "maxRasterMicros": 31939,
+    "slowRasters": 1,
+    "maxBuildStartGapMicros": 178532,
+    "stageWallMicros": [
+      596240,
+      594709,
+      595874,
+      604726,
+      601291,
+      599301
+    ]
+  },
+  "after": {
+    "frames": 324,
+    "maxBuildMicros": [
+      2901,
+      2939,
+      2428,
+      2335,
+      1849,
+      2006
+    ],
+    "slowBuilds": 0,
+    "maxRasterMicros": 29332,
+    "slowRasters": 1,
+    "maxBuildStartGapMicros": 26950,
+    "stageWallMicros": [
+      639800,
+      656181,
+      634830,
+      640412,
+      604415,
+      628571
+    ]
+  },
+  "limits": "Same real50k/sparse favorites, fresh scope per open; current capture waits for actual async content. First raster slow frame remains. Stage wall includes 400ms settling and is not CPU time or operation p95. Windows only; homepage reload gaps and other performance/device gates remain."
+}

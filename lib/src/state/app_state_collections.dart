@@ -71,7 +71,17 @@ extension _AppStateCollections on AppState {
         );
       }
 
-      return result(view(ids.taskIds), view(ids.favoriteIds));
+      return PracticeCollectionEntries(
+        wordbookId: bookId,
+        taskWords: view(ids.taskIds),
+        favoriteWords: view(ids.favoriteIds),
+        isCurrent: isCurrent,
+        loadFullIds: (selectedIds) => loadPracticeCollectionSnapshot(
+          databasePath: path,
+          wordbookId: bookId,
+          orderedIds: selectedIds,
+        ),
+      );
     }
     // Loaded full entries can have raw-content identity absent from lite rows.
     // Match their actual objects, preserving the existing small-scope semantics.

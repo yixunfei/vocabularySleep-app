@@ -8,6 +8,9 @@ import '../../i18n/app_i18n.dart';
 import '../../models/settings_dto.dart';
 import '../../models/practice_session_record.dart';
 import '../../models/word_entry.dart';
+import '../../models/indexed_word_entries.dart';
+import '../../models/practice_collection_entries.dart';
+import 'practice_collections_gate.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../../services/app_log_service.dart';
@@ -226,10 +229,24 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     if (widget.section == PracticeHubSection.home) {
       return _buildPracticeHome(context, state, i18n);
     }
+    return PracticeCollectionsGate(
+      state: state,
+      builder: (context, collections) =>
+          _buildPreparedContent(context, state, i18n, current, collections),
+    );
+  }
+
+  Widget _buildPreparedContent(
+    BuildContext context,
+    AppState state,
+    AppI18n i18n,
+    WordEntry current,
+    PracticeCollectionEntries collections,
+  ) {
     final wordbookWords = state.words;
     final scopedWords = state.visibleWords;
     final buckets = _PracticeWordBuckets.build(
-      state: state,
+      collections: collections,
       wordbookWords: wordbookWords,
       scopedWords: scopedWords,
       current: current,

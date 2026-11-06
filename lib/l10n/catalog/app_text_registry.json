@@ -274,6 +274,30 @@
   },
   "entries": [
     {
+      "id": "practice.collections.load_failed",
+      "kind": "existing_app_i18n_key",
+      "status": "runtime_wired",
+      "sourceSystem": "AppI18n.t",
+      "texts": {
+        "zh": "暂时无法准备练习内容，请重试。",
+        "en": "Practice content could not be prepared. Please retry.",
+        "ja": "練習内容を準備できませんでした。再試行してください。",
+        "de": "Die Übungsinhalte konnten nicht vorbereitet werden. Bitte erneut versuchen.",
+        "fr": "Impossible de préparer le contenu de l’exercice. Réessayez.",
+        "es": "No se pudo preparar el contenido de la práctica. Reinténtalo.",
+        "ru": "Не удалось подготовить материалы для практики. Повторите попытку."
+      },
+      "sources": [
+        {
+          "file": "lib/src/ui/pages/practice_collections_gate.dart",
+          "line": 1,
+          "context": "practice collection and launch preparation failure"
+        }
+      ],
+      "sourceCount": 1,
+      "placeholders": []
+    },
+    {
       "id": "addField",
       "kind": "existing_app_i18n_key",
       "status": "runtime_wired",

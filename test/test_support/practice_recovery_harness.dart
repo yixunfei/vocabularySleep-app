@@ -13,6 +13,7 @@ import 'package:vocabulary_sleep_app/src/models/practice_session_snapshot.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_collection_entries.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
@@ -31,9 +32,21 @@ class RecoveryUiState extends AppState {
     required super.ambient,
     required super.asr,
     required super.focusService,
+    super.wordbookRepository,
   });
   int pronunciationRequests = 0;
   int pendingTodayReads = 0;
+  int pendingCollectionReads = 0;
+  @override
+  Future<PracticeCollectionEntries?> practiceCollectionsAsync() async {
+    pendingCollectionReads++;
+    try {
+      return await super.practiceCollectionsAsync();
+    } finally {
+      pendingCollectionReads--;
+    }
+  }
+
   @override
   Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async {
     pendingTodayReads++;
@@ -301,6 +314,25 @@ class PracticeRecoveryHarness {
       await Future<void>.delayed(Duration.zero);
       await state.waitForPracticeSubmission();
       await tester.pump();
+      final collectionDeadline = DateTime.now().add(
+        const Duration(seconds: 10),
+      );
+      await Future<void>.delayed(Duration.zero);
+      while (state.pendingCollectionReads > 0 ||
+          find
+              .byKey(const ValueKey('practice-collections-loading'))
+              .evaluate()
+              .isNotEmpty ||
+          find
+              .byKey(const ValueKey('practice-collections-launching'))
+              .evaluate()
+              .isNotEmpty) {
+        if (DateTime.now().isAfter(collectionDeadline)) {
+          throw StateError('Collection UI did not settle');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
     });
     if (settle) await tester.pumpAndSettle();
   }
@@ -316,9 +348,9 @@ class PracticeRecoveryHarness {
     // Widget disposal invalidates a read but cannot cancel its native DB handle.
     // Advance both event loops so its completion runs before deleting the DB.
     final deadline = DateTime.now().add(const Duration(seconds: 10));
-    while (state.pendingTodayReads > 0) {
+    while (state.pendingTodayReads > 0 || state.pendingCollectionReads > 0) {
       if (DateTime.now().isAfter(deadline)) {
-        throw StateError('Today-plan reads did not finish during UI disposal');
+        throw StateError('Practice reads did not finish during UI disposal');
       }
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 10)),

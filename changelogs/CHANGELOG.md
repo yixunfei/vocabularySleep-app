@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_589-ASYNC-COLLECTION-PAGES] - 2026-11-06
+
+- freePractice/progress接入异步集合加载，首页不查询集合；串行合并刷新、隐藏/销毁丢弃、错误重试及启动前有效性重检。加载期间隐藏并冻结旧内容、保留滚动和展开状态；加载/错误提示可滚动，七语言横屏/键盘/2x字体及48dp重试通过。
+- 轮换使用准备好的任务/收藏集合，完整词条在后台准备成功并重检游标后才推进，失败重试不跳轮；Review入口也先异步完整snapshot。推荐合并满12项即停止，Indexed包含检查走ID索引。2000密集收藏实际页面读页<10，失败后游标0/重试同一批/完整原始内容通过，未调用同步集合getter。
+- 真实50k六次冷打开324帧，最大build逐次1.849–2.939ms、零build>16.667ms，对照586每次164–167ms慢build；首轮raster29.332ms仍保留。独立50000源词/三副本/[1,25001,50000]/完整性与源SHA通过。Profile89.1秒/流程0:54、两项原生通过，墙钟含等待和400ms停留，不宣称CPU/p95或Android达标。
+- 最终全量1721通过17跳过（4:11）、50项阶段联合与13项启动重试复测、11文件分析无问题/格式、Release79.5秒通过。首次全量1708通过/17跳过/5失败暴露加载提示溢出；中间全量通过后再修复游标顺序并重跑，失败与中间日志均保留。
+- i18n新增1/退休0（七语言CSV+registry，当前运行时无独立locale JSON），16479 key/1075占位key审计及params fatal0；维护报告3520未引用/417旧source/15可退休为既有债务，未清理；旧helper及Dart插值扫描无命中。见PLAN_589/performance_589。主计划继续核对首轮raster、完整恢复、其他页面/持续帧与外部门禁，未把单个Windows场景等同整体完成。
+
 ## [Unreleased-PLAN_588-COLLECTION-APPSTATE] - 2026-11-06
 
 - AppState新增practiceCollectionsAsync，捕获scope/version/加载代次/loaded owner/集合身份与内容，启动及完成校验就绪、导入/提交屏障/销毁，拒绝过期成功或错误；返回结果可在展示/启动前isCurrent重检，不污染旧同步getter缓存。

@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-06",
+  "phaseJointTests": 50,
+  "finalPageTests": 13,
+  "firstFullSuite": {
+    "passed": 1708,
+    "skipped": 17,
+    "failed": 5,
+    "duration": "4:06",
+    "exitCode": 1,
+    "failure": "new loading region overflow in landscape with keyboard and 2x text; fixed with scrollable statuses"
+  },
+  "intermediateFullSuite": {
+    "passed": 1721,
+    "skipped": 17,
+    "duration": "4:27",
+    "exitCode": 0,
+    "limit": "before final cursor preparation ordering fix"
+  },
+  "fullSuite": {
+    "passed": 1721,
+    "skipped": 17,
+    "duration": "4:11",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 11,
+    "result": "No issues found",
+    "exitCode": 0
+  },
+  "format": "11 files unchanged",
+  "native": {
+    "buildSeconds": 89.1,
+    "duration": "0:54",
+    "passed": 2,
+    "exitCode": 0,
+    "coldFrames": 324,
+    "slowBuilds": 0,
+    "slowRasters": 1,
+    "maxBuildMicros": 2939,
+    "maxRasterMicros": 29332
+  },
+  "release": {
+    "seconds": 79.5,
+    "exitCode": 0,
+    "target": "lib/main.dart"
+  },
+  "i18n": {
+    "added": 1,
+    "retired": 0,
+    "catalogKeys": 16479,
+    "placeholderKeys": 1075,
+    "fatal": 0,
+    "unreferencedExisting": 3520,
+    "staleRegistrySourcesExisting": 417,
+    "readyRetirementsExisting": 15,
+    "oldHelperScanExitCode": 1,
+    "catalogInterpolationScanExitCode": 1,
+    "scanMeaning": "No matches; not command failure",
+    "storage": "Seven-locale CSV and registry; runtime has no standalone locale JSON files"
+  },
+  "limits": [
+    "First cold raster slow frame remains",
+    "Stage wall includes asynchronous readiness and 400ms settling, not CPU or operation p95",
+    "Homepage reload gaps not attributed to blocking",
+    "Other page/continuous frames, full recovery wall time and Android/IME/TTS/real AI gates remain"
+  ],
+  "logs": {
+    "build/learning-589-initial.log": "3d15a53ef524380d21d5f46d0cd95208dc915f837fd327e36a7f4ef9c667ab8a",
+    "build/learning-589-loader.log": "6e84ad43cfc94eeb13713b997d073725f154db053a20d81aeca25708cfd737c1",
+    "build/learning-589-lifecycle.log": "3662fb02db896408a019a3f1cad70beed09776ae0cbbe86cfa1e440b4ac5e8ba",
+    "build/learning-589-page.log": "143284ec9eab56e0445766b2fd8692ba5d57ad3622eae039b42c3cd9d0355d45",
+    "build/learning-589-joint.log": "80ad211efdef4fa2dd3dbc0008cf34993005d856078b923116faf8c5c6602166",
+    "build/learning-589-joint-fixed.log": "258a44014fc0e6cb48ce6bd38ed21c0ba49b87d5e8e046501725eb9f9c08cbd9",
+    "build/learning-589-joint-ready.log": "6e07dd845fdda8ef45c4575611de231bd3f43b061eddb9e427039f8c7a8c88da",
+    "build/learning-589-target-final.log": "b84534041cc8e1cda1b93326e01131f65ac712e206b5b90065549f49296f02e1",
+    "build/learning-589-accessibility.log": "85cf8eb85c6cd393ee67e49c5f20dfb830c0d06fee35cbddd635c871c7ac0bd0",
+    "build/learning-589-target-verified.log": "680b7c11436c4c72e2991ec7b85848c17e3a59ca00c125c8d0d454ecf942bcb2",
+    "build/learning-589-launch-retry.log": "5d6c85b3f1b8df933bffb59cc0c5abeaecbe6c768e10d892dfe3cd95213f208a",
+    "build/learning-589-full.log": "768786969809b3c1d245b66323425ea0fd2307d8a67462a6fb70988a6df7d514",
+    "build/learning-589-full-final.log": "275e0eaa8b1df73c7c25ee39dd0c0fade2e785c7de52d7b294b2d4a0b1ea179c",
+    "build/learning-589-full-verified.log": "c75b72bae68176530842c7c2347fb47c2a68ab35b5c9ab71443c56a9bc8c34ba",
+    "build/learning-589-native.log": "6e099e09ff3aba099087f7488bd9cc4de866f36b0052f6613625f8d112a25865",
+    "build/learning-589-independent.log": "aa717bdc1567a0eb09af44821568f132f8cb6c30ed2b7715b357df0be6e63b13",
+    "build/learning-589-comparison.log": "2767985d691b4955198eceff245763d40d4b19d08b4a1cb6420465cfb0ce1c56",
+    "build/learning-589-analysis-final.log": "625219764d5c8826500d897d510ae458113a973383ec4250722898bb576f6214",
+    "build/learning-589-i18n-audit.log": "024800bdd8108cb828f43d8a460d80258b485a651bbee62ab3aafa769ae51cfe",
+    "build/learning-589-i18n-maintain.log": "ed6c739582e63b2a88adeaa5af6f58ac37ced1745519ce649b6fa36079e555b7",
+    "build/learning-589-old-helpers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/learning-589-catalog-interpolation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/learning-589-release.log": "e8314d026b3ec52348da42a2e89805370ad1032d24d82aba36393cb5e1f7b174"
+  }
+}
