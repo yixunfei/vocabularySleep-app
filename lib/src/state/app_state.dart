@@ -1029,7 +1029,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     required int offset,
   }) {
     final normalizedLimit = limit.clamp(0, 100000).toInt();
-    final normalizedOffset = offset.clamp(0, 100000).toInt();
+    // A page coordinate must not alias earlier rows in a larger wordbook.
+    final normalizedOffset = math.max(0, offset);
     if (normalizedLimit == 0) {
       return const <WordEntry>[];
     }

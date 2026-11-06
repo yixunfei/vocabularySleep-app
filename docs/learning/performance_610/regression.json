@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-06",
+  "scope": "Deferred page coordinates beyond 100000 no longer alias earlier rows",
+  "beforeFailed": 3,
+  "newRegressionPassed": 3,
+  "syntheticRows": 100181,
+  "targetTests": 48,
+  "fullSuite": {
+    "passed": 1766,
+    "skipped": 21,
+    "duration": "4:47",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 5,
+    "exitCode": 0,
+    "flag": "--no-fatal-infos"
+  },
+  "format": "2 unchanged; diff check passed",
+  "real50k": {
+    "passed": 1,
+    "duration": "0:08",
+    "forwardPages": 834,
+    "reversePages": 834,
+    "rows": 50000,
+    "sourceUnchanged": true
+  },
+  "release": {
+    "seconds": 77.2,
+    "exitCode": 0,
+    "appSoSha256": "c3b2223626214188eb30a349d80e3b19f351f297c42c8d5e46bbefbba254eb5f"
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "catalogKeys": 16479,
+    "placeholderKeys": 1075,
+    "auditErrors": 0,
+    "unreferenced": 3520,
+    "staleSources": 417,
+    "readyRetirements": 15,
+    "fatal": 0,
+    "oldHelpers": 0,
+    "dartInterpolations": 0
+  },
+  "limits": [
+    "100181 synthetic rows establish boundary correctness, not real dataset or device performance.",
+    "Only page-coordinate cap removed; existing per-request limit protection remains.",
+    "Arbitrary first OFFSET complexity, full recovery, cold frames and external device/AI gates remain."
+  ]
+}
