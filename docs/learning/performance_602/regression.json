@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-06",
+  "scope": "Diagnostic full recovered-content SHA added; no production change",
+  "native": {
+    "buildSeconds": 87.9,
+    "duration": "1:02",
+    "passed": 2,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "analysis": "1 file, no issues; format unchanged; diff check passed",
+  "pythonVerifierTests": 4,
+  "fullSuite": "Not repeated; PLAN601 1757 passed/20 skipped (5:01)",
+  "release": {
+    "rebuilt": false,
+    "baselinePlan": 601,
+    "appSoSha256": "468179a3481d115fe8158ad31a0fa2715d15a0a757c39535513b87bdc34d475d",
+    "unchanged": true
+  },
+  "initialAttempt": "Missing opt-in environment: 1 passed/1 skipped, no business verification; retained skipped log and root. Corrected run uses fresh sandbox.",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "No UI/catalog/AppI18n changes; not rerun"
+  },
+  "logs": [
+    {
+      "path": "build/learning-602-analyze-final.log",
+      "sha256": "a98501f83664299f935b4882374a013aa00b44d4efb6e14844ab9fb183dacd14"
+    },
+    {
+      "path": "build/learning-602-analyze.log",
+      "sha256": "560abb1197dae796511a7170910af138478c34de35d741af41705a77ea106588"
+    },
+    {
+      "path": "build/learning-602-native.log",
+      "sha256": "d556c7684f115842db45a66257150f067172c30de4f333c9429eda6c92dc6ca1"
+    },
+    {
+      "path": "build/learning-602-skipped-native.log",
+      "sha256": "312c9050f9900533ce314e7000301aaf0bd35b5f5c27f921a69cbc5cbef792a9"
+    },
+    {
+      "path": "build/learning-602-summary.log",
+      "sha256": "105722050e537e02aa812136dca5330d648221b2e1a001c34b6d180e9af9369e"
+    },
+    {
+      "path": "build/learning-602-trace.log",
+      "sha256": "cc946d3d0351104169484b31d6d690e1818c48d7785511e41da1077190a2fa1f"
+    },
+    {
+      "path": "build/learning-602-verify.log",
+      "sha256": "01d707264b90d3599ca62c1e0937a0456ed56d6f68d8ce5999ff326d53422be3"
+    }
+  ]
+}

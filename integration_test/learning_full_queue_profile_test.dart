@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:ui' show FramePhase;
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:vocabulary_sleep_app/main_native.dart' as application;
 import 'package:vocabulary_sleep_app/src/models/indexed_word_entries.dart';
+import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_performance_trace.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state_provider.dart';
 import 'package:vocabulary_sleep_app/src/ui/app_shell.dart';
@@ -102,6 +104,7 @@ void main() {
       }
 
       String? sessionId;
+      List<WordEntry>? recoveredWords;
       Object? failure;
       try {
         await stage('enterFullQueue', () async {
@@ -182,6 +185,7 @@ void main() {
         );
         expect(page.recoveredSession!.cursor, 1);
         expect(page.words.map((w) => w.id), expectedIds);
+        recoveredWords = page.words;
         await stage('secondAnswerAfterResume', () async {
           final button = find.widgetWithText(FilledButton, 'Remembered');
           await tester.ensureVisible(button);
@@ -237,12 +241,31 @@ void main() {
         SchedulerBinding.instance.removeTimingsCallback(collect);
         final samples = await sampler.stop();
         await state.closePracticePersistence();
+        // Outside frame/RSS/stage capture: validate every recovered field,
+        // including raw/source data, against the frozen real50k stream.
+        String? recoveredContentSha256;
+        if (failure == null && recoveredWords != null) {
+          recoveredContentSha256 =
+              (await sha256
+                      .bind(
+                        Stream<List<int>>.fromIterable(
+                          recoveredWords.map(
+                            (word) => utf8.encode(
+                              '${jsonEncode(word.toJsonMap())}\n',
+                            ),
+                          ),
+                        ),
+                      )
+                      .first)
+                  .toString();
+        }
         File('${sandbox.root.path}/full-queue-profile.json').writeAsStringSync(
           jsonEncode({
             'dataset': dataset,
             'sessionId': sessionId,
             'rows': 50000,
             'failure': failure,
+            'recoveredContentSha256': recoveredContentSha256,
             'stagesMicros': stages,
             'captureStartMicros': captureStartMicros,
             'stageIntervals': stageIntervals,
@@ -260,6 +283,12 @@ void main() {
                 'Not Android, IME, TTS or p95 proof.',
           }),
         );
+        if (failure == null) {
+          expect(
+            recoveredContentSha256,
+            '5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa',
+          );
+        }
       }
     },
     skip: Platform.environment['RUN_NATIVE_FULL_QUEUE_PROFILE'] != '1',
