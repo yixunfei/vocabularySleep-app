@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "sourceBytes": 35993952,
+  "buildScriptApkMode": "release",
+  "traceReleaseDisabled": true,
+  "sopReferencesValid": true,
+  "adb": "List of devices attached\n\n",
+  "installedOrRanOnDevice": false,
+  "scope": "Documentation and read-only prerequisites; not physical acceptance."
+}

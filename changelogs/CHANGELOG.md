@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_627-DEVICE-SOP] - 2026-11-06
+
+### 验收准备修正
+- 校准原真机SOP：build.ps1实际Release不能当Profile；区分冷/暖首页、客观判题反馈与Continue、嵌套事务时间、观测峰值和真实设备安全余量。补固定提交/素材/设备条件及IME/触控/TTS/TalkBack步骤。
+- 安装前核对同名包与隔离，不自动覆盖用户库；桌面隔离路径不可直接用于Android。已只读核对真实50k SHA/35,993,952字节、构建参数、Release追踪禁用和文档引用；ADB为空，未安装或设备运行。
+- 证据：`docs/learning/device_preflight_20261106.json`。无业务/UI/schema修改、i18n新增退休0/623审计保持；原物理设备/峰值/交互和暂停迁移门禁仍未完成。
+
 ## [Unreleased-PLAN_626-RANK-QUERY-AUDIT] - 2026-11-06
 
 ### 实验与边界
