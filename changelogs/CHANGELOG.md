@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_614-EXPLICIT-PROJECTIONS] - 2026-11-06
+
+- 当前词库导出/合并/upsert/编辑/恢复映射复用11列完整WordEntry投影，保留内容JSON/动态字段消费者，省去无关检索列；目录同步/更新、progress导出与练习账本按消费字段查询，排序/匹配/事务/写入不变。
+- 117专项、全量1776通过21条件跳过（5:39）、6文件分析无问题/格式及Windows Release95.9秒通过。真实50k只读逐行11列一致，源SHA保持；该证据不证明提速或所有内容链路正确。
+- 旧SQLite导入2处星号读取保持不同schema契约；非学习练习todos/notes/timer/ambient4处不扩展修改。canonical迁移/旧owner兼容仍暂停；未重建613 Android包，不把旧包当本轮代码。
+- 发现mergeWordbooks直接fromMap而完整读取会补word_fields，现有专项缺直接合并内容断言；下一轮优先验证/修复合并及upsert的完整字段、样式、媒体保留，不能凭投影等价宣称闭环。
+- i18n新增/退休0，未触达文案调用；612实际审计/维护结果保留（16479/1075，3520未引用/417旧source/15待退休/fatal0），不清历史债务。范围/schema/版本1.0.2+3保持。见PLAN_614及verification_614。
+
 ## [Unreleased-PLAN_613-ACCEPTANCE-AUDIT] - 2026-11-06
 
 - 对照PLAN453阶段0–6的46个原始条目及七项性能指标建立verification_613逐项证据矩阵；更新权威验收表当前基线至612，保留历史报告，不按勾选比例判完成。

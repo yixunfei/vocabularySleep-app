@@ -1,0 +1,22 @@
+{
+  "readOnly": true,
+  "source": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\search537-anchor-092a1da1c05e4c209ec2de19308ad7a5\\support\\vocabulary.db",
+  "sourceSha256BeforeAndAfter": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "words": 50000,
+  "fullProjectionColumns": [
+    "id",
+    "wordbook_id",
+    "word",
+    "meaning",
+    "entry_uid",
+    "primary_gloss",
+    "schema_version",
+    "sort_index",
+    "extension_json",
+    "entry_json",
+    "source_payload_json"
+  ],
+  "exactValueParity": true,
+  "projectionStreamSha256": "27b45edeeaf37d6139a5cbdeb90084014fc38db6d8db7f88ed68457eea827b72",
+  "limit": "SQL field parity only; existing Dart export/restore tests validate model behavior; not performance evidence"
+}

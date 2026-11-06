@@ -168,7 +168,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     };
     final existingRows = _selectMaps(
       '''
-      SELECT *
+      SELECT id, path, name, metadata_json, word_count
       FROM wordbooks
       WHERE path LIKE ?
       ORDER BY id ASC

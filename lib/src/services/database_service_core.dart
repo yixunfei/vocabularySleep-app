@@ -111,7 +111,7 @@ extension AppDatabaseServiceCore on AppDatabaseService {
 
   List<WordEntryPayload> _buildWordEntryPayloadsForWordbook(int wordbookId) {
     final rows = _selectMaps(
-      'SELECT * FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
       <Object?>[wordbookId],
     );
     final wordIds = rows

@@ -68,7 +68,9 @@ final class NativePracticeSessionLedger {
       db.execute('BEGIN IMMEDIATE');
       try {
         preparePracticeSessionLedger(db);
-        if (db.select('SELECT * FROM practice_writer_lease').isNotEmpty) {
+        if (db
+            .select('SELECT 1 FROM practice_writer_lease LIMIT 1')
+            .isNotEmpty) {
           throw StateError(
             'Practice writer already acquired; explicit recovery required',
           );
@@ -158,7 +160,7 @@ final class NativePracticeSessionLedger {
     _owned(() {
       final queue = jsonEncode(wordIds);
       final rows = db.select(
-        'SELECT * FROM practice_sessions WHERE session_id=?',
+        'SELECT queue_json, title FROM practice_sessions WHERE session_id=?',
         [id],
       );
       if (rows.isNotEmpty) {
@@ -326,7 +328,7 @@ final class NativePracticeSessionLedger {
     );
     final displayDate = before.date.compareTo(date) > 0 ? before.date : date;
     final daily = db.select(
-      'SELECT * FROM practice_daily_totals WHERE date_key=?',
+      'SELECT sessions, reviewed, remembered FROM practice_daily_totals WHERE date_key=?',
       [displayDate],
     ).single;
     next['date'] = displayDate;

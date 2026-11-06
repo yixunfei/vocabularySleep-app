@@ -346,7 +346,9 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
         : const <PlanNote>[];
     final progress = selectedSections.contains(UserDataExportSection.progress)
         ? _selectMaps(
-            'SELECT * FROM progress ORDER BY word_id ASC, id ASC',
+            'SELECT word_id, times_played, times_correct, last_played, familiarity, '
+            'ease_factor, interval_days, next_review, consecutive_correct, memory_state '
+            'FROM progress ORDER BY word_id ASC, id ASC',
           ).map(WordMemoryProgress.fromMap).toList(growable: false)
         : const <WordMemoryProgress>[];
     final timerRecords =
@@ -417,7 +419,7 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
 
   List<UserDataExportWordRecord> _buildWordbookExportWords(int wordbookId) {
     final rows = _selectMaps(
-      'SELECT * FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
       <Object?>[wordbookId],
     );
     final wordIds = rows

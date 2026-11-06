@@ -521,7 +521,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     Map<String, Object?>? existing;
     if ((sourceWordId ?? 0) > 0) {
       existing = _selectOne(
-        'SELECT * FROM words WHERE wordbook_id = ? AND id = ?',
+        'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? AND id = ?',
         <Object?>[wordbookId, sourceWordId],
       );
     }
@@ -685,7 +685,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     final normalizedEntryUid = sanitizeDisplayText(entryUid ?? '');
     if (normalizedEntryUid.isNotEmpty) {
       return _selectOne(
-        'SELECT * FROM words WHERE wordbook_id = ? AND entry_uid = ?',
+        'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? AND entry_uid = ?',
         <Object?>[wordbookId, normalizedEntryUid],
       );
     }
@@ -693,14 +693,14 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     if (normalizedPrimaryGloss.isNotEmpty) {
       return _selectOne(
         '''
-        SELECT * FROM words
+        SELECT $_wordEntryFullSelectColumns FROM words
         WHERE wordbook_id = ? AND word = ? AND COALESCE(primary_gloss, meaning, '') = ?
         ''',
         <Object?>[wordbookId, word, normalizedPrimaryGloss],
       );
     }
     return _selectOne(
-      'SELECT * FROM words WHERE wordbook_id = ? AND word = ?',
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? AND word = ?',
       <Object?>[wordbookId, word],
     );
   }
@@ -727,7 +727,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     }
 
     final sourceWords = _selectMaps(
-      'SELECT * FROM words WHERE wordbook_id = ?',
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ?',
       <Object?>[sourceWordbookId],
     );
     var inserted = 0;
@@ -950,7 +950,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     final nextSchemaVersion = _sanitizeNullableText(schemaVersion);
     final nextMetadataJson = _sanitizeNullableText(metadataJson);
     final existing = _selectOne(
-      'SELECT * FROM wordbooks WHERE path = ?',
+      'SELECT id, schema_version, metadata_json FROM wordbooks WHERE path = ?',
       <Object?>[normalizedPath],
     );
 
@@ -1126,7 +1126,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     required int restoredWordbookId,
   }) {
     final restoredRows = _selectMaps(
-      'SELECT * FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
+      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
       <Object?>[restoredWordbookId],
     );
     final restoredEntries = restoredRows

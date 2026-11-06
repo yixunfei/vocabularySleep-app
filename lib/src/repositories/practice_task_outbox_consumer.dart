@@ -7,7 +7,7 @@ extension PracticeTaskOutboxConsumer on NativePracticeSessionLedger {
     if (limit < 1 || limit > 64) throw ArgumentError.value(limit);
     return _owned(() {
       final rows = db.select(
-        'SELECT * FROM practice_task_outbox ORDER BY rowid LIMIT ?',
+        'SELECT session_id, question_index, entry_json FROM practice_task_outbox ORDER BY rowid LIMIT ?',
         [limit],
       );
       if (rows.isEmpty) return 0;
