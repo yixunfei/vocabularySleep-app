@@ -427,7 +427,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
       return true;
     }
 
-    final existingEntry = WordEntry.fromMap(existing);
+    final existingEntry = _inflateWordEntry(existing);
     final incomingRawContent = sanitizeDisplayText(payload.rawContent);
     final normalizedRawContent = incomingRawContent.isNotEmpty
         ? incomingRawContent
@@ -734,17 +734,31 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     var updated = 0;
 
     _runInTransaction<void>(() {
-      for (final row in sourceWords) {
-        final entry = WordEntry.fromMap(row);
-        final added = upsertWord(
-          targetWordbookId,
-          entry.toPayload(),
-          refreshWordbookCount: false,
+      // Keep the added field graph bounded even for whole-book merges.
+      for (var offset = 0; offset < sourceWords.length; offset += 100) {
+        final page = sourceWords.sublist(
+          offset,
+          math.min(offset + 100, sourceWords.length),
         );
-        if (added) {
-          inserted += 1;
-        } else {
-          updated += 1;
+        final fieldsByWordId = _getWordFieldsByWordIds([
+          for (final row in page) (row['id'] as num).toInt(),
+        ]);
+        for (final row in page) {
+          final storedFields = fieldsByWordId[(row['id'] as num).toInt()];
+          final rowEntry = WordEntry.fromMap(row);
+          final entry = (storedFields?.isNotEmpty ?? false)
+              ? rowEntry.copyWith(fields: storedFields)
+              : rowEntry;
+          final added = upsertWord(
+            targetWordbookId,
+            entry.toPayload(),
+            refreshWordbookCount: false,
+          );
+          if (added) {
+            inserted += 1;
+          } else {
+            updated += 1;
+          }
         }
       }
 

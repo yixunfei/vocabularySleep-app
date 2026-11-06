@@ -45,7 +45,7 @@ extension AppDatabaseServiceCollectionKeys on AppDatabaseService {
   }
 
   /// Match getWords' child-field precedence for special-book restoration.
-  /// Full-session hydration has a different inline-first contract.
+  /// Full-session hydration uses the same stored-field precedence.
   Map<int, String> getCollectionKeysByIds(int wordbookId, List<int> ids) {
     if (ids.length > 100) throw ArgumentError.value(ids.length, 'ids.length');
     if (ids.isEmpty) return const {};

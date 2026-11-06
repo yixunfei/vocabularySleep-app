@@ -128,7 +128,7 @@ void main() {
     );
   });
 
-  test('mixed batch keeps inline precedence and child fallback isolated', () {
+  test('mixed batch uses stored fields over incomplete inline content', () {
     final inlineId = words.first.id!;
     final childId = words.last.id!;
     sql.execute(
@@ -167,7 +167,7 @@ void main() {
     expect(batch[inlineId]!.toJsonMap(), inline.toJsonMap());
     expect(batch[childId]!.toJsonMap(), child.toJsonMap());
     expect(batch[childId]!.fields.single.value, ['child only']);
-    expect(batch[inlineId]!.fields.single.value, isNot(['child only']));
+    expect(batch[inlineId]!.fields.single.value, ['child only']);
     expect(
       batch[inlineId]!.copyWith(word: 'changed').toJsonMap(),
       inline.copyWith(word: 'changed').toJsonMap(),

@@ -1,0 +1,23 @@
+{
+  "path": "K:\\workspace\\vocabularySleep-app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+  "sha256": "76f0124cd87159254ff21a38261697082062cdb738eb9a4460c4e7ffdcb7a267",
+  "kernelSha256": "38fdac2ccfcd89e5be5af2d322a14b07f4168bc5602265d729d8d466c0986dc0",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "arm64ElfCount": 13,
+  "arm64Machine": 183,
+  "seconds": 57,
+  "version": "1.0.2+3",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "formalEntry": "lib/main.dart",
+  "backup": {
+    "sha256": "32c456b36e56c7e907025d13ab67c19a4c13d819fc27eca708ee5d89f8186155",
+    "backup": "L:/workspace/vocabularySleep-app-diagnostics/recovery-615-before-5582fab44ddc47928ee46ba12300cf82"
+  },
+  "installedOrRun": false,
+  "limit": "Debug is multi-ABI; only ARM64 ELF checked. Build/package checks are not physical-device acceptance."
+}

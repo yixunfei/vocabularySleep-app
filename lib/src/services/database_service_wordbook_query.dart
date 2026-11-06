@@ -553,36 +553,27 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
         <Object?>[...ids],
       ),
     );
-    final entries = <int, WordEntry>{};
-    final fallbackIds = <int>[];
-    LearningPerformanceTrace.sync('full_words.decode_compact', () {
+    // extension_json is only a subset; stored fields are the complete source.
+    final fields = LearningPerformanceTrace.sync(
+      'full_words.field_fallback',
+      () => _getWordFieldsByWordIds([
+        for (final row in rows) (row['id'] as num).toInt(),
+      ]),
+    );
+    return LearningPerformanceTrace.sync('full_words.decode_compact', () {
+      final entries = <int, WordEntry>{};
       for (final row in rows) {
         final id = (row['id'] as num).toInt();
         final entry = WordEntry.fromMap(row);
-        // Derive while this word's exact text inputs are still in the small cache.
-        // Keep unresolved entries intact until the child-table fallback is known.
-        if (entry.fields.isEmpty) {
-          fallbackIds.add(id);
-          entries[id] = entry;
-        } else {
-          entries[id] = entry.compactFieldStorage();
-        }
+        final storedFields = fields[id];
+        entries[id] =
+            ((storedFields?.isNotEmpty ?? false)
+                    ? entry.copyWith(fields: storedFields)
+                    : entry)
+                .compactFieldStorage();
       }
+      return entries;
     });
-    // Match hydrateWordEntry: inline fields win; only empty entries use tables.
-    if (fallbackIds.isEmpty) return entries;
-    final fields = LearningPerformanceTrace.sync(
-      'full_words.field_fallback',
-      () => _getWordFieldsByWordIds(fallbackIds),
-    );
-    return {
-      for (final item in entries.entries)
-        item.key:
-            ((fields[item.key]?.isNotEmpty ?? false)
-                    ? item.value.copyWith(fields: fields[item.key])
-                    : item.value)
-                .compactFieldStorage(),
-    };
   }
 
   WordEntry? hydrateWordEntry(WordEntry entry) {
@@ -904,10 +895,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     if (wordId == null || wordId <= 0) {
       return entry;
     }
-    // Check if fields are already parsed from fields_json or entry_json
-    if (entry.fields.isNotEmpty) {
-      return entry;
-    }
+    // Inline extension fields need not include meaning/examples or their styles.
     final fieldsByWordId = _getWordFieldsByWordIds(<int>[wordId]);
     final fields = fieldsByWordId[wordId] ?? const <WordFieldItem>[];
     return fields.isEmpty ? entry : entry.copyWith(fields: fields);
