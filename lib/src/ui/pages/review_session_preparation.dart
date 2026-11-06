@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../../models/word_entry.dart';
 import '../../models/word_memory_progress.dart';
 import 'practice_support.dart';
+import '../../services/learning/learning_performance_trace.dart';
 
 enum ReviewOrder { source, dueFirst, weakFirst, alphabetical }
 
@@ -72,7 +73,7 @@ Future<ReviewPreparation?> prepareReviewAsync({
   required DateTime now,
   required WordMemoryProgress? Function(WordEntry) progressFor,
   required bool Function() isCurrent,
-}) async {
+}) => LearningPerformanceTrace.async('review.prepare', () async {
   if (!isCurrent()) return null;
   final source = List<WordEntry>.of(words, growable: false);
   final values = <_SortValue>[];
@@ -87,7 +88,7 @@ Future<ReviewPreparation?> prepareReviewAsync({
   final result = await compute(_sortReview, (values: values, order: order));
   if (!isCurrent()) return null;
   return _materialize(source, result);
-}
+});
 
 _Result _sortReview(_Input input) {
   final values = input.values, order = input.order;

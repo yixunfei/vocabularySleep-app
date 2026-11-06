@@ -27,6 +27,7 @@ import '../models/export_dto.dart';
 import '../models/wordbook_schema_v1.dart';
 import '../utils/search_text_normalizer.dart' as search_text;
 import 'app_log_service_native.dart';
+import 'learning/learning_performance_trace.dart';
 import 'built_in_wordbook_source.dart';
 import 'wordbook_import_service.dart';
 import 'wordbook_search_query.dart';

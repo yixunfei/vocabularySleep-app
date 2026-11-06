@@ -319,7 +319,12 @@ Future<void> _openReviewSession(
       context,
       listen: false,
     ).read(appStateProvider);
-    final loaded = words is IndexedWordEntries ? await words.snapshot() : words;
+    final loaded = words is IndexedWordEntries
+        ? await LearningPerformanceTrace.async(
+            'review.load_snapshot',
+            words.snapshot,
+          )
+        : words;
     if (!context.mounted || (prepared != null && !prepared.canLaunch())) {
       return;
     }

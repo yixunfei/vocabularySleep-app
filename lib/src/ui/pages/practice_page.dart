@@ -14,6 +14,7 @@ import 'practice_collections_gate.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../../services/app_log_service.dart';
+import '../../services/learning/learning_performance_trace.dart';
 import '../module/module_access.dart';
 import '../wordbook_localization.dart';
 import '../widgets/empty_state_view.dart';

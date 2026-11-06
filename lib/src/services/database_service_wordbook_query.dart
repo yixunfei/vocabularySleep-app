@@ -580,28 +580,36 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   Map<int, WordEntry> getFullWordsByIds(List<int> ids) {
     if (ids.length > 100) throw ArgumentError.value(ids.length, 'ids.length');
     if (ids.isEmpty) return const {};
-    final rows = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE id IN '
-      '(${List.filled(ids.length, '?').join(',')})',
-      <Object?>[...ids],
+    final rows = LearningPerformanceTrace.sync(
+      'full_words.select',
+      () => _selectMaps(
+        'SELECT $_wordEntryFullSelectColumns FROM words WHERE id IN '
+        '(${List.filled(ids.length, '?').join(',')})',
+        <Object?>[...ids],
+      ),
     );
     final entries = <int, WordEntry>{};
     final fallbackIds = <int>[];
-    for (final row in rows) {
-      final id = (row['id'] as num).toInt();
-      final entry = WordEntry.fromMap(row);
-      // Derive while this word's exact text inputs are still in the small cache.
-      // Keep unresolved entries intact until the child-table fallback is known.
-      if (entry.fields.isEmpty) {
-        fallbackIds.add(id);
-        entries[id] = entry;
-      } else {
-        entries[id] = entry.compactFieldStorage();
+    LearningPerformanceTrace.sync('full_words.decode_compact', () {
+      for (final row in rows) {
+        final id = (row['id'] as num).toInt();
+        final entry = WordEntry.fromMap(row);
+        // Derive while this word's exact text inputs are still in the small cache.
+        // Keep unresolved entries intact until the child-table fallback is known.
+        if (entry.fields.isEmpty) {
+          fallbackIds.add(id);
+          entries[id] = entry;
+        } else {
+          entries[id] = entry.compactFieldStorage();
+        }
       }
-    }
+    });
     // Match hydrateWordEntry: inline fields win; only empty entries use tables.
     if (fallbackIds.isEmpty) return entries;
-    final fields = _getWordFieldsByWordIds(fallbackIds);
+    final fields = LearningPerformanceTrace.sync(
+      'full_words.field_fallback',
+      () => _getWordFieldsByWordIds(fallbackIds),
+    );
     return {
       for (final item in entries.entries)
         item.key:
