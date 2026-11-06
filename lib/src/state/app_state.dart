@@ -41,6 +41,7 @@ import '../models/practice_collection_request.dart';
 import '../services/learning/practice_collection_preparation.dart';
 import '../services/learning/practice_collection_memory_worker.dart';
 import '../services/learning/practice_collection_worker.dart';
+import '../services/learning/special_collection_worker.dart';
 import '../models/word_field.dart';
 import '../models/word_memory_progress.dart';
 import '../models/wordbook.dart';
@@ -90,6 +91,7 @@ import '../utils/search_text_normalizer.dart' as search_text;
 part 'app_state_practice.dart';
 part 'app_state_today_plan.dart';
 part 'app_state_collections.dart';
+part 'app_state_special_collections.dart';
 part 'app_state_practice_persistence.dart';
 part 'app_state_practice_commit.dart';
 part 'app_state_practice_recovery.dart';
@@ -242,6 +244,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   final Uuid _uuid = const Uuid();
   PracticeSessionWriter? _practiceWriter;
   Completer<void>? _practiceSubmissionBarrier;
+  Future<void>? _specialCollectionSync;
+  int _specialCollectionRequest = 0;
   final List<VoidCallback> _deferredPracticeMutations = [];
   final Map<String, String> _registeredPracticeSessions = {};
   PracticeRecoveryContext? _registeredRecoveryContext;
@@ -2378,6 +2382,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     try {
       _wordbookRepository.clearWordbook(taskBook.id);
       await _syncSpecialWordbooks();
+      if (_disposed) return;
       await _reloadWordbooks(keepCurrentSelection: true);
     } catch (error) {
       _setMessage(
@@ -3233,35 +3238,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _visibleWordCountCacheValue = null;
   }
 
-  Future<void> _syncSpecialWordbooks() async {
-    while (_practiceSubmissionBarrier != null) {
-      await _practiceSubmissionBarrier!.future;
-    }
-    if (_disposed) return;
-    final favoritesBook = _wordbooks
-        .where((item) => item.path == 'builtin:favorites')
-        .cast<Wordbook?>()
-        .firstOrNull;
-    if (favoritesBook != null) {
-      _favorites = _readSpecialCollectionKeys(favoritesBook.id);
-      _persistSpecialWordSet('favorites', _favorites);
-    } else {
-      _favorites = <String>{};
-    }
-
-    final taskBook = _wordbooks
-        .where((item) => item.path == 'builtin:task')
-        .cast<Wordbook?>()
-        .firstOrNull;
-    if (taskBook != null) {
-      _taskWords = _readSpecialCollectionKeys(taskBook.id);
-      _persistSpecialWordSet('taskWords', _taskWords);
-    } else {
-      _taskWords = <String>{};
-    }
-    _notifyStateChanged();
-  }
-
   void _persistSpecialWordSet(String settingKey, Set<String> values) {
     _settings.saveStringSet(settingKey, values);
   }
@@ -3947,6 +3923,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await _focusService.init();
     await _reloadWordbooks(keepCurrentSelection: false);
     await _syncSpecialWordbooks();
+    if (_disposed) return;
     _refreshLocalizedWordbookNames();
     if (_weatherStore.enabled) {
       unawaited(refreshWeather(force: true));

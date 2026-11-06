@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_595-ASYNC-COLLECTION-RESTORE] - 2026-11-06
+
+- 特殊收藏/任务成员恢复接入594只读worker；实际成员合计≤100有界inline读取，大集合后台按主键扫描。合并重叠刷新，提交屏障释放后捕获请求代次、词书列表、集合身份/内容与连接/data_version/total_changes，过期成功或错误重新读取，当前错误保留。保留完整成员及公开可变Set，不以旧word_count决定是否整书同步解码。
+- 补启动/清空/数据库恢复在销毁后的退出，避免await后触已关闭DB。8项并发/同连接及外部写入/原位Set修改/重置/失败重试/销毁与真实写锁提交顺序通过；19项启动恢复及61项联合通过。初稿getter/扩展import两次编译失败已保留。
+- 原生Profile81.4秒/流程1:10两项通过，真实50000收藏、完整Review内容/字段副本/SQL/源SHA独立校验通过；七阶段629帧零慢build，首个progress raster31.055ms仍在。整体启动6.018秒、计时器583次、最大间隔162ms，尚无改前同口径基线，不宣称启动无阻塞或墙钟提速；完整Review就绪3.750秒仍待。
+- 最终全量1750通过18条件跳过（4并发5:12）、8文件分析0 error/warning与8既有info、格式/diff通过；正式Windows Release77.3秒通过。i18n新增/退休0，无文案调用改变，不重跑文案审计或清历史债务；版本/schema/范围不变。见PLAN_595/performance_595；下一项按启动分段定位162ms间隔，外部门禁继续。
+
 ## [Unreleased-PLAN_594-SPECIAL-COLLECTION-READER] - 2026-11-06
 
 - 最终全量`flutter test --no-pub --concurrency=4`：1742通过、18条件跳过、4:52、exit0；首次夹具失败记录保留。

@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-06",
+  "scope": "Complete special-book membership restoration wired into AppState",
+  "nativeRoot": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\dense595-5a07d8d6dd6b46178116975bd1e65526",
+  "profile": {
+    "buildSeconds": 81.4,
+    "passed": 2,
+    "runtime": "1:10",
+    "exitCode": 0
+  },
+  "targeted": {
+    "startupAndRestore": 19,
+    "joint": 61,
+    "finalRaces": 8
+  },
+  "analysis": {
+    "files": 8,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 8,
+    "exitCode": 1
+  },
+  "i18n": {
+    "new": 0,
+    "retired": 0,
+    "audit": "No UI text or catalog changes; not rerun"
+  },
+  "failures": [
+    "First race test compilation used nonexistent message getter; corrected to error.",
+    "Second compilation lacked import enabling database extensions; added import."
+  ],
+  "limits": [
+    "Startup max timer gap 162371us remains; no matching pre-change timer baseline",
+    "Progress first raster 31055us remains; full Review readiness 3750176us",
+    "No new Android/IME/TTS/real AI/peak memory acceptance",
+    "Settings pair publication is guarded, not a new atomic two-key transaction"
+  ],
+  "logs": [
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-initial.log",
+      "sha256": "dd7e424a68bc9a71d40c14e54cda54ffae37e77b523a18d0d54b16ccdfd13385"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-races.log",
+      "sha256": "be2a666b53cceaa74f0c5db0ea25507b2f7bece96254d5d9c760994550debb92"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-races-final.log",
+      "sha256": "4dd5fb86d740c6d717c773861925538323c39efbff4f9beaa9f105abdc94cd56"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-joint.log",
+      "sha256": "385ede7f616094d918c56098794e33909191b99af75b5c8b2edf7bbe003221ed"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-joint-final.log",
+      "sha256": "dbefc85398859b534715e73162971b10c3ac3d9e3da6b43f5242e06b02316c9c"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-races-complete.log",
+      "sha256": "2c87d1401d20ece9a88c3721799602a1bcaf59595b076c94f81f15b90aff5409"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-native.log",
+      "sha256": "3ea803c1a3996b3a7c8d73f2b8b81b35a4c3617b60341497bf2fe7759414b5e9"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-analyze-final.log",
+      "sha256": "a49968834f29f8e29394b3f1238d55c182cc2153366724e9726736d4dd274213"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-summary.log",
+      "sha256": "8e12864c2fdf4a56d324a8e981561a896abba562cc7fdad40508603c4385e558"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-full.log",
+      "sha256": "1453a69e2d6dcc0c9675b0faf6a459e9da3039cc58fe00ca9f80e394b17c4d86"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-595-release.log",
+      "sha256": "203ac5b28049f0a0e40cb2f90c3afb1a80e3399cfab5699addfabc3d71c0e7a1"
+    }
+  ],
+  "fullSuite": {
+    "command": "flutter test --no-pub --concurrency=4",
+    "passed": 1750,
+    "skipped": 18,
+    "duration": "5:12",
+    "exitCode": 0
+  },
+  "release": {
+    "command": "flutter build windows --release --no-pub --target lib/main.dart",
+    "buildSeconds": 77.3,
+    "exitCode": 0,
+    "appSo": "K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Release\\data\\app.so",
+    "appSoSha256": "139dc424c225b11243b927720c0cb33c35dac0e70fa074e1775ae3f45503fd8d"
+  }
+}

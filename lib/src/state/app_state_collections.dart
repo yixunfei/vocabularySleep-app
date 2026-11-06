@@ -1,22 +1,6 @@
 part of 'app_state.dart';
 
 extension _AppStateCollections on AppState {
-  // Special-book membership is complete, not a UI page. Keep only identity
-  // strings between full-entry batches (raw-only identity needs full content).
-  Set<String> _readSpecialCollectionKeys(int wordbookId) {
-    const pageSize = 100;
-    final keys = <String>{};
-    for (var offset = 0; ; offset += pageSize) {
-      final page = _wordbookRepository.getWords(
-        wordbookId,
-        limit: pageSize,
-        offset: offset,
-      );
-      keys.addAll(page.map((entry) => entry.collectionReferenceKey));
-      if (page.length < pageSize) return keys;
-    }
-  }
-
   bool get _collectionsReady =>
       !_disposed &&
       selectedWordbook != null &&

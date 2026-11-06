@@ -4,6 +4,7 @@ import '../models/wordbook_page_cursor.dart';
 import '../models/indexed_word_entries.dart';
 import '../services/database_service.dart';
 import '../services/wordbook_query_worker.dart';
+import '../services/learning/special_collection_worker.dart';
 
 abstract class WordbookRepository {
   String get databasePath;
@@ -182,6 +183,29 @@ class DatabaseWordbookRepository implements WordbookRepository {
   DatabaseWordbookRepository(this._database);
 
   final AppDatabaseService _database;
+
+  Object get specialCollectionReadVersion => _database.collectionReadVersion;
+
+  Future<SpecialCollectionKeys> readSpecialCollectionKeys({
+    required int? favoriteBookId,
+    required int? taskBookId,
+  }) async {
+    final small = _database.readSmallSpecialCollectionKeys([
+      ?favoriteBookId,
+      ?taskBookId,
+    ]);
+    if (small != null) {
+      return SpecialCollectionKeys(
+        favorites: small[favoriteBookId] ?? {},
+        tasks: small[taskBookId] ?? {},
+      );
+    }
+    return readSpecialCollectionsInBackground(
+      databasePath: databasePath,
+      favoriteBookId: favoriteBookId,
+      taskBookId: taskBookId,
+    );
+  }
 
   @override
   String get databasePath => _database.dbPath;

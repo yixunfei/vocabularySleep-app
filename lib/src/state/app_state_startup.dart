@@ -74,6 +74,7 @@ extension _AppStateStartup on AppState {
         preloadSelectedWords: false,
       );
       await _syncSpecialWordbooks();
+      if (_disposed) return;
       _initialized = true;
       if (_weatherStore.enabled) {
         unawaited(refreshWeather(force: true));

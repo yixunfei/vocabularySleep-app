@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
@@ -89,15 +90,36 @@ void main() {
       AppState? state;
       final errors = FlutterError.onError;
       try {
-        application.main();
-        await profileUntil(
-          tester,
-          () => find.byType(AppShell).evaluate().isNotEmpty,
-        );
-        state = ProviderScope.containerOf(
-          tester.element(find.byType(AppShell)),
-        ).read(appStateProvider);
-        await profileUntil(tester, () => state!.initialized);
+        final startupWatch = Stopwatch()..start();
+        var lastTick = 0, maxTickGap = 0, tickCount = 0;
+        final startupTimer = Timer.periodic(const Duration(milliseconds: 10), (
+          _,
+        ) {
+          final elapsed = startupWatch.elapsedMicroseconds;
+          final gap = elapsed - lastTick;
+          if (gap > maxTickGap) maxTickGap = gap;
+          lastTick = elapsed;
+          tickCount++;
+        });
+        try {
+          application.main();
+          await profileUntil(
+            tester,
+            () => find.byType(AppShell).evaluate().isNotEmpty,
+          );
+          state = ProviderScope.containerOf(
+            tester.element(find.byType(AppShell)),
+          ).read(appStateProvider);
+          await profileUntil(tester, () => state!.initialized);
+        } finally {
+          startupTimer.cancel();
+          startupWatch.stop();
+          final tail = startupWatch.elapsedMicroseconds - lastTick;
+          if (tail > maxTickGap) maxTickGap = tail;
+          report['startupReadyMicros'] = startupWatch.elapsedMicroseconds;
+          report['startupTimerTicks'] = tickCount;
+          report['startupMaxTimerGapMicros'] = maxTickGap;
+        }
         FlutterError.onError = errors;
         final app = state!;
         expect(app.favorites.length, 50000);

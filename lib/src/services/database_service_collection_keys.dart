@@ -1,6 +1,37 @@
 part of 'database_service_native.dart';
 
 extension AppDatabaseServiceCollectionKeys on AppDatabaseService {
+  Object get collectionReadVersion => (
+    _db,
+    _db.select('PRAGMA data_version').single.values.single,
+    _db.select('SELECT total_changes()').single.values.single,
+  );
+
+  /// Bound inline work using actual rows, never potentially stale word_count.
+  Map<int, Set<String>>? readSmallSpecialCollectionKeys(List<int> bookIds) {
+    final pages = <int, List<int>>{};
+    var count = 0;
+    for (final bookId in bookIds.toSet()) {
+      if (_db.select('SELECT id FROM wordbooks WHERE id=?', [bookId]).isEmpty) {
+        throw StateError('Special collection book no longer exists: $bookId');
+      }
+      final ids = _db
+          .select(
+            'SELECT id FROM words WHERE wordbook_id=? ORDER BY id LIMIT 101',
+            [bookId],
+          )
+          .map((row) => row['id'] as int)
+          .toList();
+      count += ids.length;
+      if (count > 100) return null;
+      pages[bookId] = ids;
+    }
+    return {
+      for (final page in pages.entries)
+        page.key: getCollectionKeysByIds(page.key, page.value).values.toSet(),
+    };
+  }
+
   /// Match getWords' child-field precedence for special-book restoration.
   /// Full-session hydration has a different inline-first contract.
   Map<int, String> getCollectionKeysByIds(int wordbookId, List<int> ids) {
