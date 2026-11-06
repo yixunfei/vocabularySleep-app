@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_608-SCATTERED-PREFIX] - 2026-11-06
+
+### 原因
+- 607重复端点不足以覆盖首次访问不同远端区域，补充真实50k延迟词库的固定乱序25目标验证。
+
+### 修改与验证
+- 仅诊断：抽取标量目标选择器与通用帧校验，要求目标相隔至少1500排名，实际对话框/可命中行、主词表空、独立SQL/完整性/源SHA全部通过。
+- 原生构建83.2秒、运行1:12两项通过；25次就绪p50 39.736ms/p95 52.492ms，首次最大300.463ms保留；896操作帧2慢build/2慢raster，不宣称全部达标。
+- 2文件分析/格式、10项Python及606冻结摘要兼容通过。未重跑业务全量/正式构建，606的1762/21与Release SHA不变。详见performance_608。
+- i18n新增/退休0，未触UI/catalog/AppI18n；605审计结果保持。未处理冷OS/SQLite缓存、任意OFFSET结构、完整恢复和设备门禁，范围/schema/版本保持。
+
+
 ## [Unreleased-PLAN_607-PREFIX-SCOPES] - 2026-11-06
 
 - 前缀原生诊断扩展deferred/word/meaning/fuzzy/all范围，默认loaded保持。每场景独立真实50k数据库，近/远各20轮实际对话框/回顶；最远参考位置min(49000,范围数-1)，完整筛选准备与跳转测量分开。未加载模式要求主词表0条且selectedWordbookLoaded=false，不能将无Indexed缓存误报为无解码数据。

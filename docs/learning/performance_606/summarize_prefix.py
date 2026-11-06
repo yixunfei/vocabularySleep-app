@@ -6,11 +6,10 @@ import sqlite3
 import sys
 
 
-def summarize(data, *, unindexed=False):
+def validate_stages(data, expected, *, unindexed=False):
     assert data['failure'] is None
     samples, intervals = data['samples'], data['stageIntervals']
-    assert len(samples) == len(intervals) == 40
-    expected=[f'jump_{r}_{o}' for r in range(20) for o in [0,49000]]
+    assert len(samples) == len(intervals) == len(expected)
     assert [s['stage'] for s in samples] == expected
     assert [s['name'] for s in intervals] == expected
     seen=set()
@@ -40,6 +39,13 @@ def summarize(data, *, unindexed=False):
             slowRasters=sum(f['rasterMicros']>16667 for f in frames),
             maxBuildMicros=max(f['buildMicros'] for f in frames),
             maxRasterMicros=max(f['rasterMicros'] for f in frames)))
+    return stages
+
+
+def summarize(data, *, unindexed=False):
+    expected=[f'jump_{r}_{o}' for r in range(20) for o in [0,49000]]
+    stages=validate_stages(data, expected, unindexed=unindexed)
+    samples=data['samples']
     ready={}
     for offset in [0,49000]:
         values=sorted(s['readyMicros'] for s in samples if s['offset']==offset)

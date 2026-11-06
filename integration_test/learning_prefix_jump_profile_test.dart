@@ -20,6 +20,7 @@ import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
 import 'support/learning_profile_window.dart';
 import 'support/learning_frame_capture.dart';
+import 'support/prefix_profile_targets.dart';
 import 'support/learning_search_page_profile_support.dart';
 
 void main() {
@@ -78,6 +79,14 @@ void main() {
           ? state.visibleWords as IndexedWordEntries
           : null;
       final scopeCount = state.visibleWordCount;
+      final targetSet =
+          Platform.environment['PREFIX_TARGET_SET'] ?? 'endpoints';
+      if (!['endpoints', 'scattered'].contains(targetSet) ||
+          (targetSet == 'scattered' &&
+              (scope != 'deferred' || scopeCount != 50000))) {
+        throw StateError('Invalid prefix target set');
+      }
+      final scattered = targetSet == 'scattered';
       expect(scopeCount, greaterThan(100));
       expect(state.selectedWordbookLoaded, scope != 'deferred');
       final plan = buildWordbookSearchSqlPlan(
@@ -88,29 +97,9 @@ void main() {
       final sql = sqlite3.open(sandbox.databasePath, mode: OpenMode.readOnly);
       final targets = <Map<String, Object?>>[];
       try {
-        for (final offset in [0, 49000]) {
-          final referenceOffset = offset.clamp(0, scopeCount - 1);
-          final prefix =
-              sql.select(
-                    'SELECT search_word_compact FROM words '
-                    'WHERE ${plan.whereClause} ORDER BY sort_index,id LIMIT 1 OFFSET ?',
-                    [...plan.parameters, referenceOffset],
-                  ).single['search_word_compact']
-                  as String;
-          final id =
-              sql.select(
-                    'SELECT id FROM words WHERE ${plan.whereClause} '
-                    'AND search_word_compact LIKE ? ORDER BY sort_index,id LIMIT 1',
-                    [...plan.parameters, '$prefix%'],
-                  ).single['id']
-                  as int;
-          targets.add({
-            'offset': offset,
-            'referenceOffset': referenceOffset,
-            'prefix': prefix,
-            'id': id,
-          });
-        }
+        targets.addAll(
+          prefixProfileTargets(sql, plan, scopeCount, scattered: scattered),
+        );
       } finally {
         sql.dispose();
       }
@@ -126,7 +115,7 @@ void main() {
       final samples = <Map<String, Object?>>[];
       Object? failure;
       try {
-        for (var round = 0; round < 20; round++) {
+        for (var round = 0; round < (scattered ? 1 : 20); round++) {
           for (final target in targets) {
             await scrollSearchToTop(tester, library);
             final button = find.descendant(
@@ -193,6 +182,7 @@ void main() {
             'dataset': dataset,
             'wordbookId': book.id,
             'scope': scope,
+            'targetSet': targetSet,
             'query': query,
             'mode': mode.name,
             'scopeCount': scopeCount,
@@ -201,7 +191,9 @@ void main() {
             ...capture.toJson(),
             'limits':
                 'Windows Profile actual dialog/selected ID/visible row. '
-                '20 samples per near/far target; text input is injected, not real IME. '
+                'Endpoint mode repeats each near/far target 20 times; scattered mode '
+                'visits 25 distinct distant regions once, with warm OS/SQLite caches. '
+                'Text input is injected, not real IME. '
                 'Ready excludes the following 400ms settle; frames include transitions. '
                 'Scope is explicit; target reference offset is bounded by scopeCount. '
                 'Deferred null retainedWords means no Indexed scope, not zero decoded rows. '

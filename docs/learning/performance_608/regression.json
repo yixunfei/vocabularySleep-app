@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-06",
+  "scope": "Diagnostic only; 25 first distinct distant region visits, deferred real50k",
+  "native": {
+    "buildSeconds": 83.2,
+    "duration": "1:12",
+    "passed": 2,
+    "exitCode": 0,
+    "sqlTargetsVerified": 25,
+    "frames": 896,
+    "slowBuilds": 2,
+    "slowRasters": 2
+  },
+  "analysis": {
+    "files": 2,
+    "issues": 0,
+    "exitCode": 0
+  },
+  "format": "2 unchanged",
+  "pythonVerifierTests": 10,
+  "prior606SummaryUnchanged": true,
+  "fullSuite": "Not rerun; PLAN606 1762 passed / 21 skipped retained",
+  "release": {
+    "rebuilt": false,
+    "appSoSha256": "8aa0f5f28438dd0414bdd7cda8a033b52eba5a1ae8acb3b9b27df6634e547e9f",
+    "matches606": true
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "checks": "No UI/catalog/AppI18n changes; PLAN605 audit retained"
+  },
+  "limits": [
+    "Warm OS/SQLite caches; source references are queried before capture.",
+    "First jump 300463us and 2 slow builds / 2 slow rasters retained.",
+    "No proof of zero decoded rows from null Indexed retention; main list remains empty.",
+    "Android, real IME/TTS/accessibility/touch/AI, peak memory and full recovery gates remain."
+  ]
+}
