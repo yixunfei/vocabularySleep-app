@@ -1,0 +1,245 @@
+{
+  "startupMicros": 5512325,
+  "timerTicks": 538,
+  "maxTimerGapMicros": 105513,
+  "eventCount": 383067,
+  "startupFrames": 455,
+  "maxBuildMicros": 30913,
+  "maxRasterMicros": 82418,
+  "favoriteSaveBreakdown": [
+    {
+      "name": "normalize_sort",
+      "durationMicros": 21403
+    },
+    {
+      "name": "encode",
+      "durationMicros": 21836
+    },
+    {
+      "name": "write",
+      "durationMicros": 56295
+    }
+  ],
+  "spans": [
+    {
+      "name": "learning.startup.database",
+      "startOffsetMicros": 184359,
+      "durationMicros": 2662,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.startup.task_recovery",
+      "startOffsetMicros": 187022,
+      "durationMicros": 21,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.startup.parallel_services",
+      "startOffsetMicros": 187070,
+      "durationMicros": 1187,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.startup.settings",
+      "startOffsetMicros": 188262,
+      "durationMicros": 1176,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.startup.sleep",
+      "startOffsetMicros": 189441,
+      "durationMicros": 230,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.startup.wordbooks",
+      "startOffsetMicros": 189672,
+      "durationMicros": 142,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.capture_favorites",
+      "startOffsetMicros": 189817,
+      "durationMicros": 0,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.capture_tasks",
+      "startOffsetMicros": 189818,
+      "durationMicros": 1,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.copy_favorites",
+      "startOffsetMicros": 5392931,
+      "durationMicros": 3093,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.copy_tasks",
+      "startOffsetMicros": 5396026,
+      "durationMicros": 1,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.string_set.normalize_sort",
+      "startOffsetMicros": 5396029,
+      "durationMicros": 21403,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.string_set.encode",
+      "startOffsetMicros": 5417434,
+      "durationMicros": 21836,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.string_set.write",
+      "startOffsetMicros": 5439272,
+      "durationMicros": 56295,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.persist_favorites",
+      "startOffsetMicros": 5396027,
+      "durationMicros": 99542,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.string_set.normalize_sort",
+      "startOffsetMicros": 5495580,
+      "durationMicros": 12,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.string_set.encode",
+      "startOffsetMicros": 5495593,
+      "durationMicros": 9,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.string_set.write",
+      "startOffsetMicros": 5495604,
+      "durationMicros": 436,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.persist_tasks",
+      "startOffsetMicros": 5495576,
+      "durationMicros": 465,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.collections.notify",
+      "startOffsetMicros": 5496042,
+      "durationMicros": 11,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.startup.collections",
+      "startOffsetMicros": 189815,
+      "durationMicros": 5306241,
+      "crossesCompletion": false
+    },
+    {
+      "name": "learning.wordbook.worker_load",
+      "startOffsetMicros": 5512174,
+      "durationMicros": 140740,
+      "crossesCompletion": true
+    },
+    {
+      "name": "learning.wordbook.load",
+      "startOffsetMicros": 5512156,
+      "durationMicros": 140760,
+      "crossesCompletion": true
+    }
+  ],
+  "gaps": [
+    {
+      "startOffsetMicros": 0,
+      "durationMicros": 20811,
+      "learningSpans": [],
+      "topCompleteEvents": []
+    },
+    {
+      "startOffsetMicros": 151114,
+      "durationMicros": 33709,
+      "learningSpans": [
+        {
+          "name": "learning.startup.database",
+          "durationMicros": 2662,
+          "overlapMicros": 464
+        }
+      ],
+      "topCompleteEvents": []
+    },
+    {
+      "startOffsetMicros": 5390799,
+      "durationMicros": 105513,
+      "learningSpans": [
+        {
+          "name": "learning.collections.copy_favorites",
+          "durationMicros": 3093,
+          "overlapMicros": 3093
+        },
+        {
+          "name": "learning.collections.copy_tasks",
+          "durationMicros": 1,
+          "overlapMicros": 1
+        },
+        {
+          "name": "learning.string_set.normalize_sort",
+          "durationMicros": 21403,
+          "overlapMicros": 21403
+        },
+        {
+          "name": "learning.string_set.encode",
+          "durationMicros": 21836,
+          "overlapMicros": 21836
+        },
+        {
+          "name": "learning.string_set.write",
+          "durationMicros": 56295,
+          "overlapMicros": 56295
+        },
+        {
+          "name": "learning.collections.persist_favorites",
+          "durationMicros": 99542,
+          "overlapMicros": 99542
+        },
+        {
+          "name": "learning.string_set.normalize_sort",
+          "durationMicros": 12,
+          "overlapMicros": 12
+        },
+        {
+          "name": "learning.string_set.encode",
+          "durationMicros": 9,
+          "overlapMicros": 9
+        },
+        {
+          "name": "learning.string_set.write",
+          "durationMicros": 436,
+          "overlapMicros": 436
+        },
+        {
+          "name": "learning.collections.persist_tasks",
+          "durationMicros": 465,
+          "overlapMicros": 465
+        },
+        {
+          "name": "learning.collections.notify",
+          "durationMicros": 11,
+          "overlapMicros": 11
+        },
+        {
+          "name": "learning.startup.collections",
+          "durationMicros": 5306241,
+          "overlapMicros": 105257
+        }
+      ],
+      "topCompleteEvents": []
+    }
+  ],
+  "limits": "Nested/async spans overlap. Timer gaps are not CPU duration; events on different threads must not be summed. Trace adds overhead. This run cannot retroactively attribute PLAN595 gap without its timestamps."
+}

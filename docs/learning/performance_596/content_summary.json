@@ -1,0 +1,85 @@
+{
+  "sourceWords": 50000,
+  "favoriteCopies": 50000,
+  "fieldsPerBook": 241895,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+  "readyMicros": {
+    "progressReadyMicros": 554757,
+    "freePracticeReadyMicros": 556148,
+    "reviewReadyMicros": 3191437
+  },
+  "stages": [
+    {
+      "name": "open_progress",
+      "durationMicros": 960915,
+      "frames": 84,
+      "maxBuildMicros": 8209,
+      "maxRasterMicros": 18226,
+      "slowBuilds": 0,
+      "slowRasters": 1
+    },
+    {
+      "name": "open_freePractice",
+      "durationMicros": 964978,
+      "frames": 48,
+      "maxBuildMicros": 5122,
+      "maxRasterMicros": 16606,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "open_favorite_review",
+      "durationMicros": 3600129,
+      "frames": 304,
+      "maxBuildMicros": 3727,
+      "maxRasterMicros": 4549,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_1",
+      "durationMicros": 471977,
+      "frames": 42,
+      "maxBuildMicros": 2239,
+      "maxRasterMicros": 9891,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_2",
+      "durationMicros": 471875,
+      "frames": 39,
+      "maxBuildMicros": 1432,
+      "maxRasterMicros": 888,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_3",
+      "durationMicros": 467773,
+      "frames": 39,
+      "maxBuildMicros": 1687,
+      "maxRasterMicros": 893,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "review_order_0",
+      "durationMicros": 453120,
+      "frames": 40,
+      "maxBuildMicros": 2140,
+      "maxRasterMicros": 949,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    }
+  ],
+  "limits": "Real 50k words, synthetic dense favorites, no memory history. Single Windows run; excludes fixture setup and full content digest from stage timing. Not p95, device or peak memory proof. Sort readiness excludes the subsequent 400ms settle; explicit ready result required. Initial raster stalls remain separate from build timings.",
+  "sortReadyMicros": {
+    "order1ReadyMicros": 64286,
+    "order2ReadyMicros": 63430,
+    "order3ReadyMicros": 56334,
+    "order0ReadyMicros": 37778
+  }
+}

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
@@ -91,11 +92,22 @@ void main() {
       final errors = FlutterError.onError;
       try {
         final startupWatch = Stopwatch()..start();
+        final startupStartedAt = developer.Timeline.now;
+        var lastAbsoluteTick = startupStartedAt;
+        final startupGaps = <Map<String, int>>[];
         var lastTick = 0, maxTickGap = 0, tickCount = 0;
         final startupTimer = Timer.periodic(const Duration(milliseconds: 10), (
           _,
         ) {
           final elapsed = startupWatch.elapsedMicroseconds;
+          final absoluteTick = developer.Timeline.now;
+          if (absoluteTick - lastAbsoluteTick > 20000) {
+            startupGaps.add({
+              'startMicros': lastAbsoluteTick,
+              'endMicros': absoluteTick,
+            });
+          }
+          lastAbsoluteTick = absoluteTick;
           final gap = elapsed - lastTick;
           if (gap > maxTickGap) maxTickGap = gap;
           lastTick = elapsed;
@@ -114,11 +126,21 @@ void main() {
         } finally {
           startupTimer.cancel();
           startupWatch.stop();
+          final startupEndedAt = developer.Timeline.now;
+          if (startupEndedAt - lastAbsoluteTick > 20000) {
+            startupGaps.add({
+              'startMicros': lastAbsoluteTick,
+              'endMicros': startupEndedAt,
+            });
+          }
           final tail = startupWatch.elapsedMicroseconds - lastTick;
           if (tail > maxTickGap) maxTickGap = tail;
           report['startupReadyMicros'] = startupWatch.elapsedMicroseconds;
           report['startupTimerTicks'] = tickCount;
           report['startupMaxTimerGapMicros'] = maxTickGap;
+          report['startupStartedAtMicros'] = startupStartedAt;
+          report['startupEndedAtMicros'] = startupEndedAt;
+          report['startupGapsOver20ms'] = startupGaps;
         }
         FlutterError.onError = errors;
         final app = state!;

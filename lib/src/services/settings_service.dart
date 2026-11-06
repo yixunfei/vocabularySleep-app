@@ -14,6 +14,7 @@ import '../utils/play_config_api_key_persistence.dart';
 import 'app_log_service.dart';
 import 'database_service.dart';
 import 'secure_key_value_store.dart';
+import 'learning/learning_performance_trace.dart';
 
 class SettingsService {
   // [风险] SEC-02: 不能再用 const 构造——实例需持有安全存储缓存，
@@ -473,14 +474,24 @@ class SettingsService {
   }
 
   void saveStringSet(String key, Set<String> values) {
-    final sorted =
-        values
-            .map((item) => item.trim())
-            .where((item) => item.isNotEmpty)
-            .toSet()
-            .toList(growable: false)
-          ..sort();
-    _store.setSetting(key, jsonEncode(sorted));
+    final sorted = LearningPerformanceTrace.sync(
+      'string_set.normalize_sort',
+      () =>
+          values
+              .map((item) => item.trim())
+              .where((item) => item.isNotEmpty)
+              .toSet()
+              .toList(growable: false)
+            ..sort(),
+    );
+    final encoded = LearningPerformanceTrace.sync(
+      'string_set.encode',
+      () => jsonEncode(sorted),
+    );
+    LearningPerformanceTrace.sync(
+      'string_set.write',
+      () => _store.setSetting(key, encoded),
+    );
   }
 
   Map<String, PlaybackProgressSnapshot> loadPlaybackProgressByWordbook() {

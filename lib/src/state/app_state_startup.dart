@@ -8,8 +8,14 @@ extension _AppStateStartup on AppState {
     _notifyStateChanged();
 
     try {
-      await _maintenanceRepository.init();
-      await _recoverPracticeTasks();
+      await LearningPerformanceTrace.async(
+        'startup.database',
+        _maintenanceRepository.init,
+      );
+      await LearningPerformanceTrace.async(
+        'startup.task_recovery',
+        _recoverPracticeTasks,
+      );
       _moduleToggleState = _settings.loadModuleToggleState();
       _toolboxLayoutState = _settings.loadToolboxLayoutState().normalizedFor(
         ModuleIds.toolboxModules,
@@ -41,39 +47,53 @@ extension _AppStateStartup on AppState {
         _config = _settings.loadPlayConfig();
         _playback.updateRuntimeConfig(_config);
       };
-      await Future.wait(<Future<void>>[
-        ambientInit(),
-        focusInit(),
-        secureKeysAndConfig(),
-      ]);
-      _bottomNavigationAutoHideEnabled = _settings
-          .loadBottomNavigationAutoHideEnabled();
-      _firstRunSetupCompleted = _settings.loadFirstRunSetupCompleted();
-      final languageSetting = _settings.loadUiLanguage();
-      if (languageSetting == SettingsService.uiLanguageSystem) {
-        _uiLanguageFollowsSystem = true;
-        _uiLanguage = AppState._resolveSystemUiLanguage();
-      } else {
-        _uiLanguageFollowsSystem = false;
-        _uiLanguage = AppI18n.normalizeLanguageCode(languageSetting);
-      }
-      _rememberedWords = _settings.loadRememberedWords();
-      _ambientPresets = _settings.loadAmbientPresets();
-      _playbackStore.playbackProgressByWordbookPath = _settings
-          .loadPlaybackProgressByWordbook();
-      _startupStore.syncPersistentStateFromSettings();
-      _weatherStore.syncEnabledFromSettings();
-      _testModeStore.syncFromSettings();
-      _loadPracticeDashboard();
-      _ensurePracticeDate(persist: true);
-      if (isModuleEnabled(ModuleIds.toolboxSleepAssistant)) {
-        await _loadSleepAssistantDataImpl();
-      }
-      await _reloadWordbooks(
-        keepCurrentSelection: false,
-        preloadSelectedWords: false,
+      await LearningPerformanceTrace.async(
+        'startup.parallel_services',
+        () => Future.wait(<Future<void>>[
+          ambientInit(),
+          focusInit(),
+          secureKeysAndConfig(),
+        ]),
       );
-      await _syncSpecialWordbooks();
+      LearningPerformanceTrace.sync('startup.settings', () {
+        _bottomNavigationAutoHideEnabled = _settings
+            .loadBottomNavigationAutoHideEnabled();
+        _firstRunSetupCompleted = _settings.loadFirstRunSetupCompleted();
+        final languageSetting = _settings.loadUiLanguage();
+        if (languageSetting == SettingsService.uiLanguageSystem) {
+          _uiLanguageFollowsSystem = true;
+          _uiLanguage = AppState._resolveSystemUiLanguage();
+        } else {
+          _uiLanguageFollowsSystem = false;
+          _uiLanguage = AppI18n.normalizeLanguageCode(languageSetting);
+        }
+        _rememberedWords = _settings.loadRememberedWords();
+        _ambientPresets = _settings.loadAmbientPresets();
+        _playbackStore.playbackProgressByWordbookPath = _settings
+            .loadPlaybackProgressByWordbook();
+        _startupStore.syncPersistentStateFromSettings();
+        _weatherStore.syncEnabledFromSettings();
+        _testModeStore.syncFromSettings();
+        _loadPracticeDashboard();
+        _ensurePracticeDate(persist: true);
+      });
+      if (isModuleEnabled(ModuleIds.toolboxSleepAssistant)) {
+        await LearningPerformanceTrace.async(
+          'startup.sleep',
+          _loadSleepAssistantDataImpl,
+        );
+      }
+      await LearningPerformanceTrace.async(
+        'startup.wordbooks',
+        () => _reloadWordbooks(
+          keepCurrentSelection: false,
+          preloadSelectedWords: false,
+        ),
+      );
+      await LearningPerformanceTrace.async(
+        'startup.collections',
+        _syncSpecialWordbooks,
+      );
       if (_disposed) return;
       _initialized = true;
       if (_weatherStore.enabled) {

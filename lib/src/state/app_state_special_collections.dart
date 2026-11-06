@@ -18,8 +18,14 @@ extension _AppStateSpecialCollections on AppState {
       final request = _specialCollectionRequest;
       final books = _wordbooks;
       final favorites = _favorites, tasks = _taskWords;
-      final favoriteKeys = Set<String>.of(favorites);
-      final taskKeys = Set<String>.of(tasks);
+      final favoriteKeys = LearningPerformanceTrace.sync(
+        'collections.capture_favorites',
+        () => Set<String>.of(favorites),
+      );
+      final taskKeys = LearningPerformanceTrace.sync(
+        'collections.capture_tasks',
+        () => Set<String>.of(tasks),
+      );
       final repository = _wordbookRepository;
       final native = repository is DatabaseWordbookRepository
           ? repository
@@ -64,15 +70,29 @@ extension _AppStateSpecialCollections on AppState {
       }
       if (!isCurrent()) continue;
       // Public getters expose mutable Sets. Prepare both before publishing.
-      final nextFavorites = Set<String>.of(result.favorites);
-      final nextTasks = Set<String>.of(result.tasks);
+      final nextFavorites = LearningPerformanceTrace.sync(
+        'collections.copy_favorites',
+        () => Set<String>.of(result.favorites),
+      );
+      final nextTasks = LearningPerformanceTrace.sync(
+        'collections.copy_tasks',
+        () => Set<String>.of(result.tasks),
+      );
       if (favoriteId != null) {
-        _persistSpecialWordSet('favorites', nextFavorites);
+        LearningPerformanceTrace.sync(
+          'collections.persist_favorites',
+          () => _persistSpecialWordSet('favorites', nextFavorites),
+        );
       }
-      if (taskId != null) _persistSpecialWordSet('taskWords', nextTasks);
+      if (taskId != null) {
+        LearningPerformanceTrace.sync(
+          'collections.persist_tasks',
+          () => _persistSpecialWordSet('taskWords', nextTasks),
+        );
+      }
       _favorites = nextFavorites;
       _taskWords = nextTasks;
-      _notifyStateChanged();
+      LearningPerformanceTrace.sync('collections.notify', _notifyStateChanged);
       if (request == _specialCollectionRequest) return;
     }
   }

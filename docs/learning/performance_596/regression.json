@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-06",
+  "scope": "Diagnosis only; startup and set persistence trace wrappers",
+  "tests": {
+    "startupRestore": 27,
+    "laterCollection": 10,
+    "settings": 10,
+    "pythonVerifier": 5
+  },
+  "analysis": {
+    "files": 5,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 3,
+    "exitCode": 1
+  },
+  "native": [
+    {
+      "kind": "ring incomplete for startup",
+      "buildSeconds": 79.9,
+      "runtime": "1:05",
+      "passed": 2
+    },
+    {
+      "kind": "first complete stream",
+      "buildSeconds": 16.1,
+      "runtime": "1:06",
+      "passed": 2
+    },
+    {
+      "kind": "settings breakdown stream",
+      "buildSeconds": 79.9,
+      "runtime": "1:11",
+      "passed": 2
+    }
+  ],
+  "release": {
+    "command": "flutter build windows --release --no-pub --target lib/main.dart",
+    "buildSeconds": 74.1,
+    "exitCode": 0,
+    "appSo": "K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Release\\data\\app.so",
+    "appSoSha256": "bd856a21383365f6199b6c3434b99237150912828fe2f76ecedb267e3b9bd409"
+  },
+  "fullSuite": "Not rerun for diagnosis-only wrappers; PLAN595 actual full suite 1750 passed/18 skipped remains historical evidence.",
+  "i18n": {
+    "new": 0,
+    "retired": 0,
+    "audit": "No UI text/catalog/call changes; not rerun"
+  },
+  "failures": [
+    "Initial replacement touched unrelated Future.wait; syntax compile failure corrected.",
+    "First native ring discarded startup; verifier rejected absent phases.",
+    "First stream verifier incorrectly forbade unrelated background spans crossing startup completion; now marked explicitly and tested."
+  ],
+  "logs": [
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-targeted.log",
+      "sha256": "c6fa8bf7ebe27642b1071b445e5656ec5b9c6dc15ff0383847f2c6bbbf02f981"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-targeted-final.log",
+      "sha256": "64d6eedbc79e20309c053dfddcb77e9aee1b1accfb309cc33e19244496a750a4"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-native.log",
+      "sha256": "7c871f47b5b3c1b1f4a024b12b91910dc617e87b8acd12beb7804d243a1b82d5"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-startup-summary.log",
+      "sha256": "9926d9dd3ebb637ff3cd6240dd36bb6c73ca04845abd5f043367443875084c63"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-stream-native.log",
+      "sha256": "90d17aa93c0d454f2d560c2e7b928e9e452a08df4a639634cb5d84b029c48a77"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-stream-summary.log",
+      "sha256": "79f2a57f7b6ffa7d5357b98d2062d75ad61450c5bf061ae881c66a0d4d7107f4"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-stream-summary-final.log",
+      "sha256": "45f3ecbaccc8de42db5c5875e6287e2aa00c7466073ecc441bd9a027ef573b4d"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-settings-targeted.log",
+      "sha256": "2cea350441a7e6b2e116d44cb2c585b6c0f7b6335a6d310ecc9a71db010f1e62"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-settings-native.log",
+      "sha256": "60714ca04a73cf4e678ab39fa44deca7ca3511f2047439d6e7ff901902d765a4"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-settings-summary.log",
+      "sha256": "d30316dbba6507272c3b9cae90c0596beab73b3f20342a706a8a8ec039dfde7b"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-settings-content.log",
+      "sha256": "ad9d8cdf2a26ec2543cd053aa1dcc602b7470a8a7fd8b3593aa664531fddb19f"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-settings-tests.log",
+      "sha256": "a7caba1a131d2c67fd63364526d2c970308d3557e26eca1ce3e24c6c884aa433"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-analyze-final.log",
+      "sha256": "42216529a360e850c1bad8cafb6274a09694ea61fb5bd72e03c2abdbb9e0802b"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-596-release.log",
+      "sha256": "eaa863ee5c8a91d1a31ab720cc6101eb2e160ac829dd8eafec72059a5b3530f2"
+    }
+  ]
+}
