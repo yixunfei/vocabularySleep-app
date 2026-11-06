@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_616-FULL-CONTENT-PROFILE] - 2026-11-06
+
+- 在615源码上新隔离库完成真实50k Windows Profile流程，92.3秒构建/1:08两项通过；50000队列/定义/完整内容SHA、2回执/2事件、零租约、SQLite完整性和素材SHA独立通过。
+- 进入5.150秒、恢复11.794秒；恢复备份4.867秒（复制2.313/完整性2.545），500批SQL0.585/完整字段2.249/解码压缩1.836秒。恢复慢于604历史8.366秒，I/O也波动，不将全部差异归因字段修复；禁止以省略字段/安全保护回退性能。
+- 全量Timeline解析遇snapshot.integrity缺起点，原失败保留；实际worker回传备份验证通过。新增严格选定内容解析器验证500组顺序/配对/非交叠/边界，5项加原7项Python共12通过，不冒充全量Trace完整。
+- 1512阶段帧0慢build/3慢raster，最大raster19.226ms；采样RSS613961728 bytes非精确峰值。两次答案104.606/110.490ms非p95，下一轮补≥20连续真实UI答题/就绪并核对原100ms目标。
+- 仅诊断，615全量1785/22与正式Windows/Android产物SHA保持，未重跑全量/正式构建。i18n新增退休0，612审计维护债务保留，范围/schema/版本不变；真机与暂停迁移门禁继续。见PLAN_616/performance_616。
+
 ## [Unreleased-PLAN_615-CONTENT-PRESERVATION] - 2026-11-06
 
 - 修复合并/upsert/单条hydrate/批量恢复将非空内联字段误当完整内容，导致meaning/examples/etymology等子表字段及样式/标签/媒体遗漏。统一为既有getWords的字段表优先，空表保留内联回退；显式updateWord替换语义不变。

@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-06",
+  "businessBaseline": "1b82e08 PLAN615",
+  "native": {
+    "buildSeconds": 92.3,
+    "testDuration": "1:08",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "independentSqlSourceContent": "passed",
+  "fullTimelineParse": {
+    "exitCode": 1,
+    "reason": "Unmatched snapshot.integrity end; only one vacuum pair recorded for two backups. Raw failure retained.",
+    "snapshotPhaseCounts": {
+      "learning.snapshot.vacuum": {
+        "B": 1,
+        "E": 1
+      },
+      "learning.snapshot.integrity": {
+        "B": 1,
+        "E": 2
+      },
+      "learning.snapshot.publish": {
+        "B": 2,
+        "E": 2
+      }
+    }
+  },
+  "selectedContentParse": {
+    "passed": true,
+    "triplets": 500,
+    "strictPairedOrderedNonOverlapping": true
+  },
+  "actualBackupWorkerRecords": 2,
+  "pythonTests": {
+    "existing": 7,
+    "selectedContent": 5,
+    "passed": 12
+  },
+  "formalArtifactsUnchanged": {
+    "windowsAppSoSha256": "454edc2f831f92712612157f55f03f36359bcf7734294c4e0b91ad69ec2520a4",
+    "androidApkSha256": "76f0124cd87159254ff21a38261697082062cdb738eb9a4460c4e7ffdcb7a267"
+  },
+  "flutterFullRerun": false,
+  "formalReleaseRebuild": false,
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "rerun": false,
+    "reference": "../performance_612/regression.json"
+  },
+  "documentLinks": {
+    "checked": 369,
+    "missing": 0
+  },
+  "diffCheck": "passed"
+}

@@ -1,0 +1,23 @@
+{
+  "batches": 500,
+  "workerReadMicros": 5707053,
+  "phases": {
+    "learning.full_words.select": {
+      "count": 500,
+      "sumMicros": 584892,
+      "maxMicros": 4344
+    },
+    "learning.full_words.field_fallback": {
+      "count": 500,
+      "sumMicros": 2249427,
+      "maxMicros": 9766
+    },
+    "learning.full_words.decode_compact": {
+      "count": 500,
+      "sumMicros": 1836004,
+      "maxMicros": 9957
+    }
+  },
+  "otherWorkerMicros": 1036730,
+  "limits": "Selected 500 SQL/field/decode triplets are strictly paired, ordered, non-overlapping and contained in the worker and recovery stage. This does not validate the full raw Timeline, which has an unmatched snapshot event. Backup times come from separate actual worker records; no missing timestamps are invented. Single sample is not p95."
+}
