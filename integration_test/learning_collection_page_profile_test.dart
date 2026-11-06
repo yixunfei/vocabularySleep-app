@@ -91,6 +91,11 @@ void main() {
         final book = app.wordbooks.firstWhere((b) => b.id == bookId);
         final coldSubpage =
             Platform.environment['RUN_COLLECTION_COLD_SUBPAGE'] == '1';
+        final progressSubpage =
+            Platform.environment['RUN_COLLECTION_PROGRESS_SUBPAGE'] == '1';
+        expect(!progressSubpage || coldSubpage, isTrue);
+        report['section'] = progressSubpage ? 'progress' : 'freePractice';
+        final readinessMicros = <int>[];
         for (var round = 0; round < 6; round++) {
           await capture.stage('reload_$round', () async {
             await app.selectWordbook(book);
@@ -106,14 +111,24 @@ void main() {
             await tester.pump(const Duration(milliseconds: 400));
           });
           if (coldSubpage) {
-            final entry = find.byKey(const ValueKey('practice-free-entry'));
+            final entry = find.byKey(
+              ValueKey(
+                progressSubpage
+                    ? 'practice-progress-entry'
+                    : 'practice-free-entry',
+              ),
+            );
             await tester.ensureVisible(entry);
             final page = find.byWidgetPredicate(
               (w) =>
                   w is PracticePage &&
-                  w.section == PracticeHubSection.freePractice,
+                  w.section ==
+                      (progressSubpage
+                          ? PracticeHubSection.progress
+                          : PracticeHubSection.freePractice),
             );
             await capture.stage('cold_subpage_$round', () async {
+              final readiness = Stopwatch()..start();
               await tester.tap(entry);
               await profileUntil(tester, () => page.evaluate().length == 1);
               await profileUntil(
@@ -125,6 +140,7 @@ void main() {
                         .length ==
                     1,
               );
+              readinessMicros.add(readiness.elapsedMicroseconds);
               await tester.pump(const Duration(milliseconds: 400));
               final prepared = tester
                   .widget<PracticeCollectionsScope>(
@@ -146,7 +162,10 @@ void main() {
             await profileUntil(tester, () => page.evaluate().isEmpty);
           }
         }
-        if (coldSubpage) report['coldSubpageOpens'] = 6;
+        if (coldSubpage) {
+          report['coldSubpageOpens'] = 6;
+          report['readinessMicros'] = readinessMicros;
+        }
         if (Platform.environment['RUN_COLLECTION_MUTATION_PROFILE'] == '1') {
           final scope = app.words;
           for (final task in [false, true]) {
@@ -183,6 +202,38 @@ void main() {
         }
       } catch (error) {
         failure = '$error';
+        report['failureState'] = {
+          'lifecycle': binding.lifecycleState?.name,
+          'busy': state?.busy,
+          'importing': state?.wordbookImportActive,
+          'loaded': state?.selectedWordbookLoaded,
+          'visibleText': tester
+              .widgetList<Text>(find.byType(Text))
+              .map((w) => w.data)
+              .whereType<String>()
+              .take(40)
+              .toList(),
+          'gates': [
+            for (final e
+                in find
+                    .byType(PracticeCollectionsGate, skipOffstage: false)
+                    .evaluate())
+              {
+                'ticker': TickerMode.valuesOf(e).enabled,
+                'readyVisible': find
+                    .descendant(
+                      of: find.byElementPredicate(
+                        (candidate) => identical(candidate, e),
+                      ),
+                      matching: find.byKey(
+                        const ValueKey('practice-collections-ready'),
+                      ),
+                    )
+                    .evaluate()
+                    .length,
+              },
+          ],
+        };
         rethrow;
       } finally {
         FlutterError.onError = errors;

@@ -1,0 +1,19 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\progress591-8e809d8daf9d4f2a9b6d40e439ffc060",
+  "failure": "Bad state: Timed out waiting for real page readiness",
+  "stageIntervals": [
+    {
+      "name": "reload_0",
+      "startMicros": 10520435749,
+      "endMicros": 10521096471
+    },
+    {
+      "name": "cold_subpage_0",
+      "startMicros": 10521096719,
+      "endMicros": 10566151138
+    }
+  ],
+  "rawFile": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\progress591-8e809d8daf9d4f2a9b6d40e439ffc060\\collection-page-profile.json",
+  "rawSha256": "91c803d620c20bf346aa18f77d36370864163dd9b2840ab04eedff026667e7f7",
+  "diagnosis": "Unresolved readiness timeout. Original run did not record lifecycle/gate states; subsequent success is not a fix."
+}
