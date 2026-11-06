@@ -1,0 +1,438 @@
+{
+  "rows": [
+    {
+      "stage": "repeat-0-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 233,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 9355,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-1-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 215,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 5064,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-2-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 194,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 8410,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-3-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 200,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 4722,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-4-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 222,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 8449,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-5-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 212,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 4792,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-6-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 274,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 5698,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-7-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 280,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 9497,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-8-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 221,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 6391,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-9-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 338,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 8509,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-10-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 394,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 8576,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-11-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 216,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 7255,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-12-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 209,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 9151,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-13-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 216,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 7990,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-14-study",
+      "frames": 1,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 205,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 8862,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-15-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 191,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 4646,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-16-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 255,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 5355,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-17-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 234,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 9028,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-18-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 225,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 7892,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-19-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 232,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 8715,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-20-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 214,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 9785,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-21-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 210,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 4877,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-22-study",
+      "frames": 2,
+      "slowBuild": 1,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 216,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 12948,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-23-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 222,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 4672,
+          "insideBuild": true
+        }
+      ]
+    },
+    {
+      "stage": "repeat-24-study",
+      "frames": 2,
+      "slowBuild": 0,
+      "spans": [
+        {
+          "name": "learning.today.counts",
+          "durationMicros": 209,
+          "insideBuild": true
+        },
+        {
+          "name": "learning.today.plan",
+          "durationMicros": 7412,
+          "insideBuild": true
+        }
+      ]
+    }
+  ],
+  "planStats": {
+    "count": 25,
+    "minMicros": 4646,
+    "p50Micros": 7990,
+    "p95Micros": 9785,
+    "maxMicros": 12948
+  },
+  "allInsideBuild": true,
+  "limits": "Only paired today.plan/counts. Containment proves synchronous work occurred during build, not that it explains every microsecond."
+}

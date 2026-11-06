@@ -1,0 +1,75 @@
+{
+  "groups": {
+    "study": {
+      "timing": {
+        "count": 25,
+        "minMicros": 30898,
+        "p50Micros": 46244,
+        "p95Micros": 55162,
+        "maxMicros": 56695
+      },
+      "allUnder300ms": true,
+      "p95Under300ms": true,
+      "frames": {
+        "count": 49,
+        "slowBuild": 14,
+        "slowRaster": 0,
+        "maxBuildMicros": 24299,
+        "maxRasterMicros": 1305
+      }
+    },
+    "practice": {
+      "timing": {
+        "count": 25,
+        "minMicros": 48162,
+        "p50Micros": 63694,
+        "p95Micros": 83545,
+        "maxMicros": 83701
+      },
+      "allUnder300ms": true,
+      "p95Under300ms": true,
+      "frames": {
+        "count": 97,
+        "slowBuild": 0,
+        "slowRaster": 0,
+        "maxBuildMicros": 15345,
+        "maxRasterMicros": 1198
+      }
+    }
+  },
+  "warmup": [
+    {
+      "name": "warmup-study",
+      "bookId": 4,
+      "wordsVersion": 2,
+      "startMicros": 42724985016,
+      "tapReturnedMicros": 1929,
+      "readyMicros": 44384,
+      "sameLoadedScope": true
+    },
+    {
+      "name": "warmup-practice",
+      "bookId": 4,
+      "wordsVersion": 2,
+      "startMicros": 42725029643,
+      "tapReturnedMicros": 1154,
+      "readyMicros": 77698,
+      "sameLoadedScope": true
+    }
+  ],
+  "thresholdMicros": 300000,
+  "allSamplesPass": true,
+  "bookId": 4,
+  "wordCount": 50000,
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "integrity": "ok",
+  "summaryText": "Review 0 · New 10 · Deferred 0",
+  "viewport": {
+    "width": 1264.0,
+    "height": 681.0,
+    "pixelRatio": 1.0
+  },
+  "initialRetainedWords": 60,
+  "finalRetainedWords": 60,
+  "limits": "Loaded same AppState wordbook and one warmup pair, not a cached plan object or cold startup. Actual taps, no scrolling. 16ms readiness polling. Desktop only; no physical device/IME or peak memory claim."
+}

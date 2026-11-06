@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_622-HOME-READINESS] - 2026-11-06
+
+### 验证与后续
+- 已加载真实50k词书/一次预热后各25次首屏实际点击：学习p95 55.162ms/max56.695ms，练习p95 83.545ms/max83.701ms，50次均<300ms；同scope/version/revision、摘要、按钮enabled/hitTestable与独立SQL/源SHA通过。不声称跨页计划对象缓存或冷启动。
+- 学习49帧14慢build（max24.299ms），练习97帧无慢build/raster；25次同步today.plan全在build内，p95 9.785ms。下一项学习摘要接已有异步加载流程并复测，不将延迟通过当零慢帧。
+- 原生79.7秒/0:49两项、9解析器/2文件最终分析格式通过；621业务/正式SHA保持，无全量/正式重建。i18n新增退休0/612审计历史债务保持，无范围/schema/版本变化。证据：`docs/learning/performance_622/README.md`；真机/峰值/暂停迁移仍待。
+
+
 ## [Unreleased-PLAN_621-RECOVERY-METADATA] - 2026-11-06
 
 ### 修复与验证
