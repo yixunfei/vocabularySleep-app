@@ -1,0 +1,7 @@
+{
+  "rows": 50000,
+  "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa",
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "snapshotMicros": 2770443,
+  "limits": "Host full-content worker validation; no page frame-rate claim."
+}

@@ -48,6 +48,7 @@ import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_progress_service.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_scheduler.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_today_plan.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_collection_entries.dart';
 import 'package:vocabulary_sleep_app/src/services/focus_service.dart';
 import 'package:vocabulary_sleep_app/src/services/online_ambient_catalog_service.dart';
 import 'package:vocabulary_sleep_app/src/services/todo_reminder_service.dart';
@@ -7764,6 +7765,25 @@ class _FakeAppState extends ChangeNotifier
   @override
   List<WordEntry> get practiceTaskEntries =>
       List<WordEntry>.unmodifiable(_visibleWords.where(isTaskEntry));
+
+  @override
+  Future<PracticeCollectionEntries?> practiceCollectionsAsync() async {
+    final bookId = selectedWordbook?.id;
+    if (bookId == null || !selectedWordbookLoaded) return null;
+    final scope = _visibleWords;
+    final tasks = Set<String>.of(taskWords);
+    final saved = Set<String>.of(favorites);
+    return PracticeCollectionEntries(
+      wordbookId: bookId,
+      taskWords: practiceTaskEntries,
+      favoriteWords: practiceFavoriteEntries,
+      isCurrent: () =>
+          selectedWordbook?.id == bookId &&
+          identical(_visibleWords, scope) &&
+          setEquals(tasks, taskWords) &&
+          setEquals(saved, favorites),
+    );
+  }
 
   @override
   List<WordEntry> get practiceFavoriteEntries =>

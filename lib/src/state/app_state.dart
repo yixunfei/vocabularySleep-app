@@ -36,6 +36,11 @@ import '../models/user_data_export.dart';
 import '../models/weather_snapshot.dart';
 import '../models/word_entry.dart';
 import '../models/indexed_word_entries.dart';
+import '../models/practice_collection_entries.dart';
+import '../models/practice_collection_request.dart';
+import '../services/learning/practice_collection_preparation.dart';
+import '../services/learning/practice_collection_memory_worker.dart';
+import '../services/learning/practice_collection_worker.dart';
 import '../models/word_field.dart';
 import '../models/word_memory_progress.dart';
 import '../models/wordbook.dart';
@@ -84,6 +89,7 @@ import '../utils/search_text_normalizer.dart' as search_text;
 
 part 'app_state_practice.dart';
 part 'app_state_today_plan.dart';
+part 'app_state_collections.dart';
 part 'app_state_practice_persistence.dart';
 part 'app_state_practice_commit.dart';
 part 'app_state_practice_recovery.dart';
@@ -624,6 +630,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   List<WordEntry> get practiceTaskEntries =>
       _practiceTaskEntriesForWords(_words);
+
+  Future<PracticeCollectionEntries?> practiceCollectionsAsync() =>
+      _preparePracticeCollections();
 
   List<WordEntry> get practiceFavoriteEntries =>
       _practiceFavoriteEntriesForWords(_words);

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_588-COLLECTION-APPSTATE] - 2026-11-06
+
+- AppState新增practiceCollectionsAsync，捕获scope/version/加载代次/loaded owner/集合身份与内容，启动及完成校验就绪、导入/提交屏障/销毁，拒绝过期成功或错误；返回结果可在展示/启动前isCurrent重检，不污染旧同步getter缓存。
+- Indexed native范围使用587只读worker，结果按ID分页，2000密集收藏返回时读页0，分散访问20页后缓存≤240。完整小词表及内存路径显式compute索引并保留原对象，维持无gloss时原始内容身份；不以SQL异常触发回退。
+- 新集合完整snapshot复用getFullWordsByIds及只读事务，保持重复/顺序、拒绝错书/缺失；修正初版误用lite snapshot导致rawContent丢失。真实50k完整内容SHA与冻结基线一致、源SHA保持，读取2.770443秒仅宿主内容证据。
+- 50项联合、182项冒烟、最终全量1704通过17跳过（3:58）、八文件分析0 error/warning（35条既有info）/格式、Release71.6秒通过。首次全量因冒烟AppState替身缺新方法编译失败，1522通过/17跳过/1失败（4:13），已补齐并保留日志。
+- i18n新增/退休0，无catalog/UI文本/AppI18n调用变化，未重跑审计；范围/版本/schema不变。尚未产品页面接线及原生冷帧复测，586慢帧未宣称修复。下一步同时处理build、轮换启动重新同步取集合、推荐全量遍历与有效性/可见性/错误重试；见PLAN_588/performance_588。
+
 ## [Unreleased-PLAN_587-COLLECTION-WORKER] - 2026-11-06
 
 - 新增集合后台匹配不可变请求/ID结果、native只读事务isolate和必须提供isCurrent的准备入口；保持原有身份/顺序/重复规则，过期成功与错误均拒绝，当前错误透传，无同步fallback。尚未接入AppState/UI，586冷打开慢帧仍待修复。

@@ -137,6 +137,44 @@ void main() {
             }),
           );
         }
+        final snapshotReport =
+            Platform.environment['COLLECTION_SNAPSHOT_REPORT'];
+        if (snapshotReport != null) {
+          final snapshotWatch = Stopwatch()..start();
+          final full = await loadPracticeCollectionSnapshot(
+            databasePath: path,
+            wordbookId: bookId,
+            orderedIds: ids,
+          );
+          snapshotWatch.stop();
+          expect(full.map((w) => w.id), ids);
+          final contentHash =
+              (await sha256
+                      .bind(
+                        Stream.fromIterable(
+                          full.map(
+                            (w) =>
+                                utf8.encode('${jsonEncode(w.toJsonMap())}\n'),
+                          ),
+                        ),
+                      )
+                      .first)
+                  .toString();
+          expect(
+            contentHash,
+            '5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa',
+          );
+          File(snapshotReport).writeAsStringSync(
+            jsonEncode({
+              'rows': full.length,
+              'fullContentSha256': contentHash,
+              'sourceSha256': before,
+              'snapshotMicros': snapshotWatch.elapsedMicroseconds,
+              'limits':
+                  'Host full-content worker validation; no page frame-rate claim.',
+            }),
+          );
+        }
         expect((await sha256.bind(source.openRead()).first).toString(), before);
         final report = Platform.environment['COLLECTION_PROFILE_REPORT'];
         if (report != null) {
