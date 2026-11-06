@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-06",
+  "fullSuite": {
+    "passed": 1686,
+    "skipped": 16,
+    "duration": "4:13",
+    "exitCode": 0
+  },
+  "initialFullSuite": {
+    "passed": 1684,
+    "skipped": 16,
+    "failed": 2,
+    "duration": "4:44",
+    "exitCode": 1,
+    "reason": "Real asynchronous hub and writer cleanup needed fake clock plus real event loop advancement"
+  },
+  "widgetTests": 17,
+  "realHubTests": 2,
+  "analysis": "7 files in two groups; no issues; exit0",
+  "format": "7 files unchanged",
+  "native": {
+    "buildSeconds": 124.5,
+    "duration": "1:36",
+    "exitCode": 0
+  },
+  "windowsRelease": {
+    "seconds": 79.5,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "missing": 0,
+    "placeholderMismatch": 0,
+    "missingParams": 0,
+    "maintenanceFatal": 0,
+    "unreferenced": 3520,
+    "staleSources": 417,
+    "existingRetirements": 15,
+    "oldHelperMatches": 0,
+    "dartInterpolationMatches": 0
+  },
+  "limits": [
+    "Single Windows Profile run with real words and synthetic dense progress",
+    "Async preparation end-to-end time increased; frame result is not CPU-time improvement",
+    "Android, IME, TTS, real AI and broader performance gates remain"
+  ],
+  "logs": {
+    "build/learning-579-full.log": "9fc1f467d23b6855cdcefbf28df7dfa61b70b442e0df424db6066e25c707d44a",
+    "build/learning-579-full-fixed.log": "b385e6e68b253972771ec29092443cf72a5987533d1ab96faaf11ca1fd04b9bb",
+    "build/learning-579-widget.log": "a8ed4899ffac871562bd9053cd84ecc53e3e2754a1b49b569f590bb68187ce6d",
+    "build/learning-579-hub-clock-fix.log": "5ac7b6429a0a43a755ec27639610082a1a1e8f00e3957c5543d0578af3345d17",
+    "build/learning-579-native.log": "37599f2806db24ddc8183dd851c5f03b16c89e1ff738389d28c4c7bf371e6f5e",
+    "build/learning-579-release.log": "e8314d026b3ec52348da42a2e89805370ad1032d24d82aba36393cb5e1f7b174",
+    "build/learning-579-analysis.log": "46dad31b6160f330fb7eadbfbdabd81be63eb7e4eede2cb49c4a99ac785c682d",
+    "build/learning-579-additional-analysis.log": "b2354a38c6b2770f65c8f5e1a0a07f8067de06f9c48a0d069f21761cd944226c",
+    "build/learning-579-i18n-audit.log": "c4728002634c465159cf94a673eb930640c35b58aed7cbeb09cd10a6a29a3ba3",
+    "build/learning-579-i18n-maintain.log": "0c7eddfbd2866490beb8307b055a8df74d26ba3938a64bbed7e760657804ea5d"
+  }
+}

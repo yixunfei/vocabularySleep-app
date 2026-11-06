@@ -11,6 +11,10 @@ class VisibilityPlanState extends ChangeNotifier implements AppState {
   int revision = 0;
   bool fail = false;
   @override
+  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async =>
+      learningTodayPlan(now: now);
+
+  @override
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {
     reads++;
     if (fail) throw StateError('read failed');
@@ -70,7 +74,9 @@ void main() {
       navigator.currentState!.pop();
       await tester.pumpAndSettle();
       expect(state.reads, greaterThan(reads));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+      await tester.pumpAndSettle();
       expect(launched?.revision, 5);
       await tester.pumpWidget(const SizedBox());
       revision.dispose();
@@ -103,12 +109,16 @@ void main() {
       expect(state.reads, 0);
       enabled.value = true;
       await tester.pump();
+      await tester.pump(Duration.zero);
+      await tester.pumpAndSettle();
       expect(state.reads, greaterThan(0));
       enabled.value = false;
       await tester.pump();
       state.fail = false;
       enabled.value = true;
       await tester.pump();
+      await tester.pump(Duration.zero);
+      await tester.pumpAndSettle();
       final button = tester.widget<FilledButton>(
         find.byKey(const ValueKey('practice-today-start')),
       );

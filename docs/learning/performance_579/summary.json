@@ -1,0 +1,292 @@
+{
+  "stagesMicros": {
+    "launchApp": 537787,
+    "selectDenseBook": 613197,
+    "directFunctionSamples": 15783726,
+    "return_0": 624920,
+    "return_1": 601401,
+    "return_2": 651901,
+    "return_3": 601436,
+    "return_4": 643679,
+    "return_5": 654132,
+    "return_6": 625571,
+    "return_7": 578836,
+    "return_8": 527035,
+    "return_9": 523745,
+    "return_10": 532618,
+    "return_11": 533563,
+    "return_12": 599507,
+    "return_13": 609432,
+    "return_14": 609955,
+    "return_15": 624550,
+    "return_16": 606960,
+    "return_17": 575760,
+    "return_18": 551487,
+    "return_19": 599126,
+    "return_20": 602689,
+    "return_21": 611851,
+    "return_22": 611093,
+    "return_23": 601326,
+    "return_24": 616515,
+    "return_25": 545539,
+    "return_26": 536921,
+    "return_27": 536522,
+    "return_28": 509126,
+    "return_29": 516397,
+    "startTodayQueue": 4001792
+  },
+  "visibleSummary": "Review 100 \u00b7 New 0 \u00b7 Deferred 49900",
+  "firstFunctionCallMicros": 471736,
+  "warmFunctionStats": {
+    "count": 25,
+    "minMicros": 447271,
+    "p50Micros": 506537,
+    "p95Micros": 584208,
+    "maxMicros": 621234
+  },
+  "returnStageStats": {
+    "count": 25,
+    "minMicros": 509126,
+    "p50Micros": 599126,
+    "p95Micros": 625571,
+    "maxMicros": 654132
+  },
+  "measuredReturnFrames": {
+    "build": {
+      "count": 886,
+      "minMicros": 25,
+      "p50Micros": 104,
+      "p95Micros": 493,
+      "maxMicros": 6502
+    },
+    "raster": {
+      "count": 886,
+      "minMicros": 99,
+      "p50Micros": 353,
+      "p95Micros": 773,
+      "maxMicros": 3328
+    },
+    "buildsOver16667": 0,
+    "rastersOver16667": 0
+  },
+  "framesByBuildStart": {
+    "beforeCapture": {
+      "frames": 6,
+      "maxBuildMicros": 52,
+      "maxRasterMicros": 194,
+      "buildsOver16667": 0
+    },
+    "launchApp": {
+      "frames": 12,
+      "maxBuildMicros": 43883,
+      "maxRasterMicros": 80349,
+      "buildsOver16667": 1
+    },
+    "selectDenseBook": {
+      "frames": 35,
+      "maxBuildMicros": 6371,
+      "maxRasterMicros": 1049,
+      "buildsOver16667": 0
+    },
+    "directFunctionSamples": {
+      "frames": 1180,
+      "maxBuildMicros": 8499,
+      "maxRasterMicros": 1316,
+      "buildsOver16667": 0
+    },
+    "betweenStages": {
+      "frames": 974,
+      "maxBuildMicros": 6884,
+      "maxRasterMicros": 12706,
+      "buildsOver16667": 0
+    },
+    "return_0": {
+      "frames": 36,
+      "maxBuildMicros": 3672,
+      "maxRasterMicros": 865,
+      "buildsOver16667": 0
+    },
+    "return_1": {
+      "frames": 34,
+      "maxBuildMicros": 2013,
+      "maxRasterMicros": 875,
+      "buildsOver16667": 0
+    },
+    "return_2": {
+      "frames": 36,
+      "maxBuildMicros": 5284,
+      "maxRasterMicros": 1157,
+      "buildsOver16667": 0
+    },
+    "return_3": {
+      "frames": 36,
+      "maxBuildMicros": 1767,
+      "maxRasterMicros": 861,
+      "buildsOver16667": 0
+    },
+    "return_4": {
+      "frames": 37,
+      "maxBuildMicros": 1849,
+      "maxRasterMicros": 888,
+      "buildsOver16667": 0
+    },
+    "return_5": {
+      "frames": 40,
+      "maxBuildMicros": 1810,
+      "maxRasterMicros": 902,
+      "buildsOver16667": 0
+    },
+    "return_6": {
+      "frames": 38,
+      "maxBuildMicros": 1812,
+      "maxRasterMicros": 744,
+      "buildsOver16667": 0
+    },
+    "return_7": {
+      "frames": 37,
+      "maxBuildMicros": 3031,
+      "maxRasterMicros": 1215,
+      "buildsOver16667": 0
+    },
+    "return_8": {
+      "frames": 30,
+      "maxBuildMicros": 2367,
+      "maxRasterMicros": 1788,
+      "buildsOver16667": 0
+    },
+    "return_9": {
+      "frames": 30,
+      "maxBuildMicros": 1941,
+      "maxRasterMicros": 873,
+      "buildsOver16667": 0
+    },
+    "return_10": {
+      "frames": 35,
+      "maxBuildMicros": 6160,
+      "maxRasterMicros": 946,
+      "buildsOver16667": 0
+    },
+    "return_11": {
+      "frames": 33,
+      "maxBuildMicros": 1747,
+      "maxRasterMicros": 922,
+      "buildsOver16667": 0
+    },
+    "return_12": {
+      "frames": 36,
+      "maxBuildMicros": 1712,
+      "maxRasterMicros": 664,
+      "buildsOver16667": 0
+    },
+    "return_13": {
+      "frames": 36,
+      "maxBuildMicros": 1919,
+      "maxRasterMicros": 882,
+      "buildsOver16667": 0
+    },
+    "return_14": {
+      "frames": 38,
+      "maxBuildMicros": 1745,
+      "maxRasterMicros": 744,
+      "buildsOver16667": 0
+    },
+    "return_15": {
+      "frames": 37,
+      "maxBuildMicros": 2294,
+      "maxRasterMicros": 3328,
+      "buildsOver16667": 0
+    },
+    "return_16": {
+      "frames": 36,
+      "maxBuildMicros": 1866,
+      "maxRasterMicros": 2546,
+      "buildsOver16667": 0
+    },
+    "return_17": {
+      "frames": 37,
+      "maxBuildMicros": 5716,
+      "maxRasterMicros": 897,
+      "buildsOver16667": 0
+    },
+    "return_18": {
+      "frames": 35,
+      "maxBuildMicros": 2471,
+      "maxRasterMicros": 2239,
+      "buildsOver16667": 0
+    },
+    "return_19": {
+      "frames": 39,
+      "maxBuildMicros": 1773,
+      "maxRasterMicros": 817,
+      "buildsOver16667": 0
+    },
+    "return_20": {
+      "frames": 38,
+      "maxBuildMicros": 1655,
+      "maxRasterMicros": 1593,
+      "buildsOver16667": 0
+    },
+    "return_21": {
+      "frames": 37,
+      "maxBuildMicros": 2391,
+      "maxRasterMicros": 866,
+      "buildsOver16667": 0
+    },
+    "return_22": {
+      "frames": 36,
+      "maxBuildMicros": 3468,
+      "maxRasterMicros": 889,
+      "buildsOver16667": 0
+    },
+    "return_23": {
+      "frames": 32,
+      "maxBuildMicros": 5869,
+      "maxRasterMicros": 799,
+      "buildsOver16667": 0
+    },
+    "return_24": {
+      "frames": 37,
+      "maxBuildMicros": 1825,
+      "maxRasterMicros": 911,
+      "buildsOver16667": 0
+    },
+    "return_25": {
+      "frames": 33,
+      "maxBuildMicros": 6440,
+      "maxRasterMicros": 831,
+      "buildsOver16667": 0
+    },
+    "return_26": {
+      "frames": 34,
+      "maxBuildMicros": 6502,
+      "maxRasterMicros": 979,
+      "buildsOver16667": 0
+    },
+    "return_27": {
+      "frames": 38,
+      "maxBuildMicros": 2165,
+      "maxRasterMicros": 840,
+      "buildsOver16667": 0
+    },
+    "return_28": {
+      "frames": 33,
+      "maxBuildMicros": 1869,
+      "maxRasterMicros": 1038,
+      "buildsOver16667": 0
+    },
+    "return_29": {
+      "frames": 31,
+      "maxBuildMicros": 6238,
+      "maxRasterMicros": 988,
+      "buildsOver16667": 0
+    },
+    "startTodayQueue": {
+      "frames": 296,
+      "maxBuildMicros": 7124,
+      "maxRasterMicros": 16001,
+      "buildsOver16667": 0
+    }
+  },
+  "deliveryPhaseMismatches": 265,
+  "limitations": "Real words, synthetic due progress. First +5 warmup +25 function calls measure asynchronous end-to-end preparation, not CPU time. Return stages include 400ms animation waits; first5 warmup, last25 measured. No CPU/Timeline capture. Frame timestamps use PLAN572-validated engine/VM clock; no per-run trace match. Single Windows Profile run, no device/IME/TTS or heap proof."
+}

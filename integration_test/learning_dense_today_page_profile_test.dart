@@ -23,11 +23,11 @@ bool _ready(WidgetTester tester) =>
     _start.evaluate().length == 1 &&
     tester.widget<FilledButton>(_start).onPressed != null;
 
-List<int> _samplePlans(AppState state, List<int> expected) {
+Future<List<int>> _samplePlans(AppState state, List<int> expected) async {
   final samples = <int>[];
   for (var i = 0; i < 31; i++) {
     final watch = Stopwatch()..start();
-    final plan = state.learningTodayPlan()!;
+    final plan = (await state.learningTodayPlanAsync())!;
     watch.stop();
     expect(plan.queue.map((w) => w.id), expected);
     expect(plan.due, hasLength(100));
@@ -104,8 +104,9 @@ void main() {
             .widget<Text>(find.byKey(const ValueKey('practice-today-summary')))
             .data;
         report['visibleSummary'] = summary;
+        report['preparationMode'] = 'AppState async isolate';
         await capture.stage('directFunctionSamples', () async {
-          final samples = _samplePlans(appState, expected);
+          final samples = await _samplePlans(appState, expected);
           report['firstFunctionCallMicros'] = samples.first;
           report['functionSamplesMicros'] = samples;
           report['warmFunctionStats'] = profileStats(samples.skip(6).toList());
@@ -158,7 +159,7 @@ void main() {
         report['failure'] = failure;
         report['limitations'] =
             'Real words, synthetic due progress. First +5 warmup +25 function '
-            'calls are synchronous harness work, not user frames. Return stages include 400ms '
+            'calls measure asynchronous end-to-end preparation, not CPU time. Return stages include 400ms '
             'animation waits; first5 warmup, last25 measured. No CPU/Timeline capture. '
             'Frame timestamps use PLAN572-validated engine/VM clock; no per-run trace match. '
             'Single Windows Profile run, no device/IME/TTS or heap proof.';

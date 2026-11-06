@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_579-TODAY-CARD-ASYNC] - 2026-11-06
+
+- 今日计划卡片改为异步读取，build不执行调度；串行合并刷新、可见性与请求代次保护、null限频重试、错误显式重试、开始前异步重检并保留原展示队列。
+- 真实50k+合成50000到期进度Windows Profile：25次返回886帧，build p95 0.493ms/max6.502ms，build/raster均零帧超过16.667ms；原PLAN576每次返回1个慢帧/build p95 360.385ms。async准备p50 506.537ms，端到端更长，不宣称CPU减少或所有设备达标。
+- 31次计划、实际100ID启动、恢复定义/队列、进度未变、零回执事件租约、SQL完整性和源SHA通过。17项widget/loader与2项真实hub通过；最终全量1686通过/16跳过（4:13），七文件分析/格式通过，Profile124.5秒/运行1:36，正式Release79.5秒通过。
+- 初始hub测试等待及writer关闭的fake时钟交互已修复，保留失败日志；生产持久协议未改。i18n新增/退休0，placeholder/helper/插值审计通过，维护fatal0；3520潜在未引用/417旧source/15既有退休按边界保留。见PLAN_579与performance_579，Android/IME/TTS/真实AI及其他性能门禁继续。
+
 ## [Unreleased-PLAN_578-TODAY-PLAN-APPSTATE-ASYNC] - 2026-11-06
 
 - 新增AppState异步今日计划入口，捕获并复核范围/加载代次、dashboard与独立memory revision、目标/日期、待写事件队列及disposed/busy/import/提交屏障；flush不改变dashboard revision时也拒绝旧结果，避免重复计数。native文件库复用只读isolate，内存存储显式快照compute，无读取失败同步fallback。

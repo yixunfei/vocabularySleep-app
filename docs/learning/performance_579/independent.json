@@ -1,0 +1,14 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\dense579-d1f54524296242fbaf1356d250c54642",
+  "words": 50000,
+  "unchangedSyntheticProgress": 50000,
+  "queueAndDefinitionIds": 100,
+  "cursor": 0,
+  "status": "paused",
+  "receipts": 0,
+  "events": 0,
+  "leaseCount": 0,
+  "integrity": "ok",
+  "sourceUnchanged": true,
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d"
+}

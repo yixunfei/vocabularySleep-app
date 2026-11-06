@@ -40,6 +40,10 @@ class PlanState extends ChangeNotifier implements AppState {
   LearningTodayPlan? result;
   bool fail = false;
   @override
+  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async =>
+      learningTodayPlan(now: now);
+
+  @override
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {
     if (fail) throw StateError('injected read failure');
     return result;
@@ -159,11 +163,15 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+      await tester.pumpAndSettle();
       expect(identical(launched, shown), isTrue);
       launched = null;
       state.result = plan(time: DateTime(2026, 11, 1));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+      await tester.pumpAndSettle();
       await tester.pump();
       expect(launched, isNull);
       expect(
@@ -192,6 +200,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
     expect(
       find.text('Today’s plan could not be loaded. Please retry.'),
       findsOneWidget,
@@ -207,7 +216,9 @@ void main() {
     state.fail = false;
     await tester.tap(find.text('Retry'));
     await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+    await tester.pumpAndSettle();
     expect(launches, 1);
     await tester.pumpWidget(const SizedBox());
     state.dispose();

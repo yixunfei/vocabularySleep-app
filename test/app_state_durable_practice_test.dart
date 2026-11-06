@@ -25,6 +25,22 @@ import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/theme/app_theme.dart';
 import 'test_support/app_state_test_doubles.dart';
 
+Future<void> waitForTodayPlan(
+  WidgetTester tester,
+  bool Function() ready,
+) async {
+  final deadline = DateTime.now().add(const Duration(seconds: 10));
+  do {
+    await tester.pump(const Duration(milliseconds: 20));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump(const Duration(milliseconds: 20));
+    if (ready()) return;
+  } while (DateTime.now().isBefore(deadline));
+  fail('Today plan did not reach the expected UI state');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('plugins.flutter.io/path_provider');
@@ -88,6 +104,25 @@ void main() {
         .setMockMethodCallHandler(channel, null);
     await temp.delete(recursive: true);
   });
+
+  Future<void> closeHub(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    var closed = false;
+    Object? closeError;
+    await tester.runAsync(() async {
+      state.closePracticePersistence().then(
+        (_) {
+          closed = true;
+        },
+        onError: (Object error) {
+          closeError = error;
+          closed = true;
+        },
+      );
+    });
+    await waitForTodayPlan(tester, () => closed);
+    expect(closeError, isNull);
+  }
 
   test('unchanged task projection keeps answer notification local', () async {
     await state.init();
@@ -240,6 +275,10 @@ void main() {
       await tester.pumpAndSettle();
       final button = find.byKey(const ValueKey('practice-today-start'));
       await tester.ensureVisible(button);
+      await waitForTodayPlan(
+        tester,
+        () => tester.widget<FilledButton>(button).onPressed != null,
+      );
       final launch = tester.widget<FilledButton>(button).onPressed!;
       await tester.runAsync(() async {
         launch();
@@ -249,7 +288,12 @@ void main() {
           const Duration(seconds: 10),
         );
       });
-      await tester.pumpAndSettle();
+      await waitForTodayPlan(
+        tester,
+        () =>
+            find.byType(PracticeSessionPage).evaluate().isNotEmpty &&
+            find.text('Remembered').evaluate().isNotEmpty,
+      );
       final session = tester.widget<PracticeSessionPage>(
         find.byType(PracticeSessionPage),
       );
@@ -266,11 +310,7 @@ void main() {
         hasLength(1),
       );
       expect(sql.select('SELECT * FROM word_memory_events'), isEmpty);
-      await tester.runAsync(() async {
-        await tester.pumpWidget(const SizedBox());
-        await Future<void>.delayed(Duration.zero);
-        await state.closePracticePersistence();
-      });
+      await closeHub(tester);
       expect(tester.takeException(), isNull);
     },
   );
@@ -294,12 +334,6 @@ void main() {
     });
     await tester.pumpAndSettle();
   }
-
-  Future<void> closeHub(WidgetTester tester) => tester.runAsync(() async {
-    await tester.pumpWidget(const SizedBox());
-    await Future<void>.delayed(Duration.zero);
-    await state.closePracticePersistence();
-  });
 
   testWidgets(
     'actual hub goal changes and book switches update the displayed queue',
@@ -326,16 +360,24 @@ void main() {
       );
       state.saveLearningGoal(target(1));
       await mountHub(tester, const PracticePage());
+      await waitForTodayPlan(
+        tester,
+        () => find.text('Review 0 · New 1 · Deferred 0').evaluate().isNotEmpty,
+      );
       expect(find.text('Review 0 · New 1 · Deferred 0'), findsOneWidget);
       state.saveLearningGoal(target(2));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 20));
+      await waitForTodayPlan(
+        tester,
+        () => find.text('Review 0 · New 2 · Deferred 0').evaluate().isNotEmpty,
+      );
       expect(find.text('Review 0 · New 2 · Deferred 0'), findsOneWidget);
       await tester.runAsync(
         () => state.selectWordbook(
           database.getWordbooks().firstWhere((b) => b.path == 'custom:other'),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 20));
       expect(state.learningTodayPlan()!.goalScopeMismatch, true);
       expect(
         tester
@@ -346,7 +388,11 @@ void main() {
         isNull,
       );
       state.clearLearningGoal();
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 20));
+      await waitForTodayPlan(
+        tester,
+        () => find.text('Review 0 · New 1 · Deferred 0').evaluate().isNotEmpty,
+      );
       expect(find.text('Review 0 · New 1 · Deferred 0'), findsOneWidget);
       expect(state.learningTodayPlan()!.queue.single.word, 'other');
       await closeHub(tester);
