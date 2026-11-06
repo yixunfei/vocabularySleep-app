@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_624-SELECTOR-DIAGNOSTICS] - 2026-11-06
+
+### 诊断与复核
+- 两首页token构造加入显式开关/非Release静态span，不改字段/相等判断；真实50k各25次capture p95学习1µs/练习101µs，不包含build/比较/worker或宣称性能收益。
+- 原生83秒/0:49两项、58开启追踪Widget、6解析器正反例、两文件分析/格式通过；首页p95 70.601/73.453ms，50样本<300ms且无慢帧。帧时间clamping提示及两次解析夹具失败保留。
+- 623全部40份证据及正式双端SHA复核保持；未重跑全量/正式构建。原46项矩阵差异见`docs/learning/performance_624/acceptance_delta.md`；下一项窗口命中/缺失/淘汰诊断，ADB无设备，暂停迁移保持。
+- i18n新增退休0、623实际审计与历史债务保持；范围/schema/版本不变。
+
 ## [Unreleased-PLAN_623-ASYNC-STUDY-PLAN] - 2026-11-06
 
 ### 修复与验证

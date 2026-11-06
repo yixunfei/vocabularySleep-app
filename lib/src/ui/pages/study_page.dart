@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/study_startup_tab.dart';
+import '../../services/learning/learning_performance_trace.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../../state/wordbook_import_store.dart';
@@ -209,21 +210,23 @@ class _StudyPageRebuildToken {
   });
 
   factory _StudyPageRebuildToken.fromState(AppState state) {
-    final selected = state.selectedWordbook;
-    return _StudyPageRebuildToken(
-      uiLanguage: state.uiLanguage,
-      studyEnabled: state.isModuleEnabled(ModuleIds.study),
-      wordbookImportActive: state.wordbookImportActive,
-      selectedWordbookId: selected?.id,
-      selectedWordbookName: selected?.name ?? '',
-      selectedWordbookPath: selected?.path ?? '',
-      selectedWordbookWordCount: selected?.wordCount ?? 0,
-      selectedWordbookLoaded: state.selectedWordbookLoaded,
-      wordsVersion: state.wordsVersion,
-      searchQuery: state.searchQuery,
-      searchMode: state.searchMode,
-      wordbookSearchRevision: state.wordbookSearchRevision,
-    );
+    return LearningPerformanceTrace.sync('selector.study.capture', () {
+      final selected = state.selectedWordbook;
+      return _StudyPageRebuildToken(
+        uiLanguage: state.uiLanguage,
+        studyEnabled: state.isModuleEnabled(ModuleIds.study),
+        wordbookImportActive: state.wordbookImportActive,
+        selectedWordbookId: selected?.id,
+        selectedWordbookName: selected?.name ?? '',
+        selectedWordbookPath: selected?.path ?? '',
+        selectedWordbookWordCount: selected?.wordCount ?? 0,
+        selectedWordbookLoaded: state.selectedWordbookLoaded,
+        wordsVersion: state.wordsVersion,
+        searchQuery: state.searchQuery,
+        searchMode: state.searchMode,
+        wordbookSearchRevision: state.wordbookSearchRevision,
+      );
+    });
   }
 
   final String uiLanguage;

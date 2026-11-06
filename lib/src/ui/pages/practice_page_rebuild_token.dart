@@ -40,46 +40,48 @@ class _PracticePageRebuildToken {
   });
 
   factory _PracticePageRebuildToken.fromState(AppState state) {
-    final selected = state.selectedWordbook;
-    final round = state.practiceRoundSettings;
-    return _PracticePageRebuildToken(
-      uiLanguage: state.uiLanguage,
-      practiceEnabled: state.isModuleEnabled(ModuleIds.practice),
-      locked: state.busy || state.wordbookImportActive,
-      selectedWordbookId: selected?.id,
-      selectedWordbookName: selected?.name ?? '',
-      selectedWordbookPath: selected?.path ?? '',
-      selectedWordbookWordCount: selected?.wordCount ?? 0,
-      selectedWordbookLoaded: state.selectedWordbookLoaded,
-      selectedWordbookRequiresOnDemandLoad:
-          state.selectedWordbookRequiresOnDemandLoad,
-      wordsVersion: state.wordsVersion,
-      wordsLength: state.words.length,
-      currentWordIndex: state.currentWordIndex,
-      searchQuery: state.searchQuery,
-      searchMode: state.searchMode,
-      wordbookSearchRevision: state.wordbookSearchRevision,
-      favoritesIdentity: identityHashCode(state.favorites),
-      favoritesCount: state.favorites.length,
-      taskWordsIdentity: identityHashCode(state.taskWords),
-      taskWordsCount: state.taskWords.length,
-      todaySessions: state.practiceTodaySessions,
-      todayReviewed: state.practiceTodayReviewed,
-      todayRemembered: state.practiceTodayRemembered,
-      totalSessions: state.practiceTotalSessions,
-      totalReviewed: state.practiceTotalReviewed,
-      totalRemembered: state.practiceTotalRemembered,
-      lastSessionTitle: state.practiceLastSessionTitle,
-      rememberedWordCount: state.practiceRememberedWordCount,
-      weakWordCount: state.practiceWeakWordCount,
-      sessionHistoryCount: state.practiceSessionHistoryCount,
-      latestSessionAt: state.practiceLatestSessionAt,
-      roundSource: round.source,
-      roundStartMode: round.startMode,
-      roundSize: round.roundSize,
-      roundShuffle: round.shuffle,
-      roundCollapsed: round.collapsed,
-    );
+    return LearningPerformanceTrace.sync('selector.practice.capture', () {
+      final selected = state.selectedWordbook;
+      final round = state.practiceRoundSettings;
+      return _PracticePageRebuildToken(
+        uiLanguage: state.uiLanguage,
+        practiceEnabled: state.isModuleEnabled(ModuleIds.practice),
+        locked: state.busy || state.wordbookImportActive,
+        selectedWordbookId: selected?.id,
+        selectedWordbookName: selected?.name ?? '',
+        selectedWordbookPath: selected?.path ?? '',
+        selectedWordbookWordCount: selected?.wordCount ?? 0,
+        selectedWordbookLoaded: state.selectedWordbookLoaded,
+        selectedWordbookRequiresOnDemandLoad:
+            state.selectedWordbookRequiresOnDemandLoad,
+        wordsVersion: state.wordsVersion,
+        wordsLength: state.words.length,
+        currentWordIndex: state.currentWordIndex,
+        searchQuery: state.searchQuery,
+        searchMode: state.searchMode,
+        wordbookSearchRevision: state.wordbookSearchRevision,
+        favoritesIdentity: identityHashCode(state.favorites),
+        favoritesCount: state.favorites.length,
+        taskWordsIdentity: identityHashCode(state.taskWords),
+        taskWordsCount: state.taskWords.length,
+        todaySessions: state.practiceTodaySessions,
+        todayReviewed: state.practiceTodayReviewed,
+        todayRemembered: state.practiceTodayRemembered,
+        totalSessions: state.practiceTotalSessions,
+        totalReviewed: state.practiceTotalReviewed,
+        totalRemembered: state.practiceTotalRemembered,
+        lastSessionTitle: state.practiceLastSessionTitle,
+        rememberedWordCount: state.practiceRememberedWordCount,
+        weakWordCount: state.practiceWeakWordCount,
+        sessionHistoryCount: state.practiceSessionHistoryCount,
+        latestSessionAt: state.practiceLatestSessionAt,
+        roundSource: round.source,
+        roundStartMode: round.startMode,
+        roundSize: round.roundSize,
+        roundShuffle: round.shuffle,
+        roundCollapsed: round.collapsed,
+      );
+    });
   }
 
   final String uiLanguage;

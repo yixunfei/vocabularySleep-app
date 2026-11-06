@@ -1,0 +1,24 @@
+{
+  "baseline": "a004e8d",
+  "verified623ArtifactRecords": 40,
+  "formalArtifacts": [
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\windows\\x64\\runner\\Release\\data\\app.so",
+      "sha256": "00a36af393a3d985a295df89868287762e93669243c59ce7f9a6806c0223e6f6"
+    },
+    {
+      "path": "K:\\workspace\\vocabularySleep-app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+      "sha256": "494e0a15bf461df1b574bc9c46a6b9e1451f6642cb775ed1347365fbed1d34d4"
+    }
+  ],
+  "remainingSelectStar": [
+    "lib/src/services\\database_service_tasks.dart:6:      'SELECT * FROM todos ORDER BY sort_order ASC, created_at DESC, id DESC',",
+    "lib/src/services\\database_service_tasks.dart:117:      'SELECT * FROM notes ORDER BY sort_order ASC, updated_at DESC, id DESC',",
+    "lib/src/services\\database_service_tasks.dart:197:      'SELECT * FROM timer_records ORDER BY start_time DESC LIMIT ?',",
+    "lib/src/services\\database_service_tasks.dart:219:      'SELECT * FROM downloaded_ambient_sounds ORDER BY downloaded_at DESC',",
+    "lib/src/services\\database_service_wordbook_import.dart:887:      final allWordRows = _rowsAsMaps(legacyDb.select('SELECT * FROM words'));",
+    "lib/src/services\\database_service_wordbook_import.dart:903:          legacyDb.select('SELECT * FROM wordbooks ORDER BY id ASC'),"
+  ],
+  "adb": "List of devices attached\n\n",
+  "scope": "Current evidence delta to original46-item matrix, not a physical-device completion audit."
+}
