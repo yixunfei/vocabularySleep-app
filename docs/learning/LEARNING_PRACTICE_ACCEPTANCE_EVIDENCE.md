@@ -6,7 +6,9 @@
 - **配套计划**：[`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md)
 - **性质**：整体验收证据固化（阶段 6 收尾）。本记录汇总各阶段的可复现验证证据，不构成真机性能结论。
 
-## 当前验收复核（2026-11-06，PLAN_590）
+## 当前验收复核（2026-11-06，PLAN_599）
+
+PLAN_599补充：[Profile20轮](performance_599/profile_summary.json)每轮全50000内容校验，60阶段9172帧零慢build/raster，149秒RSS采样最大549.86MB，后四退出点约396–408MB；[Debug10轮](performance_599/debug_summary.json)GC后Review页面/状态及集合widget均0，WordEntry固定130。总堆仍增长且诊断记录持有内存，约2.5分钟不代表长期/手机峰值或全应用无泄漏。完整SQL/字段/内容/SHA、2文件分析/格式、4项Python与两原生流程通过，[回归](performance_599/regression.json)明确未重跑全量/正式Release。重复打开Review就绪p95仍3322.439ms，下一项定位完整准备等待，其他门禁不变。
 
 PLAN_598补充：[相同设置免写入](performance_598/regression.json)18专项与全量1757通过19条件跳过（4:55），5文件分析/格式、Release81.4秒通过。真实50k两场景完整内容/SQL/源SHA和原设置字节一致；已有正确设置收藏/任务零写入、检查6.649ms，首次必要修复75.894ms仍在，[对照](performance_598/comparison.json)。同一SQL保证每次重新判断，保留类型修复与595有效性；已有设置启动5.631秒且最大build37.892/raster86.751ms，不能视为冷绘制/完整恢复/峰值及真机门禁通过。
 
@@ -18,19 +20,19 @@ PLAN_595补充：[异步恢复接线](performance_595/regression.json)8项竞争
 
 PLAN_594补充：[只读成员扫描](performance_594/native_host.json)完整50000身份/源SHA/SQL通过，43195条无顶层UID仍保留完整回退；[最终回归](performance_594/regression.json)1742通过18条件跳过（4:52）、5文件分析/格式通过，初次夹具与专项超时记录保留。服务未接AppState，页面仍使用592同步恢复；宿主后台事件循环响应不等于页面/真机验收。未重跑Profile/Release，下一步刷新合并与过期保护后再测实际入口。
 
-当前代码基线为PLAN_589（`28fd8972`），以下结论优先于后面的551及10-07历史记录。真实50k已具备，不再需要下载；本轮仅核对现有证据，不声称重新执行所有历史用例。主计划仍进行中，不能按勾选比例计算通过率。
+当前产品代码基线为PLAN_598（`3d1a7b37`）；599补密集Review循环诊断。下表优先于后面的历史记录，顶部各切片保留当时事实。真实50k已具备，不再需要下载；引用已有证据不代表本轮重新执行对应历史用例。主计划仍进行中，不能按勾选比例计算通过率。
 
 | 原始验收范围 | 最新直接证据 | 当前结论及缺口 |
 | --- | --- | --- |
 | 阶段0：真实数据与可重复基线 | [真实50k逐条来源与导入](LEARNING_REAL_50K_BASELINE_20261102.md)，[589独立核对](performance_589/summary.json) | 50000条真实词库、导入画像与Windows样本完成；Android型号/系统和同设备比较仍缺 |
 | 阶段1：canonical迁移 | 472–475设计、离线UID和内存三表试验，见历史索引 | 按用户2026-11-01指示暂缓；不把设计当真实库迁移，也不擅自恢复实施 |
 | 阶段2：分页、搜索、范围完整性 | [538全库服务遍历](performance_538/native-profile.json)、[540窗口与快照](performance_540/regression.json)、[547实际滚动](performance_547/regression.json) | 完整ID、60条/4页词条窗口、相邻游标与测试场景成立；不意味着所有随机OFFSET/其他扫描消失，长时峰值和真机仍未验 |
-| 阶段2：今日计划与集合构建 | [579返回首页](performance_579/summary.json)、[589冷打开对照](performance_589/comparison.json) | 今日计划25次返回、自由练习六次冷打开对应同步构建慢帧已解决；589仅三收藏，最大build2.939ms，首轮raster29.332ms仍在。progress报表/密集集合/Review完整准备不在该原生覆盖范围 |
-| 阶段2/3：完整会话、恢复与内存 | [583完整队列](performance_583/summary.json)、[581墙钟分段](performance_581/summary.json)、[588全内容读取](performance_588/real50k.json) | 完整50000队列及恢复内容校验通过；583进入5.027秒、恢复10.160秒，仍需处理端到端等待。581成本分段不能当作589当前计时；不能用流畅帧证明加载快或设备内存安全 |
-| 阶段3：学习闭环与提交 | [Android恢复](android_520/result.json)、[双进程所有权](android_522/result.json)、[589当前全量](performance_589/regression.json) | 目标/计划/质量/错因、恢复与幂等已有专项和回归；真机仍待。业务应用使用WAL，DELETE协议测试不是应用DELETE模式验收；旧owner兼容按用户要求暂缓 |
+| 阶段2：今日计划与集合构建 | [579返回首页](performance_579/summary.json)、[589冷打开](performance_589/comparison.json)、[593密集排序](performance_593/comparison.json)、[598设置与启动](performance_598/comparison.json) | 今日计划/自由练习冷打开及密集Review排序对应慢build已处理；595后台恢复、597后台编码、598相同设置免写入已接线。完整Review仍约3.3秒，首次修复75.9ms及冷绘制仍待；不能外推为所有报表/真机通过 |
+| 阶段2/3：完整会话、恢复与内存 | [583完整队列](performance_583/summary.json)、[581墙钟分段](performance_581/summary.json)、[599循环](performance_599/regression.json) | 完整50000队列及恢复内容通过；583进入5.027秒/恢复10.160秒仍需处理。599验证密集Review20轮Profile与10轮Debug目标对象释放，不能代替长时间/真机峰值；581分段不是当前计时，流畅帧不证明加载快或设备内存安全 |
+| 阶段3：学习闭环与提交 | [Android恢复](android_520/result.json)、[双进程所有权](android_522/result.json)、[598全量](performance_598/regression.json) | 目标/计划/质量/错因、恢复与幂等已有专项和回归；真机仍待。业务应用使用WAL，DELETE协议测试不是应用DELETE模式验收；旧owner兼容按用户要求暂缓 |
 | 阶段4：窄屏、触摸、键盘、TTS | [589横屏/键盘/2x字体与重试](performance_589/regression.json)、[535平台回调与包](verification_535/regression.json) | Widget与桌面证据只覆盖相应场景；真实IME、触摸/滚动竞争、读屏、TTS及低端Android待验。535旧回调防护不等于停止已开始音频 |
 | 阶段5：AI可选且离线可用 | [503实施与专项](../../plans/PLAN_503_AI辅助学习实装与验证.md) | 授权设置/入口/缓存/限流/取消/降级已实现；fake/注入HTTP不等于真实服务商验收。未新增在线请求或读取凭据 |
-| 阶段6：当前回归与发行 | [589最终验证](performance_589/regression.json) | 1721通过17条件跳过（4:11）、11文件分析无问题、格式/i18n及Windows Release79.5秒通过；589有首次失败与中间结果，最终结果单列。未重新构建最新Android包，旧535包仅属当时版本 |
+| 阶段6：当前回归与发行 | [598最终验证](performance_598/regression.json) | 1757通过19条件跳过（4:55）、5文件分析无问题/格式、Windows Release81.4秒通过；本轮无i18n触达，未重跑审计。未重新构建最新Android包，旧535包仅属当时版本；599诊断不冒充正式包更新 |
 
 PLAN_591补充：[progress冷打开](performance_591/regression.json)已采两次六轮原生稀疏场景、各319帧/零慢build，就绪约202–229ms，首次raster各有约27ms慢帧；源库/副本/ID/SQL/SHA独立通过。首次45秒就绪超时未归因，保留失败，不能用后续通过宣称修复。下一项为密集集合/Review；没有历史进度的稀疏progress不代表密集报表验收。当前产品仍589，本轮仅诊断。
 
@@ -50,7 +52,7 @@ PLAN_593补充：[Review后台准备对照](performance_593/comparison.json)保�
 
 ### 下一步及完成所需证据
 
-1. **本机下一切片**：真实50k独立副本的progress入口、密集集合及Review准备诊断。589仅freePractice冷打开，不能由共享gate推断其他页面也通过；先采样就绪、帧和内容/身份，再按瓶颈决定实现。继续保留原始源库与完整50000队列。
+1. **本机下一切片**：按已有Trace定位完整Review重复打开约3.2秒就绪等待。599已补密集Review20轮RSS/10轮Debug对象释放观察，591–598已完成progress入口、密集集合/排序、后台成员恢复与设置优化，不再重复同一已通过场景；保留完整50000内容与原始源库。
 2. **剩余本机性能**：完整恢复墙钟、首次raster、未覆盖扫描/随机定位与长时内存。已有对应场景通过不重复同样切片；需要明确新覆盖或新假设，且不能削弱备份、身份校验或内容保留来提速。
 3. **外部门禁**：按[真机SOP](LEARNING_PRACTICE_DEVICE_PROFILING_SOP.md)补型号/系统/构建和15k/50k相同步骤，实际IME/触摸/TTS/读屏、导入峰值及真实服务商分别验收。无设备时继续本机项，但不标整体完成。
 4. **用户暂缓/不支持范围**：canonical迁移与旧owner兼容保持暂缓。应用DELETE不是当前可选模式，不为补验收而切换活动库。

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:async';
 import 'dart:developer' as developer;
 import 'dart:io';
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +24,7 @@ import 'support/learning_frame_capture.dart';
 import 'support/learning_profile_window.dart';
 import 'support/settings_binding_probe.dart';
 import 'support/dense_settings_fixture.dart';
+import 'support/dense_review_retention.dart';
 
 // Fixture only: clone all persisted fields before application startup. This
 // does not measure 50k toggleFavorite operations or change the source wordbook.
@@ -236,31 +236,7 @@ void main() {
           report['reviewReadyMicros'] = watch.elapsedMicroseconds;
           await tester.pump(const Duration(milliseconds: 400));
         });
-        final review = tester.widget<ReviewSessionPage>(
-          find.byType(ReviewSessionPage),
-        );
-        expect(review.words.length, 50000);
-        // Digest outside measured stage: every full entry, not only the preview.
-        report['reviewIds'] = review.words.map((w) => w.id).toList();
-        final digest =
-            (await sha256
-                    .bind(
-                      Stream<List<int>>.fromIterable(
-                        review.words.map(
-                          (w) => utf8.encode('${jsonEncode(w.toJsonMap())}\n'),
-                        ),
-                      ),
-                    )
-                    .first)
-                .toString();
-        expect(
-          digest,
-          '5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa',
-        );
-        report['reviewFullMapSha256'] = digest;
-        report['reviewRawNonempty'] = review.words
-            .where((w) => w.rawContent.isNotEmpty)
-            .length;
+        report.addAll(await inspectDenseReview(tester));
         for (final chipIndex in [1, 2, 3, 0]) {
           await capture.stage('review_order_$chipIndex', () async {
             final chips = find.byType(ChoiceChip);
@@ -305,6 +281,19 @@ void main() {
           } finally {
             sql.dispose();
           }
+        }
+        final retentionRounds =
+            int.tryParse(
+              Platform.environment['DENSE_RETENTION_ROUNDS'] ?? '0',
+            ) ??
+            0;
+        if (retentionRounds > 0) {
+          await runDenseReviewRetention(
+            tester,
+            title,
+            sandbox.root.path,
+            retentionRounds,
+          );
         }
         final writes = denseSettingsWriteCounts(sandbox.databasePath);
         report['settingsWrites'] = writes;

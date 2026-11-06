@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_599-DENSE-REVIEW-RETENTION] - 2026-11-06
+
+- 增加显式opt-in密集收藏Review重复进入/退出诊断，移出测量方对初始Review widget/完整词条的跨轮引用；每轮完整50000词内容SHA校验并返回首页。产品行为不变，原七阶段检查保持，新增独立RSS/GC/循环帧报告。
+- Profile20轮/60阶段/9172帧零慢build/raster，最大build7.615/raster3.994ms；149.231秒采3010个RSS样本，最大524.39MiB，退出点356.46→388.88MiB，后四点约378–389MiB波动。进程历史高水位531.27MiB在循环前后未增加，不将其当本段采样峰值。自由练习/Review实际就绪p95分别602.024ms/3322.439ms（20样本nearest-rank），流畅帧不等于等待达标。
+- Debug10轮在0/5/10轮强制GC后Review页面/状态/准备gate及集合gate为0，WordEntry均130；总堆277.797→288.692MB，诊断帧/样本记录本身占内存，不宣称全应用零泄漏。两模式完整SQL/源词/收藏副本/字段/内容与素材SHA独立通过。约2.5分钟循环不替代长期浸泡或手机安全余量，必要修复/冷绘制/完整恢复与真机等门禁继续。
+- Profile87.2秒构建/3:43流程、Debug40.5秒构建/2:38流程，各两项通过；2文件分析/格式/diff、4项Python验证通过。仅诊断，不重复全量/正式Release，598的1757/19和81.4秒Release保持历史事实且app.so SHA核对未变。i18n新增/退休0，无文案调用变化。验收总表纠正旧589基线与已完成密集Review待办；见PLAN_599/performance_599。
+
 ## [Unreleased-PLAN_598-IDENTICAL-SETTINGS] - 2026-11-06
 
 - 预编码集合设置在同一SQLite语句中检查TEXT类型及精确字节相同，省去重复INSERT OR REPLACE；缺失、NULL、BLOB、损坏和非规范内容仍修复。不缓存worker的旧相等结论，不改595过期/任务屏障、连接、schema或SQLite配置。

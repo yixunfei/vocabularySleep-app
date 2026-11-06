@@ -1,0 +1,20 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\retention599-profile-1ffc1f7f321242a7a0e124d77cb9b63d",
+  "files": [
+    {
+      "name": "dense-collection-profile.json",
+      "bytes": 3562077,
+      "sha256": "396682c6b2da3676ac5a4c768b989b2a6dbd5585b75ea2a2d141dd53d53c880f"
+    },
+    {
+      "name": "dense-review-retention.json",
+      "bytes": 3163142,
+      "sha256": "aa298f535a54dca6029441ef76629cb3ebd140a9d98dc7acf12ceb95741cdfcb"
+    },
+    {
+      "name": "timeline.json",
+      "bytes": 6851827,
+      "sha256": "53a0a2de8a6bd4ab013fbf3c6da1cfcb0cb97de195bb3c9c29a9504710e52f5a"
+    }
+  ]
+}
