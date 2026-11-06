@@ -1,0 +1,22 @@
+[
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-625-analyze.log",
+    "bytes": 132,
+    "sha256": "5b9addd045e269cd741e41257b07233b4758c9678a19dcd0bad40ff108781fd4"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-625-disabled.log",
+    "bytes": 2901,
+    "sha256": "cd07ddba5d78b20079cc433463eeb08ac644588b6e80c05d3349f21bcaa8b0f4"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-625-enabled.log",
+    "bytes": 2857,
+    "sha256": "5e4f49995b71e3bfb84be012250a3758953a272b1b9567bbb4b9b6e9b99e5dfa"
+  },
+  {
+    "path": "K:\\workspace\\vocabularySleep-app\\build\\learning-625-format.log",
+    "bytes": 48,
+    "sha256": "e287e944aafa53fc284aeaf29867f88da09161ad1cd7b77b41ce789dfdb80aa1"
+  }
+]

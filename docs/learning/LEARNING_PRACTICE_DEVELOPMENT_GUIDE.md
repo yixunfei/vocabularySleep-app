@@ -15,6 +15,10 @@
 
 阶段 1 的首份 canonical 映射统计见 [`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](./LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)，执行切片见 [`PLAN_455`](../../plans/PLAN_455_词库canonical映射统计试验.md)。候选 UID 和体积均为迁移前估算，不能直接用于真实用户库。
 
+## 窗口诊断（2026-11-06）
+
+LEARNING_PERFORMANCE_TRACE=true且非Release时可读取`WordEntryWindow.diagnostics?.toJson()`。每个窗口实例独立计数，LibraryPage可见limit或查询签名变化即创建新窗口；不要跨实例相加后假定是同一查询代。hits/misses统计有效下标访问，加载失败计misses与failures，预置页单列，越界/诊断读取不计访问。快照不可变、无全局历史或内容采集；仅保留量不代表内存峰值。[计数契约和验证](verification_625/README.md)。
+
 ## 学习入口今日计划读取（2026-11-06）
 
 Widget构建不得调用同步learningTodayPlan；StudyPracticeEntry复用LearningTodayPlanLoader与learningTodayPlanAsync。外层监听词书/加载/版本和practiceRevision，内层拥有loader，避免loader自身通知触发新读。目标修改通过现有revision失效，不在启动selector读取未初始化settings。页面隐藏/应用后台停止新读取并丢弃旧回包，分钟/恢复/显示重新读取；不得跨日期、词书或revision复用陈旧计划。原生异步worker保持只读与代际校验，不能用同步fallback绕过。8项Widget回归及真实50k结果见[PLAN623证据](performance_623/README.md)，结果仅属已加载桌面首页。

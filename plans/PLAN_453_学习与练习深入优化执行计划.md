@@ -11,6 +11,11 @@
 
 ## 当前进度（2026-11-06，继续开发从这里开始）
 
+PLAN_625完成[窗口缓存诊断](../docs/learning/verification_625/README.md)：按实例统计命中/缺失/成功/失败/淘汰/预置和保留数量，仅显式debug/profile开启；默认返回null，无历史窗口/内容采集。五项新增及既有窗口/分页边界开启17通过，关闭13通过/4跳过；三文件分析格式通过。生成50k正反身份与计数验证通过，不冒充原生性能。
+
+**下一项回到原2.2分页要求，核对未知锚点首次定位的大OFFSET是否仍有可推进缺口**。2.8诊断设施结合624 selector与既有慢查询已具备，非全页面穷尽；623正式双端SHA保持，本轮未全量/原生/打包，正式包未含新诊断。i18n新增退休0/623审计保持，无范围/schema/版本变化；真机/峰值、完整JSON树和暂停迁移仍保留。
+
+
 PLAN_624完成[首页selector诊断及原46项证据差异复核](../docs/learning/performance_624/README.md)：仅显式开关下记录token构造，真实50k重复各25次p95学习1µs/练习101µs；不含比较/build。原生83秒/0:49两项、58Widget/6解析器/两文件分析格式通过；首页70.601/73.453ms、零慢帧。首次解析夹具问题及原生clamping提示保留。
 
 **下一项补WordEntryWindow缓存命中/缺失/淘汰及代际边界诊断**：当前只有retainedWordCount，原2.8组合项不能仅以慢查询日志认定全完成。623全部40证据SHA及正式产物保持，未重跑全量/打包；i18n新增退休0、623审计保持，无范围/schema/版本变化。ADB本轮为空，真机/峰值仍待，暂停迁移不重启；不重复已达标热样本。
@@ -425,7 +430,7 @@ PLAN_482 已完成会话题位身份、快照一致性校验和实际答题内�
 - [x] 导入采用分块/有界队列/批量事务，避免同时保留完整字节、完整字符串和完整对象树。（PLAN_466 评估：分块/有界让出/批量事务当前架构已满足；主 isolate 经 `TransferableTypedData` 零拷贝转移不并存 string/对象树；worker isolate 内完整对象树为 JSON 单文档格式根本限制，进一步流式化需增量解析器大改，需真机 OOM 证据再评估）
 - [x] 搜索请求支持取消和代际提交，旧结果不能覆盖新查询。（既有 `WordbookSearchStore` generation/signature 机制已满足，2026-10-07 复核测试 `serializes workers, commits latest query`、`disposing ignores an in-flight search result` 通过）
 - [x] 练习事件队列改为 O(1) 出队结构，并把批量写入移出答题帧。（2026-10-07 完成：`_pendingPracticeMemoryEvents` 由 `List.removeAt(0)` 改为 `Queue(ListQueue).removeFirst()`；批量写入本就在 debounce Timer 中异步执行）
-- [ ] 为页面 selector、列表窗口、缓存命中和慢查询增加 debug/profile 指标。（457慢查询、既有窗口保留数量及624首页selector构造span已有；窗口命中/缺失/淘汰计数尚缺，组合项保持未完成。）
+- [x] 为页面 selector、列表窗口、缓存命中和慢查询增加 debug/profile 指标。（457慢查询、624两首页selector构造span、625窗口实例缓存命中/缺失/淘汰与保留快照已具备；显式debug/profile开关，不声称全页面穷尽或目标设备达标。）
 
 **验收**：目标设备上搜索 p95、首屏、下一题和答题写入达到指导文档指标；无持续掉帧；内存峰值和数据库体积有前后数据。
 

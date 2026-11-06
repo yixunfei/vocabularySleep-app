@@ -2,7 +2,7 @@
 
 ## 当前性能诊断边界（2026-11-06）
 
-当前进度以[PLAN_453](../../plans/PLAN_453_学习与练习深入优化执行计划.md)为准。623学习入口今日计划已异步化；624两首页selector构造可由LEARNING_PERFORMANCE_TRACE在debug/profile显式采集，Release关闭，不包含相等比较或整页build。真实50k桌面首屏及四题型连续样本见[当前证据](../../docs/learning/performance_624/README.md)；真机/峰值、暂停迁移仍未完成，窗口缓存命中计数待补。下文历史交付边界不代表当前缺少已完成能力。
+当前进度以[PLAN_453](../../plans/PLAN_453_学习与练习深入优化执行计划.md)为准。623学习入口今日计划已异步化；624两首页selector构造可由LEARNING_PERFORMANCE_TRACE在debug/profile显式采集，Release关闭，不包含相等比较或整页build。真实50k桌面首屏及四题型连续样本见[当前证据](../../docs/learning/performance_624/README.md)；真机/峰值、暂停迁移仍未完成，625已补窗口实例缓存诊断快照，见[计数契约](../../docs/learning/verification_625/README.md)。下文历史交付边界不代表当前缺少已完成能力。
 
 ## 模块概述
 `practice` 模块承载练习会话、错题追踪、统计汇总与练习回顾展示。
