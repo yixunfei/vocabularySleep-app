@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-06",
+  "scope": "Prevent duplicate automatic scroll after explicit prefix positioning in initially unselected scope",
+  "beforeRegression": {
+    "failed": 1,
+    "expected": false,
+    "actual": true
+  },
+  "libraryTests": 8,
+  "fullSuite": {
+    "passed": 1763,
+    "skipped": 21,
+    "duration": "4:40",
+    "exitCode": 0
+  },
+  "analysis": {
+    "files": 4,
+    "errors": 0,
+    "warnings": 0,
+    "existingInfos": 30,
+    "exitCode": 0,
+    "flag": "--no-fatal-infos"
+  },
+  "format": "4 unchanged; diff check passed",
+  "pythonVerifierTests": 13,
+  "prior606SummaryUnchanged": true,
+  "nativeBefore": {
+    "buildSeconds": 83.1,
+    "duration": "1:10",
+    "passed": 2
+  },
+  "nativeAfter": {
+    "buildSeconds": 80.3,
+    "duration": "1:10",
+    "passed": 2,
+    "sqlTargetsVerified": 25,
+    "frames": 882,
+    "slowBuilds": 0,
+    "slowRasters": 0
+  },
+  "release": {
+    "seconds": 76.6,
+    "exitCode": 0,
+    "appSoSha256": "f11302b9c1a283870cb42f8233548cdd79bba336c24c186559424401bafa73b1"
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "catalogKeys": 16479,
+    "placeholderKeys": 1075,
+    "auditErrors": 0,
+    "unreferenced": 3520,
+    "staleSources": 417,
+    "readyRetirements": 15,
+    "fatal": 0,
+    "oldHelpers": 0,
+    "dartInterpolations": 0
+  },
+  "limits": [
+    "First-jump sample improved; overall p95 unchanged.",
+    "Windows warmed cache; no Android/real IME/TTS/accessibility/touch/AI or peak-memory claim.",
+    "Arbitrary OFFSET, deferred offset 100000 clamp, full recovery and cold-frame gates remain."
+  ]
+}

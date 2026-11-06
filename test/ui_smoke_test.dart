@@ -5833,12 +5833,30 @@ void main() {
           fields: const <WordFieldItem>[],
         ),
       );
-      final state = _FakeAppState.sample(words: words, uiLanguage: 'en');
+      final state = _FakeAppState.sample(words: words, uiLanguage: 'en')
+        ..deferCurrentWord = true
+        .._currentWord = null;
       await _pumpPage(tester, state: state, child: const LibraryPage());
       await tester.tap(find.text('Prefix jump'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'Zulu');
       await tester.tap(find.text('OK'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 32));
+      // A distant anchor should not start a second automatic scroll when the
+      // initially unselected scope receives its first explicit selection.
+      final position = tester
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byType(CustomScrollView).last,
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          )
+          .position;
+      expect(position.isScrollingNotifier.value, isFalse);
       await tester.pumpAndSettle();
       expect(find.text('Zulu target'), findsOneWidget);
       expect(state.largestVisiblePageReadLimit, lessThanOrEqualTo(60));
@@ -5853,6 +5871,28 @@ void main() {
       expect(find.text('Entry 0'), findsOneWidget);
       expect(state.visibleWordsPageReadCount, lessThanOrEqualTo(15));
     });
+
+    testWidgets(
+      'library initially selected distant word still auto positions',
+      (tester) async {
+        final words = List<WordEntry>.generate(
+          500,
+          (index) => WordEntry(
+            id: index + 1,
+            wordbookId: 1,
+            word: 'Entry $index',
+            meaning: 'Item $index',
+            fields: const <WordFieldItem>[],
+          ),
+        );
+        final state = _FakeAppState.sample(words: words, uiLanguage: 'en')
+          .._currentWord = words[400];
+        await _pumpPage(tester, state: state, child: const LibraryPage());
+        await tester.pumpAndSettle();
+        expect(find.text('Entry 400').hitTestable(), findsOneWidget);
+        expect(state.largestVisiblePageReadLimit, lessThanOrEqualTo(60));
+      },
+    );
 
     testWidgets('library prefix jump scrolls lazy list to target word', (
       tester,
@@ -7529,7 +7569,10 @@ class _FakeAppState extends ChangeNotifier
   }
 
   @override
-  WordEntry? get currentWord => _currentWord ?? _visibleWords.firstOrNull;
+  WordEntry? get currentWord =>
+      _currentWord ?? (deferCurrentWord ? null : _visibleWords.firstOrNull);
+
+  bool deferCurrentWord = false;
 
   @override
   int get currentWordIndex => _currentWordIndex;

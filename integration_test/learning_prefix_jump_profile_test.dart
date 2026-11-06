@@ -21,6 +21,7 @@ import 'support/learning_page_profile_support.dart';
 import 'support/learning_profile_window.dart';
 import 'support/learning_frame_capture.dart';
 import 'support/prefix_profile_targets.dart';
+import 'support/prefix_ready_profile.dart';
 import 'support/learning_search_page_profile_support.dart';
 
 void main() {
@@ -130,26 +131,21 @@ void main() {
               target['prefix'] as String,
             );
             final name = 'jump_${round}_${target['offset']}';
-            var ready = 0;
+            late Map<String, Object?> readiness;
             await capture.stage(name, () async {
-              final watch = Stopwatch()..start();
-              await tester.tap(find.text('OK').last);
-              final targetRow = find
-                  .descendant(
-                    of: library,
-                    matching: find.byWidgetPredicate(
-                      (widget) =>
-                          widget is WordRow && widget.word.id == target['id'],
-                    ),
-                  )
-                  .hitTestable();
-              await profileUntil(
-                tester,
-                () =>
-                    state.currentWord?.id == target['id'] &&
-                    targetRow.evaluate().isNotEmpty,
+              final targetRow = find.descendant(
+                of: library,
+                matching: find.byWidgetPredicate(
+                  (widget) =>
+                      widget is WordRow && widget.word.id == target['id'],
+                ),
               );
-              ready = watch.elapsedMicroseconds;
+              readiness = await profilePrefixReady(
+                tester,
+                state,
+                target['id'] as int,
+                targetRow,
+              );
               await tester.pump(const Duration(milliseconds: 400));
             });
             expect(state.selectedWordbookLoaded, scope != 'deferred');
@@ -163,7 +159,7 @@ void main() {
               ...target,
               'round': round,
               'stage': name,
-              'readyMicros': ready,
+              ...readiness,
               'observedId': state.currentWord?.id,
               'retainedWords': indexed?.retainedWordCount,
               'mainWordCount': state.words.length,
@@ -195,6 +191,7 @@ void main() {
                 'visits 25 distinct distant regions once, with warm OS/SQLite caches. '
                 'Text input is injected, not real IME. '
                 'Ready excludes the following 400ms settle; frames include transitions. '
+                'Milestones are listener/poll observations, not exact SQL or build timings. '
                 'Scope is explicit; target reference offset is bounded by scopeCount. '
                 'Deferred null retainedWords means no Indexed scope, not zero decoded rows. '
                 'No Android/heap/peak-memory or arbitrary OFFSET claim.',

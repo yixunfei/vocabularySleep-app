@@ -1,0 +1,280 @@
+{
+  "samples": [
+    {
+      "stage": "jump_0_1500",
+      "readyMicros": 310183,
+      "tapReturnedMicros": 6303,
+      "selectedObservedMicros": 6176,
+      "rowMountedObservedMicros": 52279,
+      "mountedToHitObservedMicros": 257904,
+      "dialogGoneObservedMicros": 169753,
+      "dialogPresentAtReady": false,
+      "polls": 11
+    },
+    {
+      "stage": "jump_0_14800",
+      "readyMicros": 52669,
+      "tapReturnedMicros": 6073,
+      "selectedObservedMicros": 5458,
+      "rowMountedObservedMicros": 52407,
+      "mountedToHitObservedMicros": 262,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_28100",
+      "readyMicros": 39954,
+      "tapReturnedMicros": 7470,
+      "selectedObservedMicros": 6393,
+      "rowMountedObservedMicros": 39611,
+      "mountedToHitObservedMicros": 343,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_41400",
+      "readyMicros": 41562,
+      "tapReturnedMicros": 7953,
+      "selectedObservedMicros": 6332,
+      "rowMountedObservedMicros": 41235,
+      "mountedToHitObservedMicros": 327,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_7200",
+      "readyMicros": 39923,
+      "tapReturnedMicros": 5827,
+      "selectedObservedMicros": 5508,
+      "rowMountedObservedMicros": 39646,
+      "mountedToHitObservedMicros": 277,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_20500",
+      "readyMicros": 34447,
+      "tapReturnedMicros": 6177,
+      "selectedObservedMicros": 5377,
+      "rowMountedObservedMicros": 34075,
+      "mountedToHitObservedMicros": 372,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_33800",
+      "readyMicros": 38648,
+      "tapReturnedMicros": 7511,
+      "selectedObservedMicros": 6119,
+      "rowMountedObservedMicros": 38344,
+      "mountedToHitObservedMicros": 304,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_47100",
+      "readyMicros": 46521,
+      "tapReturnedMicros": 10750,
+      "selectedObservedMicros": 8892,
+      "rowMountedObservedMicros": 46241,
+      "mountedToHitObservedMicros": 280,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_12900",
+      "readyMicros": 38605,
+      "tapReturnedMicros": 6982,
+      "selectedObservedMicros": 6459,
+      "rowMountedObservedMicros": 38339,
+      "mountedToHitObservedMicros": 266,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_26200",
+      "readyMicros": 46670,
+      "tapReturnedMicros": 7031,
+      "selectedObservedMicros": 5925,
+      "rowMountedObservedMicros": 46221,
+      "mountedToHitObservedMicros": 449,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_39500",
+      "readyMicros": 38974,
+      "tapReturnedMicros": 8210,
+      "selectedObservedMicros": 6539,
+      "rowMountedObservedMicros": 38683,
+      "mountedToHitObservedMicros": 291,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_5300",
+      "readyMicros": 35597,
+      "tapReturnedMicros": 5521,
+      "selectedObservedMicros": 5267,
+      "rowMountedObservedMicros": 35249,
+      "mountedToHitObservedMicros": 348,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_18600",
+      "readyMicros": 43558,
+      "tapReturnedMicros": 5812,
+      "selectedObservedMicros": 5050,
+      "rowMountedObservedMicros": 43154,
+      "mountedToHitObservedMicros": 404,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_31900",
+      "readyMicros": 34948,
+      "tapReturnedMicros": 7207,
+      "selectedObservedMicros": 6001,
+      "rowMountedObservedMicros": 34598,
+      "mountedToHitObservedMicros": 350,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_45200",
+      "readyMicros": 46684,
+      "tapReturnedMicros": 9998,
+      "selectedObservedMicros": 8266,
+      "rowMountedObservedMicros": 46404,
+      "mountedToHitObservedMicros": 280,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_11000",
+      "readyMicros": 36476,
+      "tapReturnedMicros": 6393,
+      "selectedObservedMicros": 5835,
+      "rowMountedObservedMicros": 36050,
+      "mountedToHitObservedMicros": 426,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_24300",
+      "readyMicros": 43297,
+      "tapReturnedMicros": 6256,
+      "selectedObservedMicros": 5219,
+      "rowMountedObservedMicros": 42994,
+      "mountedToHitObservedMicros": 303,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_37600",
+      "readyMicros": 38946,
+      "tapReturnedMicros": 7530,
+      "selectedObservedMicros": 6082,
+      "rowMountedObservedMicros": 38669,
+      "mountedToHitObservedMicros": 277,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_3400",
+      "readyMicros": 35229,
+      "tapReturnedMicros": 5450,
+      "selectedObservedMicros": 5269,
+      "rowMountedObservedMicros": 34973,
+      "mountedToHitObservedMicros": 256,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_16700",
+      "readyMicros": 36285,
+      "tapReturnedMicros": 5762,
+      "selectedObservedMicros": 5082,
+      "rowMountedObservedMicros": 35921,
+      "mountedToHitObservedMicros": 364,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_30000",
+      "readyMicros": 37281,
+      "tapReturnedMicros": 6959,
+      "selectedObservedMicros": 5792,
+      "rowMountedObservedMicros": 37027,
+      "mountedToHitObservedMicros": 254,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_43300",
+      "readyMicros": 46678,
+      "tapReturnedMicros": 9918,
+      "selectedObservedMicros": 8293,
+      "rowMountedObservedMicros": 46397,
+      "mountedToHitObservedMicros": 281,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_9100",
+      "readyMicros": 41956,
+      "tapReturnedMicros": 6343,
+      "selectedObservedMicros": 5933,
+      "rowMountedObservedMicros": 41592,
+      "mountedToHitObservedMicros": 364,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_22400",
+      "readyMicros": 44200,
+      "tapReturnedMicros": 6285,
+      "selectedObservedMicros": 5429,
+      "rowMountedObservedMicros": 43849,
+      "mountedToHitObservedMicros": 351,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    },
+    {
+      "stage": "jump_0_35700",
+      "readyMicros": 45572,
+      "tapReturnedMicros": 7484,
+      "selectedObservedMicros": 6087,
+      "rowMountedObservedMicros": 45209,
+      "mountedToHitObservedMicros": 363,
+      "dialogGoneObservedMicros": null,
+      "dialogPresentAtReady": true,
+      "polls": 2
+    }
+  ],
+  "limits": "Listener/poll observations include scheduling and finder cost; not exact SQL/build time. No production behavior changed."
+}

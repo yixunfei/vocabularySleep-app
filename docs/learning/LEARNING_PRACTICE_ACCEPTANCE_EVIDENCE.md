@@ -6,7 +6,9 @@
 - **配套计划**：[`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md)
 - **性质**：整体验收证据固化（阶段 6 收尾）。本记录汇总各阶段的可复现验证证据，不构成真机性能结论。
 
-## 当前验收复核（2026-11-06，PLAN_608）
+## 当前验收复核（2026-11-06，PLAN_609）
+
+PLAN_609补充：[重复首次自动滚动修复](performance_609/README.md)有旧代码失败回归及前后真实50k证据；首次310.183→34.998ms，25次最大52.951ms，p95约52.7ms基本不变，882操作帧零慢build/raster。目标/SQL/源SHA及主词表未加载保持。[8页面、全量1763/21、4文件分析0 error/warning/30既有info、13项Python、格式/i18n及Release76.6秒](performance_609/regression.json)通过。下一项延迟分页offset截断边界；不外推冷缓存/真机/峰值。
 
 PLAN_608补充：[25个首次分散目标](performance_608/README.md)全部目标/可命中行/SQL通过，deferred保持未加载。就绪p95 52.492ms，首次300.463ms保留；896操作帧2慢build/2慢raster，不是冷缓存或真机证明。[2文件分析/格式、10项Python与606冻结摘要/正式SHA](performance_608/regression.json)通过；仅诊断，606全量/Release保持。下一步检查首次跳转与任意OFFSET实际成本。
 

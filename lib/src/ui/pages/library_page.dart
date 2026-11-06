@@ -490,6 +490,9 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
           ? null
           : state.findVisibleWordOffsetForEntry(target);
       if (targetIndex != null) {
+        // Explicit navigation also satisfies this scope's initial positioning.
+        // Otherwise an initially unselected book schedules a second scroll.
+        _autoScrolledSignature = _paginationSignature;
         _scrollToIndex(targetIndex);
       }
       return;
