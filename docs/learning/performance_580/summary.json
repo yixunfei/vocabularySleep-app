@@ -1,0 +1,129 @@
+{
+  "stagesMicros": {
+    "enterFullQueue": 7388253,
+    "firstAnswer": 73533,
+    "exitAndCloseWriter": 719507,
+    "resumeThroughSavedList": 9760384,
+    "secondAnswerAfterResume": 93667,
+    "finalExit": 727236
+  },
+  "framesByBuildStart": {
+    "beforeCapture": {
+      "buildMicros": {
+        "count": 1,
+        "p50": 6000,
+        "p95": 6000,
+        "maximum": 6000
+      },
+      "rasterMicros": {
+        "count": 1,
+        "p50": 1191,
+        "p95": 1191,
+        "maximum": 1191
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    },
+    "enterFullQueue": {
+      "buildMicros": {
+        "count": 594,
+        "p50": 104,
+        "p95": 260,
+        "maximum": 8396
+      },
+      "rasterMicros": {
+        "count": 594,
+        "p50": 175,
+        "p95": 393,
+        "maximum": 14807
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    },
+    "firstAnswer": {
+      "buildMicros": {
+        "count": 5,
+        "p50": 319,
+        "p95": 2740,
+        "maximum": 2740
+      },
+      "rasterMicros": {
+        "count": 5,
+        "p50": 602,
+        "p95": 4983,
+        "maximum": 4983
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    },
+    "exitAndCloseWriter": {
+      "buildMicros": {
+        "count": 61,
+        "p50": 157,
+        "p95": 673,
+        "maximum": 1648
+      },
+      "rasterMicros": {
+        "count": 61,
+        "p50": 307,
+        "p95": 592,
+        "maximum": 1034
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    },
+    "resumeThroughSavedList": {
+      "buildMicros": {
+        "count": 789,
+        "p50": 138,
+        "p95": 305,
+        "maximum": 8819
+      },
+      "rasterMicros": {
+        "count": 789,
+        "p50": 244,
+        "p95": 516,
+        "maximum": 15232
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    },
+    "secondAnswerAfterResume": {
+      "buildMicros": {
+        "count": 7,
+        "p50": 421,
+        "p95": 4971,
+        "maximum": 4971
+      },
+      "rasterMicros": {
+        "count": 7,
+        "p50": 623,
+        "p95": 1071,
+        "maximum": 1071
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    },
+    "finalExit": {
+      "buildMicros": {
+        "count": 57,
+        "p50": 134,
+        "p95": 1132,
+        "maximum": 1551
+      },
+      "rasterMicros": {
+        "count": 57,
+        "p50": 329,
+        "p95": 475,
+        "maximum": 977
+      },
+      "buildOver16667": 0,
+      "rasterOver16667": 0
+    }
+  },
+  "deliveryPhaseMismatches": 36,
+  "baselineRssBytes": 363249664,
+  "sampledMaxRssBytes": 611676160,
+  "processMaxRssBytes": 629833728,
+  "limitations": "Single Windows Profile lifecycle, real words; first two answers only. Frame distribution is not repeated-operation/device p95. RSS is sampled, not exact peak or Dart heap; process maximum includes startup/import. Engine/VM clock follows PLAN572 validation, without a per-run trace match."
+}

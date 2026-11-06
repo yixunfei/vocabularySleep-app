@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-06",
+  "productionChanges": false,
+  "native": {
+    "buildSeconds": 78.8,
+    "duration": "1:05",
+    "passed": 2,
+    "exitCode": 0
+  },
+  "pythonTests": 2,
+  "fullSuite": "Not repeated: diagnostic-only; PLAN579 1686 passed / 16 skipped",
+  "release": "Not repeated: production code unchanged from PLAN579",
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not repeated: no catalog, UI text or AppI18n changes"
+  },
+  "logs": {
+    "build\\learning-580-native.log": "adaa8e61687678000446e54bc7b949887d0a46e16c5a439b190257c3089940c3"
+  },
+  "limits": [
+    "Single Windows Profile lifecycle; not operation p95 or Android acceptance",
+    "No per-run Timeline matching; phase clock follows PLAN572 validation",
+    "Only first two answers; full queue and durable definition independently checked",
+    "Entry 7.388253s and recovery 9.760384s remain unresolved latency"
+  ]
+}
