@@ -1,0 +1,10 @@
+{
+  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\spelling619-ec29b207d78e4a0aa407203bb00c6995",
+  "buildSeconds": 82.6,
+  "testDuration": "0:45",
+  "exitCode": 1,
+  "samples": 0,
+  "failure": "Expected: 'a'\n  Actual: ''\n   Which: is different. Both strings start the same, but the actual value is missing the following trailing characters: a\n",
+  "cause": "Profile test input channel was not registered; client -1 shortcut is Debug-only.",
+  "fix": "Register/unregister tester.testTextInput as existing learning_page_profile_test does. No production code changed."
+}

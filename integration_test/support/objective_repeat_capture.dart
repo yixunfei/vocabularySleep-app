@@ -1,5 +1,5 @@
 import 'dart:developer' as developer;
-import 'package:flutter/material.dart' show FilledButton;
+import 'package:flutter/material.dart' show FilledButton, TextField, ValueKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/state/app_state.dart';
@@ -19,18 +19,41 @@ bool meaningReady(WidgetTester tester, Row row) =>
     find.text(row['word'] as String).evaluate().isNotEmpty &&
     enabled(tester, meaningButton(row));
 
-Future<void> captureRepeatedMeanings({
+Finder spellingInput() => find.byKey(const ValueKey('practice-spelling-input'));
+bool spellingReady(WidgetTester tester, Row row) {
+  final field = spellingInput();
+  return field.evaluate().length == 1 &&
+      tester.widget<TextField>(field).enabled == true &&
+      tester.widget<TextField>(field).controller!.text.isEmpty &&
+      find.text(targetMeaning(row)).evaluate().isNotEmpty &&
+      enabled(tester, find.widgetWithText(FilledButton, 'Submit'));
+}
+
+Future<void> captureRepeatedObjectives({
   required WidgetTester tester,
   required AppState state,
   required Database sql,
   required LearningFrameCapture capture,
   required List<Row> targets,
   required List<Map<String, Object?>> samples,
+  bool spelling = false,
 }) async {
   final next = find.widgetWithText(FilledButton, 'Continue');
+  bool ready(Row row) =>
+      spelling ? spellingReady(tester, row) : meaningReady(tester, row);
   for (var index = 0; index < targets.length - 1; index++) {
-    expect(meaningReady(tester, targets[index]), isTrue);
-    final choice = meaningButton(targets[index]);
+    expect(ready(targets[index]), isTrue);
+    if (spelling) {
+      await tester.ensureVisible(spellingInput());
+      await tester.enterText(spellingInput(), targets[index]['word'] as String);
+      expect(
+        tester.widget<TextField>(spellingInput()).controller!.text,
+        targets[index]['word'],
+      );
+    }
+    final choice = spelling
+        ? find.widgetWithText(FilledButton, 'Submit')
+        : meaningButton(targets[index]);
     await tester.ensureVisible(choice);
     expect(choice.hitTestable(), findsOneWidget);
     final sample = <String, Object?>{
@@ -62,12 +85,11 @@ Future<void> captureRepeatedMeanings({
       sample['startMicros'] = developer.Timeline.now;
       await tester.tap(next);
       sample['tapReturnedMicros'] = watch.elapsedMicroseconds;
-      await profileUntil(
-        tester,
-        () => meaningReady(tester, targets[index + 1]),
-      );
+      await profileUntil(tester, () => ready(targets[index + 1]));
       sample['renderedMicros'] = watch.elapsedMicroseconds;
-      final target = meaningButton(targets[index + 1]);
+      final target = spelling
+          ? spellingInput()
+          : meaningButton(targets[index + 1]);
       await tester.ensureVisible(target);
       expect(target.hitTestable(), findsOneWidget);
       sample['readyMicros'] = watch.elapsedMicroseconds;

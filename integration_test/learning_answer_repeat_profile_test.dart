@@ -17,7 +17,7 @@ import 'support/learning_profile_dataset.dart';
 import 'support/learning_page_profile_support.dart';
 import 'support/learning_frame_capture.dart';
 import 'support/answer_repeat_capture.dart';
-import 'support/meaning_repeat_capture.dart';
+import 'support/objective_repeat_capture.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -32,8 +32,18 @@ void main() {
       expect(profileReal50k, isTrue);
       final requestedType =
           Platform.environment['PROFILE_QUESTION_TYPE'] ?? 'flashcard';
-      expect(['flashcard', 'meaning_choice'], contains(requestedType));
-      final meaningMode = requestedType == 'meaning_choice';
+      expect([
+        'flashcard',
+        'meaning_choice',
+        'spelling',
+      ], contains(requestedType));
+      final objectiveMode = requestedType != 'flashcard';
+      final spelling = requestedType == 'spelling';
+      if (spelling) {
+        // Profile needs the actual client ID; the Debug-only -1 shortcut is ignored.
+        tester.testTextInput.register();
+        addTearDown(tester.testTextInput.unregister);
+      }
       final dataset = await seedProfileDataset(sandbox);
       final errors = FlutterError.onError;
       application.main();
@@ -79,25 +89,38 @@ void main() {
           );
           await profileUntil(
             tester,
-            () =>
-                (meaningMode
-                    ? meaningReady(tester, targets.first)
-                    : answerEnabled(tester)) &&
-                find
-                    .text(targets.first['word'] as String)
-                    .hitTestable()
-                    .evaluate()
-                    .isNotEmpty,
+            () => spelling
+                ? spellingReady(tester, targets.first)
+                : (objectiveMode
+                          ? meaningReady(tester, targets.first)
+                          : answerEnabled(tester)) &&
+                      find
+                          .text(targets.first['word'] as String)
+                          .hitTestable()
+                          .evaluate()
+                          .isNotEmpty,
           );
         });
-        await (meaningMode ? captureRepeatedMeanings : captureRepeatedAnswers)(
-          tester: tester,
-          state: state,
-          sql: sql,
-          capture: capture,
-          targets: targets,
-          samples: samples,
-        );
+        if (objectiveMode) {
+          await captureRepeatedObjectives(
+            tester: tester,
+            state: state,
+            sql: sql,
+            capture: capture,
+            targets: targets,
+            samples: samples,
+            spelling: spelling,
+          );
+        } else {
+          await captureRepeatedAnswers(
+            tester: tester,
+            state: state,
+            sql: sql,
+            capture: capture,
+            targets: targets,
+            samples: samples,
+          );
+        }
         await capture.stage('exit', () async {
           nav.pop();
           await profileUntil(
@@ -122,6 +145,9 @@ void main() {
       } finally {
         await tester.pump(const Duration(seconds: 1));
         capture.stop();
+        if (spelling && !(tester.binding.focusedEditable?.mounted ?? false)) {
+          tester.binding.focusedEditable = null;
+        }
         await state.closePracticePersistence();
         sql.dispose();
         File(
@@ -131,7 +157,7 @@ void main() {
             ...dataset,
             ...capture.toJson(),
             'failure': failure,
-            'questionType': meaningMode ? 'meaning_choice' : 'flashcard',
+            'questionType': requestedType,
             'samples': samples,
             'expectedCount': 100,
             'initialRetainedWords': initialRetained,
@@ -146,7 +172,7 @@ void main() {
                 'consecutive answers in one full50k session. All samples including first retained. '
                 'SQL checks outside timing; pre-tap ensureVisible outside timing, objective post-response '
                 'ensureVisible inside timing. Readiness requires next identity rendered and enabled '
-                'button hit-testability. 16ms polling gives an observation upper bound. '
+                'control hit-testability. Spelling text input occurs outside timing; next field is empty/enabled. 16ms polling gives an observation upper bound. '
                 'Submission wait return is not exact commit time. No other-type/device/p95 population claim.',
           }),
         );

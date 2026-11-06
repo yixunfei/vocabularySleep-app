@@ -105,3 +105,19 @@ class MeaningValidation(unittest.TestCase):
             p['samples'][i]['feedbackReadyMicros']=100000
         # Statistics must retain all slow samples rather than trimming them.
         self.assertEqual(stats([s['feedbackReadyMicros'] for s in p['samples']])['p95Micros'],100000)
+
+
+class SpellingValidation(unittest.TestCase):
+    def test_spelling_has_separate_feedback(self):
+        p=meaning_fixture();p['questionType']='spelling'
+        result=validate_samples(p,list(range(1,102)))
+        self.assertEqual(result['questionType'],'spelling')
+        self.assertEqual(result['feedback']['count'],100)
+
+    def test_spelling_without_feedback_rejected(self):
+        p=fixture();p['questionType']='spelling'
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
+
+    def test_unknown_type_rejected(self):
+        p=meaning_fixture();p['questionType']='unknown'
+        with self.assertRaises(AssertionError):validate_samples(p,list(range(1,102)))
