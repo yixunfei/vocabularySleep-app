@@ -1,0 +1,74 @@
+{
+  "stages": [
+    {
+      "name": "reload_0",
+      "frames": 40,
+      "durationMicros": 854903,
+      "maxBuildMicros": 7332,
+      "maxRasterMicros": 1042,
+      "maxBuildStartGapMicros": 236269,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_1",
+      "frames": 38,
+      "durationMicros": 800556,
+      "maxBuildMicros": 7923,
+      "maxRasterMicros": 795,
+      "maxBuildStartGapMicros": 196522,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_2",
+      "frames": 36,
+      "durationMicros": 750578,
+      "maxBuildMicros": 4179,
+      "maxRasterMicros": 785,
+      "maxBuildStartGapMicros": 19426,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_3",
+      "frames": 41,
+      "durationMicros": 867348,
+      "maxBuildMicros": 4680,
+      "maxRasterMicros": 820,
+      "maxBuildStartGapMicros": 239324,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_4",
+      "frames": 40,
+      "durationMicros": 745162,
+      "maxBuildMicros": 4557,
+      "maxRasterMicros": 896,
+      "maxBuildStartGapMicros": 171457,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    },
+    {
+      "name": "reload_5",
+      "frames": 40,
+      "durationMicros": 855052,
+      "maxBuildMicros": 4658,
+      "maxRasterMicros": 933,
+      "maxBuildStartGapMicros": 247302,
+      "slowBuilds": 0,
+      "slowRasters": 0
+    }
+  ],
+  "matchedIds": [
+    1,
+    25001,
+    50000
+  ],
+  "sourceWords": 50000,
+  "favorites": 3,
+  "integrity": "ok",
+  "sourceSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d",
+  "limits": "Single native run, first stage warmup. Includes loading and settle; frames grouped by buildStart, not delivery. Build-start gaps include idle/scheduling and cannot prove dropped frames alone. No operation p95 or device proof."
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-06",
+  "realAndIdentityTests": 3,
+  "fullSuite": {
+    "passed": 1687,
+    "skipped": 17,
+    "duration": "4:20",
+    "exitCode": 0
+  },
+  "analysis": "4 Dart files, no issues, exit0",
+  "format": "4 files unchanged",
+  "native": {
+    "buildSeconds": 81.4,
+    "duration": "0:51",
+    "exitCode": 0,
+    "passed": 2
+  },
+  "release": {
+    "seconds": 78.4,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "No UI/catalog/AppI18n changes; not repeated"
+  },
+  "limits": [
+    "Synchronous O(n) scan retained",
+    "Single Windows page run, no causal attribution of frame-start gaps",
+    "Remaining collection rollback full-copy cost, device and broader gates retained"
+  ],
+  "logs": {
+    "build/learning-584-before.log": "40b7de7aa7b56fb0fbe25c9816d7cf13514180d280fabe06327d60990df1fcb3",
+    "build/learning-584-after.log": "b1a63ba66c7dab61e83efc6cf833c38ce3d14a196f913cda3a315e81f6c5d7e4",
+    "build/learning-584-analysis.log": "f63ee9cc32f36ecf66593dae164fc59a04b96f11f63942c3da603a34601b22a9",
+    "build/learning-584-native-analysis.log": "574d644b6577e1f75f73270786da7137128c02629cf3e388283e2624fd6e2be0",
+    "build/learning-584-full.log": "84c39e010ac38befb19744e5892c066f8ea94800502c4aa46dff05d680bd5e7e",
+    "build/learning-584-native.log": "e4cdd48c332445acb5210218239d5a6146a59063ccd9feeccf1d88221c1fcc49",
+    "build/learning-584-release.log": "31dc66b484a5ed549c5ef6133d953ae02d84b2adcf95557e799e7a7c7e2e9c6b"
+  }
+}

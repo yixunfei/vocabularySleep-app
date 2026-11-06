@@ -138,6 +138,19 @@ void main() {
         );
         expect(db.findWordIdsByCollectionKeys(7, ids, {'missing'}), isEmpty);
         expect(db.findWordIdsByCollectionKeys(7, ids, {}), isEmpty);
+        // A tail failure must release both shapes and never cache edited rows.
+        expect(
+          () =>
+              db.findWordIdsByCollectionKeys(7, [...ids, 521], {'entry:uid1'}),
+          throwsStateError,
+        );
+        sql.execute("UPDATE words SET entry_uid='changed' WHERE id=1");
+        expect(db.findWordIdsByCollectionKeys(7, ids, {'entry:uid1'}), isEmpty);
+        expect(db.findWordIdsByCollectionKeys(7, ids, {'entry:changed'}), [
+          1,
+          1,
+        ]);
+        sql.execute("UPDATE words SET entry_uid='uid1' WHERE id=1");
         expect(
           () => db.findWordIdsByCollectionKeys(7, [999], {'entry:uid1'}),
           throwsStateError,

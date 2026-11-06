@@ -64,6 +64,20 @@ void main() {
 
         expect(actual, expected);
         expect(actual, isNotEmpty);
+        final repeatedMicros = <int>[];
+        for (var round = 0; round < 9; round++) {
+          final reverse = round.isOdd;
+          final scope = reverse ? ids.reversed.toList() : ids;
+          final timer = Stopwatch()..start();
+          final found = service.findWordIdsByCollectionKeys(
+            bookId,
+            scope,
+            keys,
+          );
+          timer.stop();
+          expect(found, reverse ? expected.reversed : expected);
+          if (round > 0) repeatedMicros.add(timer.elapsedMicroseconds);
+        }
         expect(
           service.findWordIdsByCollectionKeys(bookId, ids, {'__missing544__'}),
           isEmpty,
@@ -87,6 +101,7 @@ void main() {
                   historyWatch.elapsedMicroseconds,
               'requestedKeys': keys.length,
               'matchedIds': actual,
+              'repeatedMicrosAfterOneWarmup': repeatedMicros,
               'sourceSha256': before,
               'sourceUnchanged': true,
               'scalarMatchMicrosSingleSample': watch.elapsedMicroseconds,
