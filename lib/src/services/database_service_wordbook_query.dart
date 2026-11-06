@@ -714,19 +714,21 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       query: query,
       mode: mode,
     );
+    final (prefixWhere, prefixParams) = orderedWordbookPrefixPredicate(
+      _db,
+      wordbookId,
+      '${normalizedPrefix.replaceAll('%', '\\%').replaceAll('_', '\\_')}%',
+    );
     final target = _selectOne(
       '''
       SELECT id, sort_index
       FROM words
       WHERE $whereClause
-        AND search_word_compact LIKE ?
+        AND $prefixWhere
       ORDER BY ${AppDatabaseService._wordOrderClause}
       LIMIT 1
       ''',
-      <Object?>[
-        ...params,
-        '${normalizedPrefix.replaceAll('%', '\\%').replaceAll('_', '\\_')}%',
-      ],
+      <Object?>[...params, ...prefixParams],
     );
     final targetId = (target?['id'] as num?)?.toInt();
     if (targetId == null || targetId <= 0) {
@@ -864,19 +866,21 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       query: query,
       mode: mode,
     );
+    final (prefixWhere, prefixParams) = orderedWordbookPrefixPredicate(
+      _db,
+      wordbookId,
+      '${normalizedPrefix.replaceAll('%', '\\%').replaceAll('_', '\\_')}%',
+    );
     final row = _selectOne(
       '''
       SELECT $_wordEntryFullSelectColumns
       FROM words
       WHERE $whereClause
-        AND search_word_compact LIKE ?
+        AND $prefixWhere
       ORDER BY ${AppDatabaseService._wordOrderClause}
       LIMIT 1
       ''',
-      <Object?>[
-        ...params,
-        '${normalizedPrefix.replaceAll('%', '\\%').replaceAll('_', '\\_')}%',
-      ],
+      <Object?>[...params, ...prefixParams],
     );
     if (row == null) {
       return null;

@@ -11,6 +11,7 @@ import 'package:vocabulary_sleep_app/src/services/wordbook_import_service.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_query_worker.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_search_query.dart';
 import 'package:vocabulary_sleep_app/src/services/wordbook_search_scan.dart';
+import 'package:vocabulary_sleep_app/src/utils/search_text_normalizer.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -84,6 +85,119 @@ void main() {
         .map((row) => row['id'] as int)
         .toList();
   }
+
+  test('prefix candidates preserve frozen target and rank across scopes', () {
+    for (final prefix in [
+      'dense',
+      'dense40',
+      'rare',
+      'CAFÉ',
+      '100%',
+      'under_score',
+      r'back\slash',
+      'missing',
+      '  ',
+    ]) {
+      for (final mode in ['word', 'meaning', 'fuzzy', 'all']) {
+        for (final query in ['', 'shared', 'dense']) {
+          final normalized = normalizeJumpText(prefix);
+          final plan = buildWordbookSearchSqlPlan(
+            wordbookId: bookId,
+            query: query,
+            mode: mode,
+          );
+          final rows = normalized.isEmpty
+              ? const <Row>[]
+              : sql.select(
+                  'SELECT id,sort_index FROM words WHERE ${plan.whereClause} '
+                  'AND search_word_compact LIKE ? ORDER BY sort_index,id LIMIT 1',
+                  [...plan.parameters, '$normalized%'],
+                );
+          final expectedId = rows.isEmpty ? null : rows.single['id'];
+          final expectedRank = rows.isEmpty
+              ? null
+              : sql.select(
+                  'SELECT COUNT(*) AS n FROM words WHERE ${plan.whereClause} '
+                  'AND (sort_index,id) < (?,?)',
+                  [...plan.parameters, rows.single['sort_index'], expectedId],
+                ).single['n'];
+          expect(
+            service
+                .findJumpWordByPrefix(
+                  bookId,
+                  prefix: prefix,
+                  query: query,
+                  mode: mode,
+                )
+                ?.id,
+            expectedId,
+          );
+          expect(
+            service.findSearchOffsetByPrefix(
+              bookId,
+              prefix: prefix,
+              query: query,
+              mode: mode,
+            ),
+            expectedRank,
+          );
+        }
+      }
+    }
+    expect(
+      service.findJumpWordByPrefix(
+        -1,
+        prefix: 'dense',
+        query: '',
+        mode: 'word',
+      ),
+      isNull,
+    );
+  });
+
+  test('sparse prefix probe does not freeze IDs across external changes', () {
+    const pattern = 'probeonly%';
+    final (where, params) = orderedWordbookPrefixPredicate(
+      sql,
+      bookId,
+      pattern,
+    );
+    expect(where, contains('IN (SELECT'));
+    final other = sqlite3.open(service.dbPath);
+    final originals = other.select(
+      'SELECT id,search_word_compact FROM words '
+      'WHERE wordbook_id=? ORDER BY sort_index,id LIMIT 2',
+      [bookId],
+    );
+    try {
+      for (final row in originals) {
+        other.execute('UPDATE words SET search_word_compact=? WHERE id=?', [
+          'probeonly${row['id']}',
+          row['id'],
+        ]);
+      }
+      final ids = sql
+          .select(
+            'SELECT id FROM words WHERE wordbook_id=? AND $where '
+            'ORDER BY sort_index,id',
+            [bookId, ...params],
+          )
+          .map((r) => r['id']);
+      expect(ids, originals.map((r) => r['id']));
+    } finally {
+      for (final row in originals) {
+        other.execute('UPDATE words SET search_word_compact=? WHERE id=?', [
+          row['search_word_compact'],
+          row['id'],
+        ]);
+      }
+      other.dispose();
+    }
+    expect(
+      orderedWordbookPrefixPredicate(sql, bookId, 'dense%').$1,
+      'search_word_compact LIKE ?',
+    );
+  });
 
   for (final query in [
     'dense',

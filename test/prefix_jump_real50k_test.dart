@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
+import 'package:vocabulary_sleep_app/src/services/wordbook_search_scan.dart';
 
 void main() {
   final path = Platform.environment['REAL_50K_DATABASE'];
@@ -12,6 +13,7 @@ void main() {
     final before = (await sha256.bind(source.openRead()).first).toString();
     final db = sqlite3.open(path, mode: OpenMode.readOnly);
     final samples = <Map<String, Object?>>[];
+    final sqlSamples = <Map<String, Object?>>[];
     try {
       final service = AppDatabaseService.forPracticeWriter(db, path);
       final book = db.select('SELECT DISTINCT wordbook_id FROM words').single;
@@ -78,6 +80,42 @@ void main() {
           }
         }
       }
+      for (final pattern in ['a%', 'b%', 'c%', 'missingprefix%']) {
+        const columns =
+            'id,wordbook_id,word,meaning,entry_uid,primary_gloss,'
+            'schema_version,sort_index,extension_json,entry_json,source_payload_json';
+        final originalSql =
+            'SELECT $columns FROM words WHERE wordbook_id=? '
+            'AND search_word_compact LIKE ? ORDER BY sort_index,id LIMIT 1';
+        final expected = db
+            .select(originalSql, [bookId, pattern])
+            .map((row) => Map<String, Object?>.from(row))
+            .toList();
+        for (var round = 0; round < 25; round++) {
+          for (final optimized
+              in round.isEven ? [false, true] : [true, false]) {
+            final watch = Stopwatch()..start();
+            final (where, params) = optimized
+                ? orderedWordbookPrefixPredicate(db, bookId, pattern)
+                : ('search_word_compact LIKE ?', <Object?>[pattern]);
+            final result = db.select(
+              'SELECT $columns FROM words '
+              'WHERE wordbook_id=? AND $where ORDER BY sort_index,id LIMIT 1',
+              [bookId, ...params],
+            );
+            watch.stop();
+            expect(
+              result.map((row) => Map<String, Object?>.from(row)).toList(),
+              expected,
+            );
+            sqlSamples.add({
+              'pattern': pattern,
+              'optimized': optimized,
+              'micros': watch.elapsedMicroseconds,
+            });
+          }
+        }
+      }
       expect(db.select('PRAGMA integrity_check').single.values.single, 'ok');
     } finally {
       db.dispose();
@@ -91,6 +129,7 @@ void main() {
           'sourceSha256': before,
           'unchanged': true,
           'samples': samples,
+          'sqlSamples': sqlSamples,
           'limits':
               'Host service query-path comparison, 25 alternating rounds per '
               'target. No UI, device, cold-cache or initial ID-index construction timing.',

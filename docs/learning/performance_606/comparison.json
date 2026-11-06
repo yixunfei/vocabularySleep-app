@@ -1,0 +1,218 @@
+{
+  "samples": [
+    {
+      "target": "10000",
+      "mode": "old",
+      "count": 25,
+      "p50Micros": 6014,
+      "p95Micros": 6308,
+      "maxMicros": 11886
+    },
+    {
+      "target": "10000",
+      "mode": "indexed",
+      "count": 25,
+      "p50Micros": 2914,
+      "p95Micros": 3331,
+      "maxMicros": 3373
+    },
+    {
+      "target": "10000",
+      "mode": "deferred",
+      "count": 25,
+      "p50Micros": 3376,
+      "p95Micros": 3644,
+      "maxMicros": 3749
+    },
+    {
+      "target": "25000",
+      "mode": "old",
+      "count": 25,
+      "p50Micros": 7905,
+      "p95Micros": 8151,
+      "maxMicros": 8241
+    },
+    {
+      "target": "25000",
+      "mode": "indexed",
+      "count": 25,
+      "p50Micros": 3621,
+      "p95Micros": 3782,
+      "maxMicros": 4075
+    },
+    {
+      "target": "25000",
+      "mode": "deferred",
+      "count": 25,
+      "p50Micros": 4610,
+      "p95Micros": 4916,
+      "maxMicros": 4920
+    },
+    {
+      "target": "49000",
+      "mode": "old",
+      "count": 25,
+      "p50Micros": 15786,
+      "p95Micros": 16742,
+      "maxMicros": 17411
+    },
+    {
+      "target": "49000",
+      "mode": "indexed",
+      "count": 25,
+      "p50Micros": 7089,
+      "p95Micros": 7463,
+      "maxMicros": 7604
+    },
+    {
+      "target": "49000",
+      "mode": "deferred",
+      "count": 25,
+      "p50Micros": 8997,
+      "p95Micros": 9622,
+      "maxMicros": 9793
+    },
+    {
+      "target": "a%",
+      "mode": "False",
+      "count": 25,
+      "p50Micros": 41,
+      "p95Micros": 86,
+      "maxMicros": 104
+    },
+    {
+      "target": "a%",
+      "mode": "True",
+      "count": 25,
+      "p50Micros": 68,
+      "p95Micros": 145,
+      "maxMicros": 189
+    },
+    {
+      "target": "b%",
+      "mode": "False",
+      "count": 25,
+      "p50Micros": 6583,
+      "p95Micros": 6840,
+      "maxMicros": 7193
+    },
+    {
+      "target": "b%",
+      "mode": "True",
+      "count": 25,
+      "p50Micros": 3770,
+      "p95Micros": 4034,
+      "maxMicros": 4064
+    },
+    {
+      "target": "c%",
+      "mode": "False",
+      "count": 25,
+      "p50Micros": 13210,
+      "p95Micros": 13919,
+      "maxMicros": 13992
+    },
+    {
+      "target": "c%",
+      "mode": "True",
+      "count": 25,
+      "p50Micros": 4273,
+      "p95Micros": 4783,
+      "maxMicros": 4968
+    },
+    {
+      "target": "missingprefix%",
+      "mode": "False",
+      "count": 25,
+      "p50Micros": 113987,
+      "p95Micros": 115767,
+      "maxMicros": 115918
+    },
+    {
+      "target": "missingprefix%",
+      "mode": "True",
+      "count": 25,
+      "p50Micros": 6671,
+      "p95Micros": 7062,
+      "maxMicros": 7148
+    }
+  ],
+  "baselinePlan605": {
+    "samples": [
+      {
+        "index": 10000,
+        "mode": "old",
+        "count": 25,
+        "p50Micros": 47015,
+        "p95Micros": 51106,
+        "maxMicros": 53400
+      },
+      {
+        "index": 10000,
+        "mode": "indexed",
+        "count": 25,
+        "p50Micros": 23390,
+        "p95Micros": 24884,
+        "maxMicros": 24951
+      },
+      {
+        "index": 10000,
+        "mode": "deferred",
+        "count": 25,
+        "p50Micros": 23753,
+        "p95Micros": 24656,
+        "maxMicros": 24836
+      },
+      {
+        "index": 25000,
+        "mode": "old",
+        "count": 25,
+        "p50Micros": 114212,
+        "p95Micros": 117178,
+        "maxMicros": 117375
+      },
+      {
+        "index": 25000,
+        "mode": "indexed",
+        "count": 25,
+        "p50Micros": 56752,
+        "p95Micros": 57813,
+        "maxMicros": 58532
+      },
+      {
+        "index": 25000,
+        "mode": "deferred",
+        "count": 25,
+        "p50Micros": 57480,
+        "p95Micros": 59635,
+        "maxMicros": 59974
+      },
+      {
+        "index": 49000,
+        "mode": "old",
+        "count": 25,
+        "p50Micros": 242005,
+        "p95Micros": 280179,
+        "maxMicros": 280454
+      },
+      {
+        "index": 49000,
+        "mode": "indexed",
+        "count": 25,
+        "p50Micros": 118963,
+        "p95Micros": 135406,
+        "maxMicros": 143451
+      },
+      {
+        "index": 49000,
+        "mode": "deferred",
+        "count": 25,
+        "p50Micros": 121091,
+        "p95Micros": 145099,
+        "maxMicros": 145651
+      }
+    ],
+    "limits": "Host service query-path comparison, 25 alternating rounds per target. No UI, device, cold-cache or initial ID-index construction timing."
+  },
+  "limits": "Host query/service timing. old/indexed/deferred compare pipelines on current implementation; prior product baseline is PLAN605. SQL false/true compares frozen original predicate and optimized plan on same run. Not native page latency."
+}

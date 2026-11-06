@@ -1,0 +1,1132 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "unchanged": true,
+  "samples": [
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 11914
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3068
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3537
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3410
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2951
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6094
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6238
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2943
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3374
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3461
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2903
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6294
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6028
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3261
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3395
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3339
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2874
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 5969
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6217
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2879
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3343
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3337
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3032
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6286
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6154
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2898
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3372
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3352
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3040
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6167
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6165
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2838
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3291
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3348
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3250
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6278
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 5890
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3174
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3329
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3509
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2867
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 5992
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6076
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2903
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3427
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3251
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2913
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6082
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6079
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2877
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3515
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3288
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2850
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6116
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6517
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2913
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3286
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3530
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2901
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 5937
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6098
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2882
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3293
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3334
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2834
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 5946
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6008
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3226
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3356
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3301
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 2842
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 5978
+    },
+    {
+      "index": 10000,
+      "mode": "old",
+      "micros": 6242
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "micros": 3012
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "micros": 3280
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7972
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3659
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4798
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4897
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3664
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 8035
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7988
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3721
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4598
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4574
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3759
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7911
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7894
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3618
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4932
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4559
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3591
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7978
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7883
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3591
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4626
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4616
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3677
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 8197
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7859
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3736
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4574
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4562
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3596
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7818
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7998
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3564
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4814
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4588
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3553
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 8212
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 8293
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3654
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4737
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4636
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3823
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7889
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7952
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3656
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4543
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4682
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3555
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7807
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7876
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3604
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4678
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4938
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3849
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7912
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7931
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3749
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4531
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4545
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3653
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 8066
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 8144
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3573
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4691
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4535
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3564
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7858
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7823
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3574
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4667
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4597
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3563
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7993
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "micros": 7953
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "micros": 3823
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "micros": 4624
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 16456
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7118
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8971
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9083
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7194
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15470
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 16149
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7399
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9168
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9124
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7177
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 17612
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15840
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7264
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8842
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9254
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7359
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15440
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15677
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7267
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8918
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8958
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7412
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15490
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15915
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7074
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8879
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8893
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 6988
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15686
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15537
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7151
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8995
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8796
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7159
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15627
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15757
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 6964
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8954
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9196
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7009
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15515
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15808
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 6976
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8825
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9015
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7522
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15614
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15222
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7099
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8820
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9390
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7224
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15525
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 16291
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7011
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9094
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8968
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7286
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15646
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15599
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7119
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9028
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8761
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7002
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15993
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 16350
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 6973
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9007
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 9576
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 6992
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15515
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "micros": 15544
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "micros": 7289
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "micros": 8793
+    }
+  ],
+  "limits": "Host service query-path comparison, 25 alternating rounds per target. No UI, device, cold-cache or initial ID-index construction timing."
+}
