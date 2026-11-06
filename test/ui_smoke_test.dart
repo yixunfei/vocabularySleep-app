@@ -5898,11 +5898,8 @@ void main() {
         );
       });
 
-      await _pumpPage(
-        tester,
-        state: _FakeAppState.sample(words: words, uiLanguage: 'en'),
-        child: const LibraryPage(),
-      );
+      final state = _FakeAppState.sample(words: words, uiLanguage: 'en');
+      await _pumpPage(tester, state: state, child: const LibraryPage());
 
       await tester.tap(find.text('Prefix jump'));
       await tester.pumpAndSettle();
@@ -5911,6 +5908,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Zulu 25'), findsOneWidget);
+      expect(state.prefixOffsetLookups, 0);
     });
 
     testWidgets('data management page wires delete user data action', (
@@ -8131,9 +8129,12 @@ class _FakeAppState extends ChangeNotifier
 
   @override
   int? findVisibleWordOffsetByPrefix(String prefix) {
+    prefixOffsetLookups++;
     final index = AppState.findJumpIndexByPrefix(_visibleWords, prefix);
     return index < 0 ? null : index;
   }
+
+  int prefixOffsetLookups = 0;
 
   @override
   int? findVisibleWordOffsetByInitial(String initial) {

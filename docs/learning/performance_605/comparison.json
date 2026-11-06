@@ -1,0 +1,77 @@
+{
+  "samples": [
+    {
+      "index": 10000,
+      "mode": "old",
+      "count": 25,
+      "p50Micros": 47015,
+      "p95Micros": 51106,
+      "maxMicros": 53400
+    },
+    {
+      "index": 10000,
+      "mode": "indexed",
+      "count": 25,
+      "p50Micros": 23390,
+      "p95Micros": 24884,
+      "maxMicros": 24951
+    },
+    {
+      "index": 10000,
+      "mode": "deferred",
+      "count": 25,
+      "p50Micros": 23753,
+      "p95Micros": 24656,
+      "maxMicros": 24836
+    },
+    {
+      "index": 25000,
+      "mode": "old",
+      "count": 25,
+      "p50Micros": 114212,
+      "p95Micros": 117178,
+      "maxMicros": 117375
+    },
+    {
+      "index": 25000,
+      "mode": "indexed",
+      "count": 25,
+      "p50Micros": 56752,
+      "p95Micros": 57813,
+      "maxMicros": 58532
+    },
+    {
+      "index": 25000,
+      "mode": "deferred",
+      "count": 25,
+      "p50Micros": 57480,
+      "p95Micros": 59635,
+      "maxMicros": 59974
+    },
+    {
+      "index": 49000,
+      "mode": "old",
+      "count": 25,
+      "p50Micros": 242005,
+      "p95Micros": 280179,
+      "maxMicros": 280454
+    },
+    {
+      "index": 49000,
+      "mode": "indexed",
+      "count": 25,
+      "p50Micros": 118963,
+      "p95Micros": 135406,
+      "maxMicros": 143451
+    },
+    {
+      "index": 49000,
+      "mode": "deferred",
+      "count": 25,
+      "p50Micros": 121091,
+      "p95Micros": 145099,
+      "maxMicros": 145651
+    }
+  ],
+  "limits": "Host service query-path comparison, 25 alternating rounds per target. No UI, device, cold-cache or initial ID-index construction timing."
+}

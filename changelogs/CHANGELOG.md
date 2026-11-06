@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased-PLAN_605-PREFIX-TARGET-REUSE] - 2026-11-06
+
+- Library前缀跳转复用已选目标进行定位，移除相同前缀的预查找/排名；已加载整书/搜索使用完整ID索引，未加载无搜索词库按稳定ID查排名，修复该状态原先从空词表得到null位置。匹配/当前词/失败提示不变，不新增缓存或整库hydrate。
+- 7项prefix专项覆盖未加载/已加载/搜索、缺失匹配保持当前词、跨书拒绝和实际窄屏页面跳转；真实50k三目标各25轮×三路径，目标/排名及源库SHA一致。49k目标查询p95旧280.179ms、Indexed135.406ms、未加载145.099ms；宿主对照不包含ID索引首建/UI/真机，剩余单次扫描仍约120ms同步成本，不称主线程问题全部解决。
+- 全量1760通过21条件跳过（4:51）、5文件分析0 error/0 warning与35条既有info、格式/diff、Windows Release75.4秒通过。新增测试括号info已修。i18n新增/退休0，audit16479/1075全部一致；维护3520未引用/417旧source/15ready/fatal0，旧helper与插值0匹配，未清历史债务。
+- 下一步先验证前缀查找能否用现有覆盖索引限制候选，再评估只读worker及词书/查询代次/页面退出保护。537窗口与538相邻游标保持，首次任意OFFSET、完整恢复/冷绘制/内存/真机门禁未完成。范围/schema/版本不变；见PLAN_605/performance_605。
+
 ## [Unreleased-PLAN_604-SNAPSHOT-WORKER-TIMINGS] - 2026-11-06
 
 - 显式Trace模式将worker实际操作起止时间随成功结果回传，由存活主isolate发Extension事件，driver保存独立记录；不等待日志刷新、不伪造Timeline事件、不含路径/凭据/词条内容。默认/Release保持原String结果路径，无全局诊断缓存，失败传播与备份安全语义不变。

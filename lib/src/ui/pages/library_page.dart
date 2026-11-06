@@ -483,9 +483,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     );
     if (!mounted || prefix == null || prefix.trim().isEmpty) return;
     final normalizedPrefix = prefix.trim();
-    final targetIndex = state.findVisibleWordOffsetByPrefix(normalizedPrefix);
     final success = state.jumpByPrefix(normalizedPrefix);
     if (success) {
+      final target = state.currentWord;
+      final targetIndex = target == null
+          ? null
+          : state.findVisibleWordOffsetForEntry(target);
       if (targetIndex != null) {
         _scrollToIndex(targetIndex);
       }

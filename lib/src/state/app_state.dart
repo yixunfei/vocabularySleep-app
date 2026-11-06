@@ -1228,7 +1228,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       return null;
     }
     final wordId = entry.id;
-    if (_searchQuery.trim().isEmpty || wordId == null || wordId <= 0) {
+    if ((_searchQuery.trim().isEmpty && selectedWordbookLoaded) ||
+        wordId == null ||
+        wordId <= 0) {
       final index = _indexOfWordEntry(visibleWords, entry);
       return index < 0 ? null : index;
     }

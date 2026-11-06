@@ -23,6 +23,24 @@ class _ReloadRepository extends DatabaseWordbookRepository {
   int wholeBookReads = 0;
   int idPageReads = 0;
   int historyQueries = 0;
+  int rankQueries = 0;
+
+  @override
+  int? findSearchOffsetByWordId(
+    int wordbookId, {
+    required int wordId,
+    required String query,
+    required String mode,
+  }) {
+    rankQueries++;
+    return super.findSearchOffsetByWordId(
+      wordbookId,
+      wordId: wordId,
+      query: query,
+      mode: mode,
+    );
+  }
+
   bool failCollectionWrite = false;
 
   @override
@@ -606,6 +624,43 @@ void main() {
     await first;
     expect(playback.prepareCalls, 1);
   });
+
+  for (final scope in ['deferred', 'loaded', 'search']) {
+    test('prefix target position uses bounded $scope scope', () async {
+      if (scope == 'loaded') await state.loadSelectedWordbook();
+      if (scope == 'search') {
+        state.setSearchMode(SearchMode.word);
+        await state.setSearchQuery('entry19');
+      }
+      repository.idPageReads = 0;
+      repository.rankQueries = 0;
+      final wholeReads = repository.wholeBookReads;
+      expect(state.jumpByPrefix('entry1999'), isTrue);
+      final target = state.currentWord!;
+      expect(target.word, 'entry1999');
+      expect(
+        state.findVisibleWordOffsetForEntry(target),
+        scope == 'search' ? 110 : 1999,
+      );
+      expect(repository.rankQueries, scope == 'deferred' ? 1 : 0);
+      expect(repository.wholeBookReads, wholeReads);
+      expect(repository.idPageReads, lessThanOrEqualTo(1));
+      expect(state.jumpByPrefix('absent-prefix'), isFalse);
+      expect(state.currentWord!.id, target.id);
+      expect(
+        state.findVisibleWordOffsetForEntry(
+          WordEntry(
+            id: target.id,
+            wordbookId: -1,
+            word: target.word,
+            meaning: '',
+            fields: const [],
+          ),
+        ),
+        isNull,
+      );
+    });
+  }
 
   test('catalog refresh retains deferred state', () async {
     await state.refreshBuiltInWordbookCatalog();
