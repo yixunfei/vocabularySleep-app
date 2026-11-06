@@ -403,7 +403,23 @@ const Set<String> _contentKeyAliases = <String>{
   'body',
 };
 
+final _fieldKeyResults = <String, String>{};
+final _simpleFieldKey = RegExp(r'^[\u4e00-\u9fff_a-zA-Z0-9-]+$');
+final _invalidFieldKeyCharacters = RegExp(r'[^a-z0-9\u4e00-\u9fff]+');
+final _fieldKeyEdgeUnderscores = RegExp(r'^_+|_+$');
+
 String normalizeFieldKey(String rawKey) {
+  // Retain only short immutable inputs; bound memory independently of the book.
+  if (rawKey.length > 256) return _normalizeFieldKeyUncached(rawKey);
+  final cached = _fieldKeyResults[rawKey];
+  if (cached != null) return cached;
+  final result = _normalizeFieldKeyUncached(rawKey);
+  if (_fieldKeyResults.length >= 128) _fieldKeyResults.clear();
+  _fieldKeyResults[rawKey] = result;
+  return result;
+}
+
+String _normalizeFieldKeyUncached(String rawKey) {
   final trimmed = rawKey.trim();
   if (trimmed.isEmpty) return '';
   final normalized = trimmed.toLowerCase();
@@ -413,12 +429,11 @@ String normalizeFieldKey(String rawKey) {
     return normalized;
   }
 
-  final simplePattern = RegExp(r'^[\u4e00-\u9fff_a-zA-Z0-9-]+$');
-  if (simplePattern.hasMatch(trimmed)) return trimmed;
+  if (_simpleFieldKey.hasMatch(trimmed)) return trimmed;
 
   final sanitized = normalized
-      .replaceAll(RegExp(r'[^a-z0-9\u4e00-\u9fff]+'), '_')
-      .replaceAll(RegExp(r'^_+|_+$'), '');
+      .replaceAll(_invalidFieldKeyCharacters, '_')
+      .replaceAll(_fieldKeyEdgeUnderscores, '');
   return sanitized.isNotEmpty ? sanitized : trimmed;
 }
 

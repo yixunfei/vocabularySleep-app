@@ -1,0 +1,55 @@
+{
+  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
+  "sourceUnchanged": true,
+  "samples": [
+    {
+      "copyMap": true,
+      "sqlMicros": 395993,
+      "copyMicros": 36337,
+      "decodeMicros": 2238961,
+      "fieldsMicros": 98366,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+    },
+    {
+      "copyMap": false,
+      "sqlMicros": 387578,
+      "copyMicros": 0,
+      "decodeMicros": 2246186,
+      "fieldsMicros": 93938,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+    },
+    {
+      "copyMap": false,
+      "sqlMicros": 365721,
+      "copyMicros": 0,
+      "decodeMicros": 2194046,
+      "fieldsMicros": 86103,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+    },
+    {
+      "copyMap": true,
+      "sqlMicros": 375451,
+      "copyMicros": 37889,
+      "decodeMicros": 2218061,
+      "fieldsMicros": 82177,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+    },
+    {
+      "copyMap": true,
+      "sqlMicros": 350132,
+      "copyMicros": 31942,
+      "decodeMicros": 2193786,
+      "fieldsMicros": 92022,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+    },
+    {
+      "copyMap": false,
+      "sqlMicros": 361049,
+      "copyMicros": 0,
+      "decodeMicros": 2202707,
+      "fieldsMicros": 87205,
+      "fullContentSha256": "5e2103c88123702583fcb6eb78012ac493506d0fa341b716b90b8810df7dbffa"
+    }
+  ],
+  "limits": "Host stages with per-word timing overhead; warm OS cache, three alternating samples per mode, not native page latency or p95."
+}

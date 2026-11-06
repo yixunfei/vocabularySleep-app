@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-06",
+  "targetTests": 34,
+  "realFullContentPasses": 6,
+  "fullSuite": {
+    "passed": 1687,
+    "skipped": 17,
+    "duration": "4:17",
+    "exitCode": 0
+  },
+  "analysis": "3 files, no issues, exit0",
+  "format": "3 files unchanged",
+  "native": {
+    "buildSeconds": 82.3,
+    "duration": "1:03",
+    "exitCode": 0
+  },
+  "release": {
+    "seconds": 78.7,
+    "exitCode": 0
+  },
+  "i18n": {
+    "added": 0,
+    "retired": 0,
+    "audit": "Not repeated: no UI/catalog/AppI18n changes"
+  },
+  "decision": "Keep bounded exact field-key reuse for measured host decoding improvement; native recovery latency did not improve.",
+  "limits": [
+    "Single Windows native lifecycle is not p95 or device acceptance",
+    "Host decode median improved; end-to-end recovery did not",
+    "No UI/schema/domain/version change; Android/IME/TTS/real AI and remaining scan/scroll work retained"
+  ],
+  "logs": {
+    "build/learning-583-target.log": "c874e734a11c4ddb49d84a8cd974b3381342185274860ec6ce60db427f631d4c",
+    "build/learning-583-real.log": "bb43a951430ffe220d0695c43b4d49cb3179374690c0f46dedccc2cc77301fbf",
+    "build/learning-583-analysis.log": "db82db67aef7446b708cf0d22cc98f8e35b07bd35a929d1f7d75bb4849415900",
+    "build/learning-583-full.log": "7f3079581fe298581fd0628462a6af0a1a9ea8d81f7b8e27b76810d8b4e8a221",
+    "build/learning-583-native.log": "1353fc5915ed52a1feda4b5f9b4b962ebb5ac32f6eb7abf36038f9923eda96bb",
+    "build/learning-583-release.log": "112db8a57f432220ceca7b84e33864d776422623686922969b239fb3f7751ef1"
+  }
+}
