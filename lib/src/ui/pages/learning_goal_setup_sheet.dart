@@ -278,7 +278,16 @@ class _LearningGoalSetupSheetState extends State<LearningGoalSetupSheet> {
       targetWordCount: _readNumber(_targetController),
       deadline: preserveDeadline
           ? existing.deadline
-          : now.add(Duration(days: days)),
+          : DateTime(
+              now.year,
+              now.month,
+              now.day + days,
+              now.hour,
+              now.minute,
+              now.second,
+              now.millisecond,
+              now.microsecond,
+            ),
       createdAt: existing?.createdAt ?? now,
       dailyNewQuota: _newWordsEnabled ? _readNumber(_quotaController) : 0,
       dailyReviewLimit: reviewLimit,

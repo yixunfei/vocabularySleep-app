@@ -75,8 +75,7 @@ extension _AppStatePractice on AppState {
       if (isTaskEntry(entry)) {
         continue;
       }
-      await toggleTaskWord(entry);
-      added += 1;
+      if (await _changeTaskWord(entry, addOnly: true)) added += 1;
     }
     return added;
   }
@@ -91,7 +90,7 @@ extension _AppStatePractice on AppState {
         continue;
       }
       await toggleFavorite(entry);
-      added += 1;
+      if (isFavoriteEntry(entry)) added += 1;
     }
     return added;
   }

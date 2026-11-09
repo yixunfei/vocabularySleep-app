@@ -40,7 +40,7 @@ void main() {
   });
 
   group('LearningGoal.remainingDays', () {
-    test('counts natural days including today', () {
+    test('counts the calendar date difference', () {
       // 10/7 → 10/31 共 24 天。
       expect(_goal().remainingDays(now), 24);
     });
@@ -60,6 +60,12 @@ void main() {
 
     test('returns zero when goal already met', () {
       expect(_goal(target: 100).dailyNewTarget(now, 100), 0);
+    });
+
+    test('paused new-word quota stays zero before and after the deadline', () {
+      final goal = _goal(dailyNewQuota: 0);
+      expect(goal.dailyNewTarget(now, 0), 0);
+      expect(goal.dailyNewTarget(DateTime(2026, 11, 1), 0), 0);
     });
 
     test('piles remaining onto today when past deadline', () {

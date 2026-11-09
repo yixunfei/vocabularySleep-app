@@ -352,6 +352,29 @@ void main() {
     expect(repository.idPageReads, lessThanOrEqualTo(1));
   });
 
+  test('concurrent task additions only add one copy', () async {
+    final target = database.getWordsLite(book.id, limit: 1).single;
+    final added = await Future.wait([
+      state.addPracticeWordsToTask([target]),
+      state.addPracticeWordsToTask([target]),
+    ]);
+    expect(added, unorderedEquals([0, 1]));
+    expect(state.isTaskEntry(target), isTrue);
+    final taskBook = state.wordbooks.singleWhere(
+      (b) => b.path == 'builtin:task',
+    );
+    expect(database.getWords(taskBook.id).single.word, target.word);
+  });
+
+  test('collection add counts exclude rolled-back writes', () async {
+    final target = database.getWordsLite(book.id, limit: 1).single;
+    repository.failCollectionWrite = true;
+    expect(await state.addPracticeWordsToTask([target]), 0);
+    expect(await state.addPracticeWordsToFavorites([target]), 0);
+    expect(state.isTaskEntry(target), isFalse);
+    expect(state.isFavoriteEntry(target), isFalse);
+  });
+
   test(
     'sparse task and favorite caches decode only matched pages and invalidate',
     () async {

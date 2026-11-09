@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vocabulary_sleep_app/src/i18n/app_i18n.dart';
@@ -10,9 +12,13 @@ class VisibilityPlanState extends ChangeNotifier implements AppState {
   int reads = 0;
   int revision = 0;
   bool fail = false;
+  Completer<void>? readGate;
   @override
-  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async =>
-      learningTodayPlan(now: now);
+  Future<LearningTodayPlan?> learningTodayPlanAsync({DateTime? now}) async {
+    final plan = learningTodayPlan(now: now);
+    await readGate?.future;
+    return plan;
+  }
 
   @override
   LearningTodayPlan? learningTodayPlan({DateTime? now}) {
@@ -36,6 +42,52 @@ class VisibilityPlanState extends ChangeNotifier implements AppState {
 }
 
 void main() {
+  testWidgets('a dialog blocks launching an in-flight plan', (tester) async {
+    final state = VisibilityPlanState();
+    final navigator = GlobalKey<NavigatorState>();
+    var launched = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        home: Scaffold(
+          body: PracticeTodayPlanCard(
+            state: state,
+            i18n: AppI18n('en'),
+            onStart: (_) => launched = true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(PracticeTodayPlanCard));
+    final gate = state.readGate = Completer<void>();
+    await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+    await tester.pump();
+    final reads = state.reads;
+    showDialog<void>(
+      context: context,
+      builder: (_) => const AlertDialog(title: Text('cover')),
+    );
+    await tester.pumpAndSettle();
+    state.readGate = null;
+    gate.complete();
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(minutes: 1));
+    expect(state.reads, reads);
+    final button = tester.widget<FilledButton>(
+      find.byKey(const ValueKey('practice-today-start')),
+    );
+    expect(button.onPressed, isNull);
+    expect(launched, isFalse);
+    navigator.currentState!.pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+    await tester.pumpAndSettle();
+    expect(launched, isTrue);
+    await tester.pumpWidget(const SizedBox());
+    state.dispose();
+  });
+
   testWidgets(
     'opaque route suppresses hidden reads and return refreshes launch',
     (tester) async {

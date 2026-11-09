@@ -2332,18 +2332,23 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> toggleTaskWord(WordEntry word) async {
+    await _changeTaskWord(word);
+  }
+
+  Future<bool> _changeTaskWord(WordEntry word, {bool addOnly = false}) async {
     do {
-      if (!await _prepareTaskMutation()) return;
+      if (!await _prepareTaskMutation()) return false;
     } while (_taskMutationNeedsRetry);
-    if (_disposed) return;
+    if (_disposed) return false;
     final taskBook = _wordbooks
         .where((item) => item.path == 'builtin:task')
         .cast<Wordbook?>()
         .firstOrNull;
-    if (taskBook == null) return;
+    if (taskBook == null) return false;
 
     final referenceKey = word.collectionReferenceKey;
     final wasTaskWord = _taskWords.contains(referenceKey);
+    if (addOnly && wasTaskWord) return false;
     final previousTaskWords = Set<String>.from(_taskWords);
     final previousWordbooks = List<Wordbook>.from(_wordbooks);
     final previousSelectedWordbook = _selectedWordbook;
@@ -2376,6 +2381,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _refreshSelectedSpecialWordbook(taskBook);
       _persistSpecialWordSet('taskWords', _taskWords);
       _notifyStateChanged();
+      return true;
     } catch (error) {
       _taskWords = previousTaskWords;
       _persistSpecialWordSet('taskWords', _taskWords);
@@ -2391,6 +2397,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         params: <String, Object?>{'error': error},
       );
       _notifyStateChanged();
+      return false;
     }
   }
 

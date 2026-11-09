@@ -221,8 +221,11 @@ extension _AppStatePracticeCommit on AppState {
 
   Future<bool> _prepareTaskMutation() async {
     try {
-      await _recoverPracticeTasks();
       await waitForPracticeSubmission();
+      if (_practiceRepository is DatabasePracticeRepository &&
+          _practiceRepository.hasPendingPracticeTasks) {
+        await _recoverPracticeTasks();
+      }
       return !_disposed;
     } catch (error, stack) {
       _log.e(

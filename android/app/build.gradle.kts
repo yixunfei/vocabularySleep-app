@@ -119,6 +119,17 @@ android {
     // 也不再保留 universal APK：双 ABI 合包体积约 166MB，不可接受。
 }
 
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val platforms = providers.gradleProperty("target-platform").orNull?.split(",")
+        // Native plugins can contribute x86_64 libraries even when Flutter
+        // only builds ARM. A bundle must not advertise an ABI without libapp.
+        if (platforms != null && "android-x64" !in platforms) {
+            variant.packaging.jniLibs.excludes.add("**/x86_64/*.so")
+        }
+    }
+}
+
 flutter {
     source = "../.."
 }

@@ -9,7 +9,11 @@
 - **前置设计**：[`PLAN_452`](./PLAN_452_学习与练习模块专业化扩展设计方案.md)
 - **开发基线**：[`LEARNING_PRACTICE_DEVELOPMENT_GUIDE`](../docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)
 
-## 当前进度（2026-11-06，继续开发从这里开始）
+## 当前进度（2026-11-09，继续开发从这里开始）
+
+[PLAN_628](PLAN_628_学习练习复核与版本发布.md) 复核学习和练习关键链路，修复并发追加任务词、批量写入失败误计数、被弹窗遮挡时的今日练习启动，以及目标日期和暂停配额边界。Flutter 专项 105、全量 1801（26 项条件跳过）、Node 24、Python 70 通过。v1.0.3 发布验收见该计划。真实 Android 设备的交互和性能仍待独立验证，旧数据迁移仍暂停。
+
+### 2026-11-06 基线
 
 PLAN_627已校准[原真机采样SOP](../docs/learning/LEARNING_PRACTICE_DEVICE_PROFILING_SOP.md)：修正Release/Profile混用，区分首页实际就绪、客观反馈/Continue、嵌套事务、观测峰值与设备余量；补数据隔离和真实交互步骤。[只读前置检查](../docs/learning/device_preflight_20261106.json)确认素材SHA/构建参数/引用有效，ADB为空，未安装或设备运行。
 

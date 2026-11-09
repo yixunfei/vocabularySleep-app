@@ -87,7 +87,9 @@ class _StudyPracticeEntryBodyState extends State<_StudyPracticeEntryBody>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _tickerVisible = TickerMode.valuesOf(context).enabled;
+    final tickerEnabled = TickerMode.valuesOf(context).enabled;
+    final routeCurrent = ModalRoute.isCurrentOf(context) ?? true;
+    _tickerVisible = tickerEnabled && routeCurrent;
     _loader.setVisible(_tickerVisible && _appActive);
   }
 

@@ -35,10 +35,10 @@ class LearningGoal {
 
   bool get isValid => targetWordCount > 0 && deadline.isAfter(createdAt);
 
-  /// 剩余自然日数（含今天）；已过期返回 0。
+  /// 从今天到期限的自然日差；期限当天及之后返回 0。
   int remainingDays(DateTime now) {
-    final today = DateTime(now.year, now.month, now.day);
-    final end = DateTime(deadline.year, deadline.month, deadline.day);
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final end = DateTime.utc(deadline.year, deadline.month, deadline.day);
     final days = end.difference(today).inDays;
     return days < 0 ? 0 : days;
   }
@@ -46,6 +46,7 @@ class LearningGoal {
   /// 为达成目标每日需要新学的词数（按剩余天数均摊剩余词数）。
   /// [masteredCount] 是当前已达到掌握态的词数。
   int dailyNewTarget(DateTime now, int masteredCount) {
+    if (targetWordCount <= 0 || dailyNewQuota <= 0) return 0;
     final remaining = (targetWordCount - masteredCount)
         .clamp(0, targetWordCount)
         .toInt();
@@ -58,7 +59,7 @@ class LearningGoal {
     }
     final perDay = (remaining / days).ceil();
     // 不超过用户设定的每日新词配额。
-    return dailyNewQuota > 0 && perDay > dailyNewQuota ? dailyNewQuota : perDay;
+    return perDay > dailyNewQuota ? dailyNewQuota : perDay;
   }
 
   /// 目标完成度 0.0-1.0。

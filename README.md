@@ -8,7 +8,7 @@
 
 ## 下载与平台
 
-当前版本：**v1.0.2（build 3）**。本次发行提供 Android 与 Windows 安装产物。
+当前版本：**v1.0.3（build 4）**。本次发行提供 Android 与 Windows 安装产物。
 
 | 平台 / 文件 | 使用方式 |
 | --- | --- |
@@ -19,7 +19,7 @@
 | Web | 仅有受限的平台入口与适配验证，不是完整应用，本次不发布 |
 | iOS / macOS / Linux | 未纳入本次构建和发行验证 |
 
-**Android 升级：v1.0.2 沿用 v1.0.1 的签名证书，可覆盖升级 v1.0.1。v1.0.0 及更早版本使用旧证书，需要先导出数据备份，再卸载旧版、安装新版并恢复备份；未备份的本地数据可能随卸载丢失。Windows 不受此签名差异影响。**
+**Android 升级：v1.0.3 沿用 v1.0.1 和 v1.0.2 的签名证书，可覆盖升级这两个版本。v1.0.0 及更早版本使用旧证书，需要先导出数据备份，再卸载旧版、安装新版并恢复备份；未备份的本地数据可能随卸载丢失。Windows 不受此签名差异影响。**
 
 Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redist.x64.exe)。若启动提示缺少 `MSVCP140.dll` 或 `VCRUNTIME140.dll`，请安装运行库后重试。
 
@@ -54,6 +54,12 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 ### Windows 实机界面
 
 ![v1.0.1 Windows 工具箱](screenshots/windows-toolbox.png)
+
+## v1.0.3 更新重点
+
+- 学习与练习加入词本目标、每日计划、七日复习预览及可恢复练习会话。
+- 词库窗口化加载，减少大词库分页、首页和连续答题的等待。
+- 修复重复加入任务词、收藏失败误报、弹窗期间误启动今日练习以及目标日期计算。
 
 ## v1.0.2 更新重点
 
@@ -105,11 +111,11 @@ flutter run -d <device-id>
 ## 构建发行产物
 
 ```powershell
-.\scripts\build.ps1 -Target windows -BuildName 1.0.2 -BuildNumber 3
-.\scripts\build.ps1 -Target android-apk,android-appbundle -BuildName 1.0.2 -BuildNumber 3
+.\scripts\build.ps1 -Target windows -BuildName 1.0.3 -BuildNumber 4
+.\scripts\build.ps1 -Target android-apk,android-appbundle -BuildName 1.0.3 -BuildNumber 4
 ```
 
-产物目录为 `dist/windows/`、`dist/android-apk/` 和 `dist/android-appbundle/`。v1.0.2 发布附件另汇总在本机 `dist/release-1.0.2/`，包含双 ABI APK、AAB、Windows ZIP 和 `SHA256SUMS.txt`；这些产物不提交到 Git。APK 使用 `--split-per-abi --target-platform android-arm,android-arm64`；Windows 发行需要压缩完整输出目录。
+产物目录为 `dist/windows/`、`dist/android-apk/` 和 `dist/android-appbundle/`。v1.0.3 发布附件另汇总在本机 `dist/release-1.0.3/`，包含双 ABI APK、AAB、Windows ZIP 和 `SHA256SUMS.txt`；这些产物不提交到 Git。APK 使用 `--split-per-abi --target-platform android-arm,android-arm64`；Windows 发行需要压缩完整输出目录。
 
 Android release 必须配置正式签名。将以下配置保存在被 Git 忽略的 `android/key.properties` 中，其中 `storeFile` 相对 `android/app/` 解析：
 
