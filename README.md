@@ -4,7 +4,7 @@
 
 把词汇学习、练习、专注、睡眠支持与日常工具放进一个本地优先的 Flutter 应用。你可以听词本、练习记忆、管理专注任务，也可以在工具箱里使用舒缓声音、呼吸训练、生活工具和加密工具；不需要的模块可以关闭。
 
-[下载最新版本](https://github.com/yixunfei/vocabularySleep-app/releases/latest) · [更新记录](changelogs/CHANGELOG.md) · [提交问题](https://github.com/yixunfei/vocabularySleep-app/issues)
+[下载最新版本](https://github.com/yixunfei/vocabularySleep-app/releases/latest) · [更新记录](CHANGELOG.md) · [提交问题](https://github.com/yixunfei/vocabularySleep-app/issues)
 
 ## 下载与平台
 
@@ -61,7 +61,7 @@
 - Android 改为 ARM64 / ARMv7 分包，减少只使用一种架构时的下载体积。
 - 更新国际化文案、精简未使用 catalog key，并整理原生与 Web 平台入口。
 
-详细修复与验证记录见 [CHANGELOG](changelogs/CHANGELOG.md)。
+各版本的发行说明见 [CHANGELOG](CHANGELOG.md)。
 
 ## 数据、联网与凭据
 
@@ -151,7 +151,7 @@ android/、windows/                            本次发行平台工程
 scripts/                                      开发、构建、校验和资源维护脚本
 test/                                         单元、Widget 与回归测试
 third_party/                                  本地维护的平台插件修补
-changelogs/                                    历史变更
+CHANGELOG.md                                  发行说明
 ```
 
 核心技术包括 Provider / ChangeNotifier、部分 Riverpod、SQLite、audioplayers、flutter_tts、sherpa_onnx、FJS / QuickJS、flutter_map 和 flutter_secure_storage。`third_party/` 中的音频、TTS、文件选择、MIDI 等 override 属于当前构建依赖，升级时需要保留或验证相应平台修补。
@@ -160,6 +160,6 @@ changelogs/                                    历史变更
 
 ## 贡献与许可
 
-提交问题时请附应用版本、操作系统、复现步骤和脱敏日志。开发前阅读 [项目说明](PROJECT_DOMAIN.md)、[模块说明](modules/README.md) 和 [变更记录](changelogs/CHANGELOG.md)。本地协作规范、设计规范和计划记录分别保存在 `AGENTS.md`、`docs/`、`plans/`，部分为本地工作材料。
+提交问题时请附应用版本、操作系统、复现步骤和脱敏日志。开发前阅读 [项目说明](PROJECT_DOMAIN.md)、[模块说明](modules/README.md) 和 [变更记录](CHANGELOG.md)。
 
 项目源码采用 [MIT License](LICENSE)。第三方依赖、媒体与数据集保留各自的许可证和使用条件。

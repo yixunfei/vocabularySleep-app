@@ -1,4 +1,4 @@
-﻿# ------------------------------
+# ------------------------------
 # Core Flutter/Dart generated files
 # ------------------------------
 .dart_tool/
@@ -117,19 +117,62 @@ vocabularySleep-app/
 # Repository-trimmed local-only project files
 # ------------------------------
 AGENTS.md
+AGENTS.override.md
 BRANCH_README.md
 CLAUDE.md
-docs/
+GEMINI.md
+.codex/
+.workbuddy-ai/
+.zcode/
+.claude/
+.opencode/
+
+# Local plans, handoffs, design reviews and iteration logs.
+/plans/
+/records/
+/changelogs/CHANGELOG.md
+/docs/STATUS.md
+/docs/plans/
+/docs/records/
+/docs/sessions/
+/docs/handoffs/
+/docs/toolbox_design/
+/docs/PROJECT_QUALITY_REVIEW_*.md
+/docs/i18n_zh_review_*.md
+/docs/i18n/I18N_PAGE_TEXT_COVERAGE.md
+/docs/i18n/I18N_TEXT_AUDIT.md
+/decisions/DECISION_TEMPLATE.md
+
+# Device evidence and profiling output. The cold comparison reads two summaries.
+/docs/learning/*_20[0-9][0-9][0-9][0-9][0-9][0-9].md
+/docs/learning/LEARNING_PRACTICE_ACCEPTANCE_EVIDENCE.md
+/docs/learning/LEARNING_PRACTICE_SEARCH_INDEX_EVALUATION.md
+/docs/learning/*HANDOFF*.md
+/docs/learning/device_preflight_*.json
+/docs/learning/accessibility_*/
+/docs/learning/android_*/
+/docs/learning/windows_*/
+/docs/learning/verification_*/
+/docs/learning/performance_*/*.json
+/docs/learning/performance_*/*.png
+/docs/learning/performance_*/*.md
+!/docs/learning/performance_586/summary.json
+!/docs/learning/performance_589/summary.json
+/docs/learning/real_50k_524/import-profile.json
+/docs/learning/real_50k_524/source-parity.json
+/docs/learning/real_50k_524/s3-*.json
+/screenshots/*
+!/screenshots/windows-toolbox.png
+
 ios/
 linux/
 macos/
-plans/
-records/
 web/
 # Windows runner sources are required to reproduce published desktop builds.
 !third_party/audioplayers_windows/windows/
 !third_party/audioplayers_windows/windows/**
 wordbooks/
+!/docs/wordbooks/
 
 # ------------------------------
 # Non-project runtime resources / large local artifacts
@@ -169,14 +212,23 @@ model_cache/
 # ------------------------------
 # Local workflow drafts / assistant artifacts
 # ------------------------------
-.claude/
-modules/focus/
-modules/sleep/
-modules/toolbox/
-plans/PLAN_02[5-9]_*.md
-plans/PLAN_0[3-9][0-9]_*.md
-records/record_02[5-9]_*.md
-records/record_0[3-9][0-9]_*.md
-records/record_024_阶段1续迁_*.md
-records/record_024_阶段234推进_*.md
-records/record_024_阶段门评估与阶段5启动.md
+/modules/focus/
+/modules/sleep/
+/modules/toolbox/*
+!/modules/toolbox/README.md
+/scripts/opencode-minimax-m27.ps1
+/scripts/opencode-model-profiles.json
+/scripts/orchestrate-opencode-models.ps1
+/scripts/fix_audio_bugs.sh
+/tool/update_calculator_i18n_plan426.js
+/tool/update_calculator_i18n_plan427.js
+__pycache__/
+
+# Unused local wordbook copies, visual references and one-off i18n intermediates.
+/dict/
+/image.png
+/image-*.png
+/logo.jpg
+/tool/r2_*
+/tool/r3_*
+/nul
