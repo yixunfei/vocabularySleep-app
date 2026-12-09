@@ -4,7 +4,7 @@
 
 把词汇学习、练习、专注、睡眠支持与日常工具放进一个本地优先的 Flutter 应用。你可以听词本、练习记忆、管理专注任务，也可以在工具箱里使用舒缓声音、呼吸训练、生活工具和加密工具；不需要的模块可以关闭。
 
-[下载最新版本](https://github.com/yixunfei/vocabularySleep-app/releases/latest) · [更新记录](changelogs/CHANGELOG.md) · [提交问题](https://github.com/yixunfei/vocabularySleep-app/issues)
+[下载最新版本](https://github.com/yixunfei/vocabularySleep-app/releases/latest) · [更新记录](CHANGELOG.md) · [提交问题](https://github.com/yixunfei/vocabularySleep-app/issues)
 
 ## 下载与平台
 
@@ -70,7 +70,7 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 - 整理源码仓库，移除未使用的词库副本、参考图与一次性翻译中间物；应用必需资源继续纳入构建，安装包通过 Release 附件分发。
 - 全量回归 **940 tests** 通过，新增 17 个边界测试；消除游戏按职责拆分，补齐质量评估与开发文档。
 
-详细修复与验证记录见 [CHANGELOG](changelogs/CHANGELOG.md)。
+各版本的发行说明见 [CHANGELOG](CHANGELOG.md)。
 
 ## 数据、联网与凭据
 
@@ -86,7 +86,7 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 
 当前发行工具链：Flutter **3.44.1**、Dart **3.12.1**；Dart SDK 约束为 `^3.12.0`。
 
-继续开发时先读 [PLAN_453 当前进度](plans/PLAN_453_学习与练习深入优化执行计划.md)，再查 [开发指南](docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)。重装复核与本轮验证见 [PLAN_479](plans/PLAN_479_重装后复核与练习生命周期收尾.md)；本机路径见 [.codex/LOCAL_ENVIRONMENT.md](.codex/LOCAL_ENVIRONMENT.md)。历史发布测试数不代表当前工作区验收结果。
+学习与练习模块的分页、会话恢复及性能采样约定见[开发指南](docs/learning/LEARNING_PRACTICE_DEVELOPMENT_GUIDE.md)。
 
 - Android：Android SDK、Command-line Tools、JDK；当前 compile / target SDK 为 36，最低 API 24。本机重装后检查为 Build Tools 36.0.0、Java 21；具体路径通过本机环境解析。
 - Windows：Visual Studio 2022 的 C++ 桌面开发工作负载、Windows SDK、CMake、NuGet。
@@ -162,7 +162,7 @@ android/、windows/                            本次发行平台工程
 scripts/                                      开发、构建、校验和资源维护脚本
 test/                                         单元、Widget 与回归测试
 third_party/                                  本地维护的平台插件修补
-changelogs/                                    历史变更
+CHANGELOG.md                                  发行说明
 ```
 
 核心技术包括 Provider / ChangeNotifier、部分 Riverpod、SQLite、audioplayers、flutter_tts、sherpa_onnx、FJS / QuickJS、flutter_map 和 flutter_secure_storage。`third_party/` 中的音频、TTS、文件选择、MIDI 等 override 属于当前构建依赖，升级时需要保留或验证相应平台修补。
@@ -171,6 +171,6 @@ changelogs/                                    历史变更
 
 ## 贡献与许可
 
-提交问题时请附应用版本、操作系统、复现步骤和脱敏日志。开发前阅读 [项目说明](PROJECT_DOMAIN.md)、[模块说明](modules/README.md) 和 [变更记录](changelogs/CHANGELOG.md)。本地协作规范、设计规范和计划记录分别保存在 `AGENTS.md`、`docs/`、`plans/`，部分为本地工作材料。
+提交问题时请附应用版本、操作系统、复现步骤和脱敏日志。开发前阅读 [项目说明](PROJECT_DOMAIN.md)、[模块说明](modules/README.md) 和 [变更记录](CHANGELOG.md)。
 
 项目源码采用 [MIT License](LICENSE)。第三方依赖、媒体与数据集保留各自的许可证和使用条件。

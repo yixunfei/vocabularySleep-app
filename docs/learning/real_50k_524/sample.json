@@ -29,7 +29,7 @@
     "detail": 1,
     "audio": 0
   },
-  "output": "K:\\wordbook_samples\\learning_524\\en_zh_ecdict_real_50000.json",
+  "output": "en_zh_ecdict_real_50000.json",
   "outputBytes": 35993952,
   "outputSha256": "33232279d8ba053f8e4668da909702cedccf6038441e96f8db737474b77cdc5d"
 }

@@ -1,9 +1,0 @@
-{
-  "rows": 50000,
-  "sourceSha256": "f37618fd790c43451d880590836ceab3f8510719a2a2669b17de3db2ecaacdc5",
-  "definitionBytes": 8680143,
-  "accepted": false,
-  "error": "FormatException: Recovery definition too large",
-  "constructionAndVerificationMicros": 680888,
-  "sourceUnchanged": true
-}

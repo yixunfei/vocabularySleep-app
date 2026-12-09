@@ -1,9 +1,0 @@
-{
-  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\full564-b3cb671cb7c8475cb9f8dcfbfadf0140",
-  "pageTest": "passed, driver exit0",
-  "traceAccepted": false,
-  "reason": "Missing starts for worker.read_recovery, recovery.read_request and page.resumeThroughSavedList; final buffer lost earlier stages",
-  "events": 34353,
-  "sha256": "60001087f2fff7a3be0669ecaad3debcc236c32da1fdd4b0b9415a9facecfb3f",
-  "next": "Retry with supported --endless-trace-buffer; preserve current diagnostic root"
-}

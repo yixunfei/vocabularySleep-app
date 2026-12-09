@@ -3,10 +3,7 @@
 ## 文档信息
 
 - **日期**：2026-10-07
-- **配套计划**：[`PLAN_472`](../../plans/PLAN_472_canonical_schema_v2字段集合与映射规则设计切片.md)
-- **上游计划**：[`PLAN_453`](../../plans/PLAN_453_学习与练习深入优化执行计划.md) 阶段 1
-- **数据基础**：[`LEARNING_PRACTICE_CANONICAL_MAPPING_20260927`](./LEARNING_PRACTICE_CANONICAL_MAPPING_20260927.md)（PLAN_455）
-- **性质**：**设计文档，未实施**。未改代码/schema/数据。
+- **性质**：离线原型的字段与映射设计。运行时继续使用 `wordbook.v1`。[临时库验证脚本](../../scripts/verify_canonical_v2_minimal_loop.dart)
 
 ## 一、设计目标与边界
 

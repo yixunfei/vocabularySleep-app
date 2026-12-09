@@ -1,7 +1,0 @@
-{
-  "root": "L:\\workspace\\vocabularySleep-app-diagnostics\\practice_process_runs\\dense592-842f7681bfa74f509e8fef6675155a43",
-  "failure": "Expected: <50000>\n  Actual: <100>\n",
-  "reportSha256": "433b82f43629b9aa0b0a507622861f9b3a6493b6bffa52c70f5c9cc377412dab",
-  "cause": "_syncSpecialWordbooks used getWords default limit=100 for both favorite and task membership",
-  "regression": "203-word on-disk startup and subsequent refresh test failed before fix, passed after bounded complete scan"
-}
