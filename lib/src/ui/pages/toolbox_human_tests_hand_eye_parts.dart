@@ -56,17 +56,28 @@ class _HandEyePlayStage extends StatelessWidget {
           math.max(1, size.width),
           math.max(1, size.height),
         );
+        // Hit-test the frame on screen even if a pointer arrives between ticks.
+        var displayedProgress = 0.0;
         return _HumanPointerDragBoundary(
           enabled: state._active,
-          onPointerDown: (event) =>
-              state._handleStageTap(activeSize, event.localPosition),
+          onPointerDown: (event) => state._handleStageTap(
+            activeSize,
+            event.localPosition,
+            displayedProgress,
+          ),
           child: SizedBox(
             width: size.width,
             height: size.height,
             child: AnimatedBuilder(
               animation: state._viewSignal,
               builder: (context, child) {
-                final center = state._targetCenter(activeSize);
+                displayedProgress = Curves.easeInOutSine.transform(
+                  state._targetMotionValue(),
+                );
+                final center = state._targetCenter(
+                  activeSize,
+                  displayedProgress,
+                );
                 return Stack(
                   children: <Widget>[
                     Positioned.fill(
@@ -102,6 +113,7 @@ class _HandEyePlayStage extends StatelessWidget {
                         final distractorCenter = state._distractorCenter(
                           activeSize,
                           target,
+                          displayedProgress,
                         );
                         final distractorAccent = Color.lerp(
                           _HandEyeCoordinationCardState._accent,

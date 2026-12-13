@@ -177,8 +177,6 @@ extension AppDatabaseServiceCore on AppDatabaseService {
     return normalized;
   }
 
-  String _escapeSqlString(String value) => value.replaceAll("'", "''");
-
   void _replaceWordFields(int wordId, List<WordFieldItem> fields) {
     _db.execute(
       '''

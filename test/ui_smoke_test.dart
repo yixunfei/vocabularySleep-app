@@ -4776,6 +4776,8 @@ void main() {
 
       final first = find.byKey(const Key('schulte-cell-1'));
       await tester.ensureVisible(first);
+      await tester.pumpAndSettle();
+      expect(first.hitTestable(), findsOneWidget);
       await tester.tap(first);
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('1 / 25'), findsOneWidget);

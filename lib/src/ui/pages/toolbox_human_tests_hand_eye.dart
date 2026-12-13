@@ -495,8 +495,9 @@ class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
     }
   }
 
-  Offset _targetCenter(Size size) {
+  Offset _targetCenter(Size size, double progress) {
     return _movingCenter(
+      t: progress,
       size: size,
       start: _targetStart,
       end: _targetEnd,
@@ -505,8 +506,13 @@ class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
     );
   }
 
-  Offset _distractorCenter(Size size, _HandEyeDistractorTarget target) {
+  Offset _distractorCenter(
+    Size size,
+    _HandEyeDistractorTarget target,
+    double progress,
+  ) {
     return _movingCenter(
+      t: progress,
       size: size,
       start: target.start,
       end: target.end,
@@ -516,13 +522,13 @@ class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
   }
 
   Offset _movingCenter({
+    required double t,
     required Size size,
     required Offset start,
     required Offset end,
     required double waveAmount,
     required double diameter,
   }) {
-    final t = Curves.easeInOutSine.transform(_targetMotionValue());
     final line = Offset.lerp(start, end, t) ?? start;
     final direction = end - start;
     final length = direction.distance;
@@ -673,7 +679,7 @@ class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
     _start();
   }
 
-  void _handleStageTap(Size size, Offset localPosition) {
+  void _handleStageTap(Size size, Offset localPosition, double progress) {
     if (!_active) {
       return;
     }
@@ -681,7 +687,7 @@ class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
       _updateView(() => _totalBlankTaps += 1);
       return;
     }
-    final center = _targetCenter(size);
+    final center = _targetCenter(size, progress);
     if ((localPosition - center).distance <= _hitRadius) {
       _firstReaction ??= _targetElapsed;
       _targetTaps += 1;
@@ -693,7 +699,7 @@ class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
       return;
     }
     for (final distractor in _distractors) {
-      final distractorCenter = _distractorCenter(size, distractor);
+      final distractorCenter = _distractorCenter(size, distractor, progress);
       final radius = math.max(12, distractor.diameter * 0.52);
       if ((localPosition - distractorCenter).distance <= radius) {
         _updateView(() {
