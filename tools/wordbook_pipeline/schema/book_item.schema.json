@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wordbook:pipeline.v2.0:book_item",
+  "type": "object",
+  "required": [
+    "item_id",
+    "book_id",
+    "entry_id",
+    "ordinal",
+    "source_ref"
+  ],
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "book_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "entry_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ordinal": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_ref": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "sha256",
+        "location"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

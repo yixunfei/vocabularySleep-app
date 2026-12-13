@@ -53,9 +53,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Moving symbol'), findsWidgets);
-    await tester.tap(find.text('Moving symbol'), warnIfMissed: false);
+    await tester.tap(find.byKey(const ValueKey('human_page_options')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Symbol settings'), warnIfMissed: false);
+    await tester.tap(find.text('Moving symbol'));
+    await tester.pumpAndSettle();
+    expect(find.text('Symbol settings'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text('Character set'), findsOneWidget);
     expect(find.text('Confusable'), findsOneWidget);
@@ -96,6 +98,8 @@ void main() {
     expect(find.text('Tier count'), findsOneWidget);
     expect(find.text('Flip card effects'), findsOneWidget);
     expect(find.text('A1'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('human_page_options')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('luck-module-scratch')));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
@@ -153,6 +157,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('luck-module-draw')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('human_page_options')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('20 draws').first,
@@ -376,7 +382,9 @@ void main() {
       expect(find.text('Link match'), findsOneWidget);
       expect(find.text('Visual search settings'), findsOneWidget);
 
-      await tester.tap(find.text('Link match'), warnIfMissed: false);
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Link match'));
       await tester.pumpAndSettle();
       expect(find.text('Pairs'), findsOneWidget);
       expect(find.text('Moves'), findsOneWidget);
@@ -417,6 +425,8 @@ void main() {
       expect(find.text('Analysis bands'), findsOneWidget);
       expect(find.text('Allow replay'), findsOneWidget);
       expect(find.text('Stop'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
       final sensitivityMode = find.widgetWithText(ChoiceChip, 'Sensitivity');
       await tester.scrollUntilVisible(
         sensitivityMode,
@@ -440,6 +450,8 @@ void main() {
       expect(find.text('Pointer'), findsOneWidget);
       expect(find.text('Confirm position'), findsOneWidget);
       expect(find.text('Preview current mode'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.text('Start'),
         300,
@@ -792,7 +804,8 @@ void main() {
       }
       expect(fullscreenView, findsOneWidget);
 
-      await tester.pump(const Duration(milliseconds: 13620));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(const Duration(milliseconds: 15000));
       expect(tester.takeException(), isNull);
       await tester.tap(
         find.byKey(
@@ -878,6 +891,8 @@ void main() {
       find.byKey(const ValueKey<String>('brain_split_fullscreen_start_button')),
     );
     await tester.pump(const Duration(milliseconds: 120));
+    expect(find.byKey(const ValueKey('brain_split_countdown')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
 
     final traceListener = find.descendant(
       of: find.byKey(const ValueKey<String>('brain_split_left_slot')),

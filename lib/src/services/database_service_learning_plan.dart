@@ -75,9 +75,10 @@ extension LearningPlanQueries on AppDatabaseService {
     if (!_initialized) return {};
     final start = DateTime(now.year, now.month, now.day);
     final end = DateTime(now.year, now.month, now.day + 1);
-    if (_db.select('SELECT 1 FROM words WHERE wordbook_id=? LIMIT 1', [
-      wordbookId,
-    ]).isEmpty) {
+    if (_db.select(
+      'SELECT 1 FROM words WHERE ${wordbookReadScope(_db, wordbookId)} LIMIT 1',
+      [wordbookId],
+    ).isEmpty) {
       return {};
     }
     final dates = [start.toIso8601String(), end.toIso8601String()];
@@ -101,7 +102,7 @@ extension LearningPlanQueries on AppDatabaseService {
         '''
         SELECT e.word_id, COUNT(*) AS answer_count
         FROM $from
-        WHERE w.wordbook_id = ? AND e.created_at >= ? AND e.created_at < ?
+        WHERE ${wordbookReadScope(_db, wordbookId, tableAlias: 'w')} AND e.created_at >= ? AND e.created_at < ?
           AND e.event_kind IN ('remembered', 'weak')
         GROUP BY e.word_id
       ''',

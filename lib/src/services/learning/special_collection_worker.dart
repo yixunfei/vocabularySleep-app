@@ -3,6 +3,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../../models/word_collection_reference.dart';
 import '../database_service_native.dart';
 import '../settings_string_set_codec.dart';
+import '../wordbook_scope_query.dart';
 import 'learning_performance_trace.dart';
 
 /// Complete membership of special books, not a projection onto a loaded scope.
@@ -69,12 +70,12 @@ Set<String> _readKeys(Database sql, AppDatabaseService database, int? bookId) {
   // A nullable first cursor includes even manually imported nonpositive IDs.
   int? cursor;
   final first = sql.prepare(
-    'SELECT id,entry_uid FROM words WHERE wordbook_id=? ORDER BY id LIMIT ?',
+    'SELECT id,entry_uid FROM words WHERE ${wordbookReadScope(sql, bookId)} ORDER BY id LIMIT ?',
   );
   PreparedStatement? next;
   try {
     next = sql.prepare(
-      'SELECT id,entry_uid FROM words WHERE wordbook_id=? AND id>? '
+      'SELECT id,entry_uid FROM words WHERE ${wordbookReadScope(sql, bookId)} AND id>? '
       'ORDER BY id LIMIT ?',
     );
     while (true) {

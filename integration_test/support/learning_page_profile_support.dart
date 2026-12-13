@@ -18,10 +18,14 @@ Map<String, Object> profileStats(List<int> samples) {
   };
 }
 
-Future<void> profileUntil(WidgetTester tester, bool Function() ready) async {
-  final timeout = Stopwatch()..start();
+Future<void> profileUntil(
+  WidgetTester tester,
+  bool Function() ready, {
+  Duration timeout = const Duration(seconds: 45),
+}) async {
+  final elapsed = Stopwatch()..start();
   while (!ready()) {
-    if (timeout.elapsed > const Duration(seconds: 45)) {
+    if (elapsed.elapsed > timeout) {
       throw StateError('Timed out waiting for real page readiness');
     }
     await tester.pump(const Duration(milliseconds: 16));

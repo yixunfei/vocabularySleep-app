@@ -1,0 +1,12 @@
+{
+ "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+ "terms": {
+  "teaching facilities": ["供教学使用的设施和设备", "https://dictionary.cambridge.org/dictionary/english/facilities"],
+  "in the history of": ["在……的历史上", "https://dictionary.cambridge.org/dictionary/english/history"],
+  "rise up against": ["奋起反抗或反对……", "https://dictionary.cambridge.org/dictionary/english/rise"],
+  "consumers' rights and interests": ["消费者的权利和利益", "https://english.shanghai.gov.cn/en-LocalRules/20240911/cf7ffc0b524a4911b8e47bd407d5168e.html"],
+  "spit everywhere": ["到处吐痰", "https://dictionary.cambridge.org/dictionary/english/spit"],
+  "do sit-ups": ["做仰卧起坐", "https://dictionary.cambridge.org/dictionary/english/sit-up"],
+  "environment-friendly products": ["对环境较友好的产品；环保产品", "https://dictionary.cambridge.org/dictionary/english/environment-friendly"]
+ }
+}

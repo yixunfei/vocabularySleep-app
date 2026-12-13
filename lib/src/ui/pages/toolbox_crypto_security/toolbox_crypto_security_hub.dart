@@ -497,7 +497,10 @@ class _CryptoSecurityModuleCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(ToolboxUiTokens.cardRadius),
-        onTap: onTap,
+        onTap: () {
+          if (ModalRoute.of(context)?.isCurrent == false) return;
+          onTap();
+        },
         child: ToolboxSurfaceCard(
           padding: const EdgeInsets.all(14),
           radius: ToolboxUiTokens.cardRadius,

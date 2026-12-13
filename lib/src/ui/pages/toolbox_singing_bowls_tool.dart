@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../i18n/app_i18n.dart';
+import '../../services/toolbox_preference_writer.dart';
 import '../../services/toolbox_singing_bowls_audio_controller.dart';
 import '../../services/toolbox_singing_bowls_prefs_service.dart';
 import '../motion/app_motion.dart';
@@ -58,7 +59,10 @@ class _SingingBowlsPracticeCardState extends State<SingingBowlsPracticeCard>
   late final AnimationController _strikeController;
 
   Timer? _autoPlayTimer;
-  Timer? _persistTimer;
+  final _prefsWriter = ToolboxPreferenceWriter(
+    ToolboxSingingBowlsPrefsService.save,
+    delay: const Duration(milliseconds: 240),
+  );
   Timer? _playerRebuildTimer;
   late final ToolboxSingingBowlsAudioController _audioController;
 
@@ -125,7 +129,7 @@ class _SingingBowlsPracticeCardState extends State<SingingBowlsPracticeCard>
   @override
   void dispose() {
     _autoPlayTimer?.cancel();
-    _persistTimer?.cancel();
+    unawaited(_prefsWriter.flush());
     _playerRebuildTimer?.cancel();
     _ambientController.dispose();
     _strikeController.dispose();
@@ -164,10 +168,7 @@ class _SingingBowlsPracticeCardState extends State<SingingBowlsPracticeCard>
   }
 
   void _schedulePersist() {
-    _persistTimer?.cancel();
-    _persistTimer = Timer(const Duration(milliseconds: 240), () {
-      unawaited(ToolboxSingingBowlsPrefsService.save(_prefsState));
-    });
+    _prefsWriter.schedule(() => _prefsState);
   }
 
   void _schedulePlayerRebuild({required bool resumeAutoPlay}) {

@@ -1,0 +1,53 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "entertainment activities": [
+      "娱乐活动",
+      "https://dictionary.cambridge.org/dictionary/english/entertainment"
+    ],
+    "splendid scenery": [
+      "美丽迷人的风景",
+      "https://dictionary.cambridge.org/dictionary/english/scenery"
+    ],
+    "respect the old": [
+      "尊重老年人",
+      "https://dictionary.cambridge.org/dictionary/english/respect"
+    ],
+    "share their experience": [
+      "分享他们的经验或经历",
+      "https://dictionary.cambridge.org/dictionary/english/share"
+    ],
+    "go to restaurants": [
+      "去餐馆",
+      "https://dictionary.cambridge.org/dictionary/english/restaurant"
+    ],
+    "decorate home": [
+      "装饰家里",
+      "https://dictionary.cambridge.org/example/english/decorated-room"
+    ],
+    "cause pollution": [
+      "造成污染",
+      "https://dictionary.cambridge.org/dictionary/english/pollution"
+    ],
+    "follow rules of games": [
+      "遵守游戏规则",
+      "https://dictionary.cambridge.org/dictionary/english/rule"
+    ],
+    "get pleasure": [
+      "获得乐趣",
+      "https://dictionary.cambridge.org/dictionary/english/pleasure"
+    ],
+    "ride bicycles": [
+      "骑自行车",
+      "https://dictionary.cambridge.org/dictionary/english/bicycle"
+    ],
+    "read novels online": [
+      "在线阅读小说",
+      "https://dictionary.cambridge.org/dictionary/english/novel"
+    ],
+    "play online games": [
+      "玩网络游戏",
+      "https://dictionary.cambridge.org/dictionary/english/game"
+    ]
+  }
+}

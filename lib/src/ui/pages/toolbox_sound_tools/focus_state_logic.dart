@@ -59,6 +59,7 @@ extension _FocusBeatsToolStateLogicX on _FocusBeatsToolState {
         ),
     };
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       for (final player in _players.values) {
         unawaited(player.warmUp());
       }
@@ -69,10 +70,7 @@ extension _FocusBeatsToolStateLogicX on _FocusBeatsToolState {
   }
 
   void _scheduleSavePrefs() {
-    _persistTimer?.cancel();
-    _persistTimer = Timer(const Duration(milliseconds: 360), () {
-      unawaited(ToolboxFocusBeatsPrefsService.save(_prefsState));
-    });
+    _prefsWriter.schedule(() => _prefsState);
   }
 
   void _syncPulseAnimationDuration() {
@@ -89,7 +87,10 @@ extension _FocusBeatsToolStateLogicX on _FocusBeatsToolState {
     };
   }
 
-  String _animationLabelI18n(BuildContext context, _FocusBeatAnimationKind kind) {
+  String _animationLabelI18n(
+    BuildContext context,
+    _FocusBeatAnimationKind kind,
+  ) {
     final i18n = _i18nOf(context);
     return switch (kind) {
       _FocusBeatAnimationKind.pendulum => i18n.t(

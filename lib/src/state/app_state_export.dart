@@ -96,7 +96,15 @@ extension AppStateExportDomain on AppState {
     metadata: metadata,
   );
 
-  Future<bool> restoreDatabaseBackup(DatabaseBackupInfo backup) async {
+  Future<bool> restoreDatabaseBackup(
+    DatabaseBackupInfo backup, {
+    DatabaseBackupRestorePreview? preview,
+  }) async {
+    if (supportsLexiconBackup) {
+      throw StateError(
+        'Canonical application requires portable restore and restart',
+      );
+    }
     _setBusy(
       true,
       messageKey: 'busyRestoringBackup',
@@ -107,7 +115,10 @@ extension AppStateExportDomain on AppState {
       await stop();
       _focusService.stop(saveProgress: false);
       await _ambient.stopAll();
-      await _maintenanceRepository.restoreSafetyBackup(backup.path);
+      await _maintenanceRepository.restoreSafetyBackup(
+        backup.path,
+        preview: preview,
+      );
       _message = null;
       _messageParams = const <String, Object?>{};
       await _reloadPersistentStateAfterDatabaseChange();

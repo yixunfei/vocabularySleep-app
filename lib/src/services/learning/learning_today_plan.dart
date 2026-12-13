@@ -14,6 +14,7 @@ class LearningTodayPlan {
     required this.wordbookId,
     required this.generatedAt,
     required this.revision,
+    this.scopeRevision,
     required this.newCompleted,
     required this.reviewCompleted,
     required this.overflowCount,
@@ -27,6 +28,7 @@ class LearningTodayPlan {
   final int wordbookId;
   final DateTime generatedAt;
   final int revision;
+  final int? scopeRevision;
   final int newCompleted;
   final int reviewCompleted;
   final int overflowCount;
@@ -43,6 +45,7 @@ LearningTodayPlan buildLearningTodayPlan({
   required Map<int, int> todayAnswerCounts,
   required DateTime now,
   required int revision,
+  int? scopeRevision,
   LearningGoal? goal,
 }) {
   final ids = scope is IndexedWordEntries
@@ -112,6 +115,7 @@ LearningTodayPlan buildLearningTodayPlan({
     wordbookId: wordbookId,
     generatedAt: now,
     revision: revision,
+    scopeRevision: scopeRevision,
     newCompleted: newCompleted,
     reviewCompleted: reviewCompleted,
     overflowCount: schedule.overflowCount,

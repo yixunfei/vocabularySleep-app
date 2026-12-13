@@ -94,13 +94,21 @@ class _VerbalMemoryCardState extends State<_VerbalMemoryCard> {
   int get _accuracy =>
       _attempts == 0 ? 0 : (_correct / _attempts * 100).round();
 
+  Set<_VerbalMemoryDomain>? _cachedDomains;
+  List<_VerbalMemoryWordSpec> _cachedPool = _verbalMemoryWordBank;
+
   List<_VerbalMemoryWordSpec> get _activeWordPool {
-    final selected = _selectedDomains.isEmpty
-        ? _verbalMemoryDomainOrder.toSet()
-        : _selectedDomains;
-    return _verbalMemoryWordBank
-        .where((word) => selected.contains(word.domain))
-        .toList(growable: false);
+    if (!identical(_cachedDomains, _selectedDomains)) {
+      _cachedDomains = _selectedDomains;
+      _cachedPool =
+          _selectedDomains.isEmpty ||
+              _selectedDomains.length == _verbalMemoryDomainOrder.length
+          ? _verbalMemoryWordBank
+          : _verbalMemoryWordBank
+                .where((word) => _selectedDomains.contains(word.domain))
+                .toList(growable: false);
+    }
+    return _cachedPool;
   }
 
   List<_VerbalMemoryArrowSpec> get _activeArrowSpecs {

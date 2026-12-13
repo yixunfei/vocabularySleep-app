@@ -45,6 +45,7 @@ LearningTodayPlan _prepare(LearningTodayPlanRequest request) {
       todayAnswerCounts: counts,
       now: request.now,
       revision: request.revision,
+      scopeRevision: request.scopeRevision,
       goal: request.goal,
     );
     sql.execute('COMMIT');

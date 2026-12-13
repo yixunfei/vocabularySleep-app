@@ -1,0 +1,29 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "acrobatic art": [
+      "杂技艺术",
+      "https://en.chinaculture.org/gb/en_festivals/node_216.htm"
+    ],
+    "modern acrobatics": [
+      "现代杂技",
+      "https://dictionary.cambridge.org/dictionary/english/acrobatics"
+    ],
+    "folk acrobatics": [
+      "民间杂技",
+      "https://en.chinaculture.org/2018-08/07/content_583346.htm"
+    ],
+    "acrobatic competition": [
+      "杂技比赛",
+      "https://english.scio.gov.cn/internationalexchanges/2025-09/29/content_118103563.html"
+    ],
+    "acrobatic festival": [
+      "杂技节",
+      "https://english.scio.gov.cn/internationalexchanges/2025-09/29/content_118103563.html"
+    ],
+    "acrobatic troupe": [
+      "杂技团",
+      "https://en.chinaculture.org/2018-08/07/content_583346.htm"
+    ]
+  }
+}

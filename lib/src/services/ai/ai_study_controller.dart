@@ -13,6 +13,15 @@ import 'ai_assistant_service.dart';
 import 'local_template_ai_provider.dart';
 import 'openai_compatible_provider.dart';
 
+/// The online service shown for a single confirmation. The version is local
+/// and never carries credential data.
+final class AiOnlineConnection {
+  const AiOnlineConnection._(this.endpoint, this.model, this._version);
+
+  final String endpoint, model;
+  final Object _version;
+}
+
 /// Owns opt-in networking and ephemeral AI state, independent of learning writes.
 class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
   AiStudyController({
@@ -34,6 +43,7 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
   final _clients = <http.Client, AiCancellationToken>{};
   final _starts = <DateTime>[];
   int _generation = 0;
+  Object _connectionVersion = Object();
   bool _saving = false;
   bool _disposed = false;
 
@@ -41,6 +51,18 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
       settings.loadAiAssistantConnection()['endpoint'] ?? defaultEndpoint;
   String get model =>
       settings.loadAiAssistantConnection()['model'] ?? defaultModel;
+  AiOnlineConnection? get onlineConnection => _disposed || _saving || !isEnabled
+      ? null
+      : AiOnlineConnection._(endpoint, model, _connectionVersion);
+
+  bool isCurrentOnlineConnection(AiOnlineConnection confirmed) {
+    final current = onlineConnection;
+    return current != null &&
+        identical(current._version, confirmed._version) &&
+        current.endpoint == confirmed.endpoint &&
+        current.model == confirmed.model;
+  }
+
   bool get saving => _saving;
   @override
   bool get isEnabled => settings.loadAiAssistantEnabled();
@@ -82,6 +104,7 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
       throw const AiAssistantException(AiAssistantErrorKind.invalidResponse);
     }
     _saving = true;
+    _connectionVersion = Object();
     _invalidate();
     try {
       // Disable first: storage failure must not leave partially changed consent active.
@@ -128,9 +151,15 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
   Future<AiAssistantResponse> complete(
     AiAssistantRequest request, {
     AiCancellationToken? cancellation,
+    bool bypassCache = false,
+    AiOnlineConnection? confirmedConnection,
   }) async {
     final token = cancellation ?? AiCancellationToken();
     token.throwIfCancelled();
+    if (confirmedConnection != null &&
+        !isCurrentOnlineConnection(confirmedConnection)) {
+      throw const AiAssistantException(AiAssistantErrorKind.connectionChanged);
+    }
     if (_disposed || _saving) {
       throw const AiAssistantException(AiAssistantErrorKind.cancelled);
     }
@@ -142,11 +171,15 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
       );
     }
     final generation = _generation;
-    final connection = (endpoint, model);
+    final connection = (
+      confirmedConnection?.endpoint ?? endpoint,
+      confirmedConnection?.model ?? model,
+    );
     if (!validEndpoint(connection.$1) ||
         connection.$2.trim().isEmpty ||
         (request.context.sessionSummary?.isNotEmpty == true &&
-            request.context.privacyLevel != AiPrivacyLevel.userConsented)) {
+            (request.context.privacyLevel != AiPrivacyLevel.userConsented ||
+                confirmedConnection == null))) {
       return const LocalTemplateAiProvider().complete(
         request,
         cancellation: token,
@@ -159,7 +192,7 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
           ),
         )
         .toString();
-    final cached = _cache.remove(key);
+    final cached = bypassCache ? null : _cache.remove(key);
     if (cached != null &&
         _now().difference(cached.$1) < const Duration(minutes: 15)) {
       _cache[key] = cached;
@@ -198,13 +231,21 @@ class AiStudyController extends ChangeNotifier implements AiAssistantGateway {
       token.throwIfCancelled();
       final response = await AiAssistantService(
         primaryProvider: provider,
-        fallbackProvider: const LocalTemplateAiProvider(),
+        // Structured tasks handle their own local path and need the actual error.
+        fallbackProvider: request.acceptsResponse == null
+            ? const LocalTemplateAiProvider()
+            : null,
       ).complete(request, cancellation: token);
       token.throwIfCancelled();
       if (generation != _generation || !isEnabled) {
         throw const AiAssistantException(AiAssistantErrorKind.cancelled);
       }
       if (response.providerId == OpenAiCompatibleProvider.id) {
+        if (request.acceptsResponse?.call(response.text) == false) {
+          throw const AiAssistantException(
+            AiAssistantErrorKind.invalidResponse,
+          );
+        }
         _cache[key] = (_now(), response);
         while (_cache.length > 32) {
           _cache.remove(_cache.keys.first);

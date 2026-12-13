@@ -17,7 +17,9 @@ class _PracticeRecoveryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = row['session_id'] as String;
     final status = row['status'];
-    final supported = row['recoverability'] == 'complete';
+    final supported =
+        row['recoverability'] == 'complete' ||
+        row['recoverability'] == 'pinned_content';
     final open = status == 'active' || status == 'paused';
     final completed = status == 'completed';
     final statusKey = switch (status) {

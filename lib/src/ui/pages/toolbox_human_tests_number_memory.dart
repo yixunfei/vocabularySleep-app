@@ -474,71 +474,66 @@ class _NumberMemoryCardState extends State<_NumberMemoryCard> {
       barrierDismissible: false,
       builder: (dialogContext) {
         final theme = Theme.of(dialogContext);
-        return AlertDialog(
+        return _HumanDialog(
           title: Text(title),
-          content: SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Text(
-                    note,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                  ),
-                  const SizedBox(height: 12),
-                  _NumberMemoryReportRow(
-                    label: i18n.t('toolbox.sound.piano.mode'),
-                    value: _modeLabel(i18n, result.mode),
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t('toolbox.sound.pickup.level'),
-                    value: '${result.level}',
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t('inline.plan295.life.size.5d3d989d937b'),
-                    value: result.sizeLabel,
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_number_memory.prompt_1f7536',
-                    ),
-                    value: round.targetText(i18n),
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.dwell_ab2a6f',
-                    ),
-                    value: _formatMilliseconds(result.dwellMs),
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t('inline.plan295.life.expected.46e4595f7ecd'),
-                    value: result.expected,
-                    mono: true,
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.your_answer_bd179d',
-                    ),
-                    value: answerText,
-                    mono: result.answer.isNotEmpty,
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t(
-                      'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                    ),
-                    value: '$_correct/$_attempts · $accuracy%',
-                  ),
-                  _NumberMemoryReportRow(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.best_level_6b13a1',
-                    ),
-                    value: '$_bestLevel',
-                  ),
-                ],
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                note,
+                style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
               ),
-            ),
+              const SizedBox(height: 12),
+              _NumberMemoryReportRow(
+                label: i18n.t('toolbox.sound.piano.mode'),
+                value: _modeLabel(i18n, result.mode),
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t('toolbox.sound.pickup.level'),
+                value: '${result.level}',
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t('inline.plan295.life.size.5d3d989d937b'),
+                value: result.sizeLabel,
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_number_memory.prompt_1f7536',
+                ),
+                value: round.targetText(i18n),
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.dwell_ab2a6f',
+                ),
+                value: _formatMilliseconds(result.dwellMs),
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t('inline.plan295.life.expected.46e4595f7ecd'),
+                value: result.expected,
+                mono: true,
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.your_answer_bd179d',
+                ),
+                value: answerText,
+                mono: result.answer.isNotEmpty,
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t(
+                  'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
+                ),
+                value: '$_correct/$_attempts · $accuracy%',
+              ),
+              _NumberMemoryReportRow(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.best_level_6b13a1',
+                ),
+                value: '$_bestLevel',
+              ),
+            ],
           ),
           actions: <Widget>[
             TextButton(
@@ -718,8 +713,6 @@ class _NumberMemoryCardState extends State<_NumberMemoryCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _buildSettings(context, i18n, difficultyLabel),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -794,6 +787,8 @@ class _NumberMemoryCardState extends State<_NumberMemoryCard> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _buildSettings(context, i18n, difficultyLabel),
       ],
     );
   }

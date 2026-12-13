@@ -39,7 +39,9 @@ Widget _typingBuildModeChips(
                 key: ValueKey<String>('typing-mode-${mode.name}'),
                 selected: state._mode == mode,
                 label: Text(_typingModeLabel(i18n, mode)),
-                avatar: Icon(_typingModeIcon(mode), size: 16),
+                avatar: state._mode == mode
+                    ? null
+                    : Icon(_typingModeIcon(mode), size: 16),
                 onSelected: (_) => state._setMode(mode),
               ),
             )
@@ -115,7 +117,9 @@ Widget _typingBuildLanguageTopicChips(
                 key: ValueKey<String>('typing-length-${length.name}'),
                 selected: state._length == length,
                 label: Text(_typingLengthLabel(i18n, length)),
-                avatar: Icon(_typingLengthIcon(length), size: 16),
+                avatar: state._length == length
+                    ? null
+                    : Icon(_typingLengthIcon(length), size: 16),
                 onSelected: (_) => state._setLength(length),
               ),
             )

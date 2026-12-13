@@ -7,6 +7,7 @@ class ModuleIds {
   static const String focus = 'focus';
   static const String toolbox = 'toolbox';
   static const String more = 'more';
+  static const String studyReading = 'study.reading';
 
   // Toolbox modules.
   static const String toolboxSleepAssistant = 'toolbox.sleep_assistant';
@@ -55,6 +56,7 @@ class ModuleIds {
 
   static const List<String> allModules = <String>[
     ...topLevelModules,
+    studyReading,
     ...toolboxModules,
   ];
 }

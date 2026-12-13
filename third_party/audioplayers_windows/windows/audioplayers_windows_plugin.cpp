@@ -46,11 +46,12 @@ class AudioplayersWindowsPlugin : public Plugin {
 
  private:
   std::map<std::string, std::unique_ptr<AudioPlayer>> audioPlayers;
+  // The messenger owns this handler through the registered event channel.
+  EventStreamHandler<>* globalEvents = nullptr;
 
   static inline BinaryMessenger* binaryMessenger;
   static inline std::unique_ptr<MethodChannel<EncodableValue>> methods{};
   static inline std::unique_ptr<MethodChannel<EncodableValue>> globalMethods{};
-  static inline std::unique_ptr<EventStreamHandler<>> globalEvents{};
 
   // Called when a method is called on this plugin's channel from Dart.
   void HandleMethodCall(const MethodCall<EncodableValue>& method_call,
@@ -92,11 +93,9 @@ void AudioplayersWindowsPlugin::RegisterWithRegistrar(
       [plugin_pointer = plugin.get()](const auto& call, auto result) {
         plugin_pointer->HandleGlobalMethodCall(call, std::move(result));
       });
-  globalEvents = std::make_unique<EventStreamHandler<>>();
-  auto _obj_stm_handle =
-      static_cast<StreamHandler<EncodableValue>*>(globalEvents.get());
-  std::unique_ptr<StreamHandler<EncodableValue>> _ptr{_obj_stm_handle};
-  _globalEventChannel->SetStreamHandler(std::move(_ptr));
+  auto globalEventHandler = std::make_unique<EventStreamHandler<>>();
+  plugin->globalEvents = globalEventHandler.get();
+  _globalEventChannel->SetStreamHandler(std::move(globalEventHandler));
 
   registrar->AddPlugin(std::move(plugin));
 }

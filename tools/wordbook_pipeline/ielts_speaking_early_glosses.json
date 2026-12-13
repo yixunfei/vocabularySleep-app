@@ -1,0 +1,37 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "adventurous person": [
+      "喜欢冒险的人",
+      "https://dictionary.cambridge.org/dictionary/english/adventurous"
+    ],
+    "seek thrills": [
+      "寻求刺激",
+      "https://case.edu/news/7-things-do-around-cleveland-summer"
+    ],
+    "make a deep impression": [
+      "留下深刻印象",
+      "https://dictionary.cambridge.org/us/example/english/deep-impression"
+    ],
+    "remember the brand": [
+      "记住品牌",
+      "https://pressbooks-dev.oer.hawaii.edu/principlesmarketing/chapter/11-5-message-strategies/"
+    ],
+    "improve reputation": [
+      "改善声誉；提升声誉",
+      "https://www.hocking.edu/hubfs/HLC/Procedures/Communications%20Committee%20Procedure.pdf"
+    ],
+    "follow social norms": [
+      "遵循社会规范",
+      "https://www.unicef.org/media/104221/file/Communities-Care-Part-1-Social-Norms-Training-Toolkit-2021.pdf"
+    ],
+    "mislead consumers": [
+      "误导消费者",
+      "https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses"
+    ],
+    "increase sales of products": [
+      "增加产品销量",
+      "https://legacy.sba.gov/event/90585"
+    ]
+  }
+}

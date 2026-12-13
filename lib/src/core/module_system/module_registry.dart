@@ -6,6 +6,11 @@ class ModuleRegistry {
 
   static const List<ModuleDescriptor> descriptors = <ModuleDescriptor>[
     ModuleDescriptor(id: ModuleIds.study, group: ModuleGroup.topLevel),
+    ModuleDescriptor(
+      id: ModuleIds.studyReading,
+      group: ModuleGroup.study,
+      parentId: ModuleIds.study,
+    ),
     ModuleDescriptor(id: ModuleIds.practice, group: ModuleGroup.topLevel),
     ModuleDescriptor(id: ModuleIds.focus, group: ModuleGroup.topLevel),
     ModuleDescriptor(id: ModuleIds.toolbox, group: ModuleGroup.topLevel),

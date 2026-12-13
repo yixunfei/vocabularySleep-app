@@ -1,79 +1,5 @@
 part of 'toolbox_human_tests.dart';
 
-class _HumanReportDialogFrame extends StatelessWidget {
-  const _HumanReportDialogFrame({
-    required this.title,
-    required this.children,
-    required this.accent,
-  });
-
-  final Widget title;
-  final List<Widget> children;
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      clipBehavior: Clip.antiAlias,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final mediaSize = MediaQuery.sizeOf(context);
-          final availableWidth = constraints.maxWidth.isFinite
-              ? constraints.maxWidth
-              : mediaSize.width - 32;
-          final availableHeight = constraints.maxHeight.isFinite
-              ? constraints.maxHeight
-              : mediaSize.height - 48;
-          final width = math.min(560.0, math.max(0.0, availableWidth));
-          final height = math.min(640.0, math.max(0.0, availableHeight));
-
-          return SizedBox(
-            width: width,
-            height: height,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
-                  child: DefaultTextStyle.merge(
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w900,
-                    ),
-                    child: title,
-                  ),
-                ),
-                Divider(height: 1, color: accent.withValues(alpha: 0.18)),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: children,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: Text(
-                        MaterialLocalizations.of(context).okButtonLabel,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
 class _HandEyeCompletionReportDialog extends StatelessWidget {
   const _HandEyeCompletionReportDialog({
     required this.results,
@@ -128,7 +54,21 @@ class _HandEyeCompletionReportDialog extends StatelessWidget {
       children: <Widget>[
         _HumanMetricWrap(
           metrics: <(String, String)>[
-            (i18n.t('rounds'), '$successes/$roundCount'),
+            (i18n.t('rounds'), '${results.length}/$roundCount'),
+            (
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_hand_eye.success_45293f',
+              ),
+              '$successes',
+            ),
+            (
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_cognition.hit_rate_b0ad7a',
+              ),
+              results.isEmpty
+                  ? '-'
+                  : '${(100 * successes / results.length).round()}%',
+            ),
             (i18n.t('toolbox.sleep.rhythm.missed'), '$missed'),
             (
               i18n.t(
@@ -149,6 +89,10 @@ class _HandEyeCompletionReportDialog extends StatelessWidget {
               averageReaction == null
                   ? '-'
                   : _formatMilliseconds(averageReaction.inMilliseconds),
+            ),
+            (
+              i18n.t('toolbox.human.report.median'),
+              _formatMedianLatency(reactions),
             ),
             (
               i18n.t(
@@ -197,6 +141,7 @@ class _JoystickCompletionReportDialog extends StatelessWidget {
   const _JoystickCompletionReportDialog({
     required this.mode,
     required this.durationSeconds,
+    required this.elapsed,
     required this.targetGoal,
     required this.hits,
     required this.shotsOff,
@@ -209,6 +154,7 @@ class _JoystickCompletionReportDialog extends StatelessWidget {
 
   final _JoystickTestMode mode;
   final int durationSeconds;
+  final Duration elapsed;
   final int targetGoal;
   final int hits;
   final int shotsOff;
@@ -237,7 +183,7 @@ class _JoystickCompletionReportDialog extends StatelessWidget {
         ? null
         : reactionMs.reduce(math.min);
     final progress = mode == _JoystickTestMode.timed
-        ? _formatSeconds(durationSeconds)
+        ? '${_formatSeconds(math.min(elapsed.inMilliseconds / 1000, durationSeconds))} / ${_formatSeconds(durationSeconds)}'
         : '$hits/$targetGoal';
 
     return _HumanReportDialogFrame(
@@ -280,6 +226,10 @@ class _JoystickCompletionReportDialog extends StatelessWidget {
               averageReaction == null
                   ? '-'
                   : _formatMilliseconds(averageReaction.inMilliseconds),
+            ),
+            (
+              i18n.t('toolbox.human.report.median'),
+              _formatMedianLatency(reactionMs),
             ),
             (
               i18n.t(

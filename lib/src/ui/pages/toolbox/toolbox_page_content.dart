@@ -18,78 +18,49 @@ import '../toolbox_sound_tools.dart';
 import '../toolbox_zen_sand_tool.dart';
 import 'toolbox_page_models.dart';
 
-List<ToolboxSectionData> buildToolboxSections(
-  AppI18n i18n, {
-  required bool Function(String moduleId) isModuleEnabled,
-  ToolboxLayoutState layoutState = ToolboxLayoutState.defaults,
-}) {
-  final sections = buildAllToolboxSections(i18n);
-  final visibleEntries = orderedToolboxEntries(
-    sections,
-    layoutState: layoutState,
-    isModuleEnabled: isModuleEnabled,
-  );
-  return sections
-      .map((section) {
-        final visibleSectionEntries = visibleEntries
-            .where((entry) => section.entries.any((item) => item == entry))
-            .toList(growable: false);
-        return ToolboxSectionData(
-          title: section.title,
-          subtitle: section.subtitle,
-          entries: visibleSectionEntries,
-        );
-      })
-      .where((section) => section.entries.isNotEmpty)
-      .toList(growable: false);
-}
+/// Derive all three lists from one pass through the module guard. The complete
+/// order retains slots for hidden and temporarily disabled modules.
+class ToolboxEntries {
+  ToolboxEntries._(this.order, this.visible, this.hidden, this.quick);
 
-List<ToolboxEntryData> orderedToolboxEntries(
-  List<ToolboxSectionData> sections, {
-  required ToolboxLayoutState layoutState,
-  required bool Function(String moduleId) isModuleEnabled,
-  bool includeHidden = false,
-}) {
-  final entries = flattenToolboxEntries(sections)
-      .where((entry) => isModuleEnabled(entry.moduleId))
-      .where((entry) => includeHidden || !layoutState.isHidden(entry.moduleId))
-      .toList(growable: false);
-  final effectiveLayoutState = layoutState.order.isEmpty
-      ? layoutState.copyWith(order: ModuleIds.toolboxModules)
-      : layoutState;
-  final order = effectiveLayoutState
-      .normalizedFor(entries.map((entry) => entry.moduleId))
-      .order;
-  final originalIndexById = <String, int>{
-    for (var i = 0; i < entries.length; i += 1) entries[i].moduleId: i,
-  };
-  final indexById = <String, int>{
-    for (var i = 0; i < order.length; i += 1) order[i]: i,
-  };
-  entries.sort((a, b) {
-    return (indexById[a.moduleId] ?? originalIndexById[a.moduleId] ?? 0)
-        .compareTo(indexById[b.moduleId] ?? originalIndexById[b.moduleId] ?? 0);
-  });
-  return entries;
-}
+  final List<String> order;
+  final List<ToolboxEntryData> visible;
+  final List<ToolboxEntryData> hidden;
+  final List<ToolboxEntryData> quick;
 
-List<ToolboxEntryData> quickToolboxEntries(
-  List<ToolboxSectionData> sections, {
-  required ToolboxLayoutState layoutState,
-  required bool Function(String moduleId) isModuleEnabled,
-}) {
-  final visibleEntries = orderedToolboxEntries(
-    sections,
-    layoutState: layoutState,
-    isModuleEnabled: isModuleEnabled,
-  );
-  final entryById = <String, ToolboxEntryData>{
-    for (final entry in visibleEntries) entry.moduleId: entry,
-  };
-  return layoutState.quick
-      .map((moduleId) => entryById[moduleId])
-      .nonNulls
-      .toList(growable: false);
+  factory ToolboxEntries.fromSections(
+    List<ToolboxSectionData> sections, {
+    required ToolboxLayoutState layoutState,
+    required bool Function(String moduleId) isModuleEnabled,
+  }) {
+    final byId = {
+      for (final section in sections)
+        for (final entry in section.entries) entry.moduleId: entry,
+    };
+    final layout = layoutState.normalizedFor(ModuleIds.toolboxModules);
+    final visible = <ToolboxEntryData>[];
+    final hidden = <ToolboxEntryData>[];
+    for (final id in layout.order) {
+      final entry = byId[id];
+      if (entry == null || !isModuleEnabled(id)) {
+        byId.remove(id);
+        continue;
+      }
+      (layout.isHidden(id) ? hidden : visible).add(entry);
+    }
+    return ToolboxEntries._(layout.order, visible, hidden, [
+      for (final id in layout.quick) ?byId[id],
+    ]);
+  }
+
+  List<String> reordered(int from, int to) {
+    final ids = visible.map((entry) => entry.moduleId).toList();
+    final visibleIds = ids.toSet();
+    final moved = ids.removeAt(from);
+    ids.insert(to, moved);
+    var next = 0;
+    return [for (final id in order) visibleIds.contains(id) ? ids[next++] : id];
+  }
 }
 
 List<ToolboxEntryData> flattenToolboxEntries(
@@ -129,7 +100,7 @@ List<ToolboxSectionData> buildAllToolboxSections(AppI18n i18n) {
       ],
     ),
     ToolboxSectionData(
-      title: i18n.t('toolbox.hub.section.tests.title'),
+      title: i18n.t('toolbox.hub.entry.tests.title'),
       subtitle: i18n.t('toolbox.hub.section.tests.subtitle'),
       entries: <ToolboxEntryData>[
         ToolboxEntryData(

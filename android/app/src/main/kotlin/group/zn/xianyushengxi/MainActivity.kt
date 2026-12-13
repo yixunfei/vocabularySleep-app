@@ -45,6 +45,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 class MainActivity : FlutterFragmentActivity() {
+    private val lexiconPackagePicker by lazy { LexiconPackageDirectoryPicker(this) }
     private val reminderChannelName = "vocabulary_sleep/reminder"
     private val systemSpeechChannelName = "vocabulary_sleep/system_speech"
     private val systemCalendarChannelName = "vocabulary_sleep/system_calendar"
@@ -111,6 +112,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        lexiconPackagePicker.register(flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -479,6 +481,7 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     override fun onDestroy() {
+        lexiconPackagePicker.close()
         unregisterLifeLightSensor()
         stopReminder()
         cancelSpeechRecognition()
@@ -489,6 +492,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (lexiconPackagePicker.onActivityResult(requestCode, resultCode, data)) return
         if (requestCode != speechIntentRequestCode) {
             return
         }

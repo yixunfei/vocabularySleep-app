@@ -1,0 +1,961 @@
+{
+  "profiles": [
+    {
+      "path": "1.全国各大教材版本中小学同步/北师大/北师大版三年级起点六年级下.xlsx",
+      "git_blob_sha1": "9c6fd41d0a039c48c9bbd4f937a557941143bda3",
+      "sha256": "9b72bb0131994c6144dbf6ea3422a4e49903900c870c02c17d0b0984baad535d",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "9b72bb0131994c6144dbf6ea3422a4e49903900c870c02c17d0b0984baad535d",
+        "groups": {
+          "read": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!17": {
+                "before_sha256": "98a260e801f1433e94eb71986defbac77a5936884aae2d4f2e55df60ee2c935a",
+                "label": "base-verb"
+              },
+              "Sheet1!18": {
+                "before_sha256": "76f6f583e851aa0cf5443eb10e5eb5e83ba0a77fb93f0781197b6c4ed177db29",
+                "label": "past-tense",
+                "ipa_fix": "[red]"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/教科版/教科版EEC三年级起点五年级下.xlsx",
+      "git_blob_sha1": "32122acb6fd65efa790ad17c7ffeeea099116572",
+      "sha256": "104a2a883702c72b83299bbbf6f4523e4a237c59bb7e697f102ec41f9297a230",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "104a2a883702c72b83299bbbf6f4523e4a237c59bb7e697f102ec41f9297a230",
+        "groups": {
+          "plane": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!61",
+            "rows": {
+              "Sheet1!34": {
+                "before_sha256": "dacac9d7b023298a59465a5afa1202311870e88a9363a6804c328b847ed60173"
+              },
+              "Sheet1!61": {
+                "before_sha256": "d4196d7f2d55deaf11d7ec1cac4a10719c476396538ff64481e5a6dfa1153f8d"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "3.专四/专四词汇词以类记.xlsx",
+      "git_blob_sha1": "7da26d911c3eca527d196a88397bbe162c011913",
+      "sha256": "90cff6980a226fd2a9d07626f5a802f313466ed850aec3fe7ad00fdfac5ebd12",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "90cff6980a226fd2a9d07626f5a802f313466ed850aec3fe7ad00fdfac5ebd12",
+        "groups": {
+          "switch": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!6189",
+            "rows": {
+              "Sheet1!74": {
+                "before_sha256": "5a65d2a3a8bfaff7305b749d8a79d5a4a9b8d82454c84bcd55591c7621718921"
+              },
+              "Sheet1!6189": {
+                "before_sha256": "1b34ae816c4f8aa3d248c79afa3c260e8b92a4c48114c9b06d9f489b986037d6"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2016恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "43fa8b0c3972c3a77a6db7824aa83193c167ec4a",
+      "sha256": "6b4ece9a73ac491a5bd88c63e0a1f38762d82e534c039f7b40bdb6ec3c278da2",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "6b4ece9a73ac491a5bd88c63e0a1f38762d82e534c039f7b40bdb6ec3c278da2",
+        "groups": {
+          "mean": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!35": {
+                "before_sha256": "3281e60aae4e813dc2384713d1209bff8926870dd6a1db167236066936ce496e",
+                "label": "adjective-usage"
+              },
+              "Sheet1!4694": {
+                "before_sha256": "31fb578365fba71d878f6f50ca02131e7adfba7d57df590ea863e58983cbe41a",
+                "label": "full-reference"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020刘晓艳你还在背“单”词吗.xlsx",
+      "git_blob_sha1": "bcec204bc7ab00031a8a65d034ced7f37ca4978b",
+      "sha256": "ce2ca8b7f465f8461afd69a96ebc9cf0faee9ebcc235168fc0a23a715978965a",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "ce2ca8b7f465f8461afd69a96ebc9cf0faee9ebcc235168fc0a23a715978965a",
+        "groups": {
+          "arouse": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!1323",
+            "rows": {
+              "Sheet1!32": {
+                "before_sha256": "cfecbb87cea5fc92343a060b4a484e7f9d3b944402563b51afe2ccc10a400e0c"
+              },
+              "Sheet1!1323": {
+                "before_sha256": "6512bda50f560fb4d3638de6b03e3ca1ff3afda9cb41a95c5e9730c71ecff255"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "7584bfa8236c0de2f805c7bf56aad11e4c292d23",
+      "sha256": "4f3cd61be0fba1de261e384d4e6e1e0f577fe4c5d919fcb9fe876b7ef20995dd",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "4f3cd61be0fba1de261e384d4e6e1e0f577fe4c5d919fcb9fe876b7ef20995dd",
+        "groups": {
+          "mean": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!35": {
+                "before_sha256": "3281e60aae4e813dc2384713d1209bff8926870dd6a1db167236066936ce496e",
+                "label": "adjective-usage"
+              },
+              "Sheet1!3514": {
+                "before_sha256": "31fb578365fba71d878f6f50ca02131e7adfba7d57df590ea863e58983cbe41a",
+                "label": "full-reference"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020恋词考研英语真题5500词.xlsx",
+      "git_blob_sha1": "ec15846db5ecfa030842de3bdfc8f161c10faf15",
+      "sha256": "8dac312994ed1c2eb99f5cc56a87a39e45d5590dd743cbdcdd8c00d09c0bc418",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "8dac312994ed1c2eb99f5cc56a87a39e45d5590dd743cbdcdd8c00d09c0bc418",
+        "groups": {
+          "mean": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!35": {
+                "before_sha256": "3281e60aae4e813dc2384713d1209bff8926870dd6a1db167236066936ce496e",
+                "label": "adjective-usage"
+              },
+              "Sheet1!3521": {
+                "before_sha256": "31fb578365fba71d878f6f50ca02131e7adfba7d57df590ea863e58983cbe41a",
+                "label": "full-reference"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021刘晓艳 你还在背“单”词吗？.xlsx",
+      "git_blob_sha1": "28c68a8d59a313c3f1b9f4402b40358fd1cc6b95",
+      "sha256": "9237bfa05148eecc9561fc3d12894f286571fa6d5b53bdd3a1629a957a2b20e5",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "9237bfa05148eecc9561fc3d12894f286571fa6d5b53bdd3a1629a957a2b20e5",
+        "groups": {
+          "arouse": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!1324",
+            "rows": {
+              "Sheet1!32": {
+                "before_sha256": "cfecbb87cea5fc92343a060b4a484e7f9d3b944402563b51afe2ccc10a400e0c"
+              },
+              "Sheet1!1324": {
+                "before_sha256": "6512bda50f560fb4d3638de6b03e3ca1ff3afda9cb41a95c5e9730c71ecff255"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021单词的秘密 英语（一）.xlsx",
+      "git_blob_sha1": "a085e0bbfa856df829f5ff9edde3e647a47f470b",
+      "sha256": "db85af52c2e407a09b436c9e4ce98a084a3792a5f05daa9f4e0fd5518f4cbbfb",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "db85af52c2e407a09b436c9e4ce98a084a3792a5f05daa9f4e0fd5518f4cbbfb",
+        "groups": {
+          "process": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!3335",
+            "rows": {
+              "Sheet1!21": {
+                "before_sha256": "c3c3148b0269aeaa3f13893d05f412591565e298b836a620f39bef1f840168af"
+              },
+              "Sheet1!3335": {
+                "before_sha256": "23da371c30b0787626e22f5954fd79eaeb45890f719e7a25fa9592b650daada9"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021单词的秘密 英语（二）.xlsx",
+      "git_blob_sha1": "b9dafd4ee7f4984cc9638f114804f47801331194",
+      "sha256": "c60580bae9661a4b808da18ec0894e973efb80e6758f1b1f45f05475d7016d0b",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "c60580bae9661a4b808da18ec0894e973efb80e6758f1b1f45f05475d7016d0b",
+        "groups": {
+          "class": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!2118",
+            "rows": {
+              "Sheet1!19": {
+                "before_sha256": "6a77b0d946341948144031ba1e836c59b2785247a413c62ced024488b9229063"
+              },
+              "Sheet1!2118": {
+                "before_sha256": "41d1ce800864e8c6cacb400ff29c3f44e73c218f80a18f1dfd0ce5f876113613"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021恋词考研英语真题5500词.xlsx",
+      "git_blob_sha1": "bf2b7000f6cfbf2a9cfc1067d80c9bca263a0bf5",
+      "sha256": "d95dc253860c7abdbf6f5bcef40f59cb50ce72005a1a27f99c2dc707b9577f93",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "d95dc253860c7abdbf6f5bcef40f59cb50ce72005a1a27f99c2dc707b9577f93",
+        "groups": {
+          "mean": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!35": {
+                "before_sha256": "3281e60aae4e813dc2384713d1209bff8926870dd6a1db167236066936ce496e",
+                "label": "adjective-usage"
+              },
+              "Sheet1!3521": {
+                "before_sha256": "31fb578365fba71d878f6f50ca02131e7adfba7d57df590ea863e58983cbe41a",
+                "label": "full-reference"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022刘晓艳 你还在背“单”词吗？.xlsx",
+      "git_blob_sha1": "6d5a4cc618dcdd366e6accfe975935110665375d",
+      "sha256": "ea4885a6c883830025045f82ab1c1c0be10c1ad5d60ac577db62a43006c2ec98",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "ea4885a6c883830025045f82ab1c1c0be10c1ad5d60ac577db62a43006c2ec98",
+        "groups": {
+          "arouse": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!1322",
+            "rows": {
+              "Sheet1!32": {
+                "before_sha256": "cfecbb87cea5fc92343a060b4a484e7f9d3b944402563b51afe2ccc10a400e0c"
+              },
+              "Sheet1!1322": {
+                "before_sha256": "6512bda50f560fb4d3638de6b03e3ca1ff3afda9cb41a95c5e9730c71ecff255"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022恋词考研英语真题5500词.xlsx",
+      "git_blob_sha1": "9129c3dd180b4ca803c387c4c154cc0ce08a6f7f",
+      "sha256": "5a0e358ff1e8ff54d9dc74870644d239ba5139179ad7d354a83cac3795326660",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "5a0e358ff1e8ff54d9dc74870644d239ba5139179ad7d354a83cac3795326660",
+        "groups": {
+          "mean": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!35": {
+                "before_sha256": "3281e60aae4e813dc2384713d1209bff8926870dd6a1db167236066936ce496e",
+                "label": "adjective-usage"
+              },
+              "Sheet1!3562": {
+                "before_sha256": "31fb578365fba71d878f6f50ca02131e7adfba7d57df590ea863e58983cbe41a",
+                "label": "full-reference"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023你还在“背”单词吗？.xlsx",
+      "git_blob_sha1": "eac3451d9043175a8a194f6475cc0c518d99e4cd",
+      "sha256": "c6949edc3c41af651be4ece129171b9f4b506db7bd1fa6a83a4c84c507a6ad40",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "c6949edc3c41af651be4ece129171b9f4b506db7bd1fa6a83a4c84c507a6ad40",
+        "groups": {
+          "ambition": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!1245",
+            "rows": {
+              "Sheet1!62": {
+                "before_sha256": "19ce02d131e0c00294a55d43cfab67109d7591cf2d75e0b546797f9cd06ac177"
+              },
+              "Sheet1!1245": {
+                "before_sha256": "96fa691d59a85990a05d51df4222f81112650761cb6ec6f5a1b7e14825833385"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "8.国际英语/2016朗文国际英语教程(Side by Side)第1册.xlsx",
+      "git_blob_sha1": "1d8c1172982b598bec693bda6e3289f0426a6468",
+      "sha256": "958988cc51e7f3a69088966ff91a110630b7f3044f4489cf5ef598f9ceba34e2",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "958988cc51e7f3a69088966ff91a110630b7f3044f4489cf5ef598f9ceba34e2",
+        "groups": {
+          "yard": {
+            "action": "complete_prefix",
+            "donor": "Sheet1!89",
+            "rows": {
+              "Sheet1!61": {
+                "before_sha256": "7c71c740dd654f2d1ea4522edae87e9fe2ec0c9455f9475a7e983c44b881d5c8"
+              },
+              "Sheet1!89": {
+                "before_sha256": "2c95b047df83772dc8379e6db99c8c472cdf96f57d74feb5b214613c1716c420"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/Python词汇（基础版）.xls",
+      "git_blob_sha1": "f6eeca10fee9696eac1584842a96d1570b20be94",
+      "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac",
+        "groups": {
+          "filter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!28": {
+                "before_sha256": "64b3ac27c591a4952ea130a676d4f0a8e95189343c8f429f97ccbd50e182bf19",
+                "label": "python-programming"
+              },
+              "Sheet1!580": {
+                "before_sha256": "bf4adbba0720e386ad98901d002c8953051835c06a99c8f02bb0cd870efe2368",
+                "label": "general-english"
+              }
+            }
+          },
+          "exception": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!29": {
+                "before_sha256": "1974de3e342bcf71e56dbf080f77808291c531ffcd0bdc4e8dad0eb6e6b4b6e4",
+                "label": "python-programming"
+              },
+              "Sheet1!656": {
+                "before_sha256": "5d80914583ac5eced3ec6143708c4031fc8dd3935905b95db53194968f744982",
+                "label": "general-english"
+              }
+            }
+          },
+          "subject": {
+            "action": "hold",
+            "reason": "translation_context",
+            "rows": {
+              "Sheet1!30": {
+                "before_sha256": "387677e24c441d00031bb2a6424eea8622638c3c9a391abebda9bf9280aa17ad"
+              },
+              "Sheet1!1615": {
+                "before_sha256": "a3da733ffec27ca630b418e0e752fcfbde339f0fb64d412e0ade8c35fca6e392"
+              }
+            }
+          },
+          "declaration": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!44": {
+                "before_sha256": "e7998989dbb918ebce5de2ba931459547305f77c8e308571788f88a29d8c17a3",
+                "label": "python-programming"
+              },
+              "Sheet1!1029": {
+                "before_sha256": "33780b920c0b7136278462b272ca06c4fcbbf1fb84b2e3db4208853f9a31d6ec",
+                "label": "general-english"
+              }
+            }
+          },
+          "module": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!46": {
+                "before_sha256": "897a061c5857a3a773c5f537db01b5a0ffe7af5d1368a30a252bb9bf7bcc2b00",
+                "label": "python-programming"
+              },
+              "Sheet1!431": {
+                "before_sha256": "5c7fe5a83f97b6a3797f9296a014a80d2cde5e28b67386256f35ed7cae3b8e3a",
+                "label": "general-english"
+              }
+            }
+          },
+          "interpreter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!59": {
+                "before_sha256": "45d24208a911c2b4ffe94cd6759c531e44af43bab671e8d418be9e2367f6d54a",
+                "label": "python-programming"
+              },
+              "Sheet1!478": {
+                "before_sha256": "84d2534e5a5ec19346db9725fba8e202a38a5a3d55298ddf7f1fd73294f745af",
+                "label": "general-english"
+              }
+            }
+          },
+          "feature": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!61": {
+                "before_sha256": "3f4d8f54feae197a18560d2603bf84963fb60ea74287fa035d8cc69a9ec9ee12",
+                "label": "python-programming"
+              },
+              "Sheet1!783": {
+                "before_sha256": "6360c9571d4151eaccbc363411dcb5aecc244aaaa51bbf3418c177a4c106f1c7",
+                "label": "general-english"
+              }
+            }
+          },
+          "package": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!76": {
+                "before_sha256": "fa41e7bb23be91ffa47364ed865928d061c2aac6480fd40a7825f0bbd35c6350",
+                "label": "python-programming"
+              },
+              "Sheet1!1274": {
+                "before_sha256": "edbb040b71e9830d82eddc18e485ba682f359e5811e4d17e67a74f5097d323fc",
+                "label": "general-english"
+              }
+            }
+          },
+          "implementation": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!80": {
+                "before_sha256": "141b663d8b5154db34d67602122b889b359538e5c2fd8ee1f85dab9d051f2bc4",
+                "label": "python-programming"
+              },
+              "Sheet1!1030": {
+                "before_sha256": "5b0a9794bf76e7fcdb81ca5214e8a4f73748134dbd8111b51ed9e7bc2a8c9f37",
+                "label": "general-english"
+              }
+            }
+          },
+          "modifier": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!85": {
+                "before_sha256": "a7fdd96df84780201e67d7bf1c04e708a8b2549659961415d06d3104bfc1b9f1",
+                "label": "python-programming"
+              },
+              "Sheet1!787": {
+                "before_sha256": "a005d122cdd320e87bf0c67f9d30887dfc289e2b30bb7d782a375139fa0e1677",
+                "label": "general-english"
+              }
+            }
+          },
+          "flag": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!93": {
+                "before_sha256": "510f90786aa8429d9a321291fd114c06a6b1eb08ea579dbb94171cf96d896009",
+                "label": "python-programming"
+              },
+              "Sheet1!1134": {
+                "before_sha256": "241e1d897446ad871e6ff12802229e11e9488121eaf071e7205700f52576b4a4",
+                "label": "general-english"
+              }
+            }
+          },
+          "instance": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!108": {
+                "before_sha256": "85be25ac28b296272302734f5fd1bfb011a61d5624c557bb67dfae71bf6d329c",
+                "label": "python-programming"
+              },
+              "Sheet1!989": {
+                "before_sha256": "1ba48bf314e1da51b4417401a9f845905e6c3e46cff4d13ca681558f1aa185c7",
+                "label": "general-english"
+              }
+            }
+          },
+          "scatter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!129": {
+                "before_sha256": "fb6eaeed1158feb97ddb758e9c0b607432c4e2c6483cefeab061f635039897a6",
+                "label": "python-programming"
+              },
+              "Sheet1!1046": {
+                "before_sha256": "455b671c4dd82ee55862c38888aeb569a0017de112c84e5d60b959a787981875",
+                "label": "general-english"
+              }
+            }
+          },
+          "script": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!130": {
+                "before_sha256": "0bae4d699c26e46826ba1cc105d8534293caf80d3adcb039f2a84e93903c5a28",
+                "label": "python-programming"
+              },
+              "Sheet1!958": {
+                "before_sha256": "be7080f80448a0b69510be67bef475daa608afb48dcf45e39979fb41a5f87c64",
+                "label": "general-english"
+              }
+            }
+          },
+          "reduce": {
+            "action": "hold",
+            "reason": "definition_scope",
+            "rows": {
+              "Sheet1!137": {
+                "before_sha256": "9f6b5bb449ef7a2fd5b35190b5a0487c5eca951c278d81353a26d3e2a7e4b818"
+              },
+              "Sheet1!981": {
+                "before_sha256": "5abba22d9b4fb04bf7ad712adb0d125b3c5575b9a11da02c09a44eb6f3ed637f"
+              }
+            }
+          },
+          "identical": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!138": {
+                "before_sha256": "b6836fd8f822269aae7fa117b0da9033ee98e9882d0addba1c9c492d1c9b2797",
+                "label": "python-programming"
+              },
+              "Sheet1!1097": {
+                "before_sha256": "e611cd31ed873ef3c6a651a085fcf3604a8c62798cf6d44425f8b9550685a0e3",
+                "label": "general-english"
+              }
+            }
+          },
+          "interface": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!140": {
+                "before_sha256": "06fda1d94814708c0d6a8ca78c2eeae863f41bcbea9217ea591d2ce768c4f84e",
+                "label": "python-programming"
+              },
+              "Sheet1!682": {
+                "before_sha256": "e6d74d29c389ab3b3a640a329de1184cc47d3c1f4eb5c3bad3ac7ec65131a9a1",
+                "label": "general-english"
+              }
+            }
+          },
+          "collection": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!142": {
+                "before_sha256": "41d06584ad6f040c9c75a3745071ed56ceb0cbb88f0fcb487e839167580e673c",
+                "label": "python-programming"
+              },
+              "Sheet1!900": {
+                "before_sha256": "8ca10e6fdb5da4d0c2679f30beea50b249f6da2e8020d94629aa2cd9fff00fd7",
+                "label": "general-english"
+              }
+            }
+          },
+          "stack": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!152": {
+                "before_sha256": "0aca6198f02db407444c4fe1c7bb3d1b04e0591964d02e97a80d618a3ace9825",
+                "label": "python-programming"
+              },
+              "Sheet1!437": {
+                "before_sha256": "15ff9f49fc9f70207ae9cd3efc0e9b96a405371536e246128aab0adfa1cda909",
+                "label": "general-english"
+              }
+            }
+          },
+          "operator": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!162": {
+                "before_sha256": "1307379a8afc6d4d30097e10ff593eccde6098f4a7c69d984d5e1f7e365620e1",
+                "label": "python-programming"
+              },
+              "Sheet1!1541": {
+                "before_sha256": "4782b72087f885202775ae3b6bc90971bbb78644af1fd82e4d71294466ebf76c",
+                "label": "general-english"
+              }
+            }
+          },
+          "equivalent": {
+            "action": "hold",
+            "reason": "part_of_speech",
+            "rows": {
+              "Sheet1!167": {
+                "before_sha256": "47427e03def52d5f027fc5b9242005eaa78a8925ab335a01744854b98a40fe31"
+              },
+              "Sheet1!602": {
+                "before_sha256": "1bcf1992f43b868e9df9d5841015587cf497ad1aeed45bf9f8a850557e579b37"
+              }
+            }
+          },
+          "header": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!188": {
+                "before_sha256": "b61c6cc6e599e1dbd9fe1c248da15c173605844f9f708358f78d51c5b4b2f214",
+                "label": "python-programming"
+              },
+              "Sheet1!1113": {
+                "before_sha256": "ecf97e4c5a566d5bf528e9beb87d0cf580e2b110349c320c0402c8659f36cf3e",
+                "label": "general-english"
+              }
+            }
+          },
+          "syntax": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!195": {
+                "before_sha256": "4483beab65fe1123e42aafd50fda756f51e35d26e6560a498559bf7074851228",
+                "label": "python-programming"
+              },
+              "Sheet1!461": {
+                "before_sha256": "67bdde2fb9cc8d203132283c28ac01787379e6c2dda265e90ba7daf7a7abcdbc",
+                "label": "general-english"
+              }
+            }
+          },
+          "class": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!200": {
+                "before_sha256": "1f1b2e8ccc1e33dd668111f66cfb18e3f7e1c039c18574f517dee1e75091b1c7",
+                "label": "python-programming"
+              },
+              "Sheet1!1025": {
+                "before_sha256": "adc34a3fe94b6fefeee95aec88115ee10f9797c433511d759d7912acdce80958",
+                "label": "general-english"
+              }
+            }
+          },
+          "evaluate": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!204": {
+                "before_sha256": "850472e2c92171a2fc55b1f56a7f964e2f885cc78f4080fdc192366f827ce85b",
+                "label": "python-programming"
+              },
+              "Sheet1!439": {
+                "before_sha256": "be8abf4bd610fb2fda81608296d91dbf9d1e29452af81b0ac89c704e49f96104",
+                "label": "general-english"
+              }
+            }
+          },
+          "method": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!212": {
+                "before_sha256": "4b5edd20628b49111585c40b1b9dd86f6ca13d1e99546156aeb2710e7d1e0c0a",
+                "label": "python-programming"
+              },
+              "Sheet1!957": {
+                "before_sha256": "d3b28d8a6f346684ef213019f13788827cf92ab54e054f6dd453dbbac227572f",
+                "label": "general-english"
+              }
+            }
+          },
+          "counter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!219": {
+                "before_sha256": "488970872f1eace2e97e2f03714a7b9ae986a319e9a22681f9beca8c87cc8598",
+                "label": "python-programming"
+              },
+              "Sheet1!1207": {
+                "before_sha256": "27732016c30f447ebc6a47422b47d769647da8d23a47c7aea58373393d64220b",
+                "label": "general-english"
+              }
+            }
+          },
+          "memo": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!220": {
+                "before_sha256": "df1247ac8a8cc2ea73356853ceaca6c725aae48f041abe7996545990dc93635b",
+                "label": "python-programming"
+              },
+              "Sheet1!418": {
+                "before_sha256": "0587683939166539c4f2636d4ab04ec342388428acae95a4e182032645337fca",
+                "label": "general-english"
+              }
+            }
+          },
+          "branch": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!221": {
+                "before_sha256": "c9caea241693256bed00f2dfc385417dd512eb2b7fd9c0fe92996d6222a58bf5",
+                "label": "python-programming"
+              },
+              "Sheet1!491": {
+                "before_sha256": "77d496650a56577cc54b5a3446e0d04a7bcbd4824d7f84c4849522fd35de034b",
+                "label": "general-english"
+              }
+            }
+          },
+          "factory": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!222": {
+                "before_sha256": "2331f1e076dbaf7ef6d8b4ec848fee97f142e763ea2fa10249566bfc5a105001",
+                "label": "python-programming"
+              },
+              "Sheet1!1332": {
+                "before_sha256": "9cd996f14e8ef19a4674c6fd10074ae320a378b7804c54bee8fec6b73917e49b",
+                "label": "general-english"
+              }
+            }
+          },
+          "override": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!224": {
+                "before_sha256": "7d9a39fded361d7f03ad966a16a3c509853f8bbb920b1584d1a87f880248a680",
+                "label": "python-programming"
+              },
+              "Sheet1!879": {
+                "before_sha256": "081d17493c618507fc58e6ca65363566200ca0d37dc5bce1191c016e3ae1b97c",
+                "label": "general-english"
+              }
+            }
+          },
+          "constant": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!231": {
+                "before_sha256": "6739b07e87943991e0f3bcb41fbb1f790e7fba2274f0cfa750c067b1c434fb74",
+                "label": "python-programming"
+              },
+              "Sheet1!1175": {
+                "before_sha256": "e2e7b0d6beedd4ca86cd86cebc63c8f84e3a0ea5fc27d74dd655957fe08b5ad9",
+                "label": "general-english"
+              }
+            }
+          },
+          "comment": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!243": {
+                "before_sha256": "613d8122e468f72cd424bc56e1a5fc26190edfcbe499a72b0464d1eb54c89ddb",
+                "label": "python-programming"
+              },
+              "Sheet1!537": {
+                "before_sha256": "e355c7f3624bfe48293fe3d300422368c379222fd84b32bc6e8a3bc7681aca8d",
+                "label": "general-english"
+              }
+            }
+          },
+          "overflow": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!246": {
+                "before_sha256": "c776cf22b2858c47d86093b2a010f1c95d2858e31fe4bd921718311c78597af7",
+                "label": "python-programming"
+              },
+              "Sheet1!1279": {
+                "before_sha256": "c5b1e26221af44020bc729730fb3b6c6db3d622590523dc9c90322b6193b80a1",
+                "label": "general-english"
+              }
+            }
+          },
+          "assignment": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!247": {
+                "before_sha256": "7d13dfa92d42a0b22924ae2dec4a042e45147c233ff59580e46f47502920554e",
+                "label": "python-programming"
+              },
+              "Sheet1!904": {
+                "before_sha256": "a41e3f184774dabd99d2f5d7dba27edfea29aa599a66a1195de92f2a4082fdbe",
+                "label": "general-english"
+              }
+            }
+          },
+          "loop": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!250": {
+                "before_sha256": "825f4c67eaabfc83035c455c5aadbebd269e7257e7abff1e3a5dc0e63dae4a74",
+                "label": "python-programming"
+              },
+              "Sheet1!452": {
+                "before_sha256": "8383f226073500bfaa316765afa8cd93c27bf49eb95bc9d3f6a33161b7446805",
+                "label": "general-english"
+              }
+            }
+          },
+          "portion": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!269": {
+                "before_sha256": "59aab5dbdc14504c000d9809fc0d553094231c0158a4257dcbacb1b4c03f3fbc",
+                "label": "python-programming"
+              },
+              "Sheet1!769": {
+                "before_sha256": "892d9e90c3ad95d3a2b497beae1c7f111fb86684aae5c8c04a4cf66caee748c8",
+                "label": "general-english"
+              }
+            }
+          },
+          "sequence": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!274": {
+                "before_sha256": "0733283d53fd9d7c09e50ccc7f82b0a8005f57550a30c113ff1188b9aa2a33b4",
+                "label": "python-programming"
+              },
+              "Sheet1!515": {
+                "before_sha256": "a168df95c2ad75a2e825201b20f6ead7000a6d931bf54202417f55e353f2c0ef",
+                "label": "general-english"
+              }
+            }
+          },
+          "unpack": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!280": {
+                "before_sha256": "f547132170a6e52166bce1ae59423a87dc8ea0248a5670ce651c6911b105364d",
+                "label": "python-programming"
+              },
+              "Sheet1!1598": {
+                "before_sha256": "484d808825f533a00213c81615a8ebd9b87312ab25cb2a7854c2027b346c3564",
+                "label": "general-english"
+              }
+            }
+          },
+          "parse": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!288": {
+                "before_sha256": "cbff76851e33c36a2f1fd5496050e0963ce95172b5771b6424c40d20c4fbeb86",
+                "label": "python-programming"
+              },
+              "Sheet1!1302": {
+                "before_sha256": "6f1cbf2ad59404ec3cec168fbb8ef79112ff542fa8f8acc277e6d8b61dade749",
+                "label": "general-english"
+              }
+            }
+          },
+          "initialize": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!330": {
+                "before_sha256": "5a4191041545b7cd2634b07fc4a4cd7d100895bcc0b63f1588098dbd932cac3c",
+                "label": "python-programming"
+              },
+              "Sheet1!561": {
+                "before_sha256": "2183f7fe723f946b192e4e2183ef9889115e49047de8799166d338c1ebc0e4e8",
+                "label": "general-english"
+              }
+            }
+          },
+          "integer": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!334": {
+                "before_sha256": "a473fd674c12a4bea5f488a1abeef682878b5f8353f025b78355b8e4fb211026",
+                "label": "python-programming"
+              },
+              "Sheet1!747": {
+                "before_sha256": "9b33ac7b92d866b3a03d0396f05654227ece34610f68a7fe36ed345982b38801",
+                "label": "general-english"
+              }
+            }
+          },
+          "interactive": {
+            "action": "hold",
+            "reason": "part_of_speech",
+            "rows": {
+              "Sheet1!342": {
+                "before_sha256": "5c7e013458c66c474a99844d3f88065aad8117fdf1f3bd87bce59506bdcdaade"
+              },
+              "Sheet1!570": {
+                "before_sha256": "a224db494d7f16d09fd7ce44a2978faa5ce9565de1c3061b575b33514b752344"
+              }
+            }
+          },
+          "concatenate": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!349": {
+                "before_sha256": "e945db0da7caf99f558416960c7346295705ebc31101fa476b47f63a8cb4bb56",
+                "label": "python-programming"
+              },
+              "Sheet1!799": {
+                "before_sha256": "7f0ab01cbb5d47618925d4e22cdf6d6990dcbd3eb63b5519001e6ca8d2f3a16c",
+                "label": "general-english"
+              }
+            }
+          },
+          "increment": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!359": {
+                "before_sha256": "e0636e7b1cbf808499277bdbcf4a9d957231f7d96cbce50dc9f037edfccca09f",
+                "label": "python-programming"
+              },
+              "Sheet1!1609": {
+                "before_sha256": "d03da0c16e6c822bf4694942adf3a7414d946fdbd423047db79403672694442a",
+                "label": "general-english"
+              }
+            }
+          },
+          "bug": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!367": {
+                "before_sha256": "73523406df8629329fed0e97698a4475010728b0e5cb322ab8270dc1dc7b5726",
+                "label": "python-programming"
+              },
+              "Sheet1!1108": {
+                "before_sha256": "08d6994f3ce495a94254c83862bf259264e01fcd870fc66a6402de7e4aecccbb",
+                "label": "general-english"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

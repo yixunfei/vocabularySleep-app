@@ -17,7 +17,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
 
   PracticeRecoveryContext _currentRecoveryContext() {
     return _recoveryContext ??= PracticeRecoveryContext(
-      sessionId: _sessionEngine.snapshot.sessionId,
+      sessionId: _sessionId,
       title: widget.title,
       subtitle: widget.subtitle,
       words: _sessionWords,
@@ -31,6 +31,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
   }
 
   Future<void> _ensureInitialRecoverySave(AppState state) {
+    if (_isPinned) return Future.value();
     if (_sessionWords.isEmpty) return Future.value();
     final context = _currentRecoveryContext();
     return _initialRecoverySave ??= state
@@ -46,6 +47,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
   }
 
   Future<void> _prepareSession() async {
+    if (_isPinned) return _preparePinnedPage();
     if (!mounted ||
         _preparingSession ||
         (_pendingQueueSource == null &&
@@ -55,7 +57,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
     }
     final state = ref.read(appStateProvider);
     if (!state.isModuleEnabled(ModuleIds.practice)) return;
-    var sessionId = _sessionEngine.snapshot.sessionId;
+    var sessionId = _sessionId;
     _preparingSession = true;
     _updatePreparationStatus(PracticePreparationStatus.loading);
     try {
@@ -64,11 +66,11 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
         if (!mounted ||
             state.isDisposed ||
             !state.isModuleEnabled(ModuleIds.practice) ||
-            sessionId != _sessionEngine.snapshot.sessionId) {
+            sessionId != _sessionId) {
           return;
         }
         _startSessionEngine(words, shuffle: widget.shuffle);
-        sessionId = _sessionEngine.snapshot.sessionId;
+        sessionId = _sessionId;
         _pendingQueueSource = null;
       }
       if (!_contentPrepared) {
@@ -78,7 +80,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
         if (!mounted ||
             state.isDisposed ||
             !state.isModuleEnabled(ModuleIds.practice) ||
-            sessionId != _sessionEngine.snapshot.sessionId) {
+            sessionId != _sessionId) {
           return;
         }
         _contentPolicy = policy;
@@ -88,7 +90,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
       if (!mounted ||
           state.isDisposed ||
           !state.isModuleEnabled(ModuleIds.practice) ||
-          sessionId != _sessionEngine.snapshot.sessionId) {
+          sessionId != _sessionId) {
         return;
       }
       _updatePreparationStatus(PracticePreparationStatus.ready);
@@ -99,7 +101,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
         error: error,
         stackTrace: stack,
       );
-      if (!mounted || sessionId != _sessionEngine.snapshot.sessionId) return;
+      if (!mounted || sessionId != _sessionId) return;
       _updatePreparationStatus(
         error is UnsupportedError
             ? PracticePreparationStatus.unsupported
@@ -131,7 +133,7 @@ extension _PracticePageRecovery on _PracticeSessionPageState {
   }
 
   void _queueRecoveryViewSave(AppState state) {
-    final id = _sessionEngine.snapshot.sessionId;
+    final id = _sessionId;
     final cursor = _index;
     final view = _recoveryView();
     unawaited(() async {

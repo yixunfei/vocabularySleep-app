@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wordbook:pipeline.v2.0:study_item",
+  "type": "object",
+  "required": [
+    "study_id",
+    "book_item_id",
+    "entry_id"
+  ],
+  "properties": {
+    "study_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "book_item_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "entry_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "legacy_word_id": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}

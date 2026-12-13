@@ -1,0 +1,892 @@
+{
+  "profiles": [
+    {
+      "path": "1.全国各大教材版本中小学同步/剑桥版/JOIN版剑桥小学英语四年级下册.xlsx",
+      "git_blob_sha1": "79bf61750288dfcb704371470d9fff5948b53f27",
+      "sha256": "a5ffd76cec2127eb60e799e6a292eddf1f14711a8acfa7f8501fc4ffd910a8e0",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!81": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec",
+            "column": 4,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          }
+        },
+        "sha256": "a5ffd76cec2127eb60e799e6a292eddf1f14711a8acfa7f8501fc4ffd910a8e0"
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/外研版/外研版一年级起点一年级上.xlsx",
+      "git_blob_sha1": "58af7b14c7ac2e85f6871c210bb223c8ba6e0b74",
+      "sha256": "016ac6a5a7305ea54b3c21087deeb0150ec09720dcefa529ca235ec979c705ad",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!97": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec",
+            "column": 4,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          }
+        },
+        "sha256": "016ac6a5a7305ea54b3c21087deeb0150ec09720dcefa529ca235ec979c705ad"
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/外研版/外研版三年级起点三年级上.xlsx",
+      "git_blob_sha1": "bbe6a581b6460cc0d7661f279d07549fea44e147",
+      "sha256": "8604e46eebbba774c8cc2d03b4541e925545c218dca0eac7062b411a7b083e73",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!118": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec",
+            "column": 4,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          }
+        },
+        "sha256": "8604e46eebbba774c8cc2d03b4541e925545c218dca0eac7062b411a7b083e73"
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/广州版/广州版三年级起点三年级上.xlsx",
+      "git_blob_sha1": "824734296ee8f619cd2f72c7da0af78df4a28e29",
+      "sha256": "f79a1870de81b68214b92febda106daa9526bb8a9afb3af03375930f576a691e",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!110": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec",
+            "column": 4,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          }
+        },
+        "sha256": "f79a1870de81b68214b92febda106daa9526bb8a9afb3af03375930f576a691e"
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/译林版/译林版三年级起点三年级下.xlsx",
+      "git_blob_sha1": "c44306064253a549db1a7ae66520e90f7179c887",
+      "sha256": "1fa1e288e78db20c6d7c5bfdc38235f20806d60e9343d7d3983033a60f6fcdec",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!36": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec",
+            "column": 4,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          },
+          "Sheet1!98": {
+            "action": "restore_literal_gloss",
+            "before_sha256": "1ec66a124e026cfb2b4bb7db41989a923cd50edbabcb1d91cbe98ca2c4854a40",
+            "column": 4,
+            "language": "en"
+          }
+        },
+        "sha256": "1fa1e288e78db20c6d7c5bfdc38235f20806d60e9343d7d3983033a60f6fcdec"
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点四年级上.xlsx",
+      "git_blob_sha1": "739e05ecfd49021033fde487b3ef4656c08fc879",
+      "sha256": "3f8117fa6ef2b9947f90021b7b7900a4ff484e9fa6dbc7670db40566f7af793d",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!16": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "6c8323053903f50b58a172e0d0df2b9f4b2acb501da2a976e56b048daa6817da",
+            "column": 2,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          }
+        },
+        "sha256": "3f8117fa6ef2b9947f90021b7b7900a4ff484e9fa6dbc7670db40566f7af793d"
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点三年级上.xlsx",
+      "git_blob_sha1": "c6080aff4cd29a07633e5d74f97c60e6056f0493",
+      "sha256": "539e273ca2e96f52d97c71b00ee84e3944fe0a1effaf1db79f3d61d2ff612372",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!58": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "6c8323053903f50b58a172e0d0df2b9f4b2acb501da2a976e56b048daa6817da",
+            "column": 2,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          }
+        },
+        "sha256": "539e273ca2e96f52d97c71b00ee84e3944fe0a1effaf1db79f3d61d2ff612372"
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制三年级下册.xlsx",
+      "git_blob_sha1": "be8e384190f415ad7b480f24c6b0b51a97d4075f",
+      "sha256": "029a7c2cb87843df3d04bcbe0a519866752f37d5a9a7519321ee30c413d5f3f1",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!28": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "6c8323053903f50b58a172e0d0df2b9f4b2acb501da2a976e56b048daa6817da",
+            "column": 2,
+            "meaning": "不是；不（be 动词 is 的否定形式）",
+            "reference": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be?page=4"
+          },
+          "Sheet1!39": {
+            "action": "restore_literal_gloss",
+            "before_sha256": "fdf1c628d6fd2b8d0a1ec9dd5c78af7e21bba207a9ef1373658a879d9a24facc",
+            "column": 2,
+            "language": "en"
+          }
+        },
+        "sha256": "029a7c2cb87843df3d04bcbe0a519866752f37d5a9a7519321ee30c413d5f3f1"
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "9.其他（更多）/2012SAT词汇乱序版.xlsx",
+      "git_blob_sha1": "16e14c1fd3885c4e89e411fbef30e3a3a8edeaff",
+      "sha256": "3a1ce3bc29181c73128c24039d78cc26b53591a30d2dec4ec7b28e2c41d0689f",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!5791": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "1ddd97d62011f7fa65e65ac8c8b75365069a759ffe45e2f83714938a2902bbcc",
+            "column": 4,
+            "meaning": "温带森林",
+            "reference": "https://education.nationalgeographic.org/resource/forest-biome/"
+          },
+          "Sheet1!6882": {
+            "action": "hold_formula",
+            "before_sha256": "794a77d85ab11ed75fa6270676110535c576b612233dbc913cb06cd117c56a9a",
+            "column": 4
+          }
+        },
+        "sha256": "3a1ce3bc29181c73128c24039d78cc26b53591a30d2dec4ec7b28e2c41d0689f"
+      }
+    },
+    {
+      "path": "9.其他（更多）/SAT词汇乱序版.xlsx",
+      "git_blob_sha1": "38499c6f8c8943fb6bd15f9781715d980c681f31",
+      "sha256": "b0f32bb977fa0e7ff467ffee2abc8eb023d5b9bc4307bf9c8c19801fa0031f09",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!5569": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "1ddd97d62011f7fa65e65ac8c8b75365069a759ffe45e2f83714938a2902bbcc",
+            "column": 4,
+            "meaning": "温带森林",
+            "reference": "https://education.nationalgeographic.org/resource/forest-biome/"
+          },
+          "Sheet1!6687": {
+            "action": "hold_formula",
+            "before_sha256": "794a77d85ab11ed75fa6270676110535c576b612233dbc913cb06cd117c56a9a",
+            "column": 4
+          }
+        },
+        "sha256": "b0f32bb977fa0e7ff467ffee2abc8eb023d5b9bc4307bf9c8c19801fa0031f09"
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/Python词汇（基础版）.xls",
+      "git_blob_sha1": "f6eeca10fee9696eac1584842a96d1570b20be94",
+      "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac",
+      "review_status": "gloss_groups_reviewed",
+      "gloss_profile": {
+        "groups": {
+          "assignment": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!247": {
+                "before_sha256": "7d13dfa92d42a0b22924ae2dec4a042e45147c233ff59580e46f47502920554e",
+                "label": "python-programming"
+              },
+              "Sheet1!904": {
+                "before_sha256": "a41e3f184774dabd99d2f5d7dba27edfea29aa599a66a1195de92f2a4082fdbe",
+                "label": "general-english"
+              }
+            }
+          },
+          "branch": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!221": {
+                "before_sha256": "c9caea241693256bed00f2dfc385417dd512eb2b7fd9c0fe92996d6222a58bf5",
+                "label": "python-programming"
+              },
+              "Sheet1!491": {
+                "before_sha256": "77d496650a56577cc54b5a3446e0d04a7bcbd4824d7f84c4849522fd35de034b",
+                "label": "general-english"
+              }
+            }
+          },
+          "bug": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1108": {
+                "before_sha256": "08d6994f3ce495a94254c83862bf259264e01fcd870fc66a6402de7e4aecccbb",
+                "label": "general-english"
+              },
+              "Sheet1!367": {
+                "before_sha256": "73523406df8629329fed0e97698a4475010728b0e5cb322ab8270dc1dc7b5726",
+                "label": "python-programming"
+              }
+            }
+          },
+          "class": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1025": {
+                "before_sha256": "adc34a3fe94b6fefeee95aec88115ee10f9797c433511d759d7912acdce80958",
+                "label": "general-english"
+              },
+              "Sheet1!200": {
+                "before_sha256": "1f1b2e8ccc1e33dd668111f66cfb18e3f7e1c039c18574f517dee1e75091b1c7",
+                "label": "python-programming"
+              }
+            }
+          },
+          "collection": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!142": {
+                "before_sha256": "41d06584ad6f040c9c75a3745071ed56ceb0cbb88f0fcb487e839167580e673c",
+                "label": "python-programming"
+              },
+              "Sheet1!900": {
+                "before_sha256": "8ca10e6fdb5da4d0c2679f30beea50b249f6da2e8020d94629aa2cd9fff00fd7",
+                "label": "general-english"
+              }
+            }
+          },
+          "comment": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!243": {
+                "before_sha256": "613d8122e468f72cd424bc56e1a5fc26190edfcbe499a72b0464d1eb54c89ddb",
+                "label": "python-programming"
+              },
+              "Sheet1!537": {
+                "before_sha256": "e355c7f3624bfe48293fe3d300422368c379222fd84b32bc6e8a3bc7681aca8d",
+                "label": "general-english"
+              }
+            }
+          },
+          "concatenate": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!349": {
+                "before_sha256": "e945db0da7caf99f558416960c7346295705ebc31101fa476b47f63a8cb4bb56",
+                "label": "python-programming"
+              },
+              "Sheet1!799": {
+                "before_sha256": "7f0ab01cbb5d47618925d4e22cdf6d6990dcbd3eb63b5519001e6ca8d2f3a16c",
+                "label": "general-english"
+              }
+            }
+          },
+          "constant": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1175": {
+                "before_sha256": "e2e7b0d6beedd4ca86cd86cebc63c8f84e3a0ea5fc27d74dd655957fe08b5ad9",
+                "label": "general-english"
+              },
+              "Sheet1!231": {
+                "before_sha256": "6739b07e87943991e0f3bcb41fbb1f790e7fba2274f0cfa750c067b1c434fb74",
+                "label": "python-programming"
+              }
+            }
+          },
+          "counter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1207": {
+                "before_sha256": "27732016c30f447ebc6a47422b47d769647da8d23a47c7aea58373393d64220b",
+                "label": "general-english"
+              },
+              "Sheet1!219": {
+                "before_sha256": "488970872f1eace2e97e2f03714a7b9ae986a319e9a22681f9beca8c87cc8598",
+                "label": "python-programming"
+              }
+            }
+          },
+          "declaration": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1029": {
+                "before_sha256": "33780b920c0b7136278462b272ca06c4fcbbf1fb84b2e3db4208853f9a31d6ec",
+                "label": "general-english"
+              },
+              "Sheet1!44": {
+                "before_sha256": "e7998989dbb918ebce5de2ba931459547305f77c8e308571788f88a29d8c17a3",
+                "label": "python-programming"
+              }
+            }
+          },
+          "equivalent": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!167": {
+                "before_sha256": "47427e03def52d5f027fc5b9242005eaa78a8925ab335a01744854b98a40fe31",
+                "label": "equal-value",
+                "meaning": "adj. 等价的。对象具有相同的值。",
+                "reference": "https://greenteapress.com/thinkpython2/html/thinkpython2011.html"
+              },
+              "Sheet1!602": {
+                "before_sha256": "1bcf1992f43b868e9df9d5841015587cf497ad1aeed45bf9f8a850557e579b37",
+                "label": "general-usage"
+              }
+            }
+          },
+          "evaluate": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!204": {
+                "before_sha256": "850472e2c92171a2fc55b1f56a7f964e2f885cc78f4080fdc192366f827ce85b",
+                "label": "python-programming"
+              },
+              "Sheet1!439": {
+                "before_sha256": "be8abf4bd610fb2fda81608296d91dbf9d1e29452af81b0ac89c704e49f96104",
+                "label": "general-english"
+              }
+            }
+          },
+          "exception": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!29": {
+                "before_sha256": "1974de3e342bcf71e56dbf080f77808291c531ffcd0bdc4e8dad0eb6e6b4b6e4",
+                "label": "python-programming"
+              },
+              "Sheet1!656": {
+                "before_sha256": "5d80914583ac5eced3ec6143708c4031fc8dd3935905b95db53194968f744982",
+                "label": "general-english"
+              }
+            }
+          },
+          "factory": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1332": {
+                "before_sha256": "9cd996f14e8ef19a4674c6fd10074ae320a378b7804c54bee8fec6b73917e49b",
+                "label": "general-english"
+              },
+              "Sheet1!222": {
+                "before_sha256": "2331f1e076dbaf7ef6d8b4ec848fee97f142e763ea2fa10249566bfc5a105001",
+                "label": "python-programming"
+              }
+            }
+          },
+          "feature": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!61": {
+                "before_sha256": "3f4d8f54feae197a18560d2603bf84963fb60ea74287fa035d8cc69a9ec9ee12",
+                "label": "python-programming"
+              },
+              "Sheet1!783": {
+                "before_sha256": "6360c9571d4151eaccbc363411dcb5aecc244aaaa51bbf3418c177a4c106f1c7",
+                "label": "general-english"
+              }
+            }
+          },
+          "filter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!28": {
+                "before_sha256": "64b3ac27c591a4952ea130a676d4f0a8e95189343c8f429f97ccbd50e182bf19",
+                "label": "python-programming"
+              },
+              "Sheet1!580": {
+                "before_sha256": "bf4adbba0720e386ad98901d002c8953051835c06a99c8f02bb0cd870efe2368",
+                "label": "general-english"
+              }
+            }
+          },
+          "flag": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1134": {
+                "before_sha256": "241e1d897446ad871e6ff12802229e11e9488121eaf071e7205700f52576b4a4",
+                "label": "general-english"
+              },
+              "Sheet1!93": {
+                "before_sha256": "510f90786aa8429d9a321291fd114c06a6b1eb08ea579dbb94171cf96d896009",
+                "label": "python-programming"
+              }
+            }
+          },
+          "header": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1113": {
+                "before_sha256": "ecf97e4c5a566d5bf528e9beb87d0cf580e2b110349c320c0402c8659f36cf3e",
+                "label": "general-english"
+              },
+              "Sheet1!188": {
+                "before_sha256": "b61c6cc6e599e1dbd9fe1c248da15c173605844f9f708358f78d51c5b4b2f214",
+                "label": "python-programming"
+              }
+            }
+          },
+          "identical": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1097": {
+                "before_sha256": "e611cd31ed873ef3c6a651a085fcf3604a8c62798cf6d44425f8b9550685a0e3",
+                "label": "general-english"
+              },
+              "Sheet1!138": {
+                "before_sha256": "b6836fd8f822269aae7fa117b0da9033ee98e9882d0addba1c9c492d1c9b2797",
+                "label": "python-programming"
+              }
+            }
+          },
+          "implementation": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1030": {
+                "before_sha256": "5b0a9794bf76e7fcdb81ca5214e8a4f73748134dbd8111b51ed9e7bc2a8c9f37",
+                "label": "general-english"
+              },
+              "Sheet1!80": {
+                "before_sha256": "141b663d8b5154db34d67602122b889b359538e5c2fd8ee1f85dab9d051f2bc4",
+                "label": "python-programming"
+              }
+            }
+          },
+          "increment": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1609": {
+                "before_sha256": "d03da0c16e6c822bf4694942adf3a7414d946fdbd423047db79403672694442a",
+                "label": "general-english"
+              },
+              "Sheet1!359": {
+                "before_sha256": "e0636e7b1cbf808499277bdbcf4a9d957231f7d96cbce50dc9f037edfccca09f",
+                "label": "python-programming"
+              }
+            }
+          },
+          "initialize": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!330": {
+                "before_sha256": "5a4191041545b7cd2634b07fc4a4cd7d100895bcc0b63f1588098dbd932cac3c",
+                "label": "python-programming"
+              },
+              "Sheet1!561": {
+                "before_sha256": "2183f7fe723f946b192e4e2183ef9889115e49047de8799166d338c1ebc0e4e8",
+                "label": "general-english"
+              }
+            }
+          },
+          "instance": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!108": {
+                "before_sha256": "85be25ac28b296272302734f5fd1bfb011a61d5624c557bb67dfae71bf6d329c",
+                "label": "python-programming"
+              },
+              "Sheet1!989": {
+                "before_sha256": "1ba48bf314e1da51b4417401a9f845905e6c3e46cff4d13ca681558f1aa185c7",
+                "label": "general-english"
+              }
+            }
+          },
+          "integer": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!334": {
+                "before_sha256": "a473fd674c12a4bea5f488a1abeef682878b5f8353f025b78355b8e4fb211026",
+                "label": "python-programming"
+              },
+              "Sheet1!747": {
+                "before_sha256": "9b33ac7b92d866b3a03d0396f05654227ece34610f68a7fe36ed345982b38801",
+                "label": "general-english"
+              }
+            }
+          },
+          "interactive": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!342": {
+                "before_sha256": "5c7e013458c66c474a99844d3f88065aad8117fdf1f3bd87bce59506bdcdaade",
+                "label": "interpreter-mode",
+                "meaning": "adj. 交互式的。在解释器提示符下输入语句或表达式并查看执行结果。",
+                "reference": "https://docs.python.org/3/tutorial/interpreter.html#interactive-mode"
+              },
+              "Sheet1!570": {
+                "before_sha256": "a224db494d7f16d09fd7ce44a2978faa5ce9565de1c3061b575b33514b752344",
+                "label": "general-usage"
+              }
+            }
+          },
+          "interface": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!140": {
+                "before_sha256": "06fda1d94814708c0d6a8ca78c2eeae863f41bcbea9217ea591d2ce768c4f84e",
+                "label": "python-programming"
+              },
+              "Sheet1!682": {
+                "before_sha256": "e6d74d29c389ab3b3a640a329de1184cc47d3c1f4eb5c3bad3ac7ec65131a9a1",
+                "label": "general-english"
+              }
+            }
+          },
+          "interpreter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!478": {
+                "before_sha256": "84d2534e5a5ec19346db9725fba8e202a38a5a3d55298ddf7f1fd73294f745af",
+                "label": "general-english"
+              },
+              "Sheet1!59": {
+                "before_sha256": "45d24208a911c2b4ffe94cd6759c531e44af43bab671e8d418be9e2367f6d54a",
+                "label": "python-programming"
+              }
+            }
+          },
+          "loop": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!250": {
+                "before_sha256": "825f4c67eaabfc83035c455c5aadbebd269e7257e7abff1e3a5dc0e63dae4a74",
+                "label": "python-programming"
+              },
+              "Sheet1!452": {
+                "before_sha256": "8383f226073500bfaa316765afa8cd93c27bf49eb95bc9d3f6a33161b7446805",
+                "label": "general-english"
+              }
+            }
+          },
+          "memo": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!220": {
+                "before_sha256": "df1247ac8a8cc2ea73356853ceaca6c725aae48f041abe7996545990dc93635b",
+                "label": "python-programming"
+              },
+              "Sheet1!418": {
+                "before_sha256": "0587683939166539c4f2636d4ab04ec342388428acae95a4e182032645337fca",
+                "label": "general-english"
+              }
+            }
+          },
+          "method": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!212": {
+                "before_sha256": "4b5edd20628b49111585c40b1b9dd86f6ca13d1e99546156aeb2710e7d1e0c0a",
+                "label": "python-programming"
+              },
+              "Sheet1!957": {
+                "before_sha256": "d3b28d8a6f346684ef213019f13788827cf92ab54e054f6dd453dbbac227572f",
+                "label": "general-english"
+              }
+            }
+          },
+          "modifier": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!787": {
+                "before_sha256": "a005d122cdd320e87bf0c67f9d30887dfc289e2b30bb7d782a375139fa0e1677",
+                "label": "general-english"
+              },
+              "Sheet1!85": {
+                "before_sha256": "a7fdd96df84780201e67d7bf1c04e708a8b2549659961415d06d3104bfc1b9f1",
+                "label": "python-programming"
+              }
+            }
+          },
+          "module": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!431": {
+                "before_sha256": "5c7fe5a83f97b6a3797f9296a014a80d2cde5e28b67386256f35ed7cae3b8e3a",
+                "label": "general-english"
+              },
+              "Sheet1!46": {
+                "before_sha256": "897a061c5857a3a773c5f537db01b5a0ffe7af5d1368a30a252bb9bf7bcc2b00",
+                "label": "python-programming"
+              }
+            }
+          },
+          "operator": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1541": {
+                "before_sha256": "4782b72087f885202775ae3b6bc90971bbb78644af1fd82e4d71294466ebf76c",
+                "label": "general-english"
+              },
+              "Sheet1!162": {
+                "before_sha256": "1307379a8afc6d4d30097e10ff593eccde6098f4a7c69d984d5e1f7e365620e1",
+                "label": "python-programming"
+              }
+            }
+          },
+          "overflow": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1279": {
+                "before_sha256": "c5b1e26221af44020bc729730fb3b6c6db3d622590523dc9c90322b6193b80a1",
+                "label": "general-english"
+              },
+              "Sheet1!246": {
+                "before_sha256": "c776cf22b2858c47d86093b2a010f1c95d2858e31fe4bd921718311c78597af7",
+                "label": "python-programming"
+              }
+            }
+          },
+          "override": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!224": {
+                "before_sha256": "7d9a39fded361d7f03ad966a16a3c509853f8bbb920b1584d1a87f880248a680",
+                "label": "python-programming"
+              },
+              "Sheet1!879": {
+                "before_sha256": "081d17493c618507fc58e6ca65363566200ca0d37dc5bce1191c016e3ae1b97c",
+                "label": "general-english"
+              }
+            }
+          },
+          "package": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1274": {
+                "before_sha256": "edbb040b71e9830d82eddc18e485ba682f359e5811e4d17e67a74f5097d323fc",
+                "label": "general-english"
+              },
+              "Sheet1!76": {
+                "before_sha256": "fa41e7bb23be91ffa47364ed865928d061c2aac6480fd40a7825f0bbd35c6350",
+                "label": "python-programming"
+              }
+            }
+          },
+          "parse": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1302": {
+                "before_sha256": "6f1cbf2ad59404ec3cec168fbb8ef79112ff542fa8f8acc277e6d8b61dade749",
+                "label": "general-english"
+              },
+              "Sheet1!288": {
+                "before_sha256": "cbff76851e33c36a2f1fd5496050e0963ce95172b5771b6424c40d20c4fbeb86",
+                "label": "python-programming"
+              }
+            }
+          },
+          "portion": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!269": {
+                "before_sha256": "59aab5dbdc14504c000d9809fc0d553094231c0158a4257dcbacb1b4c03f3fbc",
+                "label": "python-programming"
+              },
+              "Sheet1!769": {
+                "before_sha256": "892d9e90c3ad95d3a2b497beae1c7f111fb86684aae5c8c04a4cf66caee748c8",
+                "label": "general-english"
+              }
+            }
+          },
+          "reduce": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!137": {
+                "before_sha256": "9f6b5bb449ef7a2fd5b35190b5a0487c5eca951c278d81353a26d3e2a7e4b818",
+                "label": "sequence-reduction",
+                "meaning": "v. 归约。依次将累计结果和下一项传给合并函数，得到一个值。",
+                "reference": "https://docs.python.org/3/library/functools.html#functools.reduce"
+              },
+              "Sheet1!981": {
+                "before_sha256": "5abba22d9b4fb04bf7ad712adb0d125b3c5575b9a11da02c09a44eb6f3ed637f",
+                "label": "general-usage"
+              }
+            }
+          },
+          "scatter": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1046": {
+                "before_sha256": "455b671c4dd82ee55862c38888aeb569a0017de112c84e5d60b959a787981875",
+                "label": "general-english"
+              },
+              "Sheet1!129": {
+                "before_sha256": "fb6eaeed1158feb97ddb758e9c0b607432c4e2c6483cefeab061f635039897a6",
+                "label": "python-programming"
+              }
+            }
+          },
+          "script": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!130": {
+                "before_sha256": "0bae4d699c26e46826ba1cc105d8534293caf80d3adcb039f2a84e93903c5a28",
+                "label": "python-programming"
+              },
+              "Sheet1!958": {
+                "before_sha256": "be7080f80448a0b69510be67bef475daa608afb48dcf45e39979fb41a5f87c64",
+                "label": "general-english"
+              }
+            }
+          },
+          "sequence": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!274": {
+                "before_sha256": "0733283d53fd9d7c09e50ccc7f82b0a8005f57550a30c113ff1188b9aa2a33b4",
+                "label": "python-programming"
+              },
+              "Sheet1!515": {
+                "before_sha256": "a168df95c2ad75a2e825201b20f6ead7000a6d931bf54202417f55e353f2c0ef",
+                "label": "general-english"
+              }
+            }
+          },
+          "stack": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!152": {
+                "before_sha256": "0aca6198f02db407444c4fe1c7bb3d1b04e0591964d02e97a80d618a3ace9825",
+                "label": "python-programming"
+              },
+              "Sheet1!437": {
+                "before_sha256": "15ff9f49fc9f70207ae9cd3efc0e9b96a405371536e246128aab0adfa1cda909",
+                "label": "general-english"
+              }
+            }
+          },
+          "subject": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1615": {
+                "before_sha256": "a3da733ffec27ca630b418e0e752fcfbde339f0fb64d412e0ade8c35fca6e392",
+                "label": "general-usage"
+              },
+              "Sheet1!30": {
+                "before_sha256": "387677e24c441d00031bb2a6424eea8622638c3c9a391abebda9bf9280aa17ad",
+                "label": "method-receiver",
+                "meaning": "n. 方法所作用的对象。在 obj.method() 中指 obj。",
+                "reference": "https://greenteapress.com/thinkpython2/html/thinkpython2018.html"
+              }
+            }
+          },
+          "syntax": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!195": {
+                "before_sha256": "4483beab65fe1123e42aafd50fda756f51e35d26e6560a498559bf7074851228",
+                "label": "python-programming"
+              },
+              "Sheet1!461": {
+                "before_sha256": "67bdde2fb9cc8d203132283c28ac01787379e6c2dda265e90ba7daf7a7abcdbc",
+                "label": "general-english"
+              }
+            }
+          },
+          "unpack": {
+            "action": "separate",
+            "rows": {
+              "Sheet1!1598": {
+                "before_sha256": "484d808825f533a00213c81615a8ebd9b87312ab25cb2a7854c2027b346c3564",
+                "label": "general-english"
+              },
+              "Sheet1!280": {
+                "before_sha256": "f547132170a6e52166bce1ae59423a87dc8ea0248a5670ce651c6911b105364d",
+                "label": "python-programming"
+              }
+            }
+          }
+        },
+        "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac"
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/雅思NAWL学术词汇.txt",
+      "git_blob_sha1": "253eaf372e780bf96a38bc2d6325882aea9f5399",
+      "sha256": "09571cd0c3b3bda913f60d6e018056afc5418172fa03f0ef44c07bd277d9d68c",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "blank_lines": [],
+        "encoding": "gb18030",
+        "pos_lines": {
+          "342": "pref",
+          "351": "prefix",
+          "481": "prefix",
+          "513": "prefix"
+        },
+        "quarantine_lines": {},
+        "sha256": "09571cd0c3b3bda913f60d6e018056afc5418172fa03f0ef44c07bd277d9d68c",
+        "corrected_lines": {
+          "871": {
+            "before_sha256": "94ec13efe97eaae34c44388092f1e4b03895680cb422aa4c0eb1746b89e968fb",
+            "word": "bilingual",
+            "meaning": "adj.双语的,用两种语言表达或书写的",
+            "reference": "https://dictionary.cambridge.org/us/dictionary/english/bilingual"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/高考考纲词汇(2021版).txt",
+      "git_blob_sha1": "c38b8d084d65eb8d1aadc374c2e4f6b7ec6003ce",
+      "sha256": "1a0ddca0fd0d4209c276b50fa484438a021868a9b2c2f254a7426f11115ee14d",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "blank_lines": [],
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "1051": "phrase",
+          "1514": "int",
+          "1614": "int",
+          "1861": "int",
+          "199": "int",
+          "2070": "int",
+          "2531": "article",
+          "442": "int",
+          "693": "int"
+        },
+        "quarantine_lines": {},
+        "sha256": "1a0ddca0fd0d4209c276b50fa484438a021868a9b2c2f254a7426f11115ee14d",
+        "corrected_lines": {
+          "945": {
+            "before_sha256": "27eb7e74fb0bd09b1ffd74c3b1afc330e9a5bd38afd13421fb50b700525770ad",
+            "word": "bye",
+            "meaning": "int.再见，再会",
+            "reference": "https://dictionary.cambridge.org/dictionary/english/bye"
+          }
+        }
+      }
+    }
+  ]
+}

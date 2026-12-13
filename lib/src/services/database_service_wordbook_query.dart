@@ -11,19 +11,14 @@ const String _wordEntryLiteSelectColumns = '''
   sort_index
 ''';
 
-const String _wordEntryFullSelectColumns = '''
-  id,
-  wordbook_id,
-  word,
-  meaning,
-  entry_uid,
-  primary_gloss,
-  schema_version,
-  sort_index,
-  extension_json,
-  entry_json,
-  source_payload_json
-''';
+String _wordEntryFullSelectColumns(AppDatabaseService database) {
+  final reference =
+      database._isolationDirectory != null &&
+          usesLexiconProjectedReferences(database._db)
+      ? lexiconProjectedReferenceColumn
+      : 'source_payload_json';
+  return '$_wordEntryLiteSelectColumns, extension_json, entry_json, $reference';
+}
 
 extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   /// Bounded primary-key fetch preserving the caller's search order.
@@ -45,7 +40,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       for (var start = 0; start < ids.length; start += 500) {
         final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
         final statement = statements[batch.length] ??= _db.prepare(
-          'SELECT id,word,entry_uid FROM words NOT INDEXED WHERE wordbook_id=? '
+          'SELECT id,word,entry_uid FROM words NOT INDEXED WHERE ${wordbookReadScope(_db, wordbookId)} '
           'AND id IN (${List.filled(batch.length, '?').join(',')})',
         );
         final rows = statement.select(<Object?>[wordbookId, ...batch]);
@@ -63,7 +58,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
         final exact = <int, bool>{};
         if (candidateIds.isNotEmpty) {
           final details = _db.select(
-            'SELECT id,word,entry_uid,primary_gloss,meaning FROM words WHERE wordbook_id=? '
+            'SELECT id,word,entry_uid,primary_gloss,meaning FROM words WHERE ${wordbookReadScope(_db, wordbookId)} '
             'AND id IN (${List.filled(candidateIds.length, '?').join(',')})',
             <Object?>[wordbookId, ...candidateIds],
           );
@@ -101,7 +96,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       for (var start = 0; start < ids.length; start += 500) {
         final batch = ids.sublist(start, (start + 500).clamp(0, ids.length));
         final statement = statements[batch.length] ??= _db.prepare(
-          'SELECT id,word FROM words NOT INDEXED WHERE wordbook_id=? AND id IN '
+          'SELECT id,word FROM words NOT INDEXED WHERE ${wordbookReadScope(_db, wordbookId)} AND id IN '
           '(${List.filled(batch.length, '?').join(',')})',
         );
         final rows = statement.select(<Object?>[wordbookId, ...batch]);
@@ -131,7 +126,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     final placeholders = List.filled(ids.length, '?').join(',');
     final rows = _selectMaps(
       'SELECT $_wordEntryLiteSelectColumns FROM words '
-      'WHERE wordbook_id = ? AND id IN ($placeholders)',
+      'WHERE ${wordbookReadScope(_db, wordbookId)} AND id IN ($placeholders)',
       <Object?>[wordbookId, ...ids],
     );
     final entries = {
@@ -400,7 +395,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   List<WordEntry> getWords(int wordbookId, {int limit = 100, int offset = 0}) {
     final watch = Stopwatch()..start();
     final rows = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause} LIMIT ? OFFSET ?',
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE ${wordbookReadScope(_db, wordbookId)} ORDER BY ${AppDatabaseService._wordOrderClause} LIMIT ? OFFSET ?',
       <Object?>[wordbookId, limit, offset],
     );
     final wordIds = rows
@@ -447,7 +442,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
       '''
       SELECT $_wordEntryLiteSelectColumns
       FROM words
-      WHERE wordbook_id = ?
+      WHERE ${wordbookReadScope(_db, wordbookId)}
       ORDER BY ${AppDatabaseService._wordOrderClause}
       LIMIT ? OFFSET ?
       ''',
@@ -548,7 +543,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     final rows = LearningPerformanceTrace.sync(
       'full_words.select',
       () => _selectMaps(
-        'SELECT $_wordEntryFullSelectColumns FROM words WHERE id IN '
+        'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE id IN '
         '(${List.filled(ids.length, '?').join(',')})',
         <Object?>[...ids],
       ),
@@ -580,7 +575,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     final wordId = entry.id;
     if (wordId != null && wordId > 0) {
       final row = _selectOne(
-        'SELECT $_wordEntryFullSelectColumns FROM words WHERE id = ? LIMIT 1',
+        'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE id = ? LIMIT 1',
         <Object?>[wordId],
       );
       if (row != null) {
@@ -597,9 +592,9 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     if (normalizedEntryUid != null) {
       final row = _selectOne(
         '''
-        SELECT $_wordEntryFullSelectColumns
+        SELECT ${_wordEntryFullSelectColumns(this)}
         FROM words
-        WHERE wordbook_id = ? AND entry_uid = ?
+        WHERE ${wordbookReadScope(_db, wordbookId)} AND entry_uid = ?
         ORDER BY ${AppDatabaseService._wordOrderClause}
         LIMIT 1
         ''',
@@ -617,9 +612,9 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
 
     final rows = _selectMaps(
       '''
-      SELECT $_wordEntryFullSelectColumns
+      SELECT ${_wordEntryFullSelectColumns(this)}
       FROM words
-      WHERE wordbook_id = ? AND word = ?
+      WHERE ${wordbookReadScope(_db, wordbookId)} AND word = ?
       ORDER BY ${AppDatabaseService._wordOrderClause}
       LIMIT 32
       ''',
@@ -783,6 +778,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     int orderedOffset = 0,
   }) {
     final plan = buildWordbookSearchSqlPlan(
+      readScope: wordbookReadScope(_db, wordbookId),
       wordbookId: wordbookId,
       query: query,
       mode: mode,
@@ -801,7 +797,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
   /// Exact Dart string equality semantics: no case folding or trimming.
   List<int> findWordIdsByExactText(int wordbookId, String word) => _db
       .select(
-        'SELECT id FROM words WHERE wordbook_id = ? AND word = ? COLLATE BINARY',
+        'SELECT id FROM words WHERE ${wordbookReadScope(_db, wordbookId)} AND word = ? COLLATE BINARY',
         <Object?>[wordbookId, word],
       )
       .map((row) => row['id'] as int)
@@ -829,7 +825,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     );
     final row = _selectOne(
       '''
-      SELECT $_wordEntryFullSelectColumns
+      SELECT ${_wordEntryFullSelectColumns(this)}
       FROM words
       WHERE $whereClause
         AND $prefixWhere
@@ -861,7 +857,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
     );
     final row = normalized == '#'
         ? _selectOne('''
-            SELECT $_wordEntryFullSelectColumns
+            SELECT ${_wordEntryFullSelectColumns(this)}
             FROM words
             WHERE $whereClause
               AND (
@@ -874,7 +870,7 @@ extension AppDatabaseServiceWordbookQuery on AppDatabaseService {
             ''', params)
         : _selectOne(
             '''
-            SELECT $_wordEntryFullSelectColumns
+            SELECT ${_wordEntryFullSelectColumns(this)}
             FROM words
             WHERE $whereClause
               AND substr(search_word_compact, 1, 1) = ?

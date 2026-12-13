@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../i18n/app_i18n.dart';
+import '../../services/toolbox_preference_writer.dart';
 import '../../services/toolbox_zen_sand_prefs_service.dart';
 import '../../services/toolbox_zen_sand_sound_service.dart';
 
@@ -338,6 +339,7 @@ class _ZenSandStudioPageState extends State<ZenSandStudioPage> {
 
   @override
   void dispose() {
+    unawaited(_prefsWriter.flush());
     _sandMotionIdleTimer?.cancel();
     _interactionController.dispose();
     unawaited(_soundService.stopLoop(immediate: true));
@@ -357,11 +359,14 @@ class _ZenSandStudioPageState extends State<ZenSandStudioPage> {
     _prewarmActiveSandAudio();
   }
 
+  final _prefsWriter = ToolboxPreferenceWriter(
+    ToolboxZenSandPrefsService.save,
+    delay: const Duration(milliseconds: 200),
+  );
+
   void _persist() {
-    unawaited(
-      ToolboxZenSandPrefsService.save(
-        _canvasStore.toPrefsState(maxActions: _maxCanvasActions),
-      ),
+    _prefsWriter.schedule(
+      () => _canvasStore.toPrefsState(maxActions: _maxCanvasActions),
     );
   }
 

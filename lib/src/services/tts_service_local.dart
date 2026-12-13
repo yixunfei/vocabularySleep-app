@@ -1,5 +1,9 @@
 part of 'tts_service.dart';
 
+class _LocalSpeakSuperseded implements Exception {
+  const _LocalSpeakSuperseded();
+}
+
 extension TtsServiceLocal on TtsService {
   Future<void> _ensureLocalInitialized() async {
     if (_localInitialized) return;
@@ -49,7 +53,17 @@ extension TtsServiceLocal on TtsService {
     _localAudioConfigured = true;
   }
 
-  Future<void> _speakByLocal(String text, TtsConfig config) async {
+  Future<void> _speakByLocal(
+    String text,
+    TtsConfig config, {
+    required bool requireLanguage,
+    required bool Function()? shouldStart,
+  }) async {
+    void checkCurrent() {
+      if (shouldStart?.call() == false) throw const _LocalSpeakSuperseded();
+    }
+
+    checkCurrent();
     _logVerbose(
       'speakByLocal: BEGIN',
       data: <String, Object?>{
@@ -63,18 +77,21 @@ extension TtsServiceLocal on TtsService {
       },
     );
     await _ensureLocalInitialized();
+    checkCurrent();
     _interruptApiRequest(reason: 'switch_to_local');
     await _runOp<void>(
       'api.stop.beforeLocal',
       () => _apiPlayer.stop(),
       swallowError: true,
     );
+    checkCurrent();
     if (_localCompletionCompleter != null) {
       await _runOp<dynamic>(
         'local.stop.overlap',
         () => _flutterTts.stop(),
         swallowError: true,
       );
+      checkCurrent();
       _completeLocalSpeak();
     }
 
@@ -84,20 +101,28 @@ extension TtsServiceLocal on TtsService {
       data: <String, Object?>{'value': config.speed.clamp(0.1, 2.0)},
       swallowError: true,
     );
+    checkCurrent();
     await _runOp<dynamic>(
       'local.setVolume',
       () => _flutterTts.setVolume(config.volume.clamp(0.0, 1.0)),
       data: <String, Object?>{'value': config.volume.clamp(0.0, 1.0)},
       swallowError: true,
     );
+    checkCurrent();
     await _runOp<dynamic>(
       'local.setPitch',
       () => _flutterTts.setPitch(1.0),
       data: const <String, Object?>{'value': 1.0},
       swallowError: true,
     );
+    checkCurrent();
 
-    await _configureLocalVoiceAndLanguage(text, config);
+    if (requireLanguage) {
+      await _configureRequiredLocalLanguage(config.language, checkCurrent);
+    } else {
+      await _configureLocalVoiceAndLanguage(text, config, checkCurrent);
+    }
+    checkCurrent();
     _logVerbose(
       'speakByLocal: voice/language configured',
       data: <String, Object?>{
@@ -106,7 +131,10 @@ extension TtsServiceLocal on TtsService {
         'lastLocalVoiceSignature': _lastLocalVoiceSignature,
       },
     );
+    await _playLocalUtterance(text, config);
+  }
 
+  Future<void> _playLocalUtterance(String text, TtsConfig config) async {
     final completer = Completer<void>();
     _localCompletionCompleter = completer;
 
@@ -359,28 +387,25 @@ extension TtsServiceLocal on TtsService {
   Future<void> _configureLocalVoiceAndLanguage(
     String text,
     TtsConfig config,
+    void Function() checkCurrent,
   ) async {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
-      await _configureWindowsLocalVoiceAndLanguage(text, config);
+      await _configureWindowsLocalVoiceAndLanguage(text, config, checkCurrent);
       return;
     }
 
     final language = _normalizeLanguage(config.language);
-    if (language != null && language != _lastLocalLanguage) {
-      final result = await _runOp<dynamic>(
-        'local.setLanguage',
-        () => _flutterTts.setLanguage(language),
-        data: <String, Object?>{'value': language},
-        swallowError: true,
-      );
-      if (_isPlatformCallSuccess(result)) {
-        _lastLocalLanguage = language;
-        _lastLocalVoiceSignature = 'lang:${_normalizedLocaleKey(language)}';
-      }
+    final voice = config.localVoice.trim();
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      await _configureAndroidLocalVoice(language, voice, checkCurrent);
+      return;
     }
 
-    final voice = config.localVoice.trim();
+    if (language != null && language != _lastLocalLanguage) {
+      await _setLocalLanguage(language);
+    }
     if (voice.isNotEmpty) {
+      checkCurrent();
       final result = await _runOp<dynamic>(
         'local.setVoice',
         () => _flutterTts.setVoice(<String, String>{'name': voice}),
@@ -393,11 +418,123 @@ extension TtsServiceLocal on TtsService {
     }
   }
 
+  Future<void> _configureRequiredLocalLanguage(
+    String configured,
+    void Function() checkCurrent,
+  ) async {
+    const unavailable = TtsConfigurationException(
+      'Local TTS language unavailable.',
+    );
+    final language = _normalizeLanguage(configured);
+    if (language == null) throw unavailable;
+
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
+      // WinRT setLanguage can report success while keeping the previous voice.
+      final voice = _pickVoiceByLanguage(
+        await _fetchLocalVoiceOptions(),
+        language,
+      );
+      checkCurrent();
+      if (voice == null) throw unavailable;
+      final accepted = await _runOp<dynamic>(
+        'local.setVoice',
+        () => _flutterTts.setVoice(voice.toPayload()),
+        swallowError: true,
+      );
+      if (accepted != 1 && accepted != true) throw unavailable;
+      _lastLocalLanguage = voice.locale;
+      _lastLocalVoiceSignature = 'voice:${voice.signature}';
+      return;
+    }
+
+    // The web plugin acknowledges setLanguage even when its voice list has no match.
+    final locale = kIsWeb
+        ? _pickVoiceByLanguage(
+            await _fetchLocalVoiceOptions(),
+            language,
+          )?.locale
+        : language;
+    checkCurrent();
+    if (locale == null ||
+        !await _setLocalLanguage(locale, requireConfirmation: true)) {
+      throw unavailable;
+    }
+  }
+
+  Future<void> _configureAndroidLocalVoice(
+    String? language,
+    String preferredVoice,
+    void Function() checkCurrent,
+  ) async {
+    final voice = preferredVoice.isEmpty
+        ? null
+        : _pickVoiceByName(
+            await _loadLocalVoiceOptions(),
+            preferredVoice,
+            preferredLanguage: language,
+          );
+    checkCurrent();
+    if (voice != null) {
+      final result = await _runOp<dynamic>(
+        'local.setVoice',
+        () => _flutterTts.setVoice(voice.toPayload()),
+        data: <String, Object?>{'value': voice.name, 'locale': voice.locale},
+        swallowError: true,
+      );
+      if (result == 1) {
+        _lastLocalVoiceSignature = 'voice:${voice.signature}';
+        _lastLocalLanguage = voice.locale;
+        return;
+      }
+    }
+
+    checkCurrent();
+    if (language != null &&
+        (_lastLocalVoiceSignature == 'lang:${_normalizedLocaleKey(language)}' ||
+            await _setLocalLanguage(language))) {
+      return;
+    }
+    checkCurrent();
+    if (_lastLocalVoiceSignature == null) return;
+    final cleared = await _runOp<dynamic>(
+      'local.clearVoice',
+      _flutterTts.clearVoice,
+      swallowError: true,
+    );
+    if (cleared == 1) {
+      _lastLocalLanguage = null;
+      _lastLocalVoiceSignature = null;
+    }
+  }
+
+  Future<bool> _setLocalLanguage(
+    String language, {
+    bool requireConfirmation = false,
+  }) async {
+    final result = await _runOp<dynamic>(
+      'local.setLanguage',
+      () => _flutterTts.setLanguage(language),
+      data: <String, Object?>{'value': language},
+      swallowError: true,
+    );
+    final accepted = requireConfirmation
+        ? result == 1 || result == true
+        : !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? result == 1
+        : _isPlatformCallSuccess(result);
+    if (!accepted) return false;
+    _lastLocalLanguage = language;
+    _lastLocalVoiceSignature = 'lang:${_normalizedLocaleKey(language)}';
+    return true;
+  }
+
   Future<void> _configureWindowsLocalVoiceAndLanguage(
     String text,
     TtsConfig config,
+    void Function() checkCurrent,
   ) async {
     final target = await _resolveWindowsLocalVoiceTarget(text, config);
+    checkCurrent();
     if (target == null) {
       return;
     }
@@ -434,6 +571,7 @@ extension TtsServiceLocal on TtsService {
       }
     }
 
+    checkCurrent();
     final language = target.language ?? target.voice?.locale;
     if (language == null || language == _lastLocalLanguage) {
       return;

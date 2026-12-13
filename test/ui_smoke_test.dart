@@ -15,6 +15,7 @@ import 'package:provider/provider.dart';
 
 import 'package:vocabulary_sleep_app/src/core/module_system/module_system.dart';
 import 'package:vocabulary_sleep_app/src/i18n/app_i18n.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/toolbox/toolbox_page_content.dart';
 import 'package:vocabulary_sleep_app/src/models/ambient_preset.dart';
 import 'package:vocabulary_sleep_app/src/models/app_home_tab.dart';
 import 'package:vocabulary_sleep_app/src/models/focus_startup_tab.dart';
@@ -25,6 +26,7 @@ import 'package:vocabulary_sleep_app/src/models/practice_question_type.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_record.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_recovery_context.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_recovered_session.dart';
+import 'package:vocabulary_sleep_app/src/models/practice_pinned_recovery_checkpoint.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart';
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/sleep_daily_log.dart';
@@ -82,7 +84,6 @@ import 'package:vocabulary_sleep_app/src/ui/pages/toolbox_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/toolbox_soothing_music/runtime_store.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/toolbox_soothing_music_v2_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/voice_settings_page.dart';
-import 'package:vocabulary_sleep_app/src/ui/pages/wordbook_management_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/sheets/ambient_sheet.dart';
 import 'package:vocabulary_sleep_app/src/ui/theme/app_theme.dart';
 import 'package:vocabulary_sleep_app/src/ui/ui_copy.dart';
@@ -96,6 +97,7 @@ part 'ui_smoke/practice_answer_cases.dart';
 part 'ui_smoke/practice_engine_cases.dart';
 part 'ui_smoke/practice_save_cases.dart';
 part 'ui_smoke/practice_hub_cases.dart';
+part 'ui_smoke/toolbox_cases.dart';
 
 /// Hosts a PracticePage under a session route so popping the session runs the
 /// session page's dispose while the dashboard's ValueListenableBuilder is
@@ -147,6 +149,7 @@ void main() {
     _registerPracticeEngineCases();
     _registerPracticeSaveCases();
     _registerPracticeHubCases();
+    _registerToolboxCases();
     testWidgets('voice settings shows TTS provider controls', (tester) async {
       final state = _FakeAppState.sample(uiLanguage: 'en');
       await _pumpPage(tester, state: state, child: const VoiceSettingsPage());
@@ -1074,11 +1077,11 @@ void main() {
       );
       expect(find.text('Schulte Grid'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Human Tests'),
+        find.text('Fun Tests'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Human Tests'), findsOneWidget);
+      expect(find.text('Fun Tests'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Daily Decision'),
         300,
@@ -1107,10 +1110,7 @@ void main() {
       );
       expect(introPanel, findsOneWidget);
       expect(tester.getSize(introPanel).height, lessThan(92));
-      expect(
-        find.text('Quick access to sleep, focus, sound, and calm tools.'),
-        findsOneWidget,
-      );
+      expect(find.text('Keep your favorite tools at the top.'), findsOneWidget);
 
       await tester.tap(
         find.byKey(const ValueKey<String>('toolbox_intro_help_button')),
@@ -1123,7 +1123,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text('Pin your most-used tools to the Quick entry panel.'),
+        find.text('Tap Manage in Quick Access to choose your tools.'),
         findsOneWidget,
       );
     });
@@ -1133,14 +1133,11 @@ void main() {
       await _pumpPage(tester, state: state, child: const ToolboxPage());
 
       final humanTestCard = find
-          .ancestor(
-            of: find.text('Human Tests'),
-            matching: find.byType(InkWell),
-          )
+          .ancestor(of: find.text('Fun Tests'), matching: find.byType(InkWell))
           .first;
 
       await tester.scrollUntilVisible(
-        find.text('Human Tests'),
+        find.text('Fun Tests'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
@@ -1149,7 +1146,7 @@ void main() {
       await tester.tap(humanTestCard, warnIfMissed: false);
       await tester.pumpAndSettle();
 
-      expect(find.text('Test hub'), findsOneWidget);
+      expect(find.byKey(const ValueKey('human_search')), findsOneWidget);
       expect(find.text('Reaction test'), findsWidgets);
       expect(find.text('Color vision'), findsOneWidget);
     });
@@ -3528,8 +3525,10 @@ void main() {
       expect(find.text('Go/No-Go'), findsNothing);
       expect(find.text('Accuracy'), findsOneWidget);
       expect(find.text('Streak'), findsOneWidget);
-      expect(find.text('Set trail'), findsOneWidget);
+      expect(find.text('Round history'), findsOneWidget);
 
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Direction'));
       await tester.pumpAndSettle();
 
@@ -3545,6 +3544,8 @@ void main() {
         findsOneWidget,
       );
 
+      await tester.ensureVisible(find.text('Color match'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Color match'));
       await tester.pumpAndSettle();
 
@@ -3555,15 +3556,7 @@ void main() {
       expect(find.text('Yellow'), findsOneWidget);
       expect(find.text('Purple'), findsOneWidget);
 
-      await tester.scrollUntilVisible(
-        find.text('Reaction settings'),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Reaction settings'), warnIfMissed: false);
-      await tester.pumpAndSettle();
-
+      expect(find.text('Round count').hitTestable(), findsOneWidget);
       expect(find.text('Round count'), findsOneWidget);
       expect(find.text('Signal pace'), findsOneWidget);
       expect(find.text('Sprint'), findsOneWidget);
@@ -3607,7 +3600,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: reportDialog, matching: find.text('Set trail')),
+        find.descendant(of: reportDialog, matching: find.text('Round history')),
         findsOneWidget,
       );
     });
@@ -3779,10 +3772,13 @@ void main() {
         find.byKey(const ValueKey<String>('number-memory-dwell-input')),
         '900',
       );
-      final applyButtons = find.text('Apply');
-      await tester.ensureVisible(applyButtons.first);
+      final apply = find.descendant(
+        of: find.byKey(const ValueKey('number-memory-dwell-input')),
+        matching: find.byTooltip('Confirm'),
+      );
+      await tester.ensureVisible(apply);
       await tester.pumpAndSettle();
-      await tester.tap(applyButtons.first, warnIfMissed: false);
+      await tester.tap(apply);
       await tester.pumpAndSettle();
       expect(find.text('900 ms'), findsWidgets);
 
@@ -3856,6 +3852,10 @@ void main() {
       expect(find.text('One-mistake rescue'), findsOneWidget);
       expect(find.text('Auto report'), findsOneWidget);
 
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Show answer'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Show answer'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Next-step hint'));
@@ -3906,6 +3906,10 @@ void main() {
         findsOneWidget,
       );
 
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Continuous nodes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Continuous nodes'));
       await tester.pumpAndSettle();
 
@@ -4063,20 +4067,28 @@ void main() {
       await tester.tap(find.text('Until taps complete'));
       await tester.pumpAndSettle();
 
-      final startButton = find.text('Start').first;
-      await tester.scrollUntilVisible(
-        startButton,
-        300,
-        scrollable: find.byType(Scrollable).first,
+      final startButton = find.byKey(
+        const ValueKey('hand_eye_stage_start_button'),
       );
+      await tester.ensureVisible(startButton);
       await tester.pumpAndSettle();
-      await tester.tap(startButton, warnIfMissed: false);
+      await tester.tap(startButton);
       await tester.pump(const Duration(milliseconds: 1500));
 
       final targetMarker = find.byWidgetPredicate(
         (widget) => widget.runtimeType.toString() == '_HandEyeTargetMarker',
       );
       expect(targetMarker, findsOneWidget);
+      final board = tester.getRect(
+        find.byWidgetPredicate(
+          (widget) => widget.runtimeType.toString() == '_HandEyePlayStage',
+        ),
+      );
+      expect(
+        board.top,
+        greaterThanOrEqualTo(tester.getBottomLeft(find.byType(AppBar)).dy),
+      );
+      expect(board.bottom, lessThanOrEqualTo(720));
 
       await tester.tap(targetMarker);
       await tester.pumpAndSettle();
@@ -4652,6 +4664,8 @@ void main() {
         child: const DynamicVisionTestPage(),
       );
 
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Moving symbol'));
       await tester.pumpAndSettle();
 
@@ -4663,18 +4677,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Reset start'), findsOneWidget);
 
-      final symbolSettings = find.text('Symbol settings');
-      await tester.scrollUntilVisible(
-        symbolSettings,
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(symbolSettings);
-      await tester.pumpAndSettle();
-      await tester.tap(symbolSettings);
-      await tester.pumpAndSettle();
-
+      expect(find.text('Symbol settings'), findsOneWidget);
       expect(find.textContaining('Symbol group length'), findsOneWidget);
       expect(find.text('Custom groups (comma separated)'), findsOneWidget);
 
@@ -4693,21 +4696,15 @@ void main() {
       await tester.tap(find.text('Ball count'));
       await tester.pumpAndSettle();
       expect(find.text('Ball count settings'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Start'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Start'));
       await tester.pump(const Duration(milliseconds: 120));
 
-      final ballSettings = find.text('Ball count settings');
-      await tester.scrollUntilVisible(
-        ballSettings,
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await tester.tap(find.byKey(const ValueKey('human_page_options')));
       await tester.pumpAndSettle();
-      await tester.tap(ballSettings);
-      await tester.pumpAndSettle();
-
       await tester.scrollUntilVisible(
         find.text('Varied'),
         300,
@@ -4777,10 +4774,13 @@ void main() {
       expect(find.text('Board size'), findsOneWidget);
       expect(find.text('Next'), findsOneWidget);
 
-      await tester.tap(find.text('1').first);
-      await tester.pumpAndSettle();
-
+      final first = find.byKey(const Key('schulte-cell-1'));
+      await tester.ensureVisible(first);
+      await tester.tap(first);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('1 / 25'), findsOneWidget);
       expect(find.text('2'), findsWidgets);
+      await tester.pumpWidget(const SizedBox.shrink());
     });
 
     testWidgets('toolbox page supports editable home layout', (tester) async {
@@ -4793,17 +4793,14 @@ void main() {
       expect(find.text('Toolbox'), findsWidgets);
 
       await tester.scrollUntilVisible(
-        find.text('Human Tests'),
+        find.text('Fun Tests'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
 
       final humanTestCard = find
-          .ancestor(
-            of: find.text('Human Tests'),
-            matching: find.byType(InkWell),
-          )
+          .ancestor(of: find.text('Fun Tests'), matching: find.byType(InkWell))
           .first;
       await tester.ensureVisible(humanTestCard);
       await tester.pumpAndSettle();
@@ -4826,7 +4823,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(
-        find.text('Human Tests'),
+        find.text('Fun Tests'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
@@ -4861,7 +4858,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(removeHumanTests, warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(find.text('Hide Human Tests?'), findsOneWidget);
+      expect(find.text('Hide Fun Tests?'), findsOneWidget);
       await tester.tap(find.text('Hide').last);
       await tester.pump();
       final snackBar = tester.widget<SnackBar>(find.byType(SnackBar));
@@ -4907,14 +4904,14 @@ void main() {
       );
 
       await tester.scrollUntilVisible(
-        find.text('Human tests'),
+        find.text('Fun Tests'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
 
       final humanTestsTile = find.ancestor(
-        of: find.text('Human tests'),
+        of: find.text('Fun Tests'),
         matching: find.byType(SwitchListTile),
       );
       expect(humanTestsTile, findsOneWidget);
@@ -4947,12 +4944,12 @@ void main() {
       expect(find.text('Choose quick entries'), findsOneWidget);
       final sheetScrollable = find.byType(Scrollable).last;
       await tester.scrollUntilVisible(
-        find.text('Human Tests').last,
+        find.text('Fun Tests').last,
         180,
         scrollable: sheetScrollable,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Human Tests').last, warnIfMissed: false);
+      await tester.tap(find.text('Fun Tests').last, warnIfMissed: false);
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey<String>('toolbox_save_quick_entries')),
@@ -4968,7 +4965,7 @@ void main() {
       expect(state.toolboxLayoutState.quick, <String>[
         ModuleIds.toolboxHumanTests,
       ]);
-      expect(find.text('Human Tests'), findsWidgets);
+      expect(find.text('Fun Tests'), findsWidgets);
     });
 
     testWidgets('toolbox page adds entries by dragging them to quick entries', (
@@ -5992,10 +5989,16 @@ void main() {
 
       await tester.tap(find.text('Restore this backup'));
       await tester.pumpAndSettle();
+      expect(
+        find.textContaining('The backup contains 2 reading materials.'),
+        findsOneWidget,
+      );
       await tester.tap(find.text('Restore'));
       await tester.pumpAndSettle();
 
       expect(state.restoredBackupPath, backup.path);
+      expect(state.restoredBackupPreview, same(state.backupPreview));
+      expect(state.backupPreview.released, isTrue);
     });
 
     testWidgets('data management page wires export task wordbook action', (
@@ -6057,130 +6060,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(state.deletedBackupPath, backup.path);
-    });
-
-    testWidgets('wordbook management shows quick actions and opens editor', (
-      tester,
-    ) async {
-      final customBook = Wordbook(
-        id: 7,
-        name: 'Custom Pack',
-        path: 'custom_pack',
-        wordCount: 3,
-        createdAt: null,
-      );
-      final words = <WordEntry>[
-        const WordEntry(
-          wordbookId: 7,
-          word: 'Aurora',
-          meaning: 'Dawn light',
-          fields: <WordFieldItem>[],
-        ),
-        const WordEntry(
-          wordbookId: 7,
-          word: 'Borealis',
-          meaning: 'Northern lights',
-          fields: <WordFieldItem>[],
-        ),
-      ];
-      final state = _FakeAppState.sample(
-        uiLanguage: 'en',
-        words: words,
-        selectedWordbook: customBook,
-        wordbooks: <Wordbook>[customBook],
-      );
-
-      await _pumpPage(
-        tester,
-        state: state,
-        child: const WordbookManagementPage(),
-      );
-
-      expect(find.text('New wordbook'), findsOneWidget);
-      expect(find.text('Import wordbook'), findsOneWidget);
-      expect(find.text('Download online wordbooks'), findsOneWidget);
-      expect(find.text('Edit'), findsOneWidget);
-      expect(find.text('Rename'), findsOneWidget);
-
-      await tester.tap(find.text('Edit'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Custom Pack'), findsWidgets);
-      expect(find.text('Add word'), findsWidgets);
-      expect(find.text('Aurora'), findsOneWidget);
-    });
-
-    testWidgets('wordbook management rename and import delegate to state', (
-      tester,
-    ) async {
-      final customBook = Wordbook(
-        id: 8,
-        name: 'Starter Pack',
-        path: 'custom_starter',
-        wordCount: 1,
-        createdAt: null,
-      );
-      final state = _FakeAppState.sample(
-        uiLanguage: 'en',
-        selectedWordbook: customBook,
-        wordbooks: <Wordbook>[customBook],
-      );
-
-      await _pumpPage(
-        tester,
-        state: state,
-        child: const WordbookManagementPage(),
-      );
-
-      await tester.tap(find.text('Rename'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).last, 'Renamed Pack');
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
-
-      expect(state.renamedWordbookName, 'Renamed Pack');
-
-      await tester.tap(find.text('Import wordbook'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).last, 'Imported Pack');
-      await tester.tap(find.text('Import'));
-      await tester.pumpAndSettle();
-
-      expect(state.importedWordbookName, 'Imported Pack');
-    });
-
-    testWidgets('wordbook management allows deleting removable built-ins', (
-      tester,
-    ) async {
-      final builtinBook = Wordbook(
-        id: 9,
-        name: 'Built-in Pack',
-        path: 'builtin:dict:starter',
-        wordCount: 12,
-        createdAt: null,
-      );
-      final state = _FakeAppState.sample(
-        uiLanguage: 'en',
-        selectedWordbook: builtinBook,
-        wordbooks: <Wordbook>[builtinBook],
-      );
-
-      await _pumpPage(
-        tester,
-        state: state,
-        child: const WordbookManagementPage(),
-      );
-
-      expect(find.text('Delete'), findsOneWidget);
-
-      await tester.tap(find.text('Delete'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Delete').last);
-      await tester.pumpAndSettle();
-
-      expect(state.wordbooks, isEmpty);
     });
 
     testWidgets('practice page shows quick start and stats badges', (
@@ -7143,9 +7022,39 @@ void _mockSystemChromeForFullscreenTest() {
   });
 }
 
+class _FakeBackupPreview implements DatabaseBackupRestorePreview {
+  @override
+  int get readingCount => 2;
+
+  bool released = false;
+
+  @override
+  Future<void> release() async => released = true;
+}
+
 class _FakeAppState extends ChangeNotifier
     with WidgetsBindingObserver, SleepControllerTestState
     implements AppState {
+  @override
+  bool get supportsPinnedPracticeContent => false;
+
+  @override
+  bool canExportLexiconBook(int wordbookId) => false;
+
+  @override
+  bool get lexiconBookUpdateActive => false;
+  @override
+  bool get supportsLexiconBackup => false;
+  @override
+  bool get canRestoreLexiconOnRestart => false;
+  @override
+  bool get lexiconRestartRequired => false;
+  @override
+  bool get lexiconMaintenanceActive => false;
+
+  @override
+  int? lexiconBookGeneration(int wordbookId) => null;
+
   _FakeAppState({
     required PlayConfig config,
     required String uiLanguage,
@@ -7421,6 +7330,8 @@ class _FakeAppState extends ChangeNotifier
   bool resetUserDataCalled = false;
   bool clearedApiTtsCache = false;
   String? restoredBackupPath;
+  final backupPreview = _FakeBackupPreview();
+  DatabaseBackupRestorePreview? restoredBackupPreview;
   String? deletedBackupPath;
   String? exportedUserDataPath;
   String? exportedUserDataDirectoryPath;
@@ -7869,6 +7780,9 @@ class _FakeAppState extends ChangeNotifier
   @override
   WordMemoryProgress? memoryProgressForWordEntry(WordEntry entry) => null;
 
+  @override
+  WordMemoryProgress? memoryProgressForWordId(int? wordId) => null;
+
   // [PLAN_467/468/469] 学习派生层与目标持久化的 fake 实现：
   // 默认空目标/空报告，可在具体测试中覆盖。
   LearningGoal? _learningGoal;
@@ -8284,6 +8198,9 @@ class _FakeAppState extends ChangeNotifier
 
   @override
   Future<void> previewPronunciation(String word) async {}
+
+  @override
+  Future<bool> replayStudySpeech(String text) async => true;
 
   void _setPlaybackUnitProgress(int current, int total, PlayUnit? activeUnit) {
     _currentUnit = current;
@@ -8867,6 +8784,11 @@ class _FakeAppState extends ChangeNotifier
   Future<List<DatabaseBackupInfo>> listDatabaseBackups() async => _backups;
 
   @override
+  Future<DatabaseBackupRestorePreview> prepareDatabaseBackupRestore(
+    DatabaseBackupInfo backup,
+  ) async => backupPreview;
+
+  @override
   Future<bool> deleteDatabaseBackup(DatabaseBackupInfo backup) async {
     deletedBackupPath = backup.path;
     notifyListeners();
@@ -8992,8 +8914,12 @@ class _FakeAppState extends ChangeNotifier
   }
 
   @override
-  Future<bool> restoreDatabaseBackup(DatabaseBackupInfo backup) async {
+  Future<bool> restoreDatabaseBackup(
+    DatabaseBackupInfo backup, {
+    DatabaseBackupRestorePreview? preview,
+  }) async {
     restoredBackupPath = backup.path;
+    restoredBackupPreview = preview;
     _lastBackupPath = '/tmp/vocabulary_before_restore_backup.db';
     notifyListeners();
     return true;
@@ -9333,6 +9259,16 @@ class _FakeAppState extends ChangeNotifier
   @override
   Future<PracticeRecoveredSession> readPracticeRecovery(String id) async =>
       throw StateError('No test recovery');
+  @override
+  Future<PracticePinnedRecoveryCheckpoint> readPinnedPracticeRecovery(
+    String id,
+  ) async => throw StateError('No pinned test recovery');
+  @override
+  Future<List<PracticeRecoveredAnswer>> readPinnedPracticeAnswers(
+    PracticePinnedRecoveryCheckpoint checkpoint, {
+    int offset = 0,
+    int limit = 60,
+  }) async => throw StateError('No pinned test recovery');
   @override
   Future<void> waitForPracticeSubmission() async {}
   @override

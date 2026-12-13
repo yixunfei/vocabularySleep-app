@@ -1,0 +1,69 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "track & field events": [
+      "田径项目",
+      "https://worldathletics.org/world-ranking-rules/track-field-events-2026"
+    ],
+    "fencing instructor": [
+      "击剑教练",
+      "https://dictionary.cambridge.org/dictionary/english/fencing"
+    ],
+    "traditional wrestling": [
+      "传统摔跤",
+      "https://dictionary.cambridge.org/dictionary/english/wrestling"
+    ],
+    "a pack of cards": [
+      "一副扑克牌",
+      "https://dictionary.cambridge.org/dictionary/english/pack-of-cards"
+    ],
+    "the game of chess": [
+      "国际象棋游戏",
+      "https://dictionary.cambridge.org/dictionary/english/chess"
+    ],
+    "chess fan": [
+      "国际象棋爱好者",
+      "https://dictionary.cambridge.org/dictionary/english/chess"
+    ],
+    "white piece": [
+      "白棋棋子",
+      "https://dictionary.cambridge.org/dictionary/english/chess"
+    ],
+    "black piece": [
+      "黑棋棋子",
+      "https://dictionary.cambridge.org/dictionary/english/chess"
+    ],
+    "the game of draughts": [
+      "西洋跳棋游戏",
+      "https://dictionary.cambridge.org/dictionary/english/draughts"
+    ],
+    "play mahjong": [
+      "打麻将",
+      "https://dictionary.cambridge.org/dictionary/english/mahjong"
+    ],
+    "ticket gate": [
+      "检票闸口",
+      "https://global.jr-central.co.jp/en/tickets/use/index.html"
+    ],
+    "examine tickets": [
+      "查验车票",
+      "https://dictionary.cambridge.org/dictionary/english/ticket"
+    ],
+    "pull into the station": [
+      "驶入车站",
+      "https://dictionary.cambridge.org/dictionary/english/pull-in"
+    ],
+    "pull out of the station": [
+      "驶离车站",
+      "https://dictionary.cambridge.org/dictionary/english/pull-out"
+    ],
+    "first bus": [
+      "首班公交车",
+      "https://dictionary.cambridge.org/dictionary/english/bus"
+    ],
+    "bus token": [
+      "公交代币",
+      "https://dictionary.cambridge.org/dictionary/english/token"
+    ]
+  }
+}

@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../i18n/app_i18n.dart';
 
-enum PracticePreparationStatus { loading, ready, failed, unsupported }
+enum PracticePreparationStatus {
+  loading,
+  ready,
+  failed,
+  unsupported,
+  sourceUnavailable,
+}
 
 class PracticeSessionPreparationView extends StatelessWidget {
   const PracticeSessionPreparationView({
@@ -19,7 +25,6 @@ class PracticeSessionPreparationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loading = status == PracticePreparationStatus.loading;
-    final unsupported = status == PracticePreparationStatus.unsupported;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Center(
@@ -48,11 +53,13 @@ class PracticeSessionPreparationView extends StatelessWidget {
                     if (!loading) ...[
                       const SizedBox(height: 12),
                       Text(
-                        i18n.t(
-                          unsupported
-                              ? 'practice.session.prepare.unsupported'
-                              : 'practice.session.prepare.retry_hint',
-                        ),
+                        i18n.t(switch (status) {
+                          PracticePreparationStatus.unsupported =>
+                            'practice.session.prepare.unsupported',
+                          PracticePreparationStatus.sourceUnavailable =>
+                            'reading.practice.unavailable',
+                          _ => 'practice.session.prepare.retry_hint',
+                        }),
                       ),
                     ],
                     const SizedBox(height: 16),

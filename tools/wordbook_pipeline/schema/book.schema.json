@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wordbook:pipeline.v2.0:book",
+  "type": "object",
+  "required": [
+    "book_id",
+    "revision",
+    "source_language",
+    "gloss_language"
+  ],
+  "properties": {
+    "book_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gloss_language": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

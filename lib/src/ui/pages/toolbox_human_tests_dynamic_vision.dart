@@ -846,7 +846,7 @@ class _DynamicVisionCardState extends State<_DynamicVisionCard>
       final result = await showDialog<bool>(
         context: context,
         builder: (context) {
-          return AlertDialog(
+          return _HumanDialog(
             title: Text(
               i18n.t(
                 'inline.ui.pages.toolbox_human_tests_dynamic_vision.change_settings_597f9a',

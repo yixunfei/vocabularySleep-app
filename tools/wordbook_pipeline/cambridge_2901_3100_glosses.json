@@ -1,0 +1,189 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "organic produce": [
+      "有机农产品",
+      "https://dictionary.cambridge.org/dictionary/english/organic"
+    ],
+    "pesticide and drug residue": [
+      "农药与药物残留",
+      "https://dictionary.cambridge.org/dictionary/english/residue"
+    ],
+    "renewable raw materials": [
+      "可再生原材料",
+      "https://dictionary.cambridge.org/dictionary/english/renewable"
+    ],
+    "biologically diverse": [
+      "生物多样的",
+      "https://dictionary.cambridge.org/dictionary/english/biodiversity"
+    ],
+    "ecological integrity": [
+      "生态完整性",
+      "https://dictionary.cambridge.org/dictionary/english/ecology"
+    ],
+    "endangered plants and animals": [
+      "濒危动植物",
+      "https://dictionary.cambridge.org/dictionary/english/endangered"
+    ],
+    "extinction of plants and animals": [
+      "动植物灭绝",
+      "https://dictionary.cambridge.org/dictionary/english/extinction"
+    ],
+    "intact habitat": [
+      "完整的栖息地",
+      "https://dictionary.cambridge.org/dictionary/english/intact"
+    ],
+    "loss of genetic and species diversity": [
+      "遗传与物种多样性的丧失",
+      "https://dictionary.cambridge.org/dictionary/english/biodiversity"
+    ],
+    "malaria epidemic": [
+      "疟疾流行",
+      "https://dictionary.cambridge.org/dictionary/english/epidemic"
+    ],
+    "renewable and sustainable resource": [
+      "可再生且可持续的资源",
+      "https://dictionary.cambridge.org/dictionary/english/sustainable"
+    ],
+    "resource-dependent industry": [
+      "依赖资源的产业",
+      "https://dictionary.cambridge.org/dictionary/english/resource"
+    ],
+    "the brink of ecological meltdown": [
+      "生态崩溃的边缘",
+      "https://dictionary.cambridge.org/dictionary/english/brink"
+    ],
+    "the survival and well-being of man": [
+      "人类的生存与福祉",
+      "https://dictionary.cambridge.org/dictionary/english/well-being"
+    ],
+    "tragic consequence": [
+      "悲惨的后果",
+      "https://dictionary.cambridge.org/dictionary/english/consequence"
+    ],
+    "ecological corridor": [
+      "生态廊道",
+      "https://dictionary.cambridge.org/dictionary/english/corridor"
+    ],
+    "economic, environmental and social functions": [
+      "经济、环境及社会功能",
+      "https://dictionary.cambridge.org/dictionary/english/function"
+    ],
+    "forest dwelling species": [
+      "森林栖居物种",
+      "https://dictionary.cambridge.org/dictionary/english/dwelling"
+    ],
+    "pristine forest": [
+      "原始森林",
+      "https://dictionary.cambridge.org/dictionary/english/pristine"
+    ],
+    "urban demand": [
+      "城市需求",
+      "https://dictionary.cambridge.org/dictionary/english/urban"
+    ],
+    "wood production": [
+      "木材生产",
+      "https://dictionary.cambridge.org/dictionary/english/timber"
+    ],
+    "yield of wood": [
+      "木材产量",
+      "https://dictionary.cambridge.org/dictionary/english/yield"
+    ],
+    "exotic pest": [
+      "外来有害生物",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "native pest": [
+      "本地有害生物",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "native indigenous pest": [
+      "本土有害生物",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest distribution database": [
+      "有害生物分布数据库",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest free area": [
+      "无有害生物区",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest hazard": [
+      "有害生物危害",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest host range": [
+      "有害生物寄主范围",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest interception": [
+      "有害生物截获",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest occurrence": [
+      "有害生物发生",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest prevention": [
+      "有害生物预防",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest risk analysis": [
+      "有害生物风险分析",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest risk management": [
+      "有害生物风险管理",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "pest diagnostics": [
+      "有害生物诊断",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "phytosanitary measures": [
+      "植物检疫措施",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "preservation and transportation of samples": [
+      "样本保存与运输",
+      "https://dictionary.cambridge.org/dictionary/english/preservation"
+    ],
+    "quarantine pest": [
+      "检疫性有害生物",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "quarantined shipment": [
+      "被检疫的货物",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "sampling and inspection": [
+      "抽样与检验",
+      "https://www.ippc.int/largefiles/adopted_ISPMs_previousversions/en/ISPM_05_2002_En_2002-09-03.pdf"
+    ],
+    "airborne microorganism": [
+      "空气传播的微生物",
+      "https://dictionary.cambridge.org/dictionary/english/airborne"
+    ],
+    "biological contaminant": [
+      "生物污染物",
+      "https://dictionary.cambridge.org/dictionary/english/contaminant"
+    ],
+    "breathing problem": [
+      "呼吸问题",
+      "https://dictionary.cambridge.org/dictionary/english/breathing"
+    ],
+    "building-related illness": [
+      "建筑相关疾病",
+      "https://www.epa.gov/sites/production/files/2014-08/documents/sick_building_factsheet.pdf"
+    ],
+    "carbon dioxide concentration": [
+      "二氧化碳浓度",
+      "https://dictionary.cambridge.org/dictionary/english/concentration"
+    ],
+    "carbon monoxide and radon gases": [
+      "一氧化碳和氡气",
+      "https://dictionary.cambridge.org/dictionary/english/carbon-monoxide"
+    ]
+  }
+}

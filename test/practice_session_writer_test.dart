@@ -231,11 +231,7 @@ void main() {
         (b) => b.path == 'builtin:task',
       );
       expect(database.getWords(taskBook.id), isEmpty);
-      const temporary = WordEntry(
-        word: 'temporary',
-        wordbookId: 0,
-        fields: const [],
-      );
+      const temporary = WordEntry(word: 'temporary', wordbookId: 0, fields: []);
       await start([null], id: 'temporary');
       await writer!.submit(
         answer(
@@ -259,6 +255,80 @@ void main() {
       expect(await writer!.consumeTaskOutbox(), 2);
       expect(database.getWords(taskBook.id), hasLength(1));
       expect(await writer!.consumeTaskOutbox(), 0);
+    },
+  );
+
+  test(
+    'combined submission keeps failed task intents and releases the lease',
+    () async {
+      await open();
+      await start([words.first.id]);
+      await writer!.release();
+      final input = answer(0, remembered: false, task: true);
+      sql.execute(
+        'CREATE TRIGGER fail_combined_task_ack BEFORE DELETE ON practice_task_outbox '
+        "BEGIN SELECT RAISE(ABORT,'combined task ack failure'); END",
+      );
+      final (_, failure) = await writer!.submitWithLease(input);
+      expect(failure?.$1, contains('combined task ack failure'));
+      expect(
+        sql.select('SELECT * FROM practice_answer_receipts'),
+        hasLength(1),
+      );
+      expect(sql.select('SELECT * FROM practice_task_outbox'), hasLength(1));
+      expect(sql.select('SELECT * FROM practice_writer_lease'), isEmpty);
+
+      sql.execute('DROP TRIGGER fail_combined_task_ack');
+      final (_, retryFailure) = await writer!.submitWithLease(input);
+      expect(retryFailure, isNull);
+      final task = database.getWordbooks().singleWhere(
+        (book) => book.path == 'builtin:task',
+      );
+      expect(database.getWords(task.id), hasLength(1));
+      expect(sql.select('SELECT * FROM practice_task_outbox'), isEmpty);
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+      expect(sql.select('SELECT * FROM practice_writer_lease'), isEmpty);
+    },
+  );
+
+  test(
+    'combined submission retries an answer after lease release fails',
+    () async {
+      await open();
+      await start([words.first.id, words.first.id]);
+      await writer!.release();
+      final input = answer(0);
+      sql.execute(
+        'CREATE TRIGGER fail_combined_release BEFORE DELETE ON practice_writer_lease '
+        "BEGIN SELECT RAISE(ABORT,'combined release failure'); END",
+      );
+      await expectLater(
+        writer!.submitWithLease(input),
+        throwsA(
+          isA<PracticeWriterException>().having(
+            (error) => error.message,
+            'message',
+            contains('combined release failure'),
+          ),
+        ),
+      );
+      expect(
+        sql.select('SELECT * FROM practice_answer_receipts'),
+        hasLength(1),
+      );
+
+      sql.execute('DROP TRIGGER fail_combined_release');
+      await writer!.submitWithLease(input);
+      await expectLater(
+        writer!.submitWithLease(answer(2)),
+        throwsA(isA<PracticeWriterException>()),
+      );
+      expect(sql.select('SELECT * FROM practice_writer_lease'), isEmpty);
+      expect(
+        sql.select('SELECT * FROM practice_answer_receipts'),
+        hasLength(1),
+      );
+      expect(sql.select('SELECT * FROM word_memory_events'), hasLength(1));
     },
   );
 

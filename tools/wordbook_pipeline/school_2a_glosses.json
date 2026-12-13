@@ -1,0 +1,73 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "a doctor": [
+      "一名医生",
+      "https://dictionary.cambridge.org/dictionary/english/doctor"
+    ],
+    "a nurse": [
+      "一名护士",
+      "https://dictionary.cambridge.org/dictionary/english/nurse"
+    ],
+    "a worker": [
+      "一名工人；一名劳动者",
+      "https://dictionary.cambridge.org/dictionary/english/worker"
+    ],
+    "a cook": [
+      "一名厨师",
+      "https://dictionary.cambridge.org/dictionary/english/cook"
+    ],
+    "a door": [
+      "一扇门",
+      "https://dictionary.cambridge.org/dictionary/english/door"
+    ],
+    "a window": [
+      "一扇窗户",
+      "https://dictionary.cambridge.org/dictionary/english/window"
+    ],
+    "a desk": [
+      "一张书桌",
+      "https://dictionary.cambridge.org/dictionary/english/desk"
+    ],
+    "a sofa": [
+      "一张沙发",
+      "https://dictionary.cambridge.org/dictionary/english/sofa"
+    ],
+    "a carrot": [
+      "一根胡萝卜",
+      "https://dictionary.cambridge.org/dictionary/english/carrot?q=carrot_1"
+    ],
+    "a tomato": [
+      "一个番茄",
+      "https://dictionary.cambridge.org/dictionary/english/tomato"
+    ],
+    "a potato": [
+      "一个土豆",
+      "https://dictionary.cambridge.org/dictionary/english/potato"
+    ],
+    "a butterfly": [
+      "一只蝴蝶",
+      "https://dictionary.cambridge.org/dictionary/english/butterfly"
+    ],
+    "a hamburger": [
+      "一个汉堡包",
+      "https://dictionary.cambridge.org/dictionary/english/hamburger"
+    ],
+    "a chocolate": [
+      "一颗巧克力糖",
+      "https://dictionary.cambridge.org/dictionary/english/chocolate"
+    ],
+    "a coat": [
+      "一件外套",
+      "https://dictionary.cambridge.org/dictionary/english/coat?topic=coats-jackets-and-cloaks"
+    ],
+    "a sweater": [
+      "一件毛衣",
+      "https://dictionary.cambridge.org/dictionary/english/sweater"
+    ],
+    "a T-shirt": [
+      "一件 T 恤衫",
+      "https://dictionary.cambridge.org/dictionary/english/t-shirt?topic=jumpers-shirts-and-tee-shirts"
+    ]
+  }
+}

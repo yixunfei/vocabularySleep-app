@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
+import '../word_details_navigation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/practice_export_format.dart';
+import '../../models/practice_question_type.dart';
 import '../../models/word_entry.dart';
 import '../../models/word_memory_progress.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../module/module_access.dart';
+import '../reading/reading_selection_page.dart';
+import '../reading/reading_create_page.dart';
 import '../modal_helpers.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/page_header.dart';
 import '../widgets/word_row.dart';
 import 'follow_along_page.dart';
-import 'practice_session_page.dart';
+import 'practice_session_launch_page.dart';
 import 'practice_support.dart';
 
 part 'practice_notebook_page_actions.dart';
@@ -29,11 +33,13 @@ class PracticeNotebookPage extends ConsumerStatefulWidget {
     this.initialReason = '',
     this.initialWordbookId,
     this.initialDueOnly = false,
+    this.fromReport = false,
   });
 
   final String initialReason;
   final int? initialWordbookId;
   final bool initialDueOnly;
+  final bool fromReport;
 
   @override
   ConsumerState<PracticeNotebookPage> createState() =>
@@ -58,8 +64,9 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
         ? widget.initialReason
         : '';
     _wordbookFilterId = widget.initialWordbookId;
-    if (widget.initialDueOnly)
+    if (widget.initialDueOnly) {
       _statusFilter = _PracticeNotebookStatusFilter.due;
+    }
   }
 
   @override
@@ -91,6 +98,9 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
         body: ModuleDisabledView(i18n: i18n, moduleId: ModuleIds.practice),
       );
     }
+    final scopeNote = widget.fromReport
+        ? i18n.t('practice.notebook.from_report')
+        : null;
     final now = DateTime.now();
     final notebookWords = state.practiceWrongNotebookEntries;
     final filteredWords = _filteredWords(state, notebookWords, now: now);
@@ -174,9 +184,12 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
               title: i18n.t(
                 'inline.ui.pages.practice_notebook_page.wrong_notebook_is_empty_6289ab',
               ),
-              message: i18n.t(
-                'inline.ui.pages.practice_notebook_page.words_you_mark_as_not_yet_during_practice_will_collect_h_3e96c6',
-              ),
+              message: [
+                ?scopeNote,
+                i18n.t(
+                  'inline.ui.pages.practice_notebook_page.words_you_mark_as_not_yet_during_practice_will_collect_h_3e96c6',
+                ),
+              ].join('\n'),
             )
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
@@ -188,9 +201,12 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                   title: i18n.t(
                     'inline.ui.pages.practice_notebook_page.wrong_notebook_6c7ca5',
                   ),
-                  subtitle: i18n.t(
-                    'inline.ui.pages.practice_notebook_page.manage_missed_words_in_one_place_with_notebook_order_due_d1af3a',
-                  ),
+                  subtitle: [
+                    ?scopeNote,
+                    i18n.t(
+                      'inline.ui.pages.practice_notebook_page.manage_missed_words_in_one_place_with_notebook_order_due_d1af3a',
+                    ),
+                  ].join('\n'),
                 ),
                 const SizedBox(height: 16),
                 Card(
@@ -437,6 +453,8 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                               .toList(growable: false),
                         ),
                         const SizedBox(height: 14),
+                        if (orderedWords.isNotEmpty && _reasonFilter.isNotEmpty)
+                          _specializedPractice(context, i18n, orderedWords),
                         Wrap(
                           spacing: 10,
                           runSpacing: 10,
@@ -474,6 +492,20 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                                 ),
                               ),
                             ),
+                            if (orderedWords.isNotEmpty &&
+                                state.isModuleEnabled(ModuleIds.studyReading))
+                              OutlinedButton.icon(
+                                onPressed: state.wordbookImportActive
+                                    ? null
+                                    : () => _openReading(
+                                        context,
+                                        i18n,
+                                        selectedEntries,
+                                        orderedWords,
+                                      ),
+                                icon: const Icon(Icons.auto_stories_outlined),
+                                label: Text(i18n.t('reading.source.create')),
+                              ),
                             if (masteredCount > 0)
                               OutlinedButton.icon(
                                 onPressed: () => _clearNotebook(
@@ -702,6 +734,42 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
                   ),
               ],
             ),
+    );
+  }
+
+  Widget _specializedPractice(
+    BuildContext context,
+    AppI18n i18n,
+    List<WordEntry> words,
+  ) {
+    final reason = _reasonFilter;
+    final (key, type) = switch (reason) {
+      'spelling' => ('ai.plan.spelling', PracticeQuestionType.spelling),
+      'meaning' => ('ai.plan.meaning', PracticeQuestionType.meaningChoice),
+      'pronunciation' => (
+        'ai.plan.pronunciation',
+        PracticeQuestionType.flashcard,
+      ),
+      _ => ('ai.plan.recall', PracticeQuestionType.flashcard),
+    };
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: Text(i18n.t('ai.plan.specialized')),
+      children: [
+        Text(i18n.t(key)),
+        FilledButton(
+          onPressed: () => _openPractice(
+            context,
+            i18n,
+            words,
+            shuffle: false,
+            questionType: type,
+          ),
+          child: Text(
+            i18n.t('ai.plan.start_selected', params: {'count': words.length}),
+          ),
+        ),
+      ],
     );
   }
 
@@ -1060,7 +1128,7 @@ class _PracticeNotebookPageState extends ConsumerState<PracticeNotebookPage> {
         children: <Widget>[
           Icon(icon, size: 14, color: theme.colorScheme.primary),
           const SizedBox(width: 6),
-          Text(label, style: theme.textTheme.labelMedium),
+          Flexible(child: Text(label, style: theme.textTheme.labelMedium)),
         ],
       ),
     );

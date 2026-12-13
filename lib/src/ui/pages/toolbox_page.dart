@@ -6,9 +6,7 @@ import '../../i18n/app_i18n.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../module/module_access.dart';
-import '../ui_copy.dart';
 import '../widgets/back_intent_consumed_notification.dart';
-import '../widgets/page_header.dart';
 import 'toolbox/toolbox_page_content.dart';
 import 'toolbox/toolbox_page_models.dart';
 import 'toolbox/toolbox_page_widgets.dart';
@@ -34,39 +32,26 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(appStateProvider);
-    final i18n = AppI18n(state.uiLanguage);
+    final (state, language, layout, _) = ref.watch(
+      appStateProvider.select(
+        (state) => (
+          state,
+          state.uiLanguage,
+          state.toolboxLayoutState,
+          state.moduleToggleState,
+        ),
+      ),
+    );
+    final i18n = AppI18n(language);
     if (!state.isModuleEnabled(ModuleIds.toolbox)) {
       return ModuleDisabledView(i18n: i18n, moduleId: ModuleIds.toolbox);
     }
 
-    final allSections = buildAllToolboxSections(i18n);
-    bool isEnabled(String moduleId) => state.isModuleEnabled(moduleId);
-    final visibleEntries = orderedToolboxEntries(
-      allSections,
-      layoutState: state.toolboxLayoutState,
-      isModuleEnabled: isEnabled,
+    final entries = ToolboxEntries.fromSections(
+      buildAllToolboxSections(i18n),
+      layoutState: layout,
+      isModuleEnabled: state.isModuleEnabled,
     );
-    final allEnabledEntries = orderedToolboxEntries(
-      allSections,
-      layoutState: state.toolboxLayoutState,
-      isModuleEnabled: isEnabled,
-      includeHidden: true,
-    );
-    final hiddenEntries = allEnabledEntries
-        .where((entry) => state.toolboxLayoutState.isHidden(entry.moduleId))
-        .toList(growable: false);
-    final homeSection = ToolboxSectionData(
-      title: i18n.t('toolbox.hub.page.section_title'),
-      subtitle: i18n.t('toolbox.hub.page.subtitle'),
-      entries: visibleEntries,
-    );
-    final quickEntries = quickToolboxEntries(
-      allSections,
-      layoutState: state.toolboxLayoutState,
-      isModuleEnabled: isEnabled,
-    );
-
     final activeEntry = _activeEntry;
     final body = activeEntry != null
         ? _buildEmbeddedToolView(activeEntry)
@@ -75,17 +60,19 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
             context: context,
             i18n: i18n,
             state: state,
-            visibleEntries: visibleEntries,
-            hiddenEntries: hiddenEntries,
-            quickEntries: quickEntries,
+            entries: entries,
           )
         : _buildHomeView(
             i18n: i18n,
             state: state,
-            homeSection: homeSection,
-            visibleEntries: visibleEntries,
-            hiddenEntries: hiddenEntries,
-            quickEntries: quickEntries,
+            homeSection: ToolboxSectionData(
+              title: i18n.t('toolbox.hub.page.section_title'),
+              subtitle: i18n.t('toolbox.hub.page.subtitle'),
+              entries: entries.visible,
+            ),
+            visibleEntries: entries.visible,
+            hiddenEntries: entries.hidden,
+            quickEntries: entries.quick,
             onOpenEntry: _openEntry,
           );
 
@@ -228,10 +215,11 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
     required BuildContext context,
     required AppI18n i18n,
     required AppState state,
-    required List<ToolboxEntryData> visibleEntries,
-    required List<ToolboxEntryData> hiddenEntries,
-    required List<ToolboxEntryData> quickEntries,
+    required ToolboxEntries entries,
   }) {
+    final visibleEntries = entries.visible;
+    final hiddenEntries = entries.hidden;
+    final quickEntries = entries.quick;
     final colorScheme = Theme.of(context).colorScheme;
     return ReorderableListView.builder(
       padding: const EdgeInsets.fromLTRB(
@@ -311,16 +299,8 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
         ),
       ),
       itemCount: visibleEntries.length,
-      onReorder: (oldIndex, newIndex) {
-        final nextEntries = List<ToolboxEntryData>.from(visibleEntries);
-        if (newIndex > oldIndex) {
-          newIndex -= 1;
-        }
-        final moved = nextEntries.removeAt(oldIndex);
-        nextEntries.insert(newIndex, moved);
-        state.setToolboxEntryOrder(
-          nextEntries.map((entry) => entry.moduleId).toList(growable: false),
-        );
+      onReorderItem: (oldIndex, newIndex) {
+        state.setToolboxEntryOrder(entries.reordered(oldIndex, newIndex));
       },
       itemBuilder: (context, index) {
         final entry = visibleEntries[index];
@@ -350,20 +330,32 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
   }
 
   Widget _buildHeader(AppI18n i18n) {
-    return PageHeader(
-      eyebrow: pageLabelToolbox(i18n),
-      title: i18n.t('toolbox.hub.page.title'),
-      subtitle: i18n.t('toolbox.hub.page.subtitle'),
-      action: _ToolboxEditToggle(
-        i18n: i18n,
-        editing: _editing,
-        onTap: () {
-          setState(() {
-            _editing = !_editing;
-            _layoutDragActive = false;
-          });
-        },
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              i18n.t('toolbox.hub.page.title'),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: _ToolboxEditToggle(
+              i18n: i18n,
+              editing: _editing,
+              onTap: _editing ? _exitEditMode : _enterEditMode,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -489,6 +481,7 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
       return;
     }
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final quickIndex = state.toolboxLayoutState.quick.indexOf(entry.moduleId);
     state.hideToolboxEntry(entry.moduleId);
     messenger?.hideCurrentSnackBar();
     messenger?.showSnackBar(
@@ -505,7 +498,17 @@ class _ToolboxPageState extends ConsumerState<ToolboxPage> {
         ),
         action: SnackBarAction(
           label: i18n.t('toolbox.hub.edit.snackbar_restore'),
-          onPressed: () => state.restoreToolboxEntry(entry.moduleId),
+          onPressed: () {
+            if (!mounted || !state.toolboxLayoutState.isHidden(entry.moduleId)) {
+              return;
+            }
+            state.restoreToolboxEntry(entry.moduleId);
+            if (quickIndex >= 0) {
+              final pins = state.toolboxLayoutState.quick.toList();
+              pins.insert(quickIndex.clamp(0, pins.length), entry.moduleId);
+              state.setToolboxQuickEntries(pins);
+            }
+          },
         ),
       ),
     );
@@ -804,7 +807,7 @@ class _EmptyToolboxLayoutPanel extends StatelessWidget {
               textColor: colorScheme.onSurface,
             ),
           ],
-          if (onEdit != null) ...<Widget>[
+          if (onEdit != null && hiddenEntries.isNotEmpty) ...<Widget>[
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: onEdit,
@@ -827,6 +830,11 @@ void _showRestoreSheet(
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
+    useSafeArea: true,
+    isScrollControlled: true,
+    constraints: const BoxConstraints(
+      maxWidth: ToolboxUiTokens.contentMaxWidth,
+    ),
     builder: (context) {
       final theme = Theme.of(context);
       return SafeArea(
@@ -888,13 +896,14 @@ void _showRestoreSheet(
                     ),
                     title: Text(entry.title),
                     subtitle: Text(entry.subtitle),
-                    trailing: FilledButton.tonalIcon(
-                      onPressed: () {
-                        state.restoreToolboxEntry(entry.moduleId);
-                        Navigator.of(context).pop();
-                      },
-                      icon: const Icon(Icons.add_rounded),
-                      label: Text(i18n.t('toolbox.hub.edit.restore_action')),
+                    onTap: () {
+                      state.restoreToolboxEntry(entry.moduleId);
+                      Navigator.of(context).pop();
+                    },
+                    trailing: Icon(
+                      Icons.add_circle_outline_rounded,
+                      semanticLabel: i18n.t('toolbox.hub.edit.restore_action'),
+                      color: theme.colorScheme.primary,
                     ),
                   ),
                 ),

@@ -1870,7 +1870,6 @@ class _BreathingPracticeReleaseCardState
     final stagePanelFill = _practiceStagePanelFill(context);
     final stagePanelBorder = _practiceStagePanelBorder(context);
     final orbTextColor = _readableOn(_theme.orbEnd);
-    final orbMutedTextColor = orbTextColor.withValues(alpha: 0.78);
     final primaryControlColor = _stageUsesDarkBackground(context)
         ? _theme.accent
         : Color.alphaBlend(
@@ -1977,19 +1976,19 @@ class _BreathingPracticeReleaseCardState
                                 ),
                                 child: LayoutBuilder(
                                   builder: (context, constraints) {
-                                    final compact = constraints.maxWidth < 148;
-                                    final showPrompt =
-                                        constraints.maxWidth >= 148;
+                                    final compact =
+                                        constraints.maxWidth < 164 ||
+                                        MediaQuery.textScalerOf(
+                                              context,
+                                            ).scale(14) >
+                                            16;
                                     final innerPadding = compact ? 8.0 : 18.0;
-                                    final iconSize = compact ? 24.0 : 42.0;
+                                    final iconSize = compact ? 24.0 : 36.0;
                                     final labelStyle = compact
                                         ? Theme.of(context).textTheme.titleSmall
                                         : Theme.of(
                                             context,
                                           ).textTheme.titleLarge;
-                                    final promptStyle = compact
-                                        ? Theme.of(context).textTheme.labelSmall
-                                        : Theme.of(context).textTheme.bodySmall;
                                     return Padding(
                                       padding: EdgeInsets.all(innerPadding),
                                       child: Column(
@@ -2012,29 +2011,19 @@ class _BreathingPracticeReleaseCardState
                                             size: iconSize,
                                           ),
                                           SizedBox(height: compact ? 4 : 8),
-                                          Text(
-                                            stageLabel,
-                                            style: labelStyle?.copyWith(
-                                              color: orbTextColor,
-                                              fontWeight: FontWeight.w800,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                            maxLines: compact ? 2 : 3,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          if (showPrompt) ...<Widget>[
-                                            SizedBox(height: compact ? 3 : 6),
-                                            Text(
-                                              stagePrompt,
-                                              style: promptStyle?.copyWith(
-                                                color: orbMutedTextColor,
-                                                fontWeight: FontWeight.w600,
+                                          Flexible(
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(
+                                                stageLabel,
+                                                style: labelStyle?.copyWith(
+                                                  color: orbTextColor,
+                                                  fontWeight: FontWeight.w800,
+                                                ),
+                                                textAlign: TextAlign.center,
                                               ),
-                                              textAlign: TextAlign.center,
-                                              maxLines: compact ? 2 : 3,
-                                              overflow: TextOverflow.ellipsis,
                                             ),
-                                          ],
+                                          ),
                                         ],
                                       ),
                                     );
@@ -2046,6 +2035,15 @@ class _BreathingPracticeReleaseCardState
                         ),
                       ),
                       const SizedBox(height: 10),
+                      Text(
+                        stagePrompt,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: stageForeground,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
                       Text(
                         i18n.t(
                           'inline.plan294.breathing.value_s_left_round_value_next_value_43938d7c',

@@ -11,6 +11,7 @@ final class LearningTodayPlanRequest {
     required Map<int, int> pendingAnswerCounts,
     required this.now,
     required this.revision,
+    this.scopeRevision,
     this.goal,
   }) : orderedIds = List.unmodifiable(orderedIds),
        progress = Map.unmodifiable(progress),
@@ -23,5 +24,6 @@ final class LearningTodayPlanRequest {
   final Map<int, int> pendingAnswerCounts;
   final DateTime now;
   final int revision;
+  final int? scopeRevision;
   final LearningGoal? goal;
 }

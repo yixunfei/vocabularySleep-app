@@ -58,14 +58,23 @@ Future<List<WordEntry>> loadPracticeCollectionSnapshot({
         final entries = <WordEntry>[];
         for (var start = 0; start < ids.length; start += 100) {
           final page = ids.sublist(start, (start + 100).clamp(0, ids.length));
+          final membership = database
+              .getWordsLiteByIds(wordbookId, page)
+              .map((entry) => entry.id)
+              .toSet();
           final words = LearningPerformanceTrace.sync(
             'collection.snapshot_batch',
             () => database.getFullWordsByIds(page),
           );
           for (final id in page) {
             final entry = words[id];
-            if (entry == null || entry.wordbookId != wordbookId) {
+            if (entry == null || !membership.contains(id)) {
               throw StateError('Collection scope changed before full snapshot');
+            }
+            if (entry.schemaVersion == 'pipeline.v2.0') {
+              throw UnsupportedError(
+                'Lexical content requires a pinned practice snapshot',
+              );
             }
             entries.add(entry);
           }

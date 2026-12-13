@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
+import '../../models/practice_question_type.dart';
+import '../../models/study_sense_snapshot.dart';
 import '../../services/ai/ai_assistant_gateway.dart';
 import '../../services/ai/ai_assistant_models.dart';
+import '../../services/ai/ai_study_controller.dart';
 import '../../services/ai/ai_study_request.dart';
 import '../../state/app_state_provider.dart';
+import '../module/module_access.dart';
+import '../pages/practice_page.dart';
+import '../pages/practice_review_page.dart';
+import '../pages/practice_support.dart';
+import '../ui_copy.dart';
 import 'ai_settings_page.dart';
 import 'ai_study_provider.dart';
+import 'ai_word_picker_page.dart';
 
 class AiStudyPage extends ConsumerStatefulWidget {
   const AiStudyPage({
@@ -17,12 +27,16 @@ class AiStudyPage extends ConsumerStatefulWidget {
     this.reasons = const [],
     this.summary = '',
     this.initialCapability,
+    this.submitted,
+    this.questionType,
   });
   final String word;
   final String meaning;
   final List<String> reasons;
   final String summary;
   final AiCapability? initialCapability;
+  final String? submitted;
+  final PracticeQuestionType? questionType;
   @override
   ConsumerState<AiStudyPage> createState() => _AiStudyPageState();
 }
@@ -34,6 +48,8 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
   AiAssistantResponse? _response;
   String? _errorKey;
   bool _busy = false;
+  bool _confirming = false;
+  bool _leaving = false;
 
   @override
   void initState() {
@@ -55,12 +71,63 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
     });
   }
 
+  Future<bool?> _confirmSummary(
+    AppI18n i18n,
+    AiOnlineConnection connection,
+    String summary,
+  ) => showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(i18n.t('ai.summary.confirm')),
+      scrollable: true,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(connection.model),
+          Text(connection.endpoint),
+          const SizedBox(height: 8),
+          Text(summary),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(i18n.t('ai.cancel')),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(i18n.t('ai.generate')),
+        ),
+      ],
+    ),
+  );
+
   Future<void> _generate(AppI18n i18n) async {
-    final controller = ref.read(aiStudyProvider);
-    if (controller == null || _busy) return;
-    if (_capability == AiCapability.freeChat && _question.text.trim().isEmpty) {
+    var controller = ref.read(aiStudyProvider);
+    if (controller == null || _busy || _confirming || _leaving) return;
+    final capability = _capability;
+    final question = _question.text.trim();
+    if (capability == AiCapability.freeChat && question.isEmpty) {
       setState(() => _errorKey = 'ai.question_required');
       return;
+    }
+    final summary = capability == AiCapability.summarizeSession
+        ? clipStudyText(widget.summary, 600)
+        : '';
+    final connection = controller.onlineConnection;
+    final summaryConnection = summary.isNotEmpty ? connection : null;
+    if (summaryConnection != null) {
+      _confirming = true;
+      final confirmed = await _confirmSummary(i18n, summaryConnection, summary);
+      _confirming = false;
+      if (!mounted || _leaving || confirmed != true) return;
+      final current = ref.read(aiStudyProvider);
+      if (current == null ||
+          !current.isCurrentOnlineConnection(summaryConnection)) {
+        setState(() => _errorKey = 'ai.connection_changed');
+        return;
+      }
+      controller = current;
     }
     final token = AiCancellationToken();
     _token = token;
@@ -72,28 +139,39 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
     try {
       final response = await controller.complete(
         buildAiStudyRequest(
-          capability: _capability,
+          capability: capability,
           languageCode: i18n.languageCode,
           word: widget.word,
           meaning: widget.meaning,
           reasons: widget.reasons,
-          summary: widget.summary,
-          question: _capability == AiCapability.freeChat
-              ? _question.text.trim()
-              : '',
+          summary: summary,
+          submitted: widget.submitted,
+          questionType: widget.questionType?.storageValue,
+          question: question,
           online: controller.isEnabled,
+          summaryConfirmed: summaryConnection != null,
         ),
         cancellation: token,
+        confirmedConnection: summaryConnection,
       );
       if (mounted && _token == token && !token.isCancelled) {
+        if (connection != null &&
+            ref.read(aiStudyProvider)?.isCurrentOnlineConnection(connection) !=
+                true) {
+          throw const AiAssistantException(
+            AiAssistantErrorKind.connectionChanged,
+          );
+        }
         setState(() => _response = response);
       }
     } on AiAssistantException catch (e) {
       if (mounted && _token == token && !token.isCancelled) {
         setState(
-          () => _errorKey = e.kind == AiAssistantErrorKind.rateLimited
-              ? 'ai.rate_limited'
-              : 'ai.failed',
+          () => _errorKey = switch (e.kind) {
+            AiAssistantErrorKind.connectionChanged => 'ai.connection_changed',
+            AiAssistantErrorKind.rateLimited => 'ai.rate_limited',
+            _ => 'ai.failed',
+          },
         );
       }
     } catch (_) {
@@ -110,6 +188,13 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
     }
   }
 
+  void _cancelOnExit(bool didPop, void result) {
+    if (!didPop) return;
+    _leaving = true;
+    _token?.cancel();
+    _token = null;
+  }
+
   @override
   void dispose() {
     _token?.cancel();
@@ -124,10 +209,31 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(i18n.t('ai.context')),
-          if (widget.word.isNotEmpty) Text(widget.word),
-          if (widget.meaning.isNotEmpty) Text(widget.meaning),
-          if (widget.reasons.isNotEmpty) Text(widget.reasons.join(', ')),
-          if (widget.summary.isNotEmpty) Text(widget.summary),
+          if (_capability == AiCapability.summarizeSession)
+            Text(clipStudyText(widget.summary, 600))
+          else ...[
+            if (widget.word.isNotEmpty) Text(widget.word),
+            if (widget.meaning.isNotEmpty) Text(widget.meaning),
+            if (_capability == AiCapability.explainMistake) ...[
+              if (widget.reasons.isNotEmpty)
+                Text(
+                  widget.reasons
+                      .map(
+                        (reason) => widget.questionType == null
+                            ? reason
+                            : practiceWeakReasonLabel(i18n, reason),
+                      )
+                      .join(' · '),
+                ),
+              if (widget.submitted != null && widget.questionType != null)
+                Text(
+                  i18n.t(
+                    'ai.feedback.submitted_preview',
+                    params: {'answer': widget.submitted},
+                  ),
+                ),
+            ],
+          ],
         ],
       ),
     ),
@@ -174,7 +280,7 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
       if (widget.summary.isNotEmpty) AiCapability.summarizeSession,
       AiCapability.freeChat,
     ];
-    return Scaffold(
+    final page = Scaffold(
       appBar: AppBar(
         title: Text(i18n.t('ai.title')),
         actions: [
@@ -206,6 +312,8 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (widget.word.isEmpty && widget.summary.isEmpty)
+                const _AiStudySources(),
               Text(
                 i18n.t(
                   controller?.isEnabled == true
@@ -214,7 +322,9 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
                 ),
               ),
               const SizedBox(height: 12),
-              if (widget.word.isNotEmpty || widget.summary.isNotEmpty)
+              if (_capability == AiCapability.summarizeSession ||
+                  (_capability != AiCapability.freeChat &&
+                      widget.word.isNotEmpty))
                 _contextCard(i18n),
               Wrap(
                 spacing: 8,
@@ -279,6 +389,64 @@ class _AiStudyPageState extends ConsumerState<AiStudyPage> {
         ),
       ),
     );
+    return PopScope<void>(onPopInvokedWithResult: _cancelOnExit, child: page);
+  }
+}
+
+class _AiStudySources extends ConsumerWidget {
+  const _AiStudySources();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(appStateProvider);
+    final i18n = AppI18n(state.uiLanguage);
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        if (state.isModuleEnabled(ModuleIds.study))
+          OutlinedButton(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => pushModuleRoute<void>(
+              context,
+              state: state,
+              moduleId: ModuleIds.study,
+              builder: (_) => const AiWordPickerPage(),
+            ),
+            child: Text(i18n.t('ai.usage.choose_word')),
+          ),
+        if (state.isModuleEnabled(ModuleIds.practice))
+          ListenableBuilder(
+            listenable: state.practiceRevisionListenable,
+            builder: (context, child) {
+              final hasHistory = state.practiceSessionHistoryCount > 0;
+              return OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                ),
+                onPressed: () => pushModuleRoute<void>(
+                  context,
+                  state: state,
+                  moduleId: ModuleIds.practice,
+                  builder: (_) => hasHistory
+                      ? const PracticeReviewPage()
+                      : Scaffold(
+                          appBar: AppBar(title: Text(pageLabelPractice(i18n))),
+                          body: const SafeArea(child: PracticePage()),
+                        ),
+                ),
+                child: Text(
+                  i18n.t(
+                    hasHistory
+                        ? 'inline.ui.pages.practice_review_page.practice_review_ba0771'
+                        : 'ai.usage.open_practice',
+                  ),
+                ),
+              );
+            },
+          ),
+      ],
+    );
   }
 }
 
@@ -288,4 +456,7 @@ String aiCapabilityKey(AiCapability capability) => switch (capability) {
   AiCapability.suggestQuestions => 'ai.capability.questions',
   AiCapability.summarizeSession => 'ai.capability.summary',
   AiCapability.freeChat => 'ai.capability.chat',
+  AiCapability.reading => 'reading.library.title',
+  AiCapability.wordUsage => 'ai.usage.title',
+  AiCapability.sentenceReview => 'ai.sense.sentence',
 };

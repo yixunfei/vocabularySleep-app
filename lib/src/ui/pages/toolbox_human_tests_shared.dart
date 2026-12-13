@@ -1,5 +1,23 @@
 part of 'toolbox_human_tests.dart';
 
+ThemeData _humanChallengeTheme(ThemeData theme) {
+  final scheme = theme.colorScheme;
+  return theme.copyWith(
+    chipTheme: theme.chipTheme.copyWith(
+      showCheckmark: true,
+      selectedColor: scheme.secondaryContainer,
+      checkmarkColor: scheme.onSecondaryContainer,
+      secondaryLabelStyle: theme.textTheme.labelLarge?.copyWith(
+        fontWeight: FontWeight.w700,
+        color: scheme.onSecondaryContainer,
+      ),
+      side: BorderSide.none,
+      backgroundColor: scheme.surfaceContainerHighest.withValues(alpha: .54),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+  );
+}
+
 class _HumanTestEntry {
   const _HumanTestEntry({
     required this.id,
@@ -64,6 +82,7 @@ class _HumanTestEntryCard extends StatelessWidget {
             onTap: dragging
                 ? null
                 : () {
+                    FocusScope.of(context).unfocus();
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => entry.pageBuilder(),
@@ -71,7 +90,6 @@ class _HumanTestEntryCard extends StatelessWidget {
                     );
                   },
             child: Ink(
-              height: compact ? 118 : null,
               padding: EdgeInsets.all(compact ? 10 : 16),
               decoration: BoxDecoration(
                 borderRadius: radius,
@@ -102,89 +120,48 @@ class _HumanTestEntryCard extends StatelessWidget {
                     : const <BoxShadow>[],
               ),
               child: compact
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: <Widget>[
-                        Row(
-                          children: <Widget>[
+                  ? Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.topEnd,
+                          child: Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 16,
+                            color: entry.accent.withValues(alpha: .76),
+                          ),
+                        ),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
                             Container(
-                              width: 18,
-                              height: 2.5,
+                              width: 42,
+                              height: 42,
+                              alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: entry.accent.withValues(alpha: 0.32),
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                            ),
-                            const Spacer(),
-                            Container(
-                              width: 18,
-                              height: 18,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: entry.accent.withValues(alpha: 0.11),
-                                border: Border.all(
-                                  color: entry.accent.withValues(alpha: 0.16),
-                                ),
+                                color: entry.accent.withValues(alpha: .12),
+                                borderRadius: BorderRadius.circular(15),
                               ),
                               child: Icon(
-                                Icons.arrow_forward_rounded,
-                                size: 13,
-                                color: entry.accent.withValues(alpha: 0.78),
+                                entry.icon,
+                                color: entry.accent,
+                                size: 24,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              entry.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                height: 1.16,
+                                color: colorScheme.onSurface,
                               ),
                             ),
                           ],
                         ),
-                        const Spacer(),
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: entry.accent.withValues(
-                              alpha: dragging ? 0.08 : 0.13,
-                            ),
-                            borderRadius: BorderRadius.circular(15),
-                            border: Border.all(
-                              color: entry.accent.withValues(alpha: 0.14),
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: Icon(
-                            entry.icon,
-                            color: entry.accent,
-                            size: 24,
-                          ),
-                        ),
-                        const SizedBox(height: 7),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            entry.shortTitle,
-                            maxLines: 1,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w900,
-                              height: 1.05,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxHeight: 17),
-                          child: Text(
-                            entry.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
-                              height: 1.05,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
                       ],
                     )
                   : Row(
@@ -221,38 +198,8 @@ class _HumanTestEntryCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(999),
-                            color: entry.accent.withValues(alpha: 0.10),
-                            border: Border.all(
-                              color: entry.accent.withValues(alpha: 0.16),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Text(
-                                entry.shortTitle,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: entry.accent,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              const SizedBox(width: 3),
-                              Icon(
-                                Icons.arrow_forward_ios_rounded,
-                                size: 12,
-                                color: entry.accent,
-                              ),
-                            ],
-                          ),
-                        ),
+                        const SizedBox(width: 6),
+                        const Icon(Icons.chevron_right_rounded),
                       ],
                     ),
             ),
@@ -265,134 +212,14 @@ class _HumanTestEntryCard extends StatelessWidget {
     }
     return Tooltip(
       message: '${entry.title}\n${entry.subtitle}',
-      child: Semantics(
-        button: true,
-        label: entry.title,
-        hint: entry.subtitle,
-        child: card,
-      ),
-    );
-  }
-}
-
-class _HumanTestScaffold extends StatelessWidget {
-  const _HumanTestScaffold({
-    required this.title,
-    required this.subtitle,
-    required this.accent,
-    required this.icon,
-    required this.status,
-    required this.child,
-  });
-
-  final String title;
-  final String subtitle;
-  final Color accent;
-  final IconData icon;
-  final String status;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return ToolboxToolPage(
-      title: title,
-      subtitle: subtitle,
-      showPageHeader: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          _HumanHeroPanel(
-            title: title,
-            subtitle: subtitle,
-            accent: accent,
-            icon: icon,
-            status: status,
-          ),
-          const SizedBox(height: 14),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-class _HumanHeroPanel extends StatelessWidget {
-  const _HumanHeroPanel({
-    required this.title,
-    required this.subtitle,
-    required this.accent,
-    required this.icon,
-    required this.status,
-  });
-
-  final String title;
-  final String subtitle;
-  final Color accent;
-  final IconData icon;
-  final String status;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[
-            accent.withValues(alpha: 0.14),
-            colorScheme.surfaceContainerLowest,
-            colorScheme.secondaryContainer.withValues(alpha: 0.34),
-          ],
-        ),
-        border: Border.all(color: accent.withValues(alpha: 0.22)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: accent.withValues(alpha: 0.14),
-              border: Border.all(color: accent.withValues(alpha: 0.16)),
-            ),
-            alignment: Alignment.center,
-            child: Icon(icon, color: accent, size: 28),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  title,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
-                const SizedBox(height: 12),
-                _HumanPill(text: status, accent: accent),
-              ],
-            ),
-          ),
-        ],
-      ),
+      excludeFromSemantics: true,
+      child: Semantics(button: true, hint: entry.subtitle, child: card),
     );
   }
 }
 
 class _HumanPanel extends StatelessWidget {
-  const _HumanPanel({required this.child, this.padding});
+  const _HumanPanel({super.key, required this.child, this.padding});
 
   final Widget child;
   final EdgeInsetsGeometry? padding;
@@ -406,7 +233,6 @@ class _HumanPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: colorScheme.outlineVariant),
       ),
       child: child,
     );
@@ -466,12 +292,14 @@ class _HumanSettingsSection extends StatefulWidget {
     required this.child,
     this.subtitle,
     this.initiallyExpanded = false,
+    this.primaryContent = false,
   });
 
   final String title;
   final String? subtitle;
   final Widget child;
   final bool initiallyExpanded;
+  final bool primaryContent;
 
   @override
   State<_HumanSettingsSection> createState() => _HumanSettingsSectionState();
@@ -486,157 +314,166 @@ class _HumanSettingsSectionState extends State<_HumanSettingsSection> {
     _expanded = widget.initiallyExpanded;
   }
 
-  void _toggle() {
-    setState(() => _expanded = !_expanded);
+  _HumanTestScaffoldState? _page;
+  bool _direct = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.primaryContent) {
+      _page = context.findAncestorStateOfType<_HumanTestScaffoldState>();
+      _page?._sections.add(this);
+    }
+  }
+
+  @override
+  void deactivate() {
+    _page?._sections.remove(this);
+    _page = null;
+    super.deactivate();
+  }
+
+  void _reveal() {
+    setState(() {
+      _expanded = true;
+      _direct = true;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final page = _page;
+      if (!mounted || page == null || !_expanded || !page._showOptions) return;
+      page._settingsAnchor = page._settingsTop();
+      Scrollable.ensureVisible(
+        context,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final borderColor = _expanded
-        ? colorScheme.primary.withValues(alpha: 0.44)
-        : colorScheme.outlineVariant.withValues(alpha: 0.88);
-    final headerTint = colorScheme.primary.withValues(
-      alpha: _expanded ? 0.13 : 0.075,
-    );
-    final toggleLabel = _expanded
-        ? i18n.t('inline.plan295.daily_choice.collapse.ad0db950964e')
-        : i18n.t('inline.ui.pages.play_page.expand_33fdcb');
-    final iconTint = _expanded
-        ? colorScheme.primary.withValues(alpha: 0.18)
-        : colorScheme.surfaceContainerHighest.withValues(alpha: 0.72);
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeInOutCubic,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: borderColor),
-        color: colorScheme.surface.withValues(alpha: 0.72),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: colorScheme.shadow.withValues(
-              alpha: _expanded ? 0.10 : 0.06,
-            ),
-            blurRadius: _expanded ? 18 : 12,
-            offset: const Offset(0, 8),
-          ),
+    final colors = theme.colorScheme;
+    final focused = _HumanStageScope.focusedOf(context);
+    // A microphone session and a multi-card draw are live content, not preferences.
+    if (widget.primaryContent) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!focused) ...[
+            Text(widget.title, style: theme.textTheme.titleSmall),
+            if (widget.subtitle != null)
+              Text(widget.subtitle!, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 8),
+          ],
+          widget.child,
         ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: _toggle,
-                child: Ink(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: <Color>[
-                        headerTint,
-                        colorScheme.surfaceContainerLow.withValues(alpha: 0.70),
-                      ],
-                    ),
+      );
+    }
+    if (focused) return const SizedBox.shrink();
+    return Material(
+      key: const ValueKey('human_settings_group'),
+      type: MaterialType.transparency,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            expanded: _expanded,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () {
+                setState(() {
+                  _direct = false;
+                  _expanded = !_expanded;
+                });
+                if (!_expanded) _page?._onSectionClosed(this);
+              },
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 52),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 10,
                   ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.tune_rounded, color: colors.primary, size: 20),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          widget.title,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: colors.onSurface,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        _expanded
+                            ? Icons.expand_less_rounded
+                            : Icons.expand_more_rounded,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          TweenAnimationBuilder<double>(
+            tween: Tween(end: _expanded ? 1.0 : 0.0),
+            curve: Curves.easeInOutCubic,
+            duration: _direct || MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 200),
+            builder: (context, value, child) => ClipRect(
+              child: Align(
+                alignment: Alignment.topCenter,
+                heightFactor: value,
+                child: child,
+              ),
+            ),
+            child: ExcludeFocus(
+              excluding: !_expanded,
+              child: ExcludeSemantics(
+                excluding: !_expanded,
+                child: IgnorePointer(
+                  ignoring: !_expanded,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 11, 10, 11),
-                    child: Row(
-                      children: <Widget>[
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeInOutCubic,
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: iconTint,
-                            border: Border.all(
-                              color: colorScheme.primary.withValues(
-                                alpha: _expanded ? 0.22 : 0.12,
-                              ),
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (widget.subtitle != null) ...[
+                          Text(
+                            widget.subtitle!,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              height: 1.4,
+                              color: colors.onSurfaceVariant,
                             ),
                           ),
-                          child: Icon(
-                            Icons.tune_rounded,
-                            color: colorScheme.primary,
-                            size: 20,
-                          ),
-                        ),
-                        const SizedBox(width: 11),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text(
-                                widget.title,
-                                style: theme.textTheme.labelLarge?.copyWith(
-                                  color: colorScheme.onSurface,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              if (widget.subtitle != null) ...<Widget>[
-                                const SizedBox(height: 3),
-                                Text(
-                                  widget.subtitle!,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    height: 1.32,
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeInOutCubic,
-                          constraints: const BoxConstraints(
-                            minWidth: 64,
-                            minHeight: 34,
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 7,
-                          ),
-                          height: 34,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(999),
-                            color: _expanded
-                                ? colorScheme.primary.withValues(alpha: 0.16)
-                                : colorScheme.surface.withValues(alpha: 0.78),
-                            border: Border.all(
-                              color: colorScheme.primary.withValues(
-                                alpha: _expanded ? 0.24 : 0.14,
-                              ),
+                          const SizedBox(height: 14),
+                        ],
+                        ChipTheme(
+                          data: ChipTheme.of(context).copyWith(
+                            side: BorderSide.none,
+                            backgroundColor: Colors.transparent,
+                            labelStyle: theme.textTheme.labelLarge?.copyWith(
+                              color: colors.primary,
+                              fontWeight: FontWeight.w600,
                             ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Text(
-                                toggleLabel,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.primary,
-                                  fontWeight: FontWeight.w900,
+                            selectedColor: colors.primaryContainer,
+                            checkmarkColor: colors.onPrimaryContainer,
+                            secondaryLabelStyle: theme.textTheme.labelLarge
+                                ?.copyWith(
+                                  color: colors.onPrimaryContainer,
+                                  fontWeight: FontWeight.w700,
                                 ),
-                              ),
-                              const SizedBox(width: 3),
-                              Icon(
-                                _expanded
-                                    ? Icons.keyboard_arrow_up_rounded
-                                    : Icons.keyboard_arrow_down_rounded,
-                                size: 18,
-                                color: colorScheme.primary,
-                              ),
-                            ],
                           ),
+                          child: widget.child,
                         ),
                       ],
                     ),
@@ -644,36 +481,18 @@ class _HumanSettingsSectionState extends State<_HumanSettingsSection> {
                 ),
               ),
             ),
-            AnimatedCrossFade(
-              firstChild: const SizedBox.shrink(),
-              secondChild: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Container(
-                    height: 1,
-                    margin: const EdgeInsets.symmetric(horizontal: 14),
-                    color: colorScheme.primary.withValues(alpha: 0.14),
-                  ),
-                  Material(
-                    color: Colors.transparent,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                      child: widget.child,
-                    ),
-                  ),
-                ],
-              ),
-              crossFadeState: _expanded
-                  ? CrossFadeState.showSecond
-                  : CrossFadeState.showFirst,
-              duration: const Duration(milliseconds: 220),
-              sizeCurve: Curves.easeInOutCubic,
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+// Settings can leave the start button visible with the board above the viewport.
+void _revealHumanBoard(GlobalKey key) {
+  final board = key.currentContext;
+  if (board == null || ModalRoute.of(board)?.isCurrent != true) return;
+  Scrollable.ensureVisible(board, alignment: .16);
 }
 
 class _HumanPill extends StatelessWidget {
@@ -690,7 +509,6 @@ class _HumanPill extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
         color: accent.withValues(alpha: 0.12),
-        border: Border.all(color: accent.withValues(alpha: 0.20)),
       ),
       child: Text(
         text,
@@ -710,14 +528,53 @@ class _HumanMetricWrap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
-      children: metrics
-          .map(
-            (metric) => ToolboxMetricCard(label: metric.$1, value: metric.$2),
-          )
-          .toList(growable: false),
+    final theme = Theme.of(context);
+    final focused = _HumanStageScope.focusedOf(context);
+    final large = MediaQuery.textScalerOf(context).scale(14) > 18;
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        final maxColumns = (bounds.maxWidth / (large ? 121 : 98)).floor().clamp(
+          1,
+          4,
+        );
+        final count = math.max(1, math.min(metrics.length, maxColumns));
+        final visible = focused ? metrics.take(count) : metrics;
+        final width = (bounds.maxWidth - 8 * (count - 1)) / count;
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final metric in visible)
+              SizedBox(
+                width: width,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: focused ? 5 : 9,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        metric.$1,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(
+                        metric.$2,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

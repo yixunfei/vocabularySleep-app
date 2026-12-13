@@ -1,4 +1,4 @@
-enum ModuleGroup { topLevel, toolbox }
+enum ModuleGroup { topLevel, study, toolbox }
 
 class ModuleDescriptor {
   const ModuleDescriptor({

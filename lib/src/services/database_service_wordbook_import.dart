@@ -410,6 +410,12 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     WordEntryPayload payload, {
     bool refreshWordbookCount = true,
   }) {
+    final referenced = _tryAddLexiconCollection(
+      wordbookId,
+      payload,
+      refreshWordbookCount,
+    );
+    if (referenced != null) return referenced;
     final word = payload.word.trim();
     if (word.isEmpty) throw ArgumentError('单词不能为空');
 
@@ -521,22 +527,27 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     Map<String, Object?>? existing;
     if ((sourceWordId ?? 0) > 0) {
       existing = _selectOne(
-        'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? AND id = ?',
+        'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE ${wordbookReadScope(_db, wordbookId)} AND id = ?',
         <Object?>[wordbookId, sourceWordId],
       );
     }
-    existing ??= _findExistingWordRow(
-      wordbookId,
-      word: oldWord,
-      entryUid: sourceEntryUid,
-      primaryGloss: sourcePrimaryGloss,
-    );
+    if (existing == null &&
+        !((sourceWordId ?? 0) > 0 &&
+            usesReferencedWordbookScope(_db, wordbookId))) {
+      existing = _findExistingWordRow(
+        wordbookId,
+        word: oldWord,
+        entryUid: sourceEntryUid,
+        primaryGloss: sourcePrimaryGloss,
+      );
+    }
     if (existing == null) throw StateError('单词不存在');
     final existingId = (existing['id'] as num).toInt();
+    final sourceBookId = (existing['wordbook_id'] as num).toInt();
 
     if (oldWord != nextWord) {
       final conflict = _findExistingWordRow(
-        wordbookId,
+        sourceBookId,
         word: nextWord,
         entryUid: payload.entryUid ?? sourceEntryUid,
       );
@@ -554,7 +565,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     ]);
     final prepared = _buildStoredWordRecord(
       id: existingId,
-      wordbookId: wordbookId,
+      wordbookId: sourceBookId,
       word: nextWord,
       fields: normalizedFields,
       rawContent: incomingRawContent,
@@ -615,14 +626,24 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
   }
 
   void deleteWord(int wordbookId, String word) {
-    _db.execute(
-      'DELETE FROM words WHERE wordbook_id = ? AND word = ?',
-      <Object?>[wordbookId, word],
-    );
-    _refreshWordbookCount(wordbookId);
+    _runInTransaction<void>(() {
+      if (usesReferencedWordbookScope(_db, wordbookId)) {
+        _db.execute(
+          'DELETE FROM ${wordbookReferenceStorage(_db)!.members} WHERE collection_wordbook_id=? '
+          'AND word_id IN (SELECT id FROM words WHERE word=?)',
+          [wordbookId, word],
+        );
+      }
+      _db.execute(
+        'DELETE FROM words WHERE wordbook_id = ? AND word = ?',
+        <Object?>[wordbookId, word],
+      );
+      _refreshWordbookCount(wordbookId);
+    });
   }
 
   void deleteWordByEntryIdentity(int wordbookId, WordEntry entry) {
+    if (_tryRemoveLexiconCollection(wordbookId, entry)) return;
     final normalizedEntryUid = sanitizeDisplayText(entry.entryUid ?? '');
     if (normalizedEntryUid.isNotEmpty) {
       _db.execute(
@@ -652,10 +673,13 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
   }
 
   void clearWordbook(int wordbookId) {
-    _db.execute('DELETE FROM words WHERE wordbook_id = ?', <Object?>[
-      wordbookId,
-    ]);
-    _refreshWordbookCount(wordbookId);
+    _runInTransaction<void>(() {
+      _clearLexiconCollection(wordbookId);
+      _db.execute('DELETE FROM words WHERE wordbook_id = ?', <Object?>[
+        wordbookId,
+      ]);
+      _refreshWordbookCount(wordbookId);
+    });
   }
 
   int exportWordbook(int sourceWordbookId, String name) {
@@ -685,7 +709,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     final normalizedEntryUid = sanitizeDisplayText(entryUid ?? '');
     if (normalizedEntryUid.isNotEmpty) {
       return _selectOne(
-        'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? AND entry_uid = ?',
+        'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE wordbook_id = ? AND entry_uid = ?',
         <Object?>[wordbookId, normalizedEntryUid],
       );
     }
@@ -693,14 +717,14 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     if (normalizedPrimaryGloss.isNotEmpty) {
       return _selectOne(
         '''
-        SELECT $_wordEntryFullSelectColumns FROM words
+        SELECT ${_wordEntryFullSelectColumns(this)} FROM words
         WHERE wordbook_id = ? AND word = ? AND COALESCE(primary_gloss, meaning, '') = ?
         ''',
         <Object?>[wordbookId, word, normalizedPrimaryGloss],
       );
     }
     return _selectOne(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? AND word = ?',
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE wordbook_id = ? AND word = ?',
       <Object?>[wordbookId, word],
     );
   }
@@ -710,6 +734,8 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     required int targetWordbookId,
     required bool deleteSourceAfterMerge,
   }) {
+    _requireNoLexiconCollectionExport(sourceWordbookId);
+    _requireNoLexiconCollectionExport(targetWordbookId);
     if (sourceWordbookId == targetWordbookId) {
       throw StateError('源单词本和目标单词本不能相同');
     }
@@ -727,7 +753,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     }
 
     final sourceWords = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ?',
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE wordbook_id = ?',
       <Object?>[sourceWordbookId],
     );
     var inserted = 0;
@@ -1140,7 +1166,7 @@ extension AppDatabaseServiceWordbookImport on AppDatabaseService {
     required int restoredWordbookId,
   }) {
     final restoredRows = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
       <Object?>[restoredWordbookId],
     );
     final restoredEntries = restoredRows

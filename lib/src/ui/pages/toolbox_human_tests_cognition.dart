@@ -422,71 +422,6 @@ class _StroopTestCardState extends State<_StroopTestCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              _HumanSettingsSection(
-                title: i18n.t('settings'),
-                subtitle: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.color_count_range_3_12_13a98c',
-                ),
-                initiallyExpanded: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.submode_be3ba0',
-                      ),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _StroopMode.values
-                          .map(
-                            (mode) => ChoiceChip(
-                              label: Text(_modeLabel(i18n, mode)),
-                              selected: _mode == mode,
-                              onSelected: (_) => _setMode(mode),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.color_count_setting_3_12_583647',
-                      ),
-                      style: theme.textTheme.labelLarge,
-                    ),
-                    Slider(
-                      value: _colorCount.toDouble(),
-                      min: 3,
-                      max: 12,
-                      divisions: 9,
-                      label: '$_colorCount',
-                      onChanged: (value) => _setColorCount(value.round()),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.round_count_058a83',
-                      ),
-                      style: theme.textTheme.labelLarge,
-                    ),
-                    Slider(
-                      value: _roundLimit.toDouble(),
-                      min: 12,
-                      max: 60,
-                      divisions: 8,
-                      label: '$_roundLimit',
-                      onChanged: (value) => _setRoundLimit(value.round()),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
               Container(
                 height: 150,
                 alignment: Alignment.center,
@@ -597,6 +532,70 @@ class _StroopTestCardState extends State<_StroopTestCard> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t('settings'),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_cognition.color_count_range_3_12_13a98c',
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.submode_be3ba0',
+                ),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _StroopMode.values
+                    .map(
+                      (mode) => ChoiceChip(
+                        label: Text(_modeLabel(i18n, mode)),
+                        selected: _mode == mode,
+                        onSelected: (_) => _setMode(mode),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.color_count_setting_3_12_583647',
+                ),
+                style: theme.textTheme.labelLarge,
+              ),
+              Slider(
+                value: _colorCount.toDouble(),
+                min: 3,
+                max: 12,
+                divisions: 9,
+                label: '$_colorCount',
+                onChanged: (value) => _setColorCount(value.round()),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.round_count_058a83',
+                ),
+                style: theme.textTheme.labelLarge,
+              ),
+              Slider(
+                value: _roundLimit.toDouble(),
+                min: 12,
+                max: 60,
+                divisions: 8,
+                label: '$_roundLimit',
+                onChanged: (value) => _setRoundLimit(value.round()),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -640,97 +639,90 @@ class _StroopReportDialog extends StatelessWidget {
         : i18n.t(
             'inline.ui.pages.toolbox_human_tests_cognition.performance_is_close_to_stable_keep_this_mode_and_slight_3605db',
           );
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         i18n.t(
           'inline.ui.pages.toolbox_human_tests_cognition.stroop_report_eb32d9',
         ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                    ),
-                    value: '${(accuracy * 100).round()}%',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_bimanual.avg_reaction_2a9cf7',
-                    ),
-                    value: avgReaction == 0
-                        ? '-'
-                        : _formatMilliseconds(avgReaction),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_bimanual.score_32ea10',
-                    ),
-                    value: '$score/${records.length}',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.errors_a52a38',
-                    ),
-                    value: '$errors',
-                  ),
-                ],
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
+                ),
+                value: '${(accuracy * 100).round()}%',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.practice_session_page.session_settings_35f8c2',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_bimanual.avg_reaction_2a9cf7',
                 ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(label: Text(mode)),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.rounds',
-                          params: <String, Object?>{
-                            'rounds': roundLimit.toString(),
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.livesLeft',
-                          params: <String, Object?>{
-                            'count': livesLeft.toString(),
-                          },
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                value: avgReaction == 0
+                    ? '-'
+                    : _formatMilliseconds(avgReaction),
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_bimanual.score_32ea10',
                 ),
-                child: Text(
-                  recommendation,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                value: '$score/${records.length}',
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.errors_a52a38',
                 ),
+                value: '$errors',
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.practice_session_page.session_settings_35f8c2',
+            ),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Chip(label: Text(mode)),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.rounds',
+                      params: <String, Object?>{
+                        'rounds': roundLimit.toString(),
+                      },
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.livesLeft',
+                      params: <String, Object?>{'count': livesLeft.toString()},
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+            ),
+            child: Text(
+              recommendation,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+          ),
+        ],
       ),
       actions: <Widget>[
         TextButton(
@@ -754,16 +746,47 @@ enum _LuckTestModule { draw, scratch }
 class _LuckTestPageState extends State<LuckTestPage> {
   _LuckTestModule _module = _LuckTestModule.draw;
 
-  void _setModule(_LuckTestModule module) {
+  void _setModule(BuildContext context, _LuckTestModule module) {
     if (_module == module) {
       return;
     }
+    context
+        .findAncestorStateOfType<_HumanTestScaffoldState>()
+        ?._returnToStage();
     setState(() => _module = module);
   }
 
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
+    final picker = Builder(
+      builder: (context) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: <Widget>[
+          ChoiceChip(
+            key: const ValueKey<String>('luck-module-draw'),
+            label: Text(
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_cognition.draw_cards_d10fc4',
+              ),
+            ),
+            selected: _module == _LuckTestModule.draw,
+            onSelected: (_) => _setModule(context, _LuckTestModule.draw),
+          ),
+          ChoiceChip(
+            key: const ValueKey<String>('luck-module-scratch'),
+            label: Text(
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_cognition.scratch_5668d6',
+              ),
+            ),
+            selected: _module == _LuckTestModule.scratch,
+            onSelected: (_) => _setModule(context, _LuckTestModule.scratch),
+          ),
+        ],
+      ),
+    );
     return _HumanTestScaffold(
       title: i18n.t(
         'inline.ui.pages.toolbox_human_tests_cognition.luck_test_e69b0c',
@@ -779,41 +802,18 @@ class _LuckTestPageState extends State<LuckTestPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              ChoiceChip(
-                key: const ValueKey<String>('luck-module-draw'),
-                label: Text(
-                  i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.draw_cards_d10fc4',
-                  ),
-                ),
-                selected: _module == _LuckTestModule.draw,
-                onSelected: (_) => _setModule(_LuckTestModule.draw),
-              ),
-              ChoiceChip(
-                key: const ValueKey<String>('luck-module-scratch'),
-                label: Text(
-                  i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.scratch_5668d6',
-                  ),
-                ),
-                selected: _module == _LuckTestModule.scratch,
-                onSelected: (_) => _setModule(_LuckTestModule.scratch),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 180),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
             child: _module == _LuckTestModule.draw
-                ? const _LuckTestCard(key: ValueKey<String>('luck-draw-module'))
-                : const _LuckScratchTestCard(
-                    key: ValueKey<String>('luck-scratch-module'),
+                ? _LuckTestCard(
+                    picker: picker,
+                    key: const ValueKey<String>('luck-draw-module'),
+                  )
+                : _LuckScratchTestCard(
+                    picker: picker,
+                    key: const ValueKey<String>('luck-scratch-module'),
                   ),
           ),
         ],
@@ -823,7 +823,9 @@ class _LuckTestPageState extends State<LuckTestPage> {
 }
 
 class _LuckTestCard extends StatefulWidget {
-  const _LuckTestCard({super.key});
+  const _LuckTestCard({super.key, required this.picker});
+
+  final Widget picker;
 
   @override
   State<_LuckTestCard> createState() => _LuckTestCardState();
@@ -1882,7 +1884,7 @@ class _LuckTestCardState extends State<_LuckTestCard>
                   subtitle: i18n.t(
                     'inline.ui.pages.toolbox_human_tests_cognition.all_cards_are_generated_for_this_batch_and_count_after_r_f58373',
                   ),
-                  initiallyExpanded: true,
+                  primaryContent: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
@@ -1996,207 +1998,206 @@ class _LuckTestCardState extends State<_LuckTestCard>
                   ),
                 ],
               ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_cognition.draw_settings_9febc9',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_cognition.choose_draw_mode_completion_goal_and_card_tier_odds_3dc926',
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              widget.picker,
+              const SizedBox(height: 12),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.draw_mode_6df719',
+                ),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _LuckDrawMode.values
+                    .map(
+                      (mode) => ChoiceChip(
+                        label: Text(_drawModeLabel(i18n, mode)),
+                        selected: _drawMode == mode,
+                        onSelected: _busy ? null : (_) => _setDrawMode(mode),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
               const SizedBox(height: 14),
-              _HumanSettingsSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.draw_settings_9febc9',
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.draw_goal_421ab9',
                 ),
-                subtitle: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.choose_draw_mode_completion_goal_and_card_tier_odds_3dc926',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
-                initiallyExpanded: true,
-                child: Column(
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _LuckGoalType.values
+                    .map(
+                      (type) => ChoiceChip(
+                        label: Text(_goalTypeLabel(i18n, type)),
+                        selected: _goalType == type,
+                        onSelected: (_) {
+                          setState(() {
+                            _goalType = type;
+                            _goalReportShown = false;
+                          });
+                        },
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+              if (_goalType == _LuckGoalType.tierCount) ...<Widget>[
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: List<Widget>.generate(_tiers.length, (index) {
+                    final tier = _tiers[index];
+                    return ChoiceChip(
+                      label: Text(_tierLabel(i18n, tier)),
+                      selected: _goalTierIndex == index,
+                      selectedColor: tier.color.withValues(alpha: 0.22),
+                      onSelected: (_) {
+                        setState(() {
+                          _goalTierIndex = index;
+                          _goalReportShown = false;
+                        });
+                      },
+                    );
+                  }),
+                ),
+                _LuckSettingSlider(
+                  label: i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_cognition.target_copies_ce30b0',
+                  ),
+                  valueText: '$_goalTierCount',
+                  value: _goalTierCount.toDouble(),
+                  min: 1,
+                  max: 30,
+                  divisions: 29,
+                  onChanged: (value) {
+                    setState(() {
+                      _goalTierCount = value.round();
+                      _goalReportShown = false;
+                    });
+                  },
+                ),
+              ],
+              if (_goalType == _LuckGoalType.luckIndex)
+                _LuckSettingSlider(
+                  label: i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_cognition.target_luck_index_b9821f',
+                  ),
+                  valueText: '$_goalLuckIndex',
+                  value: _goalLuckIndex.toDouble(),
+                  min: 80,
+                  max: 180,
+                  divisions: 20,
+                  onChanged: (value) {
+                    setState(() {
+                      _goalLuckIndex = value.round();
+                      _goalReportShown = false;
+                    });
+                  },
+                ),
+              if (_goalType == _LuckGoalType.drawCount)
+                _LuckSettingSlider(
+                  label: i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_cognition.target_draws_163d96',
+                  ),
+                  valueText: '$_goalDrawCount',
+                  value: _goalDrawCount.toDouble(),
+                  min: 10,
+                  max: 200,
+                  divisions: 19,
+                  onChanged: (value) {
+                    setState(() {
+                      _goalDrawCount = value.round();
+                      _goalReportShown = false;
+                    });
+                  },
+                ),
+              const SizedBox(height: 14),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_cognition.flip_card_effects_0e32a1',
+                  ),
+                ),
+                subtitle: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_cognition.legendary_and_epic_flips_show_a_brief_full_screen_flash_3cb1ed',
+                  ),
+                ),
+                value: _rareEffectEnabled,
+                onChanged: (value) =>
+                    setState(() => _rareEffectEnabled = value),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.custom_card_probabilities_5039ae',
+                ),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 4),
+              ...List<Widget>.generate(_tiers.length, (index) {
+                final tier = _tiers[index];
+                return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.draw_mode_6df719',
-                      ),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+                      '${_tierLabel(i18n, tier)} · ${_probability(index).toStringAsFixed(1)}%',
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _LuckDrawMode.values
-                          .map(
-                            (mode) => ChoiceChip(
-                              label: Text(_drawModeLabel(i18n, mode)),
-                              selected: _drawMode == mode,
-                              onSelected: _busy
-                                  ? null
-                                  : (_) => _setDrawMode(mode),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.draw_goal_421ab9',
-                      ),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _LuckGoalType.values
-                          .map(
-                            (type) => ChoiceChip(
-                              label: Text(_goalTypeLabel(i18n, type)),
-                              selected: _goalType == type,
-                              onSelected: (_) {
-                                setState(() {
-                                  _goalType = type;
-                                  _goalReportShown = false;
-                                });
-                              },
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    if (_goalType == _LuckGoalType.tierCount) ...<Widget>[
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: List<Widget>.generate(_tiers.length, (index) {
-                          final tier = _tiers[index];
-                          return ChoiceChip(
-                            label: Text(_tierLabel(i18n, tier)),
-                            selected: _goalTierIndex == index,
-                            selectedColor: tier.color.withValues(alpha: 0.22),
-                            onSelected: (_) {
-                              setState(() {
-                                _goalTierIndex = index;
-                                _goalReportShown = false;
-                              });
-                            },
-                          );
-                        }),
-                      ),
-                      _LuckSettingSlider(
-                        label: i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.target_copies_ce30b0',
-                        ),
-                        valueText: '$_goalTierCount',
-                        value: _goalTierCount.toDouble(),
-                        min: 1,
-                        max: 30,
-                        divisions: 29,
-                        onChanged: (value) {
-                          setState(() {
-                            _goalTierCount = value.round();
-                            _goalReportShown = false;
-                          });
-                        },
-                      ),
-                    ],
-                    if (_goalType == _LuckGoalType.luckIndex)
-                      _LuckSettingSlider(
-                        label: i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.target_luck_index_b9821f',
-                        ),
-                        valueText: '$_goalLuckIndex',
-                        value: _goalLuckIndex.toDouble(),
-                        min: 80,
-                        max: 180,
-                        divisions: 20,
-                        onChanged: (value) {
-                          setState(() {
-                            _goalLuckIndex = value.round();
-                            _goalReportShown = false;
-                          });
-                        },
-                      ),
-                    if (_goalType == _LuckGoalType.drawCount)
-                      _LuckSettingSlider(
-                        label: i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.target_draws_163d96',
-                        ),
-                        valueText: '$_goalDrawCount',
-                        value: _goalDrawCount.toDouble(),
-                        min: 10,
-                        max: 200,
-                        divisions: 19,
-                        onChanged: (value) {
-                          setState(() {
-                            _goalDrawCount = value.round();
-                            _goalReportShown = false;
-                          });
-                        },
-                      ),
-                    const SizedBox(height: 14),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.flip_card_effects_0e32a1',
-                        ),
-                      ),
-                      subtitle: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.legendary_and_epic_flips_show_a_brief_full_screen_flash_3cb1ed',
-                        ),
-                      ),
-                      value: _rareEffectEnabled,
-                      onChanged: (value) =>
-                          setState(() => _rareEffectEnabled = value),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.custom_card_probabilities_5039ae',
-                      ),
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 4),
-                    ...List<Widget>.generate(_tiers.length, (index) {
-                      final tier = _tiers[index];
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            '${_tierLabel(i18n, tier)} · ${_probability(index).toStringAsFixed(1)}%',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                          Slider(
-                            value: _weights[index],
-                            min: 0,
-                            max: 100,
-                            divisions: 50,
-                            activeColor: tier.color,
-                            label: _weights[index].toStringAsFixed(0),
-                            onChanged: (value) {
-                              setState(() => _weights[index] = value);
-                            },
-                          ),
-                        ],
-                      );
-                    }),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: <Widget>[
-                        OutlinedButton.icon(
-                          onPressed: _resetWeights,
-                          icon: const Icon(Icons.tune_rounded),
-                          label: Text(
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_cognition.reset_default_odds_6b9ca5',
-                            ),
-                          ),
-                        ),
-                      ],
+                    Slider(
+                      value: _weights[index],
+                      min: 0,
+                      max: 100,
+                      divisions: 50,
+                      activeColor: tier.color,
+                      label: _weights[index].toStringAsFixed(0),
+                      onChanged: (value) {
+                        setState(() => _weights[index] = value);
+                      },
                     ),
                   ],
-                ),
+                );
+              }),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: _resetWeights,
+                    icon: const Icon(Icons.tune_rounded),
+                    label: Text(
+                      i18n.t(
+                        'inline.ui.pages.toolbox_human_tests_cognition.reset_default_odds_6b9ca5',
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -2223,7 +2224,7 @@ class _LuckSettingSlider extends StatelessWidget {
   final double min;
   final double max;
   final int divisions;
-  final ValueChanged<double> onChanged;
+  final ValueChanged<double>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -2426,7 +2427,7 @@ class _LuckReportDialog extends StatelessWidget {
         : i18n.t(
             'inline.ui.pages.toolbox_human_tests_cognition.this_report_uses_draws_from_the_current_page_luck_index_163575',
           );
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         goalCompleted
             ? i18n.t(
@@ -2436,120 +2437,113 @@ class _LuckReportDialog extends StatelessWidget {
                 'inline.ui.pages.toolbox_human_tests_cognition.luck_report_8ce471',
               ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.draws_724ded',
-                    ),
-                    value: '$draws',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.luck_index_8d7e7b',
-                    ),
-                    value: luckIndex.toStringAsFixed(0),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.fun_title_0bbe1b',
-                    ),
-                    value: luckTitle,
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.actual_expected_7b5b7e',
-                    ),
-                    value:
-                        '${totalScore.toStringAsFixed(1)}/${expectedScoreTotal.toStringAsFixed(1)}',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
-                    ),
-                    value: '$bestStreak',
-                  ),
-                ],
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.draws_724ded',
+                ),
+                value: '$draws',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.run_analysis_be5bae',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.luck_index_8d7e7b',
                 ),
-                child: Text(
-                  i18n.t(
-                    'inline.plan296.ui.pages.toolbox.human.tests.cognition.goal_total_luck_score_is_expectation.0f68e11d26',
-                    params: <String, Object?>{
-                      'summary': summary,
-                      'goalText': goalText,
-                      'p2': delta >= 0 ? '高' : '低',
-                      'p3': delta.abs().toStringAsFixed(1),
-                      'p4': delta >= 0 ? 'above' : 'below',
-                      'p5': delta >= 0 ? '高く' : '低く',
-                      'p6': delta >= 0 ? 'über' : 'unter',
-                      'p7': delta >= 0 ? 'au-dessus' : 'au-dessous',
-                      'p8': delta >= 0 ? 'por encima' : 'por debajo',
-                      'p9': delta >= 0 ? 'выше' : 'ниже',
-                    },
-                  ),
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
+                value: luckIndex.toStringAsFixed(0),
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.tier_distribution_a7b715',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.fun_title_0bbe1b',
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: List<Widget>.generate(tiers.length, (index) {
-                    final tier = tiers[index];
-                    final count = counts[index];
-                    final ratio = draws <= 0 ? 0.0 : count / draws;
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        children: <Widget>[
-                          SizedBox(
-                            width: 92,
-                            child: Text(
-                              tierLabel(tier),
-                              style: theme.textTheme.labelMedium,
-                            ),
-                          ),
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(999),
-                              child: LinearProgressIndicator(
-                                minHeight: 10,
-                                value: ratio.clamp(0.0, 1.0),
-                                color: tier.color,
-                                backgroundColor: tier.color.withValues(
-                                  alpha: 0.14,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text('$count'),
-                        ],
-                      ),
-                    );
-                  }),
+                value: luckTitle,
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.actual_expected_7b5b7e',
                 ),
+                value:
+                    '${totalScore.toStringAsFixed(1)}/${expectedScoreTotal.toStringAsFixed(1)}',
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
+                ),
+                value: '$bestStreak',
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_cognition.run_analysis_be5bae',
+            ),
+            child: Text(
+              i18n.t(
+                'inline.plan296.ui.pages.toolbox.human.tests.cognition.goal_total_luck_score_is_expectation.0f68e11d26',
+                params: <String, Object?>{
+                  'summary': summary,
+                  'goalText': goalText,
+                  'p2': delta >= 0 ? '高' : '低',
+                  'p3': delta.abs().toStringAsFixed(1),
+                  'p4': delta >= 0 ? 'above' : 'below',
+                  'p5': delta >= 0 ? '高く' : '低く',
+                  'p6': delta >= 0 ? 'über' : 'unter',
+                  'p7': delta >= 0 ? 'au-dessus' : 'au-dessous',
+                  'p8': delta >= 0 ? 'por encima' : 'por debajo',
+                  'p9': delta >= 0 ? 'выше' : 'ниже',
+                },
+              ),
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_cognition.tier_distribution_a7b715',
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: List<Widget>.generate(tiers.length, (index) {
+                final tier = tiers[index];
+                final count = counts[index];
+                final ratio = draws <= 0 ? 0.0 : count / draws;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    children: <Widget>[
+                      SizedBox(
+                        width: 92,
+                        child: Text(
+                          tierLabel(tier),
+                          style: theme.textTheme.labelMedium,
+                        ),
+                      ),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            minHeight: 10,
+                            value: ratio.clamp(0.0, 1.0),
+                            color: tier.color,
+                            backgroundColor: tier.color.withValues(alpha: 0.14),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text('$count'),
+                    ],
+                  ),
+                );
+              }),
+            ),
+          ),
+        ],
       ),
       actions: <Widget>[
         TextButton(
@@ -2666,7 +2660,9 @@ class _LuckScratchMark {
 }
 
 class _LuckScratchTestCard extends StatefulWidget {
-  const _LuckScratchTestCard({super.key});
+  const _LuckScratchTestCard({super.key, required this.picker});
+
+  final Widget picker;
 
   @override
   State<_LuckScratchTestCard> createState() => _LuckScratchTestCardState();
@@ -3338,6 +3334,8 @@ class _LuckScratchTestCardState extends State<_LuckScratchTestCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          widget.picker,
+          const SizedBox(height: 12),
           sectionLabel(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_cognition.ticket_price_ff263e',
@@ -3878,8 +3876,6 @@ class _LuckScratchTestCardState extends State<_LuckScratchTestCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _buildScratchSettings(context, i18n, theme),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4026,6 +4022,8 @@ class _LuckScratchTestCardState extends State<_LuckScratchTestCard> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _buildScratchSettings(context, i18n, theme),
       ],
     );
   }
@@ -4967,207 +4965,193 @@ class _LuckScratchReportDialog extends StatelessWidget {
         );
       }
     }
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         i18n.t(
           'inline.ui.pages.toolbox_human_tests_cognition.scratch_report_90a607',
         ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.tickets_0e240a',
-                    ),
-                    value: '$tickets',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.winning_tickets_1105e1',
-                    ),
-                    value: '$winningTickets',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.matches_82e043',
-                    ),
-                    value: '$totalMatches',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.total_prize_c4bc01',
-                    ),
-                    value: _formatPrize(totalPrize),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.spent_34e48c',
-                    ),
-                    value: _formatPrize(totalSpent),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t('inline.plan295.life.net.cd65c198c7ff'),
-                    value: _formatPrize(netPrize),
-                  ),
-                ],
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.tickets_0e240a',
+                ),
+                value: '$tickets',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.current_ticket_204653',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.winning_tickets_1105e1',
                 ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.plan296.ui.pages.toolbox.human.tests.cognition.winning_numbers.8439a6780e',
-                          params: <String, Object?>{
-                            'p0': winningNumbers
-                                .map(_formatTicketNumber)
-                                .join(' '),
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.ticket_ticketid_51a2bf',
-                          params: <String, Object?>{'ticketId': ticketId},
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.pack_packid_c7f974',
-                          params: <String, Object?>{'packId': packId},
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.validation_validationcode_525db8',
-                          params: <String, Object?>{
-                            'validationCode': validationCode,
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.target_tier_tierlabel_winningtier_97be39',
-                          params: <String, Object?>{
-                            'tierLabelWinningTier': _tierLabel(winningTier),
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.target_amount_formatprize_winningamount_cc75e3',
-                          params: <String, Object?>{
-                            'formatPrizeWinningAmount': _formatPrize(
-                              winningAmount,
-                            ),
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.matches_currentmatches_2b889a',
-                          params: <String, Object?>{
-                            'currentMatches': currentMatches,
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.current_prize_formatprize_currentprize_393d8e',
-                          params: <String, Object?>{
-                            'formatPrizeCurrentPrize': _formatPrize(
-                              currentPrize,
-                            ),
-                          },
-                        ),
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.reveal_completionratio_100_round_cf3f7f',
-                          params: <String, Object?>{
-                            'completionRatio': (completionRatio * 100).round(),
-                          },
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                value: '$winningTickets',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.prize_table_9a9ad8',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.matches_82e043',
                 ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _LuckScratchTestCardState._prizeTierTemplates
-                      .map(
-                        (tier) => Chip(
-                          label: Text(
-                            '${_tierLabel(tier)} ${_formatPrize(prizeTable[tier.key] ?? 0)}',
-                          ),
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
+                value: '$totalMatches',
               ),
-              if (revealed.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                _ColorVisionReportSection(
-                  title: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.revealed_items_d76aa1',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.total_prize_c4bc01',
+                ),
+                value: _formatPrize(totalPrize),
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.spent_34e48c',
+                ),
+                value: _formatPrize(totalSpent),
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t('inline.plan295.life.net.cd65c198c7ff'),
+                value: _formatPrize(netPrize),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_cognition.current_ticket_204653',
+            ),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.plan296.ui.pages.toolbox.human.tests.cognition.winning_numbers.8439a6780e',
+                      params: <String, Object?>{
+                        'p0': winningNumbers.map(_formatTicketNumber).join(' '),
+                      },
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: revealed
-                        .map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              item,
-                              style: theme.textTheme.bodyMedium,
-                            ),
-                          ),
-                        )
-                        .toList(growable: false),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.ticket_ticketid_51a2bf',
+                      params: <String, Object?>{'ticketId': ticketId},
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.pack_packid_c7f974',
+                      params: <String, Object?>{'packId': packId},
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.validation_validationcode_525db8',
+                      params: <String, Object?>{
+                        'validationCode': validationCode,
+                      },
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.target_tier_tierlabel_winningtier_97be39',
+                      params: <String, Object?>{
+                        'tierLabelWinningTier': _tierLabel(winningTier),
+                      },
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.target_amount_formatprize_winningamount_cc75e3',
+                      params: <String, Object?>{
+                        'formatPrizeWinningAmount': _formatPrize(winningAmount),
+                      },
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.matches_currentmatches_2b889a',
+                      params: <String, Object?>{
+                        'currentMatches': currentMatches,
+                      },
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.current_prize_formatprize_currentprize_393d8e',
+                      params: <String, Object?>{
+                        'formatPrizeCurrentPrize': _formatPrize(currentPrize),
+                      },
+                    ),
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_cognition.reveal_completionratio_100_round_cf3f7f',
+                      params: <String, Object?>{
+                        'completionRatio': (completionRatio * 100).round(),
+                      },
+                    ),
                   ),
                 ),
               ],
-            ],
+            ),
           ),
-        ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_cognition.prize_table_9a9ad8',
+            ),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: _LuckScratchTestCardState._prizeTierTemplates
+                  .map(
+                    (tier) => Chip(
+                      label: Text(
+                        '${_tierLabel(tier)} ${_formatPrize(prizeTable[tier.key] ?? 0)}',
+                      ),
+                    ),
+                  )
+                  .toList(growable: false),
+            ),
+          ),
+          if (revealed.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 12),
+            _ColorVisionReportSection(
+              title: i18n.t(
+                'inline.ui.pages.toolbox_human_tests_cognition.revealed_items_d76aa1',
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: revealed
+                    .map(
+                      (item) => Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Text(item, style: theme.textTheme.bodyMedium),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+            ),
+          ],
+        ],
       ),
       actions: <Widget>[
         TextButton(
@@ -5985,131 +5969,129 @@ class _CalculationTestCardState extends State<_CalculationTestCard> {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
-              _HumanSettingsSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.calculation_settings_45ecfe',
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_cognition.calculation_settings_45ecfe',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_cognition.choose_difficulty_operation_type_and_completion_rule_8edaf6',
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_bimanual.difficulty_0f6c2f',
                 ),
-                subtitle: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_cognition.choose_difficulty_operation_type_and_completion_rule_8edaf6',
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_bimanual.difficulty_0f6c2f',
-                      ),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _CalculationDifficulty.values
-                          .map(
-                            (difficulty) => ChoiceChip(
-                              label: Text(_difficultyLabel(i18n, difficulty)),
-                              selected: _difficulty == difficulty,
-                              onSelected: _settingsLocked
-                                  ? null
-                                  : (_) => _setDifficulty(difficulty),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_cognition.operation_type_40c449',
-                      ),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _availableTypesForDifficulty(_difficulty)
-                          .map(
-                            (type) => ChoiceChip(
-                              label: Text(_typeLabel(i18n, type)),
-                              selected: _type == type,
-                              onSelected: _settingsLocked
-                                  ? null
-                                  : (_) => setState(() => _type = type),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      i18n.t('toolbox.sound.piano.mode'),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _CalculationSessionMode.values
-                          .map(
-                            (mode) => ChoiceChip(
-                              label: Text(
-                                mode == _CalculationSessionMode.fixedRounds
-                                    ? i18n.t(
-                                        'inline.ui.pages.toolbox_human_tests_bimanual.fixed_d6d145',
-                                      )
-                                    : i18n.t(
-                                        'inline.ui.pages.toolbox_human_tests_cognition.timed_4e65ea',
-                                      ),
-                              ),
-                              selected: _sessionMode == mode,
-                              onSelected: _settingsLocked
-                                  ? null
-                                  : (_) => setState(() => _sessionMode = mode),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    if (_sessionMode == _CalculationSessionMode.fixedRounds)
-                      _LuckSettingSlider(
-                        label: i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_cognition.round_count_058a83',
-                        ),
-                        valueText: '$_roundLimit',
-                        value: _roundLimit.toDouble(),
-                        min: 5,
-                        max: 40,
-                        divisions: 7,
-                        onChanged: _settingsLocked
-                            ? (_) {}
-                            : (value) =>
-                                  setState(() => _roundLimit = value.round()),
-                      )
-                    else
-                      _LuckSettingSlider(
-                        label: i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_bimanual.time_limit_441287',
-                        ),
-                        valueText: '$_timeLimitSeconds s',
-                        value: _timeLimitSeconds.toDouble(),
-                        min: 20,
-                        max: 180,
-                        divisions: 16,
-                        onChanged: _settingsLocked
-                            ? (_) {}
-                            : (value) => setState(
-                                () => _timeLimitSeconds = value.round(),
-                              ),
-                      ),
-                  ],
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
               ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _CalculationDifficulty.values
+                    .map(
+                      (difficulty) => ChoiceChip(
+                        label: Text(_difficultyLabel(i18n, difficulty)),
+                        selected: _difficulty == difficulty,
+                        onSelected: _settingsLocked
+                            ? null
+                            : (_) => _setDifficulty(difficulty),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.operation_type_40c449',
+                ),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _availableTypesForDifficulty(_difficulty)
+                    .map(
+                      (type) => ChoiceChip(
+                        label: Text(_typeLabel(i18n, type)),
+                        selected: _type == type,
+                        onSelected: _settingsLocked
+                            ? null
+                            : (_) => setState(() => _type = type),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                i18n.t('toolbox.sound.piano.mode'),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _CalculationSessionMode.values
+                    .map(
+                      (mode) => ChoiceChip(
+                        label: Text(
+                          mode == _CalculationSessionMode.fixedRounds
+                              ? i18n.t(
+                                  'inline.ui.pages.toolbox_human_tests_bimanual.fixed_d6d145',
+                                )
+                              : i18n.t(
+                                  'inline.ui.pages.toolbox_human_tests_cognition.timed_4e65ea',
+                                ),
+                        ),
+                        selected: _sessionMode == mode,
+                        onSelected: _settingsLocked
+                            ? null
+                            : (_) => setState(() => _sessionMode = mode),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+              if (_sessionMode == _CalculationSessionMode.fixedRounds)
+                _LuckSettingSlider(
+                  label: i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_cognition.round_count_058a83',
+                  ),
+                  valueText: '$_roundLimit',
+                  value: _roundLimit.toDouble(),
+                  min: 5,
+                  max: 40,
+                  divisions: 7,
+                  onChanged: _settingsLocked
+                      ? (_) {}
+                      : (value) => setState(() => _roundLimit = value.round()),
+                )
+              else
+                _LuckSettingSlider(
+                  label: i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_bimanual.time_limit_441287',
+                  ),
+                  valueText: '$_timeLimitSeconds s',
+                  value: _timeLimitSeconds.toDouble(),
+                  min: 20,
+                  max: 180,
+                  divisions: 16,
+                  onChanged: _settingsLocked
+                      ? (_) {}
+                      : (value) =>
+                            setState(() => _timeLimitSeconds = value.round()),
+                ),
             ],
           ),
         ),
@@ -6160,863 +6142,92 @@ class _CalculationReportDialog extends StatelessWidget {
         : i18n.t(
             'inline.ui.pages.toolbox_human_tests_cognition.errors_look_more_judgment_based_than_speed_based_practic_250ae8',
           );
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         i18n.t(
           'inline.ui.pages.toolbox_human_tests_cognition.calculation_report_b1fbfd',
         ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                    ),
-                    value: '${(accuracy * 100).round()}%',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.correct_total_047475',
-                    ),
-                    value: '$score/$attempts',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.avg_time_a74bf4',
-                    ),
-                    value: _formatMilliseconds(averageMs),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.fastest_4adcb3',
-                    ),
-                    value: _formatMilliseconds(fastest),
-                  ),
-                ],
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
+                ),
+                value: '${(accuracy * 100).round()}%',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.practice_session_page.session_settings_35f8c2',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.correct_total_047475',
                 ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(label: Text(difficulty)),
-                    Chip(label: Text(type)),
-                    Chip(label: Text(mode)),
-                  ],
-                ),
+                value: '$score/$attempts',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.avg_time_a74bf4',
                 ),
-                child: Text(
-                  recommendation,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
+                value: _formatMilliseconds(averageMs),
               ),
-              if (wrong.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                _ColorVisionReportSection(
-                  title: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.missed_prompts_dfb0b1',
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: wrong
-                        .take(5)
-                        .map((record) {
-                          return Text(
-                            '${record.problem.prompt.replaceAll('?', record.problem.answer.toString())} · ${i18n.t('inline.ui.pages.toolbox_human_tests_cognition.your_answer_bd179d')}: ${record.userAnswer ?? '-'}',
-                            style: theme.textTheme.bodySmall,
-                          );
-                        })
-                        .toList(growable: false),
-                  ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_cognition.fastest_4adcb3',
                 ),
-              ],
+                value: _formatMilliseconds(fastest),
+              ),
             ],
           ),
-        ),
-      ),
-      actions: <Widget>[
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(i18n.t('inline.plan295.life.close.370fb8697deb')),
-        ),
-      ],
-    );
-  }
-}
-
-class SustainedAttentionTestPage extends StatelessWidget {
-  const SustainedAttentionTestPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    return _HumanTestScaffold(
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.sustained_attention_4512af',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.go_no_go_oddball_and_n_back_attention_tasks_with_hit_mis_77dab0',
-      ),
-      accent: const Color(0xFF6D8657),
-      icon: Icons.track_changes_rounded,
-      status: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.next_tap_only_on_x_99c88d',
-      ),
-      child: const _SustainedAttentionCard(),
-    );
-  }
-}
-
-enum _AttentionMode { goNoGo, oddball, nBack }
-
-enum _AttentionPace { calm, standard, fast }
-
-class _AttentionRecord {
-  const _AttentionRecord({
-    required this.index,
-    required this.symbol,
-    required this.target,
-    required this.tapped,
-    required this.reactionMs,
-  });
-
-  final int index;
-  final String symbol;
-  final bool target;
-  final bool tapped;
-  final int? reactionMs;
-}
-
-class _SustainedAttentionCard extends StatefulWidget {
-  const _SustainedAttentionCard();
-
-  @override
-  State<_SustainedAttentionCard> createState() =>
-      _SustainedAttentionCardState();
-}
-
-class _SustainedAttentionCardState extends State<_SustainedAttentionCard> {
-  final math.Random _random = math.Random();
-  Timer? _timer;
-  _AttentionMode _mode = _AttentionMode.goNoGo;
-  _AttentionPace _pace = _AttentionPace.standard;
-  int _stimulusCount = 40;
-  int _targetProbability = 24;
-  int _nBack = 1;
-  int _step = 0;
-  int _hits = 0;
-  int _misses = 0;
-  int _falseAlarms = 0;
-  int _correctRejects = 0;
-  int _tapFeedbackSerial = 0;
-  String _current = '-';
-  bool _running = false;
-  bool _target = false;
-  bool _tappedThisStimulus = false;
-  bool _highlightTargets = false;
-  bool? _tapFeedbackCorrect;
-  DateTime? _stimulusStartedAt;
-  final List<String> _sequence = <String>[];
-  final List<_AttentionRecord> _records = <_AttentionRecord>[];
-  bool _reportDialogOpen = false;
-
-  int get _paceMs => switch (_pace) {
-    _AttentionPace.calm => 1100,
-    _AttentionPace.standard => 820,
-    _AttentionPace.fast => 620,
-  };
-
-  int get _averageReactionMs {
-    final times = _records
-        .where((record) => record.reactionMs != null)
-        .map((record) => record.reactionMs!)
-        .toList(growable: false);
-    if (times.isEmpty) {
-      return 0;
-    }
-    return (times.fold<int>(0, (sum, value) => sum + value) / times.length)
-        .round();
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  void _start() {
-    _timer?.cancel();
-    setState(() {
-      _step = 0;
-      _hits = 0;
-      _misses = 0;
-      _falseAlarms = 0;
-      _correctRejects = 0;
-      _running = true;
-      _current = '-';
-      _target = false;
-      _tappedThisStimulus = false;
-      _tapFeedbackSerial = 0;
-      _tapFeedbackCorrect = null;
-      _stimulusStartedAt = null;
-      _sequence.clear();
-      _records.clear();
-    });
-    _advance();
-    _timer = Timer.periodic(Duration(milliseconds: _paceMs), (_) => _advance());
-  }
-
-  void _stop() {
-    _timer?.cancel();
-    _finalizeCurrentStimulus();
-    setState(() => _running = false);
-    unawaited(_showReport());
-  }
-
-  void _reset() {
-    _timer?.cancel();
-    setState(() {
-      _step = 0;
-      _hits = 0;
-      _misses = 0;
-      _falseAlarms = 0;
-      _correctRejects = 0;
-      _running = false;
-      _current = '-';
-      _target = false;
-      _tappedThisStimulus = false;
-      _tapFeedbackSerial = 0;
-      _tapFeedbackCorrect = null;
-      _stimulusStartedAt = null;
-      _sequence.clear();
-      _records.clear();
-    });
-  }
-
-  void _advance() {
-    if (!mounted || !_running) {
-      return;
-    }
-    _finalizeCurrentStimulus();
-    if (_step >= _stimulusCount) {
-      _stop();
-      return;
-    }
-    final next = _nextStimulus();
-    setState(() {
-      _step += 1;
-      _current = next.$1;
-      _target = next.$2;
-      _sequence.add(_current);
-      _tappedThisStimulus = false;
-      _tapFeedbackCorrect = null;
-      _stimulusStartedAt = DateTime.now();
-    });
-  }
-
-  (String, bool) _nextStimulus() {
-    final letters = switch (_mode) {
-      _AttentionMode.goNoGo => <String>['A', 'H', 'K', 'M', 'N', 'S', 'T', 'Y'],
-      _AttentionMode.oddball => <String>['O', 'Q', 'C', 'G', 'D', 'U'],
-      _AttentionMode.nBack => <String>['A', 'B', 'C', 'D', 'E', 'F'],
-    };
-    if (_mode == _AttentionMode.nBack && _sequence.length >= _nBack) {
-      final makeTarget = _random.nextInt(100) < _targetProbability;
-      if (makeTarget) {
-        return (_sequence[_sequence.length - _nBack], true);
-      }
-      var symbol = _sample(_random, letters);
-      var guard = 0;
-      while (symbol == _sequence[_sequence.length - _nBack] && guard < 12) {
-        guard += 1;
-        symbol = _sample(_random, letters);
-      }
-      return (symbol, false);
-    }
-    final target = _random.nextInt(100) < _targetProbability;
-    if (_mode == _AttentionMode.oddball) {
-      return (target ? 'X' : _sample(_random, letters), target);
-    }
-    return (target ? 'X' : _sample(_random, letters), target);
-  }
-
-  void _finalizeCurrentStimulus() {
-    if (_step <= 0 || _current == '-') {
-      return;
-    }
-    if (_target && !_tappedThisStimulus) {
-      _misses += 1;
-    } else if (!_target && !_tappedThisStimulus) {
-      _correctRejects += 1;
-    }
-    _records.add(
-      _AttentionRecord(
-        index: _step,
-        symbol: _current,
-        target: _target,
-        tapped: _tappedThisStimulus,
-        reactionMs: null,
-      ),
-    );
-    _current = '-';
-  }
-
-  void _tap() {
-    if (!_running) {
-      return;
-    }
-    if (_tappedThisStimulus) {
-      _showTapFeedback(correct: null);
-      return;
-    }
-    final started = _stimulusStartedAt ?? DateTime.now();
-    final reactionMs = DateTime.now().difference(started).inMilliseconds;
-    final correctTap = _target;
-    setState(() {
-      if (_target && !_tappedThisStimulus) {
-        _hits += 1;
-        _tappedThisStimulus = true;
-        _records.add(
-          _AttentionRecord(
-            index: _step,
-            symbol: _current,
-            target: true,
-            tapped: true,
-            reactionMs: reactionMs,
-          ),
-        );
-        _current = '-';
-      } else {
-        _falseAlarms += 1;
-        _tappedThisStimulus = true;
-        _records.add(
-          _AttentionRecord(
-            index: _step,
-            symbol: _current,
-            target: false,
-            tapped: true,
-            reactionMs: reactionMs,
-          ),
-        );
-        _current = '-';
-      }
-      _tapFeedbackCorrect = correctTap;
-      _tapFeedbackSerial += 1;
-    });
-  }
-
-  void _showTapFeedback({required bool? correct}) {
-    final serial = _tapFeedbackSerial + 1;
-    setState(() {
-      _tapFeedbackCorrect = correct;
-      _tapFeedbackSerial = serial;
-    });
-    Future<void>.delayed(const Duration(milliseconds: 180), () {
-      if (!mounted || _tapFeedbackSerial != serial) {
-        return;
-      }
-      setState(() => _tapFeedbackCorrect = null);
-    });
-  }
-
-  Future<void> _showReport() async {
-    if (!mounted || _records.isEmpty || _reportDialogOpen) {
-      return;
-    }
-    _reportDialogOpen = true;
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    try {
-      await showDialog<void>(
-        context: context,
-        builder: (context) => _AttentionReportDialog(
-          i18n: i18n,
-          mode: _modeLabel(i18n, _mode),
-          pace: _paceLabel(i18n, _pace),
-          records: List<_AttentionRecord>.unmodifiable(_records),
-          hits: _hits,
-          misses: _misses,
-          falseAlarms: _falseAlarms,
-          correctRejects: _correctRejects,
-        ),
-      );
-    } finally {
-      _reportDialogOpen = false;
-    }
-  }
-
-  String _modeLabel(AppI18n i18n, _AttentionMode mode) {
-    return switch (mode) {
-      _AttentionMode.goNoGo => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.go_no_go_99e38f',
-      ),
-      _AttentionMode.oddball => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.oddball_be575d',
-      ),
-      _AttentionMode.nBack => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.n_back_6585cf',
-      ),
-    };
-  }
-
-  String _paceLabel(AppI18n i18n, _AttentionPace pace) {
-    return switch (pace) {
-      _AttentionPace.calm => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.calm_ff9f62',
-      ),
-      _AttentionPace.standard => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_bimanual.standard_b9acb5',
-      ),
-      _AttentionPace.fast => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.fast_89a69f',
-      ),
-    };
-  }
-
-  String _instruction(AppI18n i18n) {
-    return switch (_mode) {
-      _AttentionMode.goNoGo => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.tap_only_when_x_appears_b49baf',
-      ),
-      _AttentionMode.oddball => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.tap_the_rare_x_and_ignore_similar_distractors_820fd4',
-      ),
-      _AttentionMode.nBack => i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.tap_when_the_current_symbol_matches_the_one_nback_step_s_2dd97c',
-        params: <String, Object?>{'nBack': _nBack},
-      ),
-    };
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        _HumanMetricWrap(
-          metrics: <(String, String)>[
-            (i18n.t('progress'), '$_step/$_stimulusCount'),
-            (
-              i18n.t('inline.ui.pages.toolbox_human_tests_action.hits_fe10b3'),
-              '$_hits',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_auditory.misses_bcc2a1',
-              ),
-              '$_misses',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_cognition.false_taps_3eabd2',
-              ),
-              '$_falseAlarms',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_bimanual.avg_reaction_2a9cf7',
-              ),
-              _averageReactionMs == 0
-                  ? '-'
-                  : _formatMilliseconds(_averageReactionMs),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        GestureDetector(
-          onTap: _running ? _tap : _start,
-          child: Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 160),
-                height: 240,
-                width: double.infinity,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  color: _target && _highlightTargets
-                      ? const Color(0xFF6D8657).withValues(alpha: 0.18)
-                      : Theme.of(context).colorScheme.surfaceContainerLow,
-                  border: Border.all(
-                    color: const Color(0xFF6D8657).withValues(alpha: 0.22),
-                  ),
-                ),
-                child: Text(
-                  _running
-                      ? (_current == '-' ? '' : _current)
-                      : i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_action.tap_to_start_9ab8b0',
-                        ),
-                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
-              if (_tapFeedbackCorrect != null || _tapFeedbackSerial > 0)
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: TweenAnimationBuilder<double>(
-                      key: ValueKey<int>(_tapFeedbackSerial),
-                      tween: Tween<double>(begin: 0, end: 1),
-                      duration: const Duration(milliseconds: 220),
-                      curve: Curves.easeOutCubic,
-                      builder: (context, value, child) {
-                        final correct = _tapFeedbackCorrect;
-                        final color = correct == null
-                            ? theme.colorScheme.outline
-                            : correct
-                            ? const Color(0xFF3D8B63)
-                            : theme.colorScheme.error;
-                        return Center(
-                          child: Opacity(
-                            opacity: (1 - value).clamp(0.0, 1.0),
-                            child: Transform.scale(
-                              scale: 0.72 + value * 0.55,
-                              child: Container(
-                                width: 88,
-                                height: 88,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: color.withValues(alpha: 0.15),
-                                  border: Border.all(
-                                    color: color.withValues(alpha: 0.72),
-                                    width: 2,
-                                  ),
-                                ),
-                                alignment: Alignment.center,
-                                child: Icon(
-                                  correct == null
-                                      ? Icons.do_not_disturb_on_rounded
-                                      : correct
-                                      ? Icons.check_rounded
-                                      : Icons.close_rounded,
-                                  color: color,
-                                  size: 42,
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          _instruction(i18n),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: <Widget>[
-            _HumanActionButton(
-              label: _running
-                  ? i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.tap_target_3bc5ca',
-                    )
-                  : i18n.t('toolbox.breathing.start'),
-              icon: _running
-                  ? Icons.ads_click_rounded
-                  : Icons.play_arrow_rounded,
-              onPressed: _running ? _tap : _start,
-            ),
-            OutlinedButton.icon(
-              onPressed: _running ? _stop : null,
-              icon: const Icon(Icons.stop_rounded),
-              label: Text(i18n.t('stop')),
-            ),
-            OutlinedButton.icon(
-              onPressed: _reset,
-              icon: const Icon(Icons.restart_alt_rounded),
-              label: Text(i18n.t('appearanceReset')),
-            ),
-            OutlinedButton.icon(
-              onPressed: _records.isEmpty
-                  ? null
-                  : () => unawaited(_showReport()),
-              icon: const Icon(Icons.analytics_rounded),
-              label: Text(i18n.t('toolbox.sleep.assist.reportCard')),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        _HumanPanel(
-          child: _HumanSettingsSection(
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
             title: i18n.t(
-              'inline.ui.pages.toolbox_human_tests_cognition.attention_settings_9fc144',
+              'inline.ui.pages.practice_session_page.session_settings_35f8c2',
             ),
-            subtitle: i18n.t(
-              'inline.ui.pages.toolbox_human_tests_cognition.choose_task_pace_target_ratio_and_total_stimuli_906b71',
-            ),
-            initiallyExpanded: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: <Widget>[
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.task_mode_1bbc30',
-                  ),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _AttentionMode.values
-                      .map(
-                        (mode) => ChoiceChip(
-                          label: Text(_modeLabel(i18n, mode)),
-                          selected: _mode == mode,
-                          onSelected: _running
-                              ? null
-                              : (_) => setState(() => _mode = mode),
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.pace_194760',
-                  ),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _AttentionPace.values
-                      .map(
-                        (pace) => ChoiceChip(
-                          label: Text(_paceLabel(i18n, pace)),
-                          selected: _pace == pace,
-                          onSelected: _running
-                              ? null
-                              : (_) => setState(() => _pace = pace),
-                        ),
-                      )
-                      .toList(growable: false),
-                ),
-                _LuckSettingSlider(
-                  label: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.stimuli_39245f',
-                  ),
-                  valueText: '$_stimulusCount',
-                  value: _stimulusCount.toDouble(),
-                  min: 20,
-                  max: 100,
-                  divisions: 8,
-                  onChanged: _running
-                      ? (_) {}
-                      : (value) =>
-                            setState(() => _stimulusCount = value.round()),
-                ),
-                _LuckSettingSlider(
-                  label: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_cognition.target_ratio_9c4f91',
-                  ),
-                  valueText: '$_targetProbability%',
-                  value: _targetProbability.toDouble(),
-                  min: 10,
-                  max: 45,
-                  divisions: 7,
-                  onChanged: _running
-                      ? (_) {}
-                      : (value) =>
-                            setState(() => _targetProbability = value.round()),
-                ),
-                if (_mode == _AttentionMode.nBack)
-                  _LuckSettingSlider(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.n_back_span_951523',
-                    ),
-                    valueText: '$_nBack',
-                    value: _nBack.toDouble(),
-                    min: 1,
-                    max: 3,
-                    divisions: 2,
-                    onChanged: _running
-                        ? (_) {}
-                        : (value) => setState(() => _nBack = value.round()),
-                  ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.highlight_target_background_8bab12',
-                    ),
-                  ),
-                  subtitle: Text(
-                    i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.off_by_default_when_on_targets_tint_the_stage_for_practi_73a6de',
-                    ),
-                  ),
-                  value: _highlightTargets,
-                  onChanged: _running
-                      ? null
-                      : (value) => setState(() => _highlightTargets = value),
-                ),
+                Chip(label: Text(difficulty)),
+                Chip(label: Text(type)),
+                Chip(label: Text(mode)),
               ],
             ),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class _AttentionReportDialog extends StatelessWidget {
-  const _AttentionReportDialog({
-    required this.i18n,
-    required this.mode,
-    required this.pace,
-    required this.records,
-    required this.hits,
-    required this.misses,
-    required this.falseAlarms,
-    required this.correctRejects,
-  });
-
-  final AppI18n i18n;
-  final String mode;
-  final String pace;
-  final List<_AttentionRecord> records;
-  final int hits;
-  final int misses;
-  final int falseAlarms;
-  final int correctRejects;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final targets = records.where((record) => record.target).length;
-    final hitRate = targets <= 0 ? 0.0 : hits / targets;
-    final falseRate = records.isEmpty ? 0.0 : falseAlarms / records.length;
-    final reactionTimes = records
-        .where((record) => record.reactionMs != null)
-        .map((record) => record.reactionMs!)
-        .toList(growable: false);
-    final avgReaction = reactionTimes.isEmpty
-        ? 0
-        : (reactionTimes.fold<int>(0, (sum, value) => sum + value) /
-                  reactionTimes.length)
-              .round();
-    final recommendation = hitRate >= 0.85 && falseRate <= 0.08
-        ? i18n.t(
-            'inline.ui.pages.toolbox_human_tests_cognition.hits_are_stable_and_false_alarms_are_low_increase_pace_o_ceac5d',
-          )
-        : falseAlarms > misses
-        ? i18n.t(
-            'inline.ui.pages.toolbox_human_tests_cognition.false_alarms_dominate_slow_down_and_practice_response_in_be6112',
-          )
-        : i18n.t(
-            'inline.ui.pages.toolbox_human_tests_cognition.misses_are_high_start_with_calm_pace_and_a_higher_target_afb6bf',
-          );
-    return AlertDialog(
-      title: Text(
-        i18n.t(
-          'inline.ui.pages.toolbox_human_tests_cognition.attention_report_680b88',
-        ),
-      ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.hit_rate_b0ad7a',
-                    ),
-                    value: '${(hitRate * 100).round()}%',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_bimanual.avg_reaction_2a9cf7',
-                    ),
-                    value: avgReaction == 0
-                        ? '-'
-                        : _formatMilliseconds(avgReaction),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_auditory.misses_bcc2a1',
-                    ),
-                    value: '$misses',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_cognition.false_taps_3eabd2',
-                    ),
-                    value: '$falseAlarms',
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.practice_session_page.session_settings_35f8c2',
-                ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(label: Text(mode)),
-                    Chip(label: Text(pace)),
-                    Chip(label: Text('${records.length} stimuli')),
-                    Chip(label: Text('$correctRejects correct rejects')),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
-                ),
-                child: Text(
-                  recommendation,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
-              ),
-            ],
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+            ),
+            child: Text(
+              recommendation,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
           ),
-        ),
+          if (wrong.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 12),
+            _ColorVisionReportSection(
+              title: i18n.t(
+                'inline.ui.pages.toolbox_human_tests_cognition.missed_prompts_dfb0b1',
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: wrong
+                    .take(5)
+                    .map((record) {
+                      return Text(
+                        '${record.problem.prompt.replaceAll('?', record.problem.answer.toString())} · ${i18n.t('inline.ui.pages.toolbox_human_tests_cognition.your_answer_bd179d')}: ${record.userAnswer ?? '-'}',
+                        style: theme.textTheme.bodySmall,
+                      );
+                    })
+                    .toList(growable: false),
+              ),
+            ),
+          ],
+        ],
       ),
       actions: <Widget>[
         TextButton(

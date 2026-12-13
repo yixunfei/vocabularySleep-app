@@ -7,6 +7,7 @@ import '../../state/app_state.dart';
 String localizedModuleLabel(AppI18n i18n, String moduleId) {
   return switch (moduleId) {
     ModuleIds.study => i18n.t('toolbox.sound.soothing.v2.mode.study.title'),
+    ModuleIds.studyReading => i18n.t('reading.library.title'),
     ModuleIds.practice => i18n.t(
       'inline.ui.module.module_access.practice_edc3b5',
     ),
@@ -19,9 +20,7 @@ String localizedModuleLabel(AppI18n i18n, String moduleId) {
     ModuleIds.toolboxMiniGames => i18n.t(
       'inline.ui.module.module_access.mini_games_e63f5e',
     ),
-    ModuleIds.toolboxHumanTests => i18n.t(
-      'inline.ui.module.module_access.human_tests_b16d34',
-    ),
+    ModuleIds.toolboxHumanTests => i18n.t('toolbox.hub.entry.tests.title'),
     ModuleIds.toolboxSoothingMusic => i18n.t('toolbox.sleep.assist.music'),
     ModuleIds.toolboxSoundDeck => i18n.t(
       'inline.ui.module.module_access.sound_deck_129c55',

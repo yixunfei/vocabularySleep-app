@@ -406,123 +406,6 @@ class _TimePerceptionTestCardState extends State<_TimePerceptionTestCard> {
                   height: 1.35,
                 ),
               ),
-              const SizedBox(height: 14),
-              _HumanSettingsSection(
-                title: i18n.t('settings'),
-                subtitle: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_time_perception.adjust_target_count_maximum_time_and_randomization_unit_ee88a3',
-                ),
-                initiallyExpanded: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_time_perception.continuous_nodes_ebc5f0',
-                        ),
-                      ),
-                      subtitle: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_time_perception.off_creates_1_target_on_asks_you_to_tap_multiple_randomi_8d1904',
-                        ),
-                      ),
-                      value: _continuousNodes,
-                      onChanged: (_running || _countingDown)
-                          ? null
-                          : _setContinuousNodes,
-                    ),
-                    if (_continuousNodes) ...<Widget>[
-                      const SizedBox(height: 8),
-                      Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_time_perception.node_count_379a6e',
-                        ),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      Slider(
-                        value: _nodeCount.toDouble(),
-                        min: 2,
-                        max: 6,
-                        divisions: 4,
-                        label: '$_nodeCount',
-                        onChanged: (_running || _countingDown)
-                            ? null
-                            : (value) => _setNodeCount(value.round()),
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_time_perception.maximum_target_time_91892b',
-                      ),
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    Slider(
-                      value: _maxTargetScalar(_maxTargetTime),
-                      min: _maxTargetScalar(
-                        _minimumMaxTargetTime(
-                          unit: _minimumUnit,
-                          nodeCount: _effectiveNodeCount,
-                        ),
-                      ),
-                      max: _maxTargetScalar(
-                        _maximumMaxTargetTime(_minimumUnit),
-                      ),
-                      divisions: _minimumUnit == _TimePerceptionUnit.minutes
-                          ? 10 - _effectiveNodeCount
-                          : 114,
-                      label: _formatDuration(_maxTargetTime, i18n),
-                      onChanged: (_running || _countingDown)
-                          ? null
-                          : _setMaxTargetScalar,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_time_perception.minimum_unit_57c938',
-                      ),
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _TimePerceptionUnit.values
-                          .map((unit) {
-                            return ChoiceChip(
-                              label: Text(unit.label(i18n)),
-                              selected: _minimumUnit == unit,
-                              onSelected: (_running || _countingDown)
-                                  ? null
-                                  : (_) => _setMinimumUnit(unit),
-                            );
-                          })
-                          .toList(growable: false),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_time_perception.this_will_randomize_plannedtargetcount_targets_between_f_92b3d6',
-                        params: <String, Object?>{
-                          'plannedTargetCount': plannedTargetCount,
-                          'formatDurationMinimumFirstTargetTime':
-                              _formatDuration(_minimumFirstTargetTime, i18n),
-                          'formatDurationMaxTargetTime': _formatDuration(
-                            _maxTargetTime,
-                            i18n,
-                          ),
-                        },
-                      ),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               const SizedBox(height: 12),
               if (_countingDown)
                 _TimePerceptionCountdownStage(value: _countdownValue ?? 3)
@@ -568,6 +451,122 @@ class _TimePerceptionTestCardState extends State<_TimePerceptionTestCard> {
                     label: Text(i18n.t('appearanceReset')),
                   ),
                 ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t('settings'),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_time_perception.adjust_target_count_maximum_time_and_randomization_unit_ee88a3',
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_time_perception.continuous_nodes_ebc5f0',
+                  ),
+                ),
+                subtitle: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_time_perception.off_creates_1_target_on_asks_you_to_tap_multiple_randomi_8d1904',
+                  ),
+                ),
+                value: _continuousNodes,
+                onChanged: (_running || _countingDown)
+                    ? null
+                    : _setContinuousNodes,
+              ),
+              if (_continuousNodes) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_time_perception.node_count_379a6e',
+                  ),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                Slider(
+                  value: _nodeCount.toDouble(),
+                  min: 2,
+                  max: 6,
+                  divisions: 4,
+                  label: '$_nodeCount',
+                  onChanged: (_running || _countingDown)
+                      ? null
+                      : (value) => _setNodeCount(value.round()),
+                ),
+              ],
+              const SizedBox(height: 8),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_time_perception.maximum_target_time_91892b',
+                ),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              Slider(
+                value: _maxTargetScalar(_maxTargetTime),
+                min: _maxTargetScalar(
+                  _minimumMaxTargetTime(
+                    unit: _minimumUnit,
+                    nodeCount: _effectiveNodeCount,
+                  ),
+                ),
+                max: _maxTargetScalar(_maximumMaxTargetTime(_minimumUnit)),
+                divisions: _minimumUnit == _TimePerceptionUnit.minutes
+                    ? 10 - _effectiveNodeCount
+                    : 114,
+                label: _formatDuration(_maxTargetTime, i18n),
+                onChanged: (_running || _countingDown)
+                    ? null
+                    : _setMaxTargetScalar,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_time_perception.minimum_unit_57c938',
+                ),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _TimePerceptionUnit.values
+                    .map((unit) {
+                      return ChoiceChip(
+                        label: Text(unit.label(i18n)),
+                        selected: _minimumUnit == unit,
+                        onSelected: (_running || _countingDown)
+                            ? null
+                            : (_) => _setMinimumUnit(unit),
+                      );
+                    })
+                    .toList(growable: false),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_time_perception.this_will_randomize_plannedtargetcount_targets_between_f_92b3d6',
+                  params: <String, Object?>{
+                    'plannedTargetCount': plannedTargetCount,
+                    'formatDurationMinimumFirstTargetTime': _formatDuration(
+                      _minimumFirstTargetTime,
+                      i18n,
+                    ),
+                    'formatDurationMaxTargetTime': _formatDuration(
+                      _maxTargetTime,
+                      i18n,
+                    ),
+                  },
+                ),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  height: 1.35,
+                ),
               ),
             ],
           ),

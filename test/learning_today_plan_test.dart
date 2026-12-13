@@ -147,9 +147,16 @@ void main() {
     expect(plan(target: goal(fresh: 3)).fresh.length, 3);
   });
   testWidgets(
-    'preview launch keeps the exact displayed plan; stale day is refused',
+    'today plan explains the displayed queue and refuses stale dates and scopes',
     (tester) async {
-      final state = PlanState()..result = plan();
+      final state = PlanState()
+        ..result = plan(
+          target: goal(review: 1),
+          progress: {
+            1: const WordMemoryProgress(wordId: 1, timesPlayed: 2),
+            2: const WordMemoryProgress(wordId: 2, timesPlayed: 2),
+          },
+        );
       final shown = state.result;
       LearningTodayPlan? launched;
       await tester.pumpWidget(
@@ -164,19 +171,55 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Explain this plan'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'This plan includes 1 due words and 2 new words. Another 1 due words are beyond this plan’s limit.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('practice-today-start')));
       await tester.pumpAndSettle();
       expect(identical(launched, shown), isTrue);
       launched = null;
-      state.result = plan(time: DateTime(2026, 11, 1));
+      state.result = plan(time: DateTime(2026, 11, 1), target: goal(fresh: 1));
+      await tester.tap(find.byTooltip('Explain this plan'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('practice-today-start')));
-      await tester.pumpAndSettle();
-      await tester.pump();
-      expect(launched, isNull);
+      expect(find.byType(AlertDialog), findsNothing);
       expect(
         find.text('The plan changed. Review it and start again.'),
         findsOneWidget,
+      );
+      await tester.tap(find.byTooltip('Explain this plan'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'This plan includes 0 due words and 1 new words. Another 0 due words are beyond this plan’s limit.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(launched, isNull);
+      state.result = plan(target: goal(book: 2), revision: 1);
+      await tester.tap(find.byKey(const ValueKey('practice-today-start')));
+      await tester.pumpAndSettle();
+      expect(launched, isNull);
+      expect(
+        find.text(AppI18n('en').t('practice.today.mismatch')),
+        findsOneWidget,
+      );
+      expect(find.byTooltip('Explain this plan'), findsNothing);
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('practice-today-start')),
+            )
+            .onPressed,
+        isNull,
       );
       await tester.pumpWidget(const SizedBox());
       state.dispose();

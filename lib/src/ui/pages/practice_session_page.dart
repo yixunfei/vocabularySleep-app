@@ -16,13 +16,21 @@ import '../../services/learning/practice_round_outcome.dart';
 import 'practice_today_plan_card.dart';
 import 'practice_notebook_page.dart';
 import 'practice_review_page.dart';
+import 'practice_result_words_page.dart';
 import 'word_detail_page.dart';
 import '../wordbook_localization.dart';
 import '../widgets/practice_quality_controls.dart';
+import '../widgets/practice_answer_coach.dart';
 import '../widgets/practice_quality_summary.dart';
 import '../../models/practice_session_snapshot.dart';
 import '../../models/practice_recovery_context.dart';
 import '../../models/practice_recovered_session.dart';
+import '../../models/practice_pinned_recovery_checkpoint.dart';
+import '../../models/pinned_practice_outcome.dart';
+import '../../models/lexicon_practice_content_snapshot_v2.dart';
+import '../../services/learning/pinned_practice_session_controller.dart';
+import '../../services/learning/pinned_practice_question.dart';
+import '../../services/learning/learning_performance_trace.dart';
 import '../../models/practice_session_submission.dart';
 import '../../models/settings_dto.dart';
 import '../../models/word_entry.dart';
@@ -33,14 +41,21 @@ import '../../state/app_state_provider.dart';
 import '../../state/practice_content_provider.dart';
 import '../ai/ai_study_entry.dart';
 import '../module/module_access.dart';
+import '../reading/reading_selection_page.dart';
+import '../reading/reading_create_page.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/section_header.dart';
 import '../widgets/word_card.dart';
 import '../widgets/practice_save_feedback.dart';
 import '../widgets/practice_session_preparation_view.dart';
 import 'practice_support.dart';
+import 'practice_session_launch_page.dart';
 
 part 'practice_session_page_models.dart';
+part 'practice_session_page_stage.dart';
+part 'practice_session_page_answers.dart';
+part 'practice_session_page_pinned.dart';
+part 'practice_session_page_pinned_result.dart';
 part 'practice_session_page_recovery.dart';
 part 'practice_session_page_feedback.dart';
 part 'practice_session_page_result.dart';
@@ -87,7 +102,45 @@ class PracticeSessionPage extends ConsumerStatefulWidget {
     this.rotationBatchSize,
     this.rotationCursorAdvance,
     this.recoveredSession,
-  });
+    this.pinnedSession,
+    this.onNextBatch,
+    this.initialQuestionType,
+  }) : assert(recoveredSession == null || pinnedSession == null);
+
+  factory PracticeSessionPage.pinned(
+    PracticePinnedRecoveryCheckpoint saved, {
+    VoidCallback? onNextBatch,
+  }) {
+    if (saved.status == 'abandoned') {
+      throw StateError('Abandoned practice cannot resume');
+    }
+    return PracticeSessionPage(
+      key: ValueKey(saved.sessionId),
+      title: saved.context.title,
+      subtitle: saved.context.subtitle,
+      words: const [],
+      pinnedSession: saved,
+      onNextBatch: onNextBatch,
+      shuffle: onNextBatch != null && saved.context.shuffled,
+      rotationKey: onNextBatch == null ? null : saved.context.rotationKey,
+      rotationSource:
+          onNextBatch == null || saved.context.rotationSource == null
+          ? null
+          : PracticeRoundSource.values.byName(saved.context.rotationSource!),
+      rotationSourceCount: onNextBatch == null
+          ? null
+          : saved.context.rotationSourceCount,
+      rotationBatchSize: onNextBatch == null
+          ? null
+          : saved.context.rotationBatchSize,
+      rotationCursorAdvance: onNextBatch == null
+          ? null
+          : saved.context.rotationCursorAdvance,
+    );
+  }
+  final PracticePinnedRecoveryCheckpoint? pinnedSession;
+  final VoidCallback? onNextBatch;
+  final PracticeQuestionType? initialQuestionType;
 
   factory PracticeSessionPage.recovered(PracticeRecoveredSession saved) {
     if (saved.status == 'abandoned') {
@@ -137,19 +190,47 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       PracticePreparationStatus.loading;
   bool _preparingSession = false;
   late PracticeSessionEngine _sessionEngine;
-  List<WordEntry> get _sessionWords => _sessionEngine.snapshot.words;
+  List<WordEntry> get _sessionWords =>
+      _isPinned ? const [] : _sessionEngine.snapshot.words;
+  PinnedPracticeSessionController? _pinnedController;
+  Future<PinnedPracticeSessionController>? _pinnedOpening;
+  PinnedPracticeQuestion? _pinnedQuestion;
+  PinnedPracticeOutcome? _pinnedOutcome;
+  List<WordEntry> _pinnedRemembered = const [], _pinnedReinforce = const [];
+  String? _pinnedLanguage;
+  (PinnedPracticeSubset, String, String)? _pinnedFork;
+  bool _pinnedForkNavigated = false;
+  bool get _isPinned => widget.pinnedSession != null;
+  PracticePinnedRecoveryCheckpoint get _pinnedCheckpoint =>
+      _pinnedController?.checkpoint ?? widget.pinnedSession!;
+  int get _sessionLength => _isPinned
+      ? _pinnedCheckpoint.contentSnapshot.length
+      : _sessionWords.length;
+  String get _sessionId => _isPinned
+      ? _pinnedCheckpoint.sessionId
+      : _sessionEngine.snapshot.sessionId;
+  PracticeQuestionIdentity? get _currentQuestion => _isPinned
+      ? (_isCompleted
+            ? null
+            : PracticeQuestionIdentity(sessionId: _sessionId, index: _index))
+      : _sessionEngine.snapshot.currentQuestion;
   IndexedWordEntries? _pendingQueueSource;
   late PracticeContentPolicy _contentPolicy;
   bool _contentPrepared = false;
   final TextEditingController _spellingController = TextEditingController();
   final FocusNode _spellingFocusNode = FocusNode();
+  final ScrollController _practiceScrollController = ScrollController();
   final Set<String> _selectedWeakReasons = <String>{};
 
-  int get _index => _sessionEngine.snapshot.currentIndex;
+  int get _index => _isPinned
+      ? (_saveAttempt?.question.index ?? _pinnedCheckpoint.cursor)
+      : _sessionEngine.snapshot.currentIndex;
   bool _revealed = false;
   bool _hintRevealed = false;
   bool _showHintsByDefault = false;
   bool _savingAnswer = false;
+  bool _preparingNextPinnedQuestion = false;
+  int? _lastTracedPinnedFrameRevision;
   _PracticeSaveAttempt? _saveAttempt;
   bool _sessionSettingsExpanded = false;
   bool _autoAddWeakWordsToTask = false;
@@ -168,11 +249,18 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   int _autoPronunciationGeneration = 0;
   _PendingPracticeAnswerFeedback? _pendingAnswerFeedback;
 
-  bool get _isCompleted => _sessionEngine.snapshot.isCompleted;
+  bool get _isCompleted => _isPinned
+      ? _pinnedCheckpoint.status == 'completed'
+      : _sessionEngine.snapshot.isCompleted;
   bool get _usesInlineAnswerFeedback =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
 
-  WordEntry? get _currentWord => _sessionEngine.snapshot.currentWord;
+  WordEntry? get _currentWord =>
+      _isPinned ? _pinnedQuestion?.word : _sessionEngine.snapshot.currentWord;
+
+  void _updateSession(VoidCallback change) {
+    if (mounted) setState(change);
+  }
 
   void _startSessionEngine(List<WordEntry> words, {bool shuffle = false}) {
     final queue = List<WordEntry>.of(words);
@@ -186,7 +274,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.recoveredSession case final saved?) {
+    if (_isPinned) {
+      _recoveryContext = widget.pinnedSession!.context;
+    } else if (widget.recoveredSession case final saved?) {
       _restoreSavedSession(saved);
     } else if (widget.words is IndexedWordEntries && widget.words.isNotEmpty) {
       _pendingQueueSource = widget.words as IndexedWordEntries;
@@ -209,9 +299,10 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     final state = ref.read(appStateProvider);
     _appState = state;
     final saved = widget.recoveredSession;
-    final preferences = saved == null
+    final savedView = widget.pinnedSession?.view ?? saved?.view;
+    final preferences = savedView == null
         ? null
-        : PracticeSessionPreferences.fromJsonValue(saved.view);
+        : PracticeSessionPreferences.fromJsonValue(savedView);
     _autoAddWeakWordsToTask =
         preferences?.autoAddWeakWordsToTask ??
         state.practiceAutoAddWeakWordsToTask;
@@ -225,7 +316,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         preferences?.showAnswerFeedbackDialog ??
         state.practiceShowAnswerFeedbackDialog;
     _questionType =
-        preferences?.defaultQuestionType ?? state.practiceDefaultQuestionType;
+        preferences?.defaultQuestionType ??
+        widget.initialQuestionType ??
+        state.practiceDefaultQuestionType;
     _sessionPreferencesLoaded = true;
     _queueInitialRecoverySave();
   }
@@ -238,8 +331,13 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     // 抛出 "widget tree was locked"。推迟到锁释放后再通知。
     if (_appState != null) {
       final appState = _appState!;
-      final sessionId = _sessionEngine.snapshot.sessionId;
+      final sessionId = _sessionId;
       scheduleMicrotask(() {
+        if (_isPinned) {
+          unawaited(_closePinnedPage(appState));
+          if (!appState.isDisposed) appState.refreshPracticeViews();
+          return;
+        }
         if (appState.isDisposed) return;
         appState.refreshPracticeViews();
         final preparation = _initialRecoverySave;
@@ -250,6 +348,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     }
     _spellingController.dispose();
     _spellingFocusNode.dispose();
+    _practiceScrollController.dispose();
     super.dispose();
   }
 
@@ -266,7 +365,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         body: ModuleDisabledView(i18n: i18n, moduleId: ModuleIds.practice),
       );
     }
-    if (_sessionWords.isEmpty && _pendingQueueSource == null) {
+    if (!_isPinned && _sessionWords.isEmpty && _pendingQueueSource == null) {
       return Scaffold(
         appBar: AppBar(title: Text(widget.title)),
         body: EmptyStateView(
@@ -281,17 +380,35 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       );
     }
 
-    if ((_pendingQueueSource != null || !_isCompleted) &&
-        _preparationStatus != PracticePreparationStatus.ready) {
+    if (_isPinned &&
+        _pinnedLanguage != null &&
+        _pinnedLanguage != shell.uiLanguage &&
+        _saveAttempt == null &&
+        _preparationStatus == PracticePreparationStatus.ready) {
+      scheduleMicrotask(_prepareCurrentQuestion);
+    }
+    final needsPinnedResult =
+        _isPinned && _isCompleted && _pinnedOutcome == null;
+    if ((_isPinned || _pendingQueueSource != null || !_isCompleted) &&
+        (_preparationStatus != PracticePreparationStatus.ready ||
+            needsPinnedResult)) {
       // A route may stay mounted while its module is disabled, then re-enabled.
-      if (_preparationStatus == PracticePreparationStatus.loading &&
+      if ((_preparationStatus == PracticePreparationStatus.loading ||
+              (needsPinnedResult &&
+                  _preparationStatus == PracticePreparationStatus.ready)) &&
+          _saveAttempt == null &&
+          !_pinnedForkNavigated &&
           !_preparingSession) {
         _queueInitialRecoverySave();
       }
       return Scaffold(
         appBar: AppBar(title: Text(widget.title)),
         body: PracticeSessionPreparationView(
-          status: _preparationStatus,
+          status:
+              needsPinnedResult &&
+                  _preparationStatus == PracticePreparationStatus.ready
+              ? PracticePreparationStatus.loading
+              : _preparationStatus,
           i18n: i18n,
           onRetry: () => unawaited(_prepareSession()),
           onBack: () => Navigator.of(context).maybePop(),
@@ -299,13 +416,35 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       );
     }
     final current = _currentWord;
-    final total = _sessionWords.length;
+    if (LearningPerformanceTrace.enabled &&
+        _isPinned &&
+        current != null &&
+        _saveAttempt == null &&
+        _lastTracedPinnedFrameRevision != _questionRevision) {
+      _lastTracedPinnedFrameRevision = _questionRevision;
+      LearningPerformanceTrace.instant('pinned.question_build');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        LearningPerformanceTrace.instant('pinned.question_frame');
+      });
+    }
+    final total = _sessionLength;
     final progress = total == 0 ? 0.0 : (_index / total).clamp(0.0, 1.0);
+    final dockFlashcardActions =
+        current != null &&
+        !_isCompleted &&
+        _resolvedQuestionType == PracticeQuestionType.flashcard &&
+        MediaQuery.sizeOf(context).width <= 600;
+    final compactFeedback = dockFlashcardActions
+        ? _pendingFeedbackForCurrent(current)
+        : null;
 
     return PopScope(
-      canPop: !_savingAnswer,
+      canPop: !_savingAnswer || _preparingNextPinnedQuestion,
       child: Scaffold(
         appBar: AppBar(title: Text(widget.title)),
+        bottomNavigationBar: dockFlashcardActions && compactFeedback == null
+            ? _buildCompactFlashcardActions(context, state, i18n)
+            : null,
         body: Column(
           children: [
             if (_saveAttempt != null)
@@ -314,6 +453,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                   child: PracticeSaveFeedback(
                     i18n: i18n,
                     saving: _savingAnswer,
+                    preparingNext: _preparingNextPinnedQuestion,
                     onRetry: () => _persistAnswerAttempt(state),
                   ),
                 ),
@@ -324,8 +464,21 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                 child: IgnorePointer(
                   ignoring: _saveAttempt != null,
                   child: ListView(
+                    controller: _isPinned ? _practiceScrollController : null,
+                    key: compactFeedback == null
+                        ? null
+                        : const ValueKey('compact-practice-feedback'),
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                    children: _isCompleted || current == null
+                    children: compactFeedback != null
+                        ? [
+                            _buildInlineAnswerFeedbackCard(
+                              context,
+                              state: state,
+                              i18n: i18n,
+                              feedback: compactFeedback,
+                            ),
+                          ]
+                        : _isCompleted || current == null
                         ? _buildResult(context, i18n)
                         : _buildSession(
                             context,
@@ -334,6 +487,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
                             current,
                             total,
                             progress,
+                            dockFlashcardActions: dockFlashcardActions,
                           ),
                   ),
                 ),
@@ -346,6 +500,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   }
 
   PracticeQuestionType get _resolvedQuestionType {
+    if (_isPinned) {
+      return _pinnedQuestion?.resolved ?? PracticeQuestionType.flashcard;
+    }
     final current = _currentWord;
     if (current == null) {
       return PracticeQuestionType.flashcard;
@@ -367,992 +524,6 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
 
   List<PracticeQuestionType> _supportedQuestionTypes(WordEntry word) =>
       _contentPolicy.supported(word);
-
-  List<Widget> _buildSession(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-    WordEntry current,
-    int total,
-    double progress,
-  ) {
-    return <Widget>[
-      _buildProgressCard(context, state, i18n, total, progress),
-      if (_contentNotice(current) case final notice?)
-        Padding(
-          padding: const EdgeInsets.only(top: 12),
-          child: Text(
-            i18n.t(notice),
-            key: const ValueKey('practice-content-notice'),
-          ),
-        ),
-      const SizedBox(height: 16),
-      ...switch (_resolvedQuestionType) {
-        PracticeQuestionType.flashcard => _buildFlashcardQuestion(
-          context,
-          state,
-          i18n,
-          current,
-        ),
-        PracticeQuestionType.meaningChoice || PracticeQuestionType.spelling =>
-          _buildObjectiveQuestion(context, state, i18n, current),
-        PracticeQuestionType.mixed => const <Widget>[],
-      },
-      const SizedBox(height: 12),
-      OutlinedButton.icon(
-        key: const ValueKey('practice-word-details'),
-        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
-        onPressed: () => pushModuleRoute<void>(
-          context,
-          state: state,
-          moduleId: ModuleIds.practice,
-          builder: (_) =>
-              WordDetailPage(initialWord: current, lockToInitialEntry: true),
-        ),
-        icon: const Icon(Icons.menu_book_outlined),
-        label: Text(i18n.t('practice.content.details')),
-      ),
-      Text(
-        i18n.t('practice.content.audio_hint'),
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-    ];
-  }
-
-  Widget _buildProgressCard(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-    int total,
-    double progress,
-  ) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SectionHeader(
-              title: i18n.t(
-                'inline.ui.pages.practice_session_page.session_progress_3fa31c',
-              ),
-              subtitle:
-                  widget.subtitle ??
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.item_index_1_of_total_d48de9',
-                    params: <String, Object?>{
-                      'index': _index + 1,
-                      'total': total,
-                    },
-                  ),
-            ),
-            const SizedBox(height: 12),
-            Semantics(
-              label: i18n.t(
-                'inline.ui.pages.practice_session_page.session_progress_3fa31c',
-              ),
-              value: i18n.t(
-                'inline.ui.pages.practice_session_page.item_index_1_of_total_d48de9',
-                params: <String, Object?>{'index': _index + 1, 'total': total},
-              ),
-              child: ExcludeSemantics(
-                child: LinearProgressIndicator(value: progress),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
-                      Chip(
-                        avatar: Icon(
-                          practiceQuestionTypeIcon(_questionType),
-                          size: 16,
-                        ),
-                        label: Text(
-                          practiceQuestionTypeLabel(i18n, _questionType),
-                        ),
-                      ),
-                      if (_autoAddWeakWordsToTask)
-                        Chip(
-                          avatar: const Icon(
-                            Icons.playlist_add_check_rounded,
-                            size: 16,
-                          ),
-                          label: Text(
-                            i18n.t(
-                              'inline.ui.pages.practice_session_page.auto_task_sync_e022a9',
-                            ),
-                          ),
-                        ),
-                      if (_autoPlayPronunciation)
-                        Chip(
-                          avatar: const Icon(Icons.volume_up_rounded, size: 16),
-                          label: Text(
-                            i18n.t(
-                              'inline.ui.pages.practice_session_page.auto_pronunciation_88fe0a',
-                            ),
-                          ),
-                        ),
-                      if (_hintRevealed)
-                        Chip(
-                          avatar: const Icon(
-                            Icons.lightbulb_outline_rounded,
-                            size: 16,
-                          ),
-                          label: Text(
-                            i18n.t(
-                              'inline.ui.pages.practice_session_page.hints_open_cd49e0',
-                            ),
-                          ),
-                        ),
-                      Chip(
-                        avatar: Icon(
-                          _answerFeedbackDialogEnabled
-                              ? Icons.celebration_rounded
-                              : Icons.notifications_off_outlined,
-                          size: 16,
-                        ),
-                        label: Text(
-                          _answerFeedbackDialogEnabled
-                              ? i18n.t(
-                                  'inline.ui.pages.practice_session_page.answer_popup_on_a723da',
-                                )
-                              : i18n.t(
-                                  'inline.ui.pages.practice_session_page.answer_popup_off_3cbd34',
-                                ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                IconButton.filledTonal(
-                  key: const ValueKey<String>(
-                    'practice-session-settings-toggle',
-                  ),
-                  tooltip: i18n.t(
-                    'inline.ui.pages.practice_session_page.session_settings_35f8c2',
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _sessionSettingsExpanded = !_sessionSettingsExpanded;
-                    });
-                  },
-                  icon: Icon(
-                    _sessionSettingsExpanded
-                        ? Icons.expand_less_rounded
-                        : Icons.tune_rounded,
-                  ),
-                ),
-              ],
-            ),
-            if (_sessionSettingsExpanded) ...<Widget>[
-              const SizedBox(height: 12),
-              Text(
-                i18n.t(
-                  'inline.ui.pages.practice_session_page.session_settings_35f8c2',
-                ),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                i18n.t(
-                  'inline.ui.pages.practice_session_page.question_mode_automation_toggles_and_answer_popup_behavi_4a6189',
-                ),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: _sessionAvailableQuestionTypes
-                    .map(
-                      (type) => ChoiceChip(
-                        selected: _questionType == type,
-                        avatar: Icon(practiceQuestionTypeIcon(type), size: 16),
-                        label: Text(practiceQuestionTypeLabel(i18n, type)),
-                        onSelected: (selected) {
-                          if (!selected) {
-                            return;
-                          }
-                          setState(() {
-                            _questionType = type;
-                          });
-                          state.updatePracticeSessionPreferences(
-                            defaultQuestionType: type,
-                          );
-                          _queueRecoveryViewSave(state);
-                          _prepareCurrentQuestion();
-                        },
-                      ),
-                    )
-                    .toList(growable: false),
-              ),
-              const SizedBox(height: 12),
-              SwitchListTile.adaptive(
-                key: const ValueKey<String>('practice-auto-task-switch'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.auto_add_missed_words_to_task_list_c14c46',
-                  ),
-                ),
-                subtitle: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.when_enabled_tapping_not_yet_also_adds_the_current_word_19b1a7',
-                  ),
-                ),
-                value: _autoAddWeakWordsToTask,
-                onChanged: (value) {
-                  setState(() {
-                    _autoAddWeakWordsToTask = value;
-                  });
-                  state.updatePracticeSessionPreferences(
-                    autoAddWeakWordsToTask: value,
-                  );
-                  _queueRecoveryViewSave(state);
-                },
-              ),
-              SwitchListTile.adaptive(
-                key: const ValueKey<String>('practice-auto-play-switch'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.auto_play_pronunciation_753fca',
-                  ),
-                ),
-                subtitle: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.automatically_play_the_current_word_pronunciation_when_a_deffde',
-                  ),
-                ),
-                value: _autoPlayPronunciation,
-                onChanged: (value) {
-                  setState(() {
-                    _autoPlayPronunciation = value;
-                    _lastAutoPlayedKey = null;
-                  });
-                  state.updatePracticeSessionPreferences(
-                    autoPlayPronunciation: value,
-                  );
-                  _queueRecoveryViewSave(state);
-                  if (value) {
-                    _maybeAutoPlayCurrentWord(state, force: true);
-                  }
-                },
-              ),
-              SwitchListTile.adaptive(
-                key: const ValueKey<String>('practice-hint-default-switch'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.show_hints_by_default_244613',
-                  ),
-                ),
-                subtitle: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.keep_field_hints_expanded_when_a_new_card_opens_useful_f_449fbd',
-                  ),
-                ),
-                value: _hintRevealed,
-                onChanged: (value) {
-                  setState(() {
-                    _hintRevealed = value;
-                    _showHintsByDefault = value;
-                  });
-                  state.updatePracticeSessionPreferences(
-                    showHintsByDefault: value,
-                  );
-                  _queueRecoveryViewSave(state);
-                },
-              ),
-              SwitchListTile.adaptive(
-                key: const ValueKey<String>('practice-answer-feedback-switch'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  i18n.t(
-                    'inline.ui.pages.practice_session_page.show_answer_popup_ea92f3',
-                  ),
-                ),
-                subtitle: Text(i18n.t('practice.feedback.quick_defaults')),
-                value: _answerFeedbackDialogEnabled,
-                onChanged: (value) {
-                  setState(() {
-                    _answerFeedbackDialogEnabled = value;
-                  });
-                  state.updatePracticeSessionPreferences(
-                    showAnswerFeedbackDialog: value,
-                  );
-                  _queueRecoveryViewSave(state);
-                },
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _buildFlashcardQuestion(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-    WordEntry current,
-  ) {
-    final pendingFeedback = _pendingFeedbackForCurrent(current);
-    final questionRevision = _questionRevision;
-    return <Widget>[
-      WordCard(
-        word: current,
-        i18n: i18n,
-        density: WordCardDensity.practice,
-        revealPracticeAnswer: _revealed,
-        showFields: _hintRevealed,
-        isFavorite: state.isFavoriteEntry(current),
-        isTaskWord: state.isTaskEntry(current),
-        onPlayPronunciation: () => state.previewPronunciation(current.word),
-        footer: Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          children: <Widget>[
-            OutlinedButton.icon(
-              onPressed: () {
-                setState(() {
-                  _hintRevealed = !_hintRevealed;
-                });
-              },
-              icon: const Icon(Icons.lightbulb_outline_rounded),
-              label: Text(
-                _hintRevealed
-                    ? i18n.t(
-                        'inline.ui.pages.practice_session_page.hide_hint_cb9853',
-                      )
-                    : i18n.t(
-                        'inline.ui.pages.practice_session_page.show_hint_ce8f2a',
-                      ),
-              ),
-            ),
-            FilledButton.tonalIcon(
-              onPressed: () {
-                setState(() {
-                  _revealed = !_revealed;
-                });
-              },
-              icon: const Icon(Icons.visibility_rounded),
-              label: Text(
-                _revealed
-                    ? i18n.t(
-                        'inline.ui.pages.practice_session_page.hide_answer_484a2b',
-                      )
-                    : i18n.t(
-                        'inline.ui.pages.practice_session_page.reveal_answer_1acf1b',
-                      ),
-              ),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 16),
-      Row(
-        children: <Widget>[
-          Expanded(
-            child: OutlinedButton.icon(
-              onPressed: pendingFeedback == null
-                  ? () => _markResult(
-                      state,
-                      false,
-                      questionRevision: questionRevision,
-                    )
-                  : null,
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text(
-                i18n.t('inline.ui.pages.practice_session_page.not_yet_b8d1a5'),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: FilledButton.icon(
-              onPressed: pendingFeedback == null
-                  ? () => _markResult(
-                      state,
-                      true,
-                      questionRevision: questionRevision,
-                    )
-                  : null,
-              icon: const Icon(Icons.check_rounded),
-              label: Text(
-                i18n.t(
-                  'inline.ui.pages.practice_session_page.remembered_09b693',
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 16),
-      _buildWeakReasonSelector(context, i18n),
-      if (pendingFeedback != null) ...<Widget>[
-        const SizedBox(height: 16),
-        _buildInlineAnswerFeedbackCard(
-          context,
-          state: state,
-          i18n: i18n,
-          feedback: pendingFeedback,
-        ),
-      ],
-    ];
-  }
-
-  List<Widget> _buildObjectiveQuestion(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-    WordEntry current,
-  ) {
-    final pendingFeedback = _pendingFeedbackForCurrent(current);
-    final questionRevision = _questionRevision;
-    return <Widget>[
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                practiceQuestionTypeLabel(i18n, _resolvedQuestionType),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                _resolvedQuestionType == PracticeQuestionType.meaningChoice
-                    ? i18n.t(
-                        'inline.ui.pages.practice_session_page.choose_the_correct_meaning_for_the_word_ae2c33',
-                      )
-                    : i18n.t(
-                        'inline.ui.pages.practice_session_page.type_the_correct_spelling_from_the_meaning_8184d0',
-                      ),
-              ),
-              const SizedBox(height: 14),
-              if (_resolvedQuestionType == PracticeQuestionType.meaningChoice)
-                _buildMeaningChoiceBody(context, state, i18n, current)
-              else
-                _buildSpellingBody(context, state, i18n, current),
-            ],
-          ),
-        ),
-      ),
-      const SizedBox(height: 16),
-      if (pendingFeedback != null)
-        _buildInlineAnswerFeedbackCard(
-          context,
-          state: state,
-          i18n: i18n,
-          feedback: pendingFeedback,
-        )
-      else if (_objectiveAnswered)
-        FilledButton.icon(
-          onPressed: () => _continueObjectiveQuestion(state, questionRevision),
-          icon: Icon(
-            _objectiveCorrect
-                ? Icons.check_circle_rounded
-                : Icons.navigate_next_rounded,
-          ),
-          label: Text(
-            _objectiveCorrect
-                ? i18n.t('toolbox.breathing.continue_select')
-                : i18n.t(
-                    'inline.ui.pages.practice_session_page.continue_as_weak_89da0c',
-                  ),
-          ),
-        )
-      else if (_resolvedQuestionType == PracticeQuestionType.spelling)
-        FilledButton.icon(
-          onPressed: _submitSpelling,
-          icon: const Icon(Icons.task_alt_rounded),
-          label: Text(
-            i18n.t('inline.ui.pages.practice_session_page.submit_4bdd5b'),
-          ),
-        ),
-    ];
-  }
-
-  _PendingPracticeAnswerFeedback? _pendingFeedbackForCurrent(
-    WordEntry current,
-  ) {
-    final pending = _pendingAnswerFeedback;
-    if (pending == null ||
-        pending.question != _sessionEngine.snapshot.currentQuestion ||
-        !_isSameWord(pending.current, current)) {
-      return null;
-    }
-    return pending;
-  }
-
-  bool _isCurrentFeedback(_PendingPracticeAnswerFeedback feedback) =>
-      mounted &&
-      _saveAttempt == null &&
-      feedback.question == _sessionEngine.snapshot.currentQuestion &&
-      identical(
-        feedback.confirmationToken,
-        _pendingAnswerFeedback?.confirmationToken,
-      );
-
-  Widget _buildMeaningChoiceBody(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-    WordEntry current,
-  ) {
-    final correctMeaning = _practiceMeaningForEntry(current);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: Text(
-                current.word,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-            ),
-            IconButton.filledTonal(
-              onPressed: () => state.previewPronunciation(current.word),
-              icon: const Icon(Icons.volume_up_rounded),
-              tooltip: i18n.t('playPronunciation'),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        ..._meaningOptions.map((option) {
-          final trimmedOption = option.trim();
-          final trimmedCorrectMeaning = correctMeaning.trim();
-          final selected =
-              _objectiveSubmittedAnswer?.trim().isNotEmpty == true &&
-              _objectiveSubmittedAnswer!.trim() == trimmedOption;
-          final isCorrectOption = trimmedOption == trimmedCorrectMeaning;
-          final color = !_objectiveAnswered
-              ? null
-              : isCorrectOption
-              ? Theme.of(context).colorScheme.primaryContainer
-              : selected
-              ? Theme.of(context).colorScheme.errorContainer
-              : null;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton.tonal(
-                style: FilledButton.styleFrom(
-                  backgroundColor: color,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 16,
-                  ),
-                ),
-                onPressed: _objectiveAnswered
-                    ? null
-                    : () => _submitMeaningChoice(option),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(option),
-                ),
-              ),
-            ),
-          );
-        }),
-        if (_objectiveAnswered)
-          Text(
-            _objectiveCorrect
-                ? i18n.t('inline.ui.pages.practice_session_page.correct_c3dccf')
-                : i18n.t(
-                    'inline.ui.pages.practice_session_page.not_quite_correct_answer_correctmeaning_766850',
-                    params: <String, Object?>{'correctMeaning': correctMeaning},
-                  ),
-          ),
-      ],
-    );
-  }
-
-  Widget _buildSpellingBody(
-    BuildContext context,
-    AppState state,
-    AppI18n i18n,
-    WordEntry current,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: Text(
-                _practiceMeaningForEntry(current).isEmpty
-                    ? current.word
-                    : _practiceMeaningForEntry(current),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
-            IconButton.filledTonal(
-              onPressed: () => state.previewPronunciation(current.word),
-              icon: const Icon(Icons.volume_up_rounded),
-              tooltip: i18n.t('playPronunciation'),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        TextField(
-          key: const ValueKey<String>('practice-spelling-input'),
-          controller: _spellingController,
-          focusNode: _spellingFocusNode,
-          enabled: !_objectiveAnswered,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _submitSpelling(),
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
-            labelText: i18n.t(
-              'inline.ui.pages.practice_session_page.type_the_word_48e7a0',
-            ),
-          ),
-        ),
-        if (_objectiveAnswered) ...<Widget>[
-          const SizedBox(height: 12),
-          Text(
-            _objectiveCorrect
-                ? i18n.t(
-                    'inline.ui.pages.practice_session_page.correct_spelling_80e1f8',
-                  )
-                : i18n.t(
-                    'inline.ui.pages.practice_session_page.not_quite_correct_spelling_current_word_96d345',
-                    params: <String, Object?>{'word': current.word},
-                  ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _buildWeakReasonSelector(BuildContext context, AppI18n i18n) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              i18n.t(
-                'inline.ui.pages.practice_session_page.if_missed_what_was_the_main_blocker_9b55cd',
-              ),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              i18n.t(
-                'inline.ui.pages.practice_session_page.multiple_choices_are_allowed_reasons_sync_to_the_wrong_n_b1e871',
-              ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: practiceWeakReasonIds
-                  .map(
-                    (reasonId) => FilterChip(
-                      selected: _selectedWeakReasons.contains(reasonId),
-                      avatar: Icon(practiceWeakReasonIcon(reasonId), size: 16),
-                      label: Text(practiceWeakReasonLabel(i18n, reasonId)),
-                      onSelected: (selected) {
-                        setState(() {
-                          if (selected) {
-                            _selectedWeakReasons.add(reasonId);
-                          } else {
-                            _selectedWeakReasons.remove(reasonId);
-                          }
-                        });
-                      },
-                    ),
-                  )
-                  .toList(growable: false),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _updateAnswerFeedback(VoidCallback change) {
-    if (mounted) setState(change);
-  }
-
-  Future<void> _markResult(
-    AppState state,
-    bool remembered, {
-    required int questionRevision,
-    List<String> weakReasonIds = const <String>[],
-  }) async {
-    final current = _currentWord;
-    final question = _sessionEngine.snapshot.currentQuestion;
-    if (current == null ||
-        _preparationStatus != PracticePreparationStatus.ready ||
-        _saveAttempt != null ||
-        question == null ||
-        !mounted ||
-        questionRevision != _questionRevision ||
-        _answerConfirmationPending ||
-        _pendingAnswerFeedback != null ||
-        !state.isModuleEnabled(ModuleIds.practice)) {
-      return;
-    }
-    final objectiveCorrect =
-        _resolvedQuestionType == PracticeQuestionType.flashcard
-        ? null
-        : (_objectiveAnswered ? _objectiveCorrect : null);
-    final resolvedWeakReasonIds = remembered
-        ? const <String>[]
-        : (weakReasonIds.isNotEmpty
-              ? weakReasonIds
-              : (_selectedWeakReasons.isEmpty
-                    ? const <String>['recall']
-                    : _selectedWeakReasons.toList(growable: false)));
-    if (!_answerFeedbackDialogEnabled) {
-      _applyAnswerResult(
-        state,
-        question: question,
-        current: current,
-        remembered: remembered,
-        objectiveCorrect: objectiveCorrect,
-        weakReasonIds: resolvedWeakReasonIds,
-        addToWrongNotebook: !remembered,
-      );
-      return;
-    }
-    final suggestion = _reasonSuggestion(state, current);
-    if (_usesInlineAnswerFeedback) {
-      setState(() {
-        _pendingAnswerFeedback = _PendingPracticeAnswerFeedback(
-          question: question,
-          confirmationToken: Object(),
-          current: current,
-          remembered: remembered,
-          objectiveCorrect: objectiveCorrect,
-          suggestedReason: suggestion.$1,
-          fromHistory: suggestion.$2,
-          addToWrongNotebook: !remembered,
-          weakReasonIds: resolvedWeakReasonIds,
-        );
-      });
-      return;
-    }
-    // 弹窗的 Future 完成前锁定提交，遮罩不能防止同帧已排队的回调。
-    _answerConfirmationPending = true;
-    _PracticeAnswerDecision? decision;
-    try {
-      decision = await _showAnswerFeedbackDialog(
-        state,
-        current: current,
-        remembered: remembered,
-        weakReasonIds: resolvedWeakReasonIds,
-        objectiveCorrect: objectiveCorrect,
-        suggestedReason: suggestion.$1,
-        fromHistory: suggestion.$2,
-      );
-    } finally {
-      _answerConfirmationPending = false;
-    }
-    if (!mounted || decision == null || questionRevision != _questionRevision) {
-      return;
-    }
-    _applyAnswerResult(
-      state,
-      question: question,
-      current: current,
-      remembered: (decision.quality ?? AnswerQuality.fromRemembered(remembered))
-          .isRemembered,
-      quality: decision.quality,
-      objectiveCorrect: objectiveCorrect,
-      adviceDecision: decision.adviceDecision,
-      suggestedReason: decision.suggestedReason,
-      weakReasonIds: decision.weakReasonIds,
-      addToWrongNotebook: decision.quality?.isRemembered == true
-          ? false
-          : decision.addToWrongNotebook,
-    );
-  }
-
-  void _applyAnswerResult(
-    AppState state, {
-    required PracticeQuestionIdentity question,
-    required WordEntry current,
-    required bool remembered,
-    AnswerQuality? quality,
-    bool? objectiveCorrect,
-    String adviceDecision = 'none',
-    String? suggestedReason,
-    required List<String> weakReasonIds,
-    required bool addToWrongNotebook,
-  }) {
-    if (!mounted ||
-        _preparationStatus != PracticePreparationStatus.ready ||
-        _saveAttempt != null ||
-        question != _sessionEngine.snapshot.currentQuestion ||
-        !state.isModuleEnabled(ModuleIds.practice)) {
-      return;
-    }
-    _saveAttempt = _PracticeSaveAttempt(
-      question: question,
-      current: current,
-      remembered: remembered,
-      quality: quality ?? AnswerQuality.fromRemembered(remembered),
-      objectiveCorrect: objectiveCorrect,
-      adviceDecision: remembered ? 'none' : adviceDecision,
-      suggestedReason: suggestedReason,
-      weakReasonIds: weakReasonIds,
-      addToWrongNotebook: addToWrongNotebook,
-      addToTask:
-          !remembered && _autoAddWeakWordsToTask && !state.isTaskEntry(current),
-      title: widget.title,
-      words: _sessionWords,
-    );
-    unawaited(_persistAnswerAttempt(state));
-  }
-
-  Future<void> _persistAnswerAttempt(AppState state) async {
-    final attempt = _saveAttempt;
-    if (!mounted || _savingAnswer || attempt == null) return;
-    setState(() => _savingAnswer = true);
-    final transitionWatch = Stopwatch()..start();
-    try {
-      attempt.submission ??= PracticeSessionSubmission(
-        question: attempt.question,
-        entry: attempt.current,
-        remembered: attempt.remembered,
-        quality: attempt.quality,
-        objectiveCorrect: attempt.objectiveCorrect,
-        adviceDecision: attempt.adviceDecision,
-        suggestedReason: attempt.suggestedReason,
-        createdAt: attempt.createdAt,
-        weakReasonIds: attempt.weakReasonIds,
-        addToWrongNotebook: attempt.addToWrongNotebook,
-        addToTask: attempt.addToTask,
-        recoveryView: _recoveryView(),
-        questionType: _resolvedQuestionType.storageValue,
-      );
-      await state.commitPracticeSessionAnswer(
-        submission: attempt.submission!,
-        title: attempt.title,
-        words: attempt.words,
-        recoveryContext: _currentRecoveryContext(),
-      );
-      if (!mounted) return;
-      _publishCommittedAnswer(
-        state,
-        transitionWatch: transitionWatch,
-        question: attempt.question,
-        current: attempt.current,
-        remembered: attempt.remembered,
-        quality: attempt.quality,
-        objectiveCorrect: attempt.objectiveCorrect,
-        weakReasonIds: attempt.weakReasonIds,
-        addToWrongNotebook: attempt.addToWrongNotebook,
-      );
-      setState(() => _saveAttempt = null);
-    } catch (error, stack) {
-      _log.e(
-        'practice',
-        'practice answer save failed',
-        error: error,
-        stackTrace: stack,
-      );
-    } finally {
-      if (mounted) setState(() => _savingAnswer = false);
-    }
-  }
-
-  void _publishCommittedAnswer(
-    AppState state, {
-    required Stopwatch transitionWatch,
-    required PracticeQuestionIdentity question,
-    required WordEntry current,
-    required bool remembered,
-    AnswerQuality? quality,
-    bool? objectiveCorrect,
-    required List<String> weakReasonIds,
-    required bool addToWrongNotebook,
-  }) {
-    if (!mounted ||
-        question != _sessionEngine.snapshot.currentQuestion ||
-        !identical(current, _currentWord)) {
-      return;
-    }
-    final stateWriteElapsedMs = transitionWatch.elapsedMilliseconds;
-    var prepareElapsedMs = 0;
-    final nextSnapshot = _sessionEngine.submitAnswer(
-      question: question,
-      remembered: remembered,
-      quality: quality,
-      objectiveCorrect: objectiveCorrect,
-      weakReasonIds: remembered ? const [] : weakReasonIds,
-    );
-    final nextIndex = nextSnapshot.currentIndex;
-    setState(() {
-      _questionRevision += 1;
-      _revealed = false;
-      _hintRevealed = _showHintsByDefault;
-      _pendingAnswerFeedback = null;
-    });
-
-    if (nextIndex >= _sessionWords.length) {
-      _logAnswerTransitionIfSlow(
-        current: current,
-        remembered: remembered,
-        totalElapsedMs: transitionWatch.elapsedMilliseconds,
-        stateWriteElapsedMs: stateWriteElapsedMs,
-        prepareElapsedMs: prepareElapsedMs,
-      );
-      return;
-    }
-    final prepareWatch = Stopwatch()..start();
-    _prepareCurrentQuestion();
-    prepareElapsedMs = prepareWatch.elapsedMilliseconds;
-    _logAnswerTransitionIfSlow(
-      current: current,
-      remembered: remembered,
-      totalElapsedMs: transitionWatch.elapsedMilliseconds,
-      stateWriteElapsedMs: stateWriteElapsedMs,
-      prepareElapsedMs: prepareElapsedMs,
-    );
-  }
-
-  Future<void> _continueObjectiveQuestion(
-    AppState state,
-    int questionRevision,
-  ) async {
-    if (!_objectiveAnswered || questionRevision != _questionRevision) {
-      return;
-    }
-    final weakReason = switch (_resolvedQuestionType) {
-      PracticeQuestionType.meaningChoice => 'meaning',
-      PracticeQuestionType.spelling => 'spelling',
-      PracticeQuestionType.flashcard || PracticeQuestionType.mixed => 'recall',
-    };
-    await _markResult(
-      state,
-      _objectiveCorrect,
-      questionRevision: questionRevision,
-      weakReasonIds: _objectiveCorrect
-          ? const <String>[]
-          : <String>[weakReason],
-    );
-  }
 
   bool get _supportsNextBatch =>
       widget.recoveredSession == null &&
@@ -1403,6 +574,14 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   }
 
   void _handlePrimaryAction(AppState state) {
+    if (_isPinned) {
+      if (widget.onNextBatch != null) {
+        widget.onNextBatch!();
+        return;
+      }
+      _startPinnedFork(PinnedPracticeSubset.all, widget.title);
+      return;
+    }
     if (_supportsNextBatch) {
       _restartFromNextBatch(state);
       return;
@@ -1440,6 +619,17 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
   }
 
   void _prepareCurrentQuestion() {
+    if (_isPinned) {
+      if (!mounted) return;
+      _questionRevision++;
+      setState(() => _preparationStatus = PracticePreparationStatus.loading);
+      scheduleMicrotask(() => unawaited(_preparePinnedPage()));
+      return;
+    }
+    _resetQuestionPresentation();
+  }
+
+  void _resetQuestionPresentation() {
     _questionRevision += 1;
     final current = _currentWord;
     _pendingAnswerFeedback = null;
@@ -1454,7 +644,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       return;
     }
     if (_resolvedQuestionType == PracticeQuestionType.meaningChoice) {
-      _meaningOptions = _buildMeaningOptions(current);
+      _meaningOptions = _isPinned
+          ? _pinnedQuestion!.options
+          : _buildMeaningOptions(current);
     }
     if (_resolvedQuestionType == PracticeQuestionType.spelling) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1478,7 +670,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
     if (normalizePracticeText(word.word).isEmpty) {
       return 'practice.content.fallback_spelling';
     }
-    final gap = _contentPolicy.gap(word, _questionType);
+    final gap = _isPinned
+        ? _pinnedQuestion?.gap
+        : _contentPolicy.gap(word, _questionType);
     if (gap == PracticeContentGap.distractors) {
       return 'practice.content.fallback_distractors';
     }
@@ -1486,7 +680,9 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
       return 'practice.content.fallback_spelling';
     }
     if (_questionType == PracticeQuestionType.mixed &&
-        _supportedQuestionTypes(word).length < 3) {
+        (_isPinned
+            ? _pinnedQuestion?.mixedReduced == true
+            : _supportedQuestionTypes(word).length < 3)) {
       return 'practice.content.mixed_reduced';
     }
     return null;
@@ -1590,7 +786,7 @@ class _PracticeSessionPageState extends ConsumerState<PracticeSessionPage> {
         'stateWriteElapsedMs': stateWriteElapsedMs,
         'prepareElapsedMs': prepareElapsedMs,
         'sessionIndex': _index,
-        'sessionSize': _sessionWords.length,
+        'sessionSize': _sessionLength,
       },
     );
   }

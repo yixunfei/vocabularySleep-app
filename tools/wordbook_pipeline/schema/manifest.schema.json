@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wordbook:pipeline.v2.0:manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "tool_version",
+    "source",
+    "book",
+    "entries",
+    "items",
+    "release_allowed",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "enum": ["pipeline.v2.0", "pipeline.v2.1"]
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "sha256",
+        "name",
+        "license_status",
+        "metadata"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "book": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:wordbook:pipeline.v2.0:book",
+      "type": "object",
+      "required": [
+        "book_id",
+        "revision",
+        "source_language",
+        "gloss_language"
+      ],
+      "properties": {
+        "book_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gloss_language": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "release_allowed": {
+      "const": false
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "entries",
+              "items",
+              "sqlite",
+              "media"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uncompressed_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "if": {"properties": {"kind": {"const": "media"}}, "required": ["kind"]},
+        "then": {
+          "properties": {
+            "path": {"pattern": "^media-[a-f0-9]{64}\\.(png|jpg|webp|wav|mp3|ogg|m4a|mp4|webm|bin)$"},
+            "bytes": {"minimum": 1, "maximum": 67108864}
+          },
+          "not": {"anyOf": [{"required": ["records"]}, {"required": ["uncompressed_bytes"]}]}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "accepted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "merged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantined": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "chunk_target": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sqlite_row_codec": {
+      "const": "zlib-v1"
+    },
+    "adapter_config": {
+      "type": "object",
+      "required": ["language", "gloss_language", "columns"],
+      "additionalProperties": false,
+      "properties": {
+        "language": {"type": "string"},
+        "gloss_language": {"type": "string"},
+        "columns": {"type": ["array", "null"], "items": {"type": "string"}},
+        "text_profile": {
+          "type": "object",
+          "required": ["sha256", "encoding", "pos_lines", "blank_lines", "quarantine_lines"],
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "encoding": {"enum": ["utf-8-sig", "gb18030"]},
+            "pos_lines": {
+              "type": "object",
+              "propertyNames": {"pattern": "^[1-9][0-9]{0,8}$"},
+              "additionalProperties": {"type": "string", "pattern": "^[a-z]{1,12}$"}
+            },
+            "blank_lines": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"type": "integer", "minimum": 1}
+            },
+            "quarantine_lines": {
+              "type": "object",
+              "propertyNames": {"pattern": "^[1-9][0-9]{0,8}$"},
+              "additionalProperties": {"enum": ["suspected_source_corruption", "source_pos_mismatch"]}
+            },
+            "corrected_lines": {
+              "type": "object",
+              "propertyNames": {"pattern": "^[1-9][0-9]{0,8}$"},
+              "additionalProperties": {
+                "type": "object",
+                "required": ["before_sha256", "word", "meaning", "reference"],
+                "additionalProperties": false,
+                "properties": {
+                  "before_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                  "word": {"type": "string", "minLength": 1},
+                  "meaning": {"$ref": "#/$defs/reviewedMeaning"},
+                  "reference": {"$ref": "#/$defs/reviewReference"}
+                }
+              }
+            }
+          }
+        },
+        "table_profile": {
+          "type": "object",
+          "required": ["sha256", "rows"],
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "rows": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"pattern": "^.{1,31}![1-9][0-9]{0,6}$"},
+              "additionalProperties": {
+                "type": "object",
+                "required": ["action", "column", "before_sha256"],
+                "additionalProperties": false,
+                "properties": {
+                  "action": {"type": "string"},
+                  "column": {"type": "integer", "minimum": 1, "maximum": 16384},
+                  "before_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                  "language": {"enum": ["en", "zh"]},
+                  "lemma": {"type": "string", "minLength": 1},
+                  "ipa_fix": {"type": "string", "pattern": "^\\[[^\\r\\n\\[\\]]{1,60}\\]$"},
+                  "meaning": {"$ref": "#/$defs/reviewedMeaning"},
+                  "reference": {"$ref": "#/$defs/reviewReference"}
+                },
+                "oneOf": [
+                  {
+                    "properties": {"action": {"const": "restore_literal_gloss"}},
+                    "required": ["language"],
+                    "not": {"anyOf": [{"required": ["lemma"]}, {"required": ["ipa_fix"]}, {"required": ["meaning"]}, {"required": ["reference"]}]}
+                  },
+                  {
+                    "properties": {"action": {"const": "hold_formula"}},
+                    "not": {"anyOf": [{"required": ["language"]}, {"required": ["lemma"]}, {"required": ["ipa_fix"]}, {"required": ["meaning"]}, {"required": ["reference"]}]}
+                  },
+                  {
+                    "properties": {"action": {"const": "restore_inline_lemma"}},
+                    "required": ["lemma"],
+                    "not": {"anyOf": [{"required": ["language"]}, {"required": ["meaning"]}, {"required": ["reference"]}]}
+                  },
+                  {
+                    "properties": {"action": {"const": "restore_boolean_lemma"}},
+                    "required": ["lemma"],
+                    "not": {"anyOf": [{"required": ["language"]}, {"required": ["ipa_fix"]}, {"required": ["meaning"]}, {"required": ["reference"]}]}
+                  },
+                  {
+                    "properties": {
+                      "action": {"enum": ["correct_formula_gloss", "correct_placeholder_gloss", "supplement_empty_gloss"]}
+                    },
+                    "required": ["meaning", "reference"],
+                    "not": {"anyOf": [{"required": ["language"]}, {"required": ["lemma"]}, {"required": ["ipa_fix"]}]}
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "pronunciation_profile": {
+          "type": "object",
+          "required": ["sha256", "groups", "rows", "group_sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "groups": {"type": "integer", "minimum": 1},
+            "rows": {"type": "integer", "minimum": 2},
+            "group_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "gloss_profile": {
+          "type": "object",
+          "required": ["sha256", "groups"],
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "groups": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "object",
+                "required": ["action", "rows"],
+                "additionalProperties": false,
+                "properties": {
+                  "action": {"enum": ["separate", "complete_prefix", "hold"]},
+                  "donor": {"type": "string", "pattern": "^.{1,31}![1-9][0-9]{0,6}$"},
+                  "reason": {"enum": ["translation_context", "definition_scope", "part_of_speech"]},
+                  "rows": {
+                    "type": "object",
+                    "minProperties": 2,
+                    "maxProperties": 2,
+                    "propertyNames": {"pattern": "^.{1,31}![1-9][0-9]{0,6}$"},
+                    "additionalProperties": {
+                      "type": "object",
+                      "required": ["before_sha256"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "before_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                        "label": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,47}$"},
+                        "ipa_fix": {"type": "string", "pattern": "^\\[[^\\r\\n\\[\\]]{1,60}\\]$"},
+                        "meaning": {"$ref": "#/$defs/reviewedMeaning"},
+                        "reference": {"$ref": "#/$defs/reviewReference"}
+                      },
+                      "dependentRequired": {"meaning": ["reference"], "reference": ["meaning"]}
+                    }
+                  }
+                },
+                "oneOf": [
+                  {
+                    "properties": {
+                      "action": {"const": "separate"},
+                      "rows": {"additionalProperties": {"required": ["label"]}}
+                    },
+                    "not": {"anyOf": [{"required": ["donor"]}, {"required": ["reason"]}]}
+                  },
+                  {
+                    "properties": {"action": {"const": "complete_prefix"}},
+                    "required": ["donor"],
+                    "not": {"required": ["reason"]}
+                  },
+                  {
+                    "properties": {"action": {"const": "hold"}},
+                    "required": ["reason"],
+                    "not": {"required": ["donor"]}
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reviewedMeaning": {"type": "string", "pattern": "^(?![=\\s])[^\\r\\n]*\\S$|^(?![=\\s])\\S$"},
+    "reviewReference": {"type": "string", "pattern": "^https://[^\\s/]+/\\S+$"}
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "schema": {"const": "pipeline.v2.0"},
+        "files": {
+          "items": {"not": {"anyOf": [{"required": ["kind"]}, {"required": ["records"]}, {"required": ["uncompressed_bytes"]}]}}
+        }
+      },
+      "required": [
+        "counts",
+        "complete",
+        "adapter_config"
+      ],
+      "not": {
+        "anyOf": [
+          {"required": ["chunk_target"]},
+          {"required": ["sqlite_row_codec"]}
+        ]
+      }
+    },
+    {
+      "properties": {
+        "files": {
+          "items": {
+            "required": ["kind"],
+            "if": {"properties": {"kind": {"enum": ["entries", "items"]}}},
+            "then": {"required": ["records", "uncompressed_bytes"]},
+            "else": {"not": {"anyOf": [{"required": ["records"]}, {"required": ["uncompressed_bytes"]}]}}
+          }
+        }
+      },
+      "if": {"properties": {"schema": {"const": "pipeline.v2.1"}}},
+      "then": {
+        "properties": {"files": {"contains": {"properties": {"kind": {"const": "media"}}}}}
+      },
+      "else": {
+        "properties": {"files": {"not": {"contains": {"properties": {"kind": {"const": "media"}}}}}}
+      },
+      "required": [
+        "chunk_target"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "counts"
+            ]
+          },
+          {
+            "required": [
+              "complete"
+            ]
+          },
+          {
+            "required": [
+              "adapter_config"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

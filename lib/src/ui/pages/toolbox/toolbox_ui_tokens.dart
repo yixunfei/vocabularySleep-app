@@ -13,13 +13,13 @@ class ToolboxUiTokens {
   static const double iconRadius = 12;
   static const double iconSize = 44;
   static const double editActionSize = 48;
-  static const double entryCardMinHeight = 108;
+  static const double entryCardMinHeight = 88;
   static const double entryEditingCardMinHeight = 140;
   static const double shellCardRadius = 18;
   static const double panelRadius = 24;
   static const double sectionPanelRadius = 22;
   static const double pillRadius = 999;
-  static const double pillIconSize = 44;
+  static const double pillIconSize = 48;
   static const double panelShadowBlur = 20;
   static const double panelShadowOffsetY = 10;
 }

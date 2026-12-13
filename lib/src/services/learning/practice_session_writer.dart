@@ -9,6 +9,10 @@ import 'package:uuid/uuid.dart';
 import '../../models/practice_session_submission.dart';
 import '../../models/practice_recovery_context.dart';
 import '../../models/practice_recovered_session.dart';
+import '../../models/practice_pinned_recovery_checkpoint.dart';
+import '../../models/pinned_practice_outcome.dart';
+import '../../models/pinned_practice_launch_cursor.dart';
+import '../../models/lexicon_practice_content_snapshot_v2.dart';
 import '../../repositories/native_practice_session_ledger.dart';
 import '../../repositories/practice_writer_ownership.dart';
 
@@ -116,6 +120,20 @@ final class PracticeSessionWriter {
     );
   }
 
+  Future<PracticePinnedRecoveryCheckpoint> launchPinnedPractice(
+    PracticeRecoveryContext context,
+    Map<String, Object?> view, {
+    PinnedPracticeLaunchCursor? rotation,
+    bool startPaused = false,
+  }) async =>
+      await _request('launchPinnedPractice', [
+            context.definition,
+            view,
+            rotation,
+            startPaused,
+          ])
+          as PracticePinnedRecoveryCheckpoint;
+
   Future<void> updateRecoveryView(
     String id,
     int cursor,
@@ -141,6 +159,80 @@ final class PracticeSessionWriter {
           ))
           as PracticeRecoveredSession;
 
+  Future<PracticePinnedRecoveryCheckpoint> readPinnedRecovery(
+    String id,
+  ) async =>
+      await _request('readPinnedRecovery', [id])
+          as PracticePinnedRecoveryCheckpoint;
+
+  Future<List<PracticeRecoveredAnswer>> readPinnedRecoveryAnswers(
+    PracticePinnedRecoveryCheckpoint checkpoint, {
+    int offset = 0,
+    int limit = 60,
+  }) async =>
+      (await _request('readPinnedRecoveryAnswers', [
+                checkpoint.sessionId,
+                checkpoint.contentSnapshot.id,
+                checkpoint.cursor,
+                offset,
+                limit,
+              ])
+              as List)
+          .cast<PracticeRecoveredAnswer>();
+
+  Future<PinnedPracticeOutcome> readPinnedOutcome(
+    PracticePinnedRecoveryCheckpoint checkpoint,
+  ) async =>
+      await _request('readPinnedOutcome', [checkpoint])
+          as PinnedPracticeOutcome;
+
+  Future<List<int>> readPinnedOutcomePositions(
+    PracticePinnedRecoveryCheckpoint checkpoint,
+    PinnedPracticeSubset subset, {
+    int offset = 0,
+    int limit = 60,
+    bool confirmedUnique = false,
+  }) async =>
+      (await _request('readPinnedOutcomePositions', [
+                checkpoint,
+                subset.name,
+                offset,
+                limit,
+                confirmedUnique,
+              ])
+              as List)
+          .cast<int>();
+
+  Future<LexiconPracticeContentSnapshotV2> forkPinnedOutcome(
+    PracticePinnedRecoveryCheckpoint checkpoint,
+    PinnedPracticeSubset subset, {
+    required String requestId,
+  }) async =>
+      await _request('forkPinnedOutcome', [checkpoint, subset.name, requestId])
+          as LexiconPracticeContentSnapshotV2;
+
+  Future<LexiconPracticeContentSnapshotV2> forkPinnedReading(
+    PracticePinnedRecoveryCheckpoint checkpoint,
+    List<int> positions,
+    String requestId,
+  ) async =>
+      await _request('forkPinnedReading', [checkpoint, positions, requestId])
+          as LexiconPracticeContentSnapshotV2;
+
+  Future<PracticePinnedRecoveryCheckpoint> launchPinnedReading(
+    PracticePinnedRecoveryCheckpoint checkpoint,
+    List<int> positions,
+    String title,
+    String requestId,
+  ) async =>
+      await _request('launchPinnedReading', [
+            checkpoint,
+            positions,
+            title,
+            requestId,
+          ])
+          as PracticePinnedRecoveryCheckpoint;
+
   Future<void> startSession({
     required String sessionId,
     required String title,
@@ -157,6 +249,18 @@ final class PracticeSessionWriter {
               ])
               as Map)
           .cast<String, Object?>();
+
+  /// One request for a registered session. The answer and outbox still use
+  /// distinct transactions, and a failed outbox write leaves its intent queued.
+  Future<(Map<String, Object?>, (String, String)?)> submitWithLease(
+    PracticeSessionSubmission answer,
+  ) async =>
+      await _request('submitWithLease', [
+            answer.sessionId,
+            answer.questionIndex,
+            answer.payload,
+          ])
+          as (Map<String, Object?>, (String, String)?);
 
   Future<Object?> _request(
     String operation,
@@ -254,6 +358,38 @@ final class PracticeSessionWriter {
   }
 }
 
+Map<String, Object?> _commitAnswer(
+  NativePracticeSessionLedger ledger,
+  List arguments,
+) => LearningPerformanceTrace.sync(
+  'worker.commit_transaction',
+  () => ledger.commit(
+    arguments[0] as String,
+    arguments[1] as int,
+    arguments[2] as String,
+  ),
+);
+
+(Map<String, Object?>, (String, String)?) _submitWithLease(
+  NativePracticeSessionLedger ledger,
+  List arguments,
+) {
+  ledger.acquire();
+  try {
+    final result = _commitAnswer(ledger, arguments);
+    try {
+      while (ledger.consumeTaskOutbox() == 64) {
+        // Continue with a new bounded transaction, under the same lease.
+      }
+      return (result, null);
+    } catch (error, stack) {
+      return (result, (error.toString(), stack.toString()));
+    }
+  } finally {
+    ledger.release();
+  }
+}
+
 void _practiceWriterMain(List<Object?> args) {
   final replies = args[0] as SendPort;
   NativePracticeSessionLedger? ledger;
@@ -292,6 +428,13 @@ void _practiceWriterMain(List<Object?> args) {
                 (arguments[1] as Map).cast<String, Object?>(),
               ),
             );
+          case 'launchPinnedPractice':
+            result = ledger!.launchPinnedPractice(
+              arguments![0] as String,
+              (arguments[1] as Map).cast<String, Object?>(),
+              arguments[2] as PinnedPracticeLaunchCursor?,
+              startPaused: arguments[3] as bool,
+            );
           case 'recoveryView':
             ledger!.updateRecoveryView(
               arguments![0] as String,
@@ -313,15 +456,51 @@ void _practiceWriterMain(List<Object?> args) {
               'worker.read_recovery',
               () => ledger!.readRecovery(arguments![0] as String),
             );
-          case 'submit':
-            result = LearningPerformanceTrace.sync(
-              'worker.commit_transaction',
-              () => ledger!.commit(
-                arguments![0] as String,
-                arguments[1] as int,
-                arguments[2] as String,
-              ),
+          case 'readPinnedRecovery':
+            result = ledger!.readPinnedRecovery(arguments![0] as String);
+          case 'readPinnedRecoveryAnswers':
+            result = ledger!.readPinnedRecoveryAnswers(
+              arguments![0] as String,
+              arguments[1] as String,
+              arguments[2] as int,
+              arguments[3] as int,
+              arguments[4] as int,
             );
+          case 'readPinnedOutcome':
+            result = ledger!.readPinnedOutcome(
+              arguments![0] as PracticePinnedRecoveryCheckpoint,
+            );
+          case 'readPinnedOutcomePositions':
+            result = ledger!.readPinnedOutcomePositions(
+              arguments![0] as PracticePinnedRecoveryCheckpoint,
+              PinnedPracticeSubset.values.byName(arguments[1] as String),
+              arguments[2] as int,
+              arguments[3] as int,
+              confirmedUnique: arguments[4] as bool,
+            );
+          case 'forkPinnedOutcome':
+            result = ledger!.forkPinnedOutcome(
+              arguments![0] as PracticePinnedRecoveryCheckpoint,
+              PinnedPracticeSubset.values.byName(arguments[1] as String),
+              arguments[2] as String,
+            );
+          case 'forkPinnedReading':
+            result = ledger!.forkPinnedReading(
+              arguments![0] as PracticePinnedRecoveryCheckpoint,
+              (arguments[1] as List).cast<int>(),
+              arguments[2] as String,
+            );
+          case 'launchPinnedReading':
+            result = ledger!.launchPinnedReading(
+              arguments![0] as PracticePinnedRecoveryCheckpoint,
+              (arguments[1] as List).cast<int>(),
+              arguments[2] as String,
+              arguments[3] as String,
+            );
+          case 'submit':
+            result = _commitAnswer(ledger!, arguments!);
+          case 'submitWithLease':
+            result = _submitWithLease(ledger!, arguments!);
           case 'close':
             ledger!.close();
             ledger = null;

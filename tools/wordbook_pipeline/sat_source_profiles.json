@@ -1,0 +1,54 @@
+{
+  "profiles": [
+    {
+      "path": "9.其他（更多）/2012SAT词汇乱序版.xlsx",
+      "git_blob_sha1": "16e14c1fd3885c4e89e411fbef30e3a3a8edeaff",
+      "sha256": "3a1ce3bc29181c73128c24039d78cc26b53591a30d2dec4ec7b28e2c41d0689f",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!5791": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "1ddd97d62011f7fa65e65ac8c8b75365069a759ffe45e2f83714938a2902bbcc",
+            "column": 4,
+            "meaning": "温带森林",
+            "reference": "https://education.nationalgeographic.org/resource/forest-biome/"
+          },
+          "Sheet1!6882": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "794a77d85ab11ed75fa6270676110535c576b612233dbc913cb06cd117c56a9a",
+            "column": 4,
+            "meaning": "静电感应引起的吸引作用",
+            "reference": "https://openstax.org/books/university-physics-volume-2/pages/5-2-conductors-insulators-and-charging-by-induction"
+          }
+        },
+        "sha256": "3a1ce3bc29181c73128c24039d78cc26b53591a30d2dec4ec7b28e2c41d0689f"
+      }
+    },
+    {
+      "path": "9.其他（更多）/SAT词汇乱序版.xlsx",
+      "git_blob_sha1": "38499c6f8c8943fb6bd15f9781715d980c681f31",
+      "sha256": "b0f32bb977fa0e7ff467ffee2abc8eb023d5b9bc4307bf9c8c19801fa0031f09",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!5569": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "1ddd97d62011f7fa65e65ac8c8b75365069a759ffe45e2f83714938a2902bbcc",
+            "column": 4,
+            "meaning": "温带森林",
+            "reference": "https://education.nationalgeographic.org/resource/forest-biome/"
+          },
+          "Sheet1!6687": {
+            "action": "correct_formula_gloss",
+            "before_sha256": "794a77d85ab11ed75fa6270676110535c576b612233dbc913cb06cd117c56a9a",
+            "column": 4,
+            "meaning": "静电感应引起的吸引作用",
+            "reference": "https://openstax.org/books/university-physics-volume-2/pages/5-2-conductors-insulators-and-charging-by-induction"
+          }
+        },
+        "sha256": "b0f32bb977fa0e7ff467ffee2abc8eb023d5b9bc4307bf9c8c19801fa0031f09"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "cleaned the window": [
+      "擦了窗户",
+      "https://dictionary.cambridge.org/dictionary/english/clean"
+    ],
+    "watched TV": [
+      "看了电视",
+      "https://dictionary.cambridge.org/dictionary/english/watch"
+    ],
+    "climbed a hill": [
+      "爬了山",
+      "https://dictionary.cambridge.org/dictionary/english/climb"
+    ],
+    "visited grandparents": [
+      "探望了祖父母或外祖父母",
+      "https://dictionary.cambridge.org/dictionary/english/visit"
+    ],
+    "listened to music": [
+      "听了音乐",
+      "https://dictionary.cambridge.org/dictionary/english/listen"
+    ],
+    "rowed a boat": [
+      "划了船",
+      "https://dictionary.cambridge.org/dictionary/english/row"
+    ],
+    "played computer games": [
+      "玩了电脑游戏",
+      "https://dictionary.cambridge.org/dictionary/english/play"
+    ],
+    "stayed at home": [
+      "待在家里",
+      "https://dictionary.cambridge.org/dictionary/english/stay"
+    ],
+    "played the piano": [
+      "弹了钢琴",
+      "https://dictionary.cambridge.org/dictionary/english/play"
+    ],
+    "played chess": [
+      "下了国际象棋",
+      "https://dictionary.cambridge.org/dictionary/english/chess"
+    ],
+    "washed clothes": [
+      "洗了衣服",
+      "https://dictionary.cambridge.org/dictionary/english/wash"
+    ],
+    "went to the beach": [
+      "去了海滩",
+      "https://dictionary.cambridge.org/dictionary/english/go"
+    ],
+    "drank cold drinks": [
+      "喝了冷饮",
+      "https://dictionary.cambridge.org/dictionary/english/drink"
+    ],
+    "ate ice-cream": [
+      "吃了冰淇淋",
+      "https://dictionary.cambridge.org/dictionary/english/eat"
+    ],
+    "bought some gifts": [
+      "买了一些礼物",
+      "https://dictionary.cambridge.org/dictionary/english/buy"
+    ],
+    "took photos": [
+      "拍了照片",
+      "https://dictionary.cambridge.org/dictionary/english/take"
+    ],
+    "saw flowers": [
+      "看到了花",
+      "https://dictionary.cambridge.org/dictionary/english/see"
+    ],
+    "felt happy": [
+      "感到高兴",
+      "https://dictionary.cambridge.org/dictionary/english/feel"
+    ]
+  }
+}

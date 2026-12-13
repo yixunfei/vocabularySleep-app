@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wordbook:pipeline.v2.0:entry",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "revision",
+    "lemma",
+    "language",
+    "senses"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "lemma": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "senses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "glosses"
+        ],
+        "properties": {
+          "pos": {
+            "type": "string",
+            "minLength": 1
+          },
+          "glosses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "language",
+                "text"
+              ],
+              "properties": {
+                "language": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "extensions": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pronunciations": {},
+    "examples": {},
+    "forms": {},
+    "relations": {},
+    "media": {},
+    "style": {},
+    "extensions": {}
+  },
+  "additionalProperties": false
+}

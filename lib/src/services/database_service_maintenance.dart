@@ -1,5 +1,92 @@
 part of 'database_service_native.dart';
 
+abstract interface class DatabaseBackupRestorePreview {
+  int get readingCount;
+
+  Future<void> release();
+}
+
+final class _PreparedSafetyBackup implements DatabaseBackupRestorePreview {
+  _PreparedSafetyBackup(
+    this._owner,
+    this._source,
+    this._snapshot,
+    this.readingCount,
+  );
+
+  final AppDatabaseService _owner;
+  final String _source;
+  final File _snapshot;
+  @override
+  final int readingCount;
+  bool _used = false;
+
+  File takeSnapshot(AppDatabaseService owner, String source) {
+    if (_used || !identical(owner, _owner) || !p.equals(_source, source)) {
+      throw StateError('Backup restore preview is no longer available');
+    }
+    _used = true;
+    return _snapshot;
+  }
+
+  @override
+  Future<void> release() {
+    _used = true;
+    return _removeRestorePreview(_snapshot);
+  }
+}
+
+Future<void> _removeRestorePreview(File snapshot) async {
+  try {
+    for (final suffix in ['', '-wal', '-shm', '-journal']) {
+      final file = File('${snapshot.path}$suffix');
+      if (await file.exists()) await file.delete();
+    }
+    if (await snapshot.parent.exists()) await snapshot.parent.delete();
+  } on FileSystemException catch (error, stack) {
+    AppLogService.instance.e(
+      'database',
+      'Could not release the backup restore preview',
+      error: error,
+      stackTrace: stack,
+    );
+  }
+}
+
+int _backupReadingCount(String path) {
+  final database = sqlite3.open(path, mode: OpenMode.readOnly);
+  try {
+    database.execute('PRAGMA trusted_schema=OFF');
+    return ReadingArchive.snapshot(database).length;
+  } finally {
+    database.dispose();
+  }
+}
+
+void _writeRestoreSnapshot(String backupPath, String destination) {
+  final source = sqlite3.open(backupPath, mode: OpenMode.readOnly);
+  try {
+    source.execute('PRAGMA trusted_schema=OFF');
+    final checks = source.select('PRAGMA quick_check;');
+    if (checks.length != 1 || checks.single.values.single != 'ok') {
+      throw const FormatException('Backup database integrity check failed');
+    }
+    for (final table in ['wordbooks', 'words', 'settings']) {
+      final rows = source.select(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
+        [table],
+      );
+      if (rows.isEmpty) {
+        throw FormatException('Backup lacks required table: $table');
+      }
+    }
+    // SQLite snapshots the source WAL together with the main database.
+    source.execute('VACUUM INTO ?', [destination]);
+  } finally {
+    source.dispose();
+  }
+}
+
 extension AppDatabaseServiceMaintenance on AppDatabaseService {
   Future<String> createSafetyBackup({String reason = 'manual'}) async {
     return _withSafetyMaintenance(() async {
@@ -418,8 +505,9 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
   }
 
   List<UserDataExportWordRecord> _buildWordbookExportWords(int wordbookId) {
+    _requireNoLexiconCollectionExport(wordbookId);
     final rows = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
       <Object?>[wordbookId],
     );
     final wordIds = rows
@@ -491,102 +579,69 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
     return exportDir.path;
   }
 
-  Future<void> restoreSafetyBackup(String backupPath) =>
-      _withSafetyMaintenance(() => _restoreSafetyBackup(backupPath));
+  Future<void> restoreSafetyBackup(
+    String backupPath, {
+    DatabaseBackupRestorePreview? preview,
+  }) => _withSafetyMaintenance(() => _restoreSafetyBackup(backupPath, preview));
 
-  Future<void> _restoreSafetyBackup(String backupPath) async {
+  Future<int> previewBackupReadingCount(String backupPath) =>
+      Isolate.run(() => _backupReadingCount(backupPath));
+
+  Future<DatabaseBackupRestorePreview> prepareSafetyBackupRestore(
+    String backupPath,
+  ) async {
+    await init();
+    _rejectActiveBackup(backupPath);
+    final directory = await File(dbPath).parent.createTemp('restore_preview_');
+    final path = p.join(directory.path, 'snapshot.db');
+    final snapshot = File(path);
+    try {
+      final count = await Isolate.run(() {
+        _writeRestoreSnapshot(backupPath, path);
+        return _backupReadingCount(path);
+      });
+      return _PreparedSafetyBackup(this, backupPath, snapshot, count);
+    } catch (_) {
+      await _removeRestorePreview(snapshot);
+      rethrow;
+    }
+  }
+
+  void _rejectActiveBackup(String backupPath) {
+    if (p.equals(p.absolute(backupPath), p.absolute(dbPath))) {
+      throw ArgumentError('Cannot restore the active database onto itself');
+    }
+  }
+
+  Future<void> _restoreSafetyBackup(
+    String backupPath,
+    DatabaseBackupRestorePreview? preview,
+  ) async {
     await init();
     if (_transactionDepth != 0 || !_db.autocommit || hasActivePracticeWriter) {
       throw StateError(
         'Close transactions and practice writer before restoring',
       );
     }
-    if (p.equals(p.absolute(backupPath), p.absolute(dbPath))) {
-      throw ArgumentError('Cannot restore the active database onto itself');
-    }
-    final source = sqlite3.open(backupPath, mode: OpenMode.readOnly);
+    _rejectActiveBackup(backupPath);
     final suffix = '${DateTime.now().microsecondsSinceEpoch}_$pid';
-    final staged = File('$dbPath.restore_staged_$suffix');
-    final rollback = File('$dbPath.restore_previous_$suffix');
+    final staged = switch (preview) {
+      null => File('$dbPath.restore_staged_$suffix'),
+      _PreparedSafetyBackup prepared => prepared.takeSnapshot(this, backupPath),
+      _ => throw StateError('Unrecognized backup restore preview'),
+    };
     try {
-      _validateRestoreSource(source);
-      // SQLite snapshot includes a source WAL; a raw file copy does not.
-      source.execute("VACUUM INTO '${_escapeSqlString(staged.path)}';");
-    } catch (_) {
-      if (await staged.exists()) await staged.delete();
-      rethrow;
-    } finally {
-      source.dispose();
-    }
-    var movedOriginal = false;
-    var openedReplacement = false;
-    var closedOriginal = false;
-    try {
-      final checkpoint = _db.select('PRAGMA wal_checkpoint(FULL);');
-      if (checkpoint.isNotEmpty && checkpoint.first['busy'] != 0) {
-        throw StateError('Cannot restore while database checkpoint is busy');
+      if (preview == null) _writeRestoreSnapshot(backupPath, staged.path);
+      final candidate = sqlite3.open(staged.path, mode: OpenMode.readWrite);
+      try {
+        candidate.execute('PRAGMA trusted_schema=OFF');
+        ReadingArchive.mergeRestoredDatabase(candidate, _db);
+      } finally {
+        candidate.dispose();
       }
-      _db.dispose();
-      closedOriginal = true;
-      await File(dbPath).rename(rollback.path);
-      movedOriginal = true;
-      await _removeRestoreSidecars();
-      await staged.rename(dbPath);
-      openedReplacement = true;
-      _openDatabase();
-      await _prepareDatabase();
-    } catch (_) {
-      if (openedReplacement) {
-        try {
-          _db.dispose();
-        } catch (_) {
-          /* Opening may already have failed. */
-        }
-      }
-      // Before rename, the original file is still authoritative: never delete it.
-      if (movedOriginal) {
-        final replacement = File(dbPath);
-        if (await replacement.exists()) await replacement.delete();
-        await _removeRestoreSidecars();
-        await rollback.rename(dbPath);
-      }
-      if (closedOriginal) {
-        _openDatabase();
-        await _prepareDatabase();
-      }
-      rethrow;
+      await _installSafetySnapshot(staged);
     } finally {
       if (await staged.exists()) await staged.delete();
-    }
-    // Cleanup failure must not roll back a successfully opened replacement.
-    // Keep the old file as recovery evidence if deletion is unavailable.
-    try {
-      if (await rollback.exists()) await rollback.delete();
-    } on FileSystemException {
-      // A uniquely named previous copy never blocks the next restoration.
-    }
-  }
-
-  void _validateRestoreSource(Database source) {
-    final checks = source.select('PRAGMA quick_check;');
-    if (checks.length != 1 || checks.single.values.single != 'ok') {
-      throw const FormatException('Backup database integrity check failed');
-    }
-    for (final table in ['wordbooks', 'words', 'settings']) {
-      final rows = source.select(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
-        [table],
-      );
-      if (rows.isEmpty) {
-        throw FormatException('Backup lacks required table: $table');
-      }
-    }
-  }
-
-  Future<void> _removeRestoreSidecars() async {
-    for (final suffix in ['-wal', '-shm']) {
-      final file = File('$dbPath$suffix');
-      if (await file.exists()) await file.delete();
     }
   }
 
@@ -608,6 +663,8 @@ extension AppDatabaseServiceMaintenance on AppDatabaseService {
         WHERE path IS NULL OR path NOT LIKE 'builtin:%'
         ''');
       _db.execute('DELETE FROM settings;');
+      _db.execute('DELETE FROM ${ReadingLibraryStore.table};');
+      _db.execute('DELETE FROM ${ReadingLibraryStore.draftTable};');
       _db.execute('''
         UPDATE wordbooks
         SET word_count = (

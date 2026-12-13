@@ -23,6 +23,32 @@ void main() {
         .setMockMethodCallHandler(channel, null);
     await root.delete(recursive: true);
   });
+  test(
+    'opening after the live database was moved recovers original data',
+    () async {
+      db.setSetting('restore-origin', 'local data');
+      final databasePath = db.dbPath;
+      db.dispose();
+      final pending = File('$databasePath.restore_pending');
+      await File(databasePath).rename(pending.path);
+
+      db = AppDatabaseService(WordbookImportService());
+      final otherConnection = sqlite3.open('$databasePath.restore_lock');
+      try {
+        otherConnection.execute('BEGIN EXCLUSIVE');
+        await expectLater(db.init(), throwsA(isA<SqliteException>()));
+        expect(await pending.exists(), isTrue);
+        expect(await File(databasePath).exists(), isFalse);
+      } finally {
+        otherConnection.dispose();
+      }
+      await db.init();
+      expect(db.getSetting('restore-origin'), 'local data');
+      expect(await pending.exists(), isFalse);
+      expect(await File(databasePath).exists(), isTrue);
+    },
+  );
+
   test('background backup retains reason and can restore settings', () async {
     db.setSetting('backup-test', 'original');
     final path = await db.createSafetyBackup(reason: 'test_reason');
@@ -53,6 +79,52 @@ void main() {
       restored.dispose();
     }
   });
+  test(
+    'restore preview freezes WAL content and releases cancelled snapshots',
+    () async {
+      db.setSetting('backup-test', 'backup');
+      final path = await db.createSafetyBackup(reason: 'test_preview');
+      final source = sqlite3.open(path);
+      addTearDown(source.dispose);
+      source.execute('PRAGMA journal_mode=WAL');
+      void write(String value) => source.execute(
+        'UPDATE settings SET value=? WHERE key=?',
+        [value, 'backup-test'],
+      );
+
+      Iterable<FileSystemEntity> previews() => root.listSync().where(
+        (entry) => entry.uri.pathSegments.any(
+          (part) => part.startsWith('restore_preview_'),
+        ),
+      );
+
+      write('at preview');
+      db.setSetting('backup-test', 'current');
+      final cancelled = await db.prepareSafetyBackupRestore(path);
+      expect(previews(), hasLength(1));
+      await cancelled.release();
+      expect(previews(), isEmpty);
+      await expectLater(
+        db.restoreSafetyBackup(path, preview: cancelled),
+        throwsStateError,
+      );
+      expect(db.getSetting('backup-test'), 'current');
+
+      final confirmed = await db.prepareSafetyBackupRestore(path);
+      try {
+        write('late WAL change');
+        await db.restoreSafetyBackup(path, preview: confirmed);
+        expect(db.getSetting('backup-test'), 'at preview');
+        await expectLater(
+          db.restoreSafetyBackup(path, preview: confirmed),
+          throwsStateError,
+        );
+      } finally {
+        await confirmed.release();
+      }
+      expect(previews(), isEmpty);
+    },
+  );
   test(
     'startup converts a closed DELETE database to WAL without losing settings',
     () async {

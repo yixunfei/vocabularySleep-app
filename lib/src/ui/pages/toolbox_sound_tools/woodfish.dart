@@ -71,7 +71,10 @@ class _WoodfishToolState extends State<_WoodfishTool>
   ToolboxRealisticEffectPlayer? _accentPlayer;
   Timer? _autoTimer;
   Timer? _holdTimer;
-  Timer? _persistTimer;
+  final _prefsWriter = ToolboxPreferenceWriter(
+    ToolboxWoodfishPrefsService.save,
+    delay: const Duration(milliseconds: 420),
+  );
   Timer? _sessionTicker;
   Timer? _floatingHideTimer;
   int _audioRevision = 0;
@@ -178,9 +181,8 @@ class _WoodfishToolState extends State<_WoodfishTool>
     _ambientController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
-    )..repeat();
+    );
     _floatingTextController = TextEditingController(text: _floatingText);
-    unawaited(_rebuildPlayers());
     unawaited(_loadPrefs());
     if (widget.autoStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -189,6 +191,16 @@ class _WoodfishToolState extends State<_WoodfishTool>
         }
         _startAuto();
       });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _ambientController.stop();
+    } else if (!_ambientController.isAnimating) {
+      _ambientController.repeat();
     }
   }
 
@@ -204,7 +216,7 @@ class _WoodfishToolState extends State<_WoodfishTool>
   void dispose() {
     _autoTimer?.cancel();
     _holdTimer?.cancel();
-    _persistTimer?.cancel();
+    unawaited(_prefsWriter.flush());
     _sessionTicker?.cancel();
     _floatingHideTimer?.cancel();
     _sessionStopwatch.stop();
@@ -417,10 +429,7 @@ class _WoodfishToolState extends State<_WoodfishTool>
   }
 
   void _schedulePersist() {
-    _persistTimer?.cancel();
-    _persistTimer = Timer(const Duration(milliseconds: 420), () {
-      unawaited(ToolboxWoodfishPrefsService.save(_prefsState));
-    });
+    _prefsWriter.schedule(() => _prefsState);
   }
 
   Future<void> _loadPrefs() async {

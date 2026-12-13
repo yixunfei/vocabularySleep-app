@@ -8,7 +8,7 @@
 
 ## 下载与平台
 
-当前版本：**v1.0.3（build 4）**。本次发行提供 Android 与 Windows 安装产物。
+当前版本：**v1.0.4（build 5）**。本次发行提供 Android 与 Windows 安装产物。
 
 | 平台 / 文件 | 使用方式 |
 | --- | --- |
@@ -19,7 +19,7 @@
 | Web | 仅有受限的平台入口与适配验证，不是完整应用，本次不发布 |
 | iOS / macOS / Linux | 未纳入本次构建和发行验证 |
 
-**Android 升级：v1.0.3 沿用 v1.0.1 和 v1.0.2 的签名证书，可覆盖升级这两个版本。v1.0.0 及更早版本使用旧证书，需要先导出数据备份，再卸载旧版、安装新版并恢复备份；未备份的本地数据可能随卸载丢失。Windows 不受此签名差异影响。**
+**Android 升级：v1.0.4 沿用 v1.0.1 至 v1.0.3 的签名证书，可以直接覆盖升级。v1.0.0 及更早版本使用旧证书，需要先导出数据备份，再卸载旧版、安装新版并恢复备份；未备份的本地数据可能随卸载丢失。Windows 不受此签名差异影响。**
 
 Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redist.x64.exe)。若启动提示缺少 `MSVCP140.dll` 或 `VCRUNTIME140.dll`，请安装运行库后重试。
 
@@ -32,7 +32,7 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 | 学习 | 词本浏览与导入、词条详情、字段播放配置、TTS 朗读、学习进度 |
 | 练习 | 多题型练习、练习会话、错题、历史记录与记忆进度 |
 | 专注 | 专注计时、待办、笔记、锁屏专注、提醒与环境音联动 |
-| 工具箱 | 睡眠支持、声音与乐器、轻量游戏、注意力测试、日常决策、生活实用、加密安全 |
+| 工具箱 | 睡眠支持、声音与乐器、轻量游戏、趣味测试、日常决策、生活实用、加密安全 |
 | 更多 | 模块启停、数据管理、语言、外观、语音和其他设置 |
 
 ### 睡眠与声音
@@ -44,7 +44,7 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 
 ### 日常工具与互动
 
-- **小游戏与人类测试**：数独、扫雷、拼图、五子棋、2048、消除游戏，以及反应、记忆、视觉、手眼协调等趣味测试。
+- **小游戏与趣味测试**：数独、扫雷、拼图、五子棋、2048、消除游戏，以及反应、记忆、视觉、手眼协调等趣味测试。
 - **每日决策**：吃什么、穿什么、去哪儿、干什么、随机助手与决策助手。
 - **生活实用**：高级计算器、单位换算、日期和房贷计算、世界时钟、文本处理、二维码、图片处理、带壳截图、思维导图、城市与 Offer 对比等。
 - **加密安全**：文本与文件加密、哈希校验、HMAC、非对称密码工具、密码生成与保管、OTP、秘密分享和媒体隐写。
@@ -54,6 +54,12 @@ Windows 需要 [Microsoft Visual C++ x64 运行库](https://aka.ms/vc14/vc_redis
 ### Windows 实机界面
 
 ![v1.0.1 Windows 工具箱](screenshots/windows-toolbox.png)
+
+## v1.0.4 更新重点
+
+- 工具箱里的反应、记忆、视觉和协调项目统一命名为「趣味测试」。调整了全屏布局、设置位置和报告显示，双手协调增加准备时间，减少瞄准和摇杆操作时的画面重绘。
+- 改进词书导入、内容更新、备份恢复和回滚检查，减少处理较大词库时的等待。
+- 优化学习、复习和练习的衔接，改进中断后的进度恢复和 AI 辅助学习体验。
 
 ## v1.0.3 更新重点
 
@@ -111,11 +117,11 @@ flutter run -d <device-id>
 ## 构建发行产物
 
 ```powershell
-.\scripts\build.ps1 -Target windows -BuildName 1.0.3 -BuildNumber 4
-.\scripts\build.ps1 -Target android-apk,android-appbundle -BuildName 1.0.3 -BuildNumber 4
+.\scripts\build.ps1 -Target windows -BuildName 1.0.4 -BuildNumber 5
+.\scripts\build.ps1 -Target android-apk,android-appbundle -BuildName 1.0.4 -BuildNumber 5
 ```
 
-产物目录为 `dist/windows/`、`dist/android-apk/` 和 `dist/android-appbundle/`。v1.0.3 发布附件另汇总在本机 `dist/release-1.0.3/`，包含双 ABI APK、AAB、Windows ZIP 和 `SHA256SUMS.txt`；这些产物不提交到 Git。APK 使用 `--split-per-abi --target-platform android-arm,android-arm64`；Windows 发行需要压缩完整输出目录。
+产物目录为 `dist/windows/`、`dist/android-apk/` 和 `dist/android-appbundle/`。v1.0.4 发布附件另汇总在本机 `dist/release-1.0.4/`，包含双 ABI APK、AAB、Windows ZIP 和 `SHA256SUMS.txt`；这些产物不提交到 Git。APK 使用 `--split-per-abi --target-platform android-arm,android-arm64`；Windows 发行需要压缩完整输出目录。
 
 Android release 必须配置正式签名。将以下配置保存在被 Git 忽略的 `android/key.properties` 中，其中 `storeFile` 相对 `android/app/` 解析：
 

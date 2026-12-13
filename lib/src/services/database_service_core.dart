@@ -1,11 +1,11 @@
 part of 'database_service_native.dart';
 
 extension AppDatabaseServiceCore on AppDatabaseService {
-  T _runInTransaction<T>(T Function() action) {
+  T _runInTransaction<T>(T Function() action, {bool immediate = false}) {
     final depth = _transactionDepth;
     final savepoint = 'sp_tx_$depth';
     if (depth == 0) {
-      _db.execute('BEGIN TRANSACTION;');
+      _db.execute(immediate ? 'BEGIN IMMEDIATE;' : 'BEGIN TRANSACTION;');
     } else {
       _db.execute('SAVEPOINT $savepoint;');
     }
@@ -68,6 +68,7 @@ extension AppDatabaseServiceCore on AppDatabaseService {
   void _openDatabase() {
     _db = sqlite3.open(dbPath);
     try {
+      assertCompletedLexiconAdoption(_db);
       recoverPracticeWriterOwnership(_db, dbPath);
       _db.execute('PRAGMA foreign_keys = ON;');
       _db.execute('PRAGMA journal_mode = WAL;');
@@ -87,7 +88,8 @@ extension AppDatabaseServiceCore on AppDatabaseService {
   }
 
   Future<Directory> _ensureBackupDirectory() async {
-    final supportDir = await getApplicationSupportDirectory();
+    final supportDir =
+        _isolationDirectory ?? await getApplicationSupportDirectory();
     final backupDir = Directory(p.join(supportDir.path, 'backups'));
     if (!await backupDir.exists()) {
       await backupDir.create(recursive: true);
@@ -96,7 +98,8 @@ extension AppDatabaseServiceCore on AppDatabaseService {
   }
 
   Future<Directory> _ensureExportDirectory() async {
-    final supportDir = await getApplicationSupportDirectory();
+    final supportDir =
+        _isolationDirectory ?? await getApplicationSupportDirectory();
     final exportDir = Directory(p.join(supportDir.path, 'exports'));
     if (!await exportDir.exists()) {
       await exportDir.create(recursive: true);
@@ -110,8 +113,9 @@ extension AppDatabaseServiceCore on AppDatabaseService {
   }
 
   List<WordEntryPayload> _buildWordEntryPayloadsForWordbook(int wordbookId) {
+    _requireNoLexiconCollectionExport(wordbookId);
     final rows = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE wordbook_id = ? ORDER BY ${AppDatabaseService._wordOrderClause}',
       <Object?>[wordbookId],
     );
     final wordIds = rows
@@ -657,15 +661,7 @@ extension AppDatabaseServiceCore on AppDatabaseService {
   }
 
   void _refreshWordbookCount(int wordbookId) {
-    final row = _selectOne(
-      'SELECT COUNT(*) AS count FROM words WHERE wordbook_id = ?',
-      <Object?>[wordbookId],
-    );
-    final count = ((row?['count'] as num?) ?? 0).toInt();
-    _db.execute('UPDATE wordbooks SET word_count = ? WHERE id = ?', <Object?>[
-      count,
-      wordbookId,
-    ]);
+    _refreshWordbookCountIn(_db, wordbookId);
   }
 
   bool _isBuiltInPath(String path) => path.startsWith('builtin:');

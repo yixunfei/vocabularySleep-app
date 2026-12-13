@@ -134,7 +134,9 @@ extension _AppStatePlayback on AppState {
   }
 
   Future<void> _preparePlayImpl() async {
+    if (_disposed || _lexiconUpdateActive || lexiconMaintenanceActive) return;
     final selected = await _ensureSelectedWordbookLoadedForPlayback();
+    if (_disposed || _lexiconUpdateActive || lexiconMaintenanceActive) return;
     final scopeWords = _scopeWords;
     if (selected == null || scopeWords.isEmpty || _playbackStore.isPlaying) {
       _log.w(
@@ -247,6 +249,7 @@ extension _AppStatePlayback on AppState {
   }
 
   Future<void> _startPreparedPlayImpl() async {
+    if (_disposed || _lexiconUpdateActive || lexiconMaintenanceActive) return;
     if (_playbackStore.isPlaying || !_playback.isPrepared) {
       _log.w(
         'app_state',
@@ -279,6 +282,7 @@ extension _AppStatePlayback on AppState {
   }
 
   Future<void> _playImpl() async {
+    if (_disposed || _lexiconUpdateActive || lexiconMaintenanceActive) return;
     final selected = await _ensureSelectedWordbookLoadedForPlayback();
     final scopeWords = _scopeWords;
     if (selected == null || scopeWords.isEmpty || _playbackStore.isPlaying) {
@@ -314,7 +318,7 @@ extension _AppStatePlayback on AppState {
     required int playingWordbookId,
     required String playingWordbookName,
   }) async {
-    if (_disposed) return;
+    if (_disposed || _lexiconUpdateActive || lexiconMaintenanceActive) return;
     if (scopeWords.isEmpty) return;
     var words = scopeWords;
     final safeStart = startIndex.clamp(0, words.length - 1);
@@ -407,19 +411,28 @@ extension _AppStatePlayback on AppState {
   }
 
   Future<void> _pauseOrResumeImpl() async {
+    if (_disposed || _lexiconUpdateActive || lexiconMaintenanceActive) return;
     if (!_playbackStore.isPlaying) {
       _log.w('app_state', 'pauseOrResume ignored because not playing');
       return;
     }
+    final session = _playbackStore.playSessionId;
+    final pauseRevision = ++_playbackStore.pauseRevision;
+    final wasPaused = isPaused;
     try {
-      if (_playbackStore.isPaused) {
+      if (wasPaused) {
         await _playback.resume();
-        _playbackStore.isPaused = false;
       } else {
         await _playback.pause();
-        _playbackStore.isPaused = true;
-        _flushPlaybackProgressPersist();
       }
+      if (_disposed ||
+          !isPlaying ||
+          session != _playbackStore.playSessionId ||
+          pauseRevision != _playbackStore.pauseRevision) {
+        return;
+      }
+      _playbackStore.isPaused = !wasPaused;
+      if (!wasPaused) _flushPlaybackProgressPersist();
       _notifyPlaybackChanged();
     } catch (error, stackTrace) {
       _log.e(
@@ -433,6 +446,45 @@ extension _AppStatePlayback on AppState {
         params: <String, Object?>{'error': 'pause/resume: $error'},
       );
       _notifyStateChanged();
+    }
+  }
+
+  Future<bool> _replayStudySpeech(String text) async {
+    bool available() =>
+        !_disposed &&
+        !busy &&
+        !wordbookImportActive &&
+        !lexiconMaintenanceActive;
+    if (_studySpeechReplayActive || !available() || text.trim().isEmpty) {
+      return false;
+    }
+    _studySpeechReplayActive = true;
+    final session = _playbackStore.playSessionId;
+    final shouldPause = isPlaying && !isPaused;
+    final pauseRevision = _playbackStore.pauseRevision + (shouldPause ? 1 : 0);
+    bool samePlayback() =>
+        !_disposed &&
+        session == _playbackStore.playSessionId &&
+        pauseRevision == _playbackStore.pauseRevision;
+    try {
+      if (shouldPause) await _pauseOrResumeImpl();
+      if (!available() || !samePlayback() || (isPlaying && !isPaused)) {
+        return false;
+      }
+      final played = await _previewPronunciation(
+        text,
+        showMessage: false,
+        isActive: () => samePlayback() && available(),
+      );
+      return played && samePlayback();
+    } finally {
+      try {
+        if (shouldPause && samePlayback() && isPlaying && isPaused) {
+          await _pauseOrResumeImpl();
+        }
+      } finally {
+        _studySpeechReplayActive = false;
+      }
     }
   }
 

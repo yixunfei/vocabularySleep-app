@@ -22,24 +22,62 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
         MediaQuery.of(context).padding.top + (_fullscreen ? 8 : 0);
     final phaseOffset = _currentTrack.seed.toDouble() * 0.013;
 
-    return Column(
-      children: <Widget>[
-        if (!_fullscreen)
-          _buildTrackShelf(i18n, palette: palette, compact: effectiveCompact),
-        Expanded(
-          child: Stack(
-            children: <Widget>[
-              Positioned.fill(
+    // Let the shelf grow with accessibility text without pushing controls off screen.
+    final stage = RepaintBoundary(
+      child: Stack(
+        children: <Widget>[
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0, -0.08),
+                  radius: _fullscreen ? 1.2 : 0.96,
+                  colors: <Color>[
+                    palette.glowA.withValues(
+                      alpha: _fullscreen
+                          ? (palette.isDark ? 0.62 : 0.42)
+                          : (palette.isDark ? 0.44 : 0.3),
+                    ),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[
+                    palette.accent.withValues(
+                      alpha: _fullscreen
+                          ? (palette.isDark ? 0.14 : 0.16)
+                          : (palette.isDark ? 0.08 : 0.1),
+                    ),
+                    Colors.transparent,
+                    palette.orbitAccent.withValues(
+                      alpha: _fullscreen
+                          ? (palette.isDark ? 0.12 : 0.14)
+                          : (palette.isDark ? 0.06 : 0.08),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (_fullscreen)
+            Positioned.fill(
+              child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: RadialGradient(
-                      center: const Alignment(0, -0.08),
-                      radius: _fullscreen ? 1.2 : 0.96,
+                      center: const Alignment(0, 0),
+                      radius: 1.08,
                       colors: <Color>[
-                        palette.glowA.withValues(
-                          alpha: _fullscreen
-                              ? (palette.isDark ? 0.62 : 0.42)
-                              : (palette.isDark ? 0.44 : 0.3),
+                        Colors.white.withValues(
+                          alpha: palette.isDark ? 0.08 : 0.05,
                         ),
                         Colors.transparent,
                       ],
@@ -47,202 +85,205 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                   ),
                 ),
               ),
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: <Color>[
-                        palette.accent.withValues(
-                          alpha: _fullscreen
-                              ? (palette.isDark ? 0.14 : 0.16)
-                              : (palette.isDark ? 0.08 : 0.1),
-                        ),
-                        Colors.transparent,
-                        palette.orbitAccent.withValues(
-                          alpha: _fullscreen
-                              ? (palette.isDark ? 0.12 : 0.14)
-                              : (palette.isDark ? 0.06 : 0.08),
-                        ),
-                      ],
-                    ),
-                  ),
+            ),
+          Positioned(
+            top: _fullscreen
+                ? 24
+                : compact
+                ? 70
+                : 90,
+            child: _GlowBlob(
+              animation: _orbitController,
+              color: palette.glowA,
+              size: _fullscreen
+                  ? screenSize.width * 0.72
+                  : compact
+                  ? 220
+                  : 290,
+              seed: 0.18,
+              drift: compact ? 18 : 26,
+            ),
+          ),
+          Positioned(
+            right: _fullscreen
+                ? -88
+                : compact
+                ? -38
+                : 112,
+            top: _fullscreen
+                ? 36
+                : compact
+                ? 86
+                : 66,
+            child: _GlowBlob(
+              animation: _orbitController,
+              color: palette.glowB,
+              size: _fullscreen
+                  ? screenSize.width * 0.66
+                  : compact
+                  ? 210
+                  : 270,
+              seed: 1.64,
+              drift: compact ? 16 : 24,
+            ),
+          ),
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _SoothingSpectrumPainter(
+                  accent: palette.accent,
+                  orbitAccent: palette.orbitAccent,
+                  orbit: _orbitController,
+                  phaseOffset: phaseOffset,
+                  bands: bands,
+                  barGain:
+                      (_mode.id == 'motion'
+                          ? 1
+                          : _mode.id == 'study' || _mode.id == 'jazz'
+                          ? 0.82
+                          : 0.56) *
+                      effectBoost *
+                      playbackGain *
+                      compactVisualBoost,
+                  particleGain:
+                      (_mode.id == 'dreaming'
+                          ? 1
+                          : _mode.id == 'motion'
+                          ? 0.9
+                          : _mode.id == 'sleep'
+                          ? 0.35
+                          : 0.6) *
+                      effectBoost *
+                      playbackGain *
+                      compactVisualBoost,
+                  breathingGain:
+                      (_mode.id == 'sleep'
+                          ? 1
+                          : _mode.id == 'music_box' || _mode.id == 'harp'
+                          ? 0.86
+                          : 0.62) *
+                      waveBoost *
+                      playbackGain *
+                      compactVisualBoost,
+                  rippleGain: waveBoost * playbackGain * compactVisualBoost,
+                  waveGain:
+                      (1.04 + effectBoost * 0.34) *
+                      playbackGain *
+                      compactVisualBoost *
+                      (_mode.id == 'dreaming' ? 1.1 : 1),
+                  compact: effectiveCompact,
+                  isDark: palette.isDark,
+                  fullscreen: _fullscreen,
+                  animate: playbackActive,
                 ),
-              ),
-              if (_fullscreen)
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(
-                          center: const Alignment(0, 0),
-                          radius: 1.08,
-                          colors: <Color>[
-                            Colors.white.withValues(
-                              alpha: palette.isDark ? 0.08 : 0.05,
+                child: LayoutBuilder(
+                  builder: (context, stageConstraints) {
+                    final cramped = stageConstraints.maxHeight < 250;
+                    final veryCramped = stageConstraints.maxHeight < 180;
+                    return Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          top: _fullscreen ? fullscreenStageTopPadding : 0,
+                        ),
+                        child: SingleChildScrollView(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: _fullscreen
+                                ? 16
+                                : compact
+                                ? 24
+                                : 56,
+                            vertical: _fullscreen
+                                ? 0
+                                : veryCramped
+                                ? 8
+                                : 18,
+                          ),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: _fullscreen
+                                  ? screenSize.width
+                                  : compact
+                                  ? 460
+                                  : 520,
                             ),
-                            Colors.transparent,
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              Positioned(
-                top: _fullscreen
-                    ? 24
-                    : compact
-                    ? 70
-                    : 90,
-                child: _GlowBlob(
-                  animation: _orbitController,
-                  color: palette.glowA,
-                  size: _fullscreen
-                      ? screenSize.width * 0.72
-                      : compact
-                      ? 220
-                      : 290,
-                  seed: 0.18,
-                  drift: compact ? 18 : 26,
-                ),
-              ),
-              Positioned(
-                right: _fullscreen
-                    ? -88
-                    : compact
-                    ? -38
-                    : 112,
-                top: _fullscreen
-                    ? 36
-                    : compact
-                    ? 86
-                    : 66,
-                child: _GlowBlob(
-                  animation: _orbitController,
-                  color: palette.glowB,
-                  size: _fullscreen
-                      ? screenSize.width * 0.66
-                      : compact
-                      ? 210
-                      : 270,
-                  seed: 1.64,
-                  drift: compact ? 16 : 24,
-                ),
-              ),
-              Positioned.fill(
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: _SoothingSpectrumPainter(
-                      accent: palette.accent,
-                      orbitAccent: palette.orbitAccent,
-                      orbit: _orbitController,
-                      phaseOffset: phaseOffset,
-                      bands: bands,
-                      barGain:
-                          (_mode.id == 'motion'
-                              ? 1
-                              : _mode.id == 'study' || _mode.id == 'jazz'
-                              ? 0.82
-                              : 0.56) *
-                          effectBoost *
-                          playbackGain *
-                          compactVisualBoost,
-                      particleGain:
-                          (_mode.id == 'dreaming'
-                              ? 1
-                              : _mode.id == 'motion'
-                              ? 0.9
-                              : _mode.id == 'sleep'
-                              ? 0.35
-                              : 0.6) *
-                          effectBoost *
-                          playbackGain *
-                          compactVisualBoost,
-                      breathingGain:
-                          (_mode.id == 'sleep'
-                              ? 1
-                              : _mode.id == 'music_box' || _mode.id == 'harp'
-                              ? 0.86
-                              : 0.62) *
-                          waveBoost *
-                          playbackGain *
-                          compactVisualBoost,
-                      rippleGain: waveBoost * playbackGain * compactVisualBoost,
-                      waveGain:
-                          (1.04 + effectBoost * 0.34) *
-                          playbackGain *
-                          compactVisualBoost *
-                          (_mode.id == 'dreaming' ? 1.1 : 1),
-                      compact: effectiveCompact,
-                      isDark: palette.isDark,
-                      fullscreen: _fullscreen,
-                      animate: playbackActive,
-                    ),
-                    child: LayoutBuilder(
-                      builder: (context, stageConstraints) {
-                        final cramped = stageConstraints.maxHeight < 250;
-                        final veryCramped = stageConstraints.maxHeight < 180;
-                        return Center(
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                              top: _fullscreen ? fullscreenStageTopPadding : 0,
-                            ),
-                            child: SingleChildScrollView(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: _fullscreen
-                                    ? 16
-                                    : compact
-                                    ? 24
-                                    : 56,
-                                vertical: _fullscreen
-                                    ? 0
-                                    : veryCramped
-                                    ? 8
-                                    : 18,
-                              ),
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: _fullscreen
-                                      ? screenSize.width
-                                      : compact
-                                      ? 460
-                                      : 520,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                _buildStageHeaderCluster(
+                                  context,
+                                  i18n,
+                                  palette: palette,
+                                  narrow: narrow,
+                                  compact: compact,
+                                  cramped: cramped,
+                                  veryCramped: veryCramped,
+                                  screenSize: screenSize,
                                 ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    _buildStageHeaderCluster(
-                                      context,
-                                      i18n,
-                                      palette: palette,
-                                      narrow: narrow,
-                                      compact: compact,
-                                      cramped: cramped,
-                                      veryCramped: veryCramped,
-                                      screenSize: screenSize,
-                                    ),
-                                  ],
-                                ),
-                              ),
+                              ],
                             ),
                           ),
-                        );
-                      },
-                    ),
-                  ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
-            ],
+            ),
           ),
-        ),
-        _buildBottomControls(
-          context,
-          i18n,
-          palette: palette,
-          compact: effectiveCompact,
-        ),
-      ],
+        ],
+      ),
+    );
+    final controls = _buildBottomControls(
+      context,
+      i18n,
+      palette: palette,
+      compact: effectiveCompact,
+    );
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        final short = bounds.maxHeight < 440;
+        return Column(
+          children: [
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  if (effectiveCompact)
+                    SliverToBoxAdapter(
+                      child: _buildCompactHeader(
+                        context,
+                        i18n,
+                        palette: palette,
+                      ),
+                    ),
+                  if (!_fullscreen)
+                    SliverToBoxAdapter(
+                      child: _buildTrackShelf(
+                        i18n,
+                        palette: palette,
+                        compact: effectiveCompact,
+                      ),
+                    ),
+                  SliverLayoutBuilder(
+                    builder: (context, constraints) {
+                      final available =
+                          constraints.viewportMainAxisExtent -
+                          constraints.precedingScrollExtent;
+                      return SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: short ? 240 : math.max(220, available),
+                          child: stage,
+                        ),
+                      );
+                    },
+                  ),
+                  if (short) SliverToBoxAdapter(child: controls),
+                ],
+              ),
+            ),
+            if (!short) controls,
+          ],
+        );
+      },
     );
   }
 
@@ -314,12 +355,13 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
             spacing: 8,
             runSpacing: 8,
             children: <Widget>[
-              _InfoPill(
-                icon: _mode.icon,
-                label: subtitleText,
-                palette: palette,
-                accent: palette.accent,
-              ),
+              if (!compact)
+                _InfoPill(
+                  icon: _mode.icon,
+                  label: subtitleText,
+                  palette: palette,
+                  accent: palette.accent,
+                ),
               _InfoPill(
                 icon: Icons.album_rounded,
                 label: trackLabel,
@@ -511,7 +553,7 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                 label: Text(i18n.t('importAudio')),
                 onPressed: _loading ? null : _importLocalTracks,
               ),
-              if (_sleepRemaining != null)
+              if (!compact && _sleepRemaining != null)
                 _InfoPill(
                   icon: Icons.timer_outlined,
                   label: _copyActiveSleepTimerLabel(i18n, _sleepRemaining!),
@@ -587,15 +629,17 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
-                    SoothingMusicCopy.text(
-                      i18n,
-                      _tracksExpanded ? 'track.hide' : 'track.show',
-                    ),
-                    style: TextStyle(
-                      color: palette.accent,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
+                  Flexible(
+                    child: Text(
+                      SoothingMusicCopy.text(
+                        i18n,
+                        _tracksExpanded ? 'track.hide' : 'track.show',
+                      ),
+                      style: TextStyle(
+                        color: palette.accent,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 4),
@@ -620,7 +664,10 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
             secondChild: Padding(
               padding: const EdgeInsets.only(top: 10),
               child: SizedBox(
-                height: 42,
+                height: math.max(
+                  48,
+                  MediaQuery.textScalerOf(context).scale(14) + 26,
+                ),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: _tracks.length,
@@ -697,9 +744,9 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
               final screenSize = MediaQuery.of(context).size;
               final stacked =
                   _fullscreen || compact || constraints.maxWidth < 1000;
-              final ultraNarrow = constraints.maxWidth < 360;
+              // Leave room for all three transport targets and a usable slider.
               final sideBySideControls =
-                  !_fullscreen && stacked && !ultraNarrow;
+                  !_fullscreen && stacked && constraints.maxWidth >= 316;
               final playbackActive = _playbackVisualActive;
 
               final sliderTheme = SliderTheme.of(context).copyWith(
@@ -716,11 +763,10 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                   IconButton(
                     tooltip: _copyVolumeToggleLabel(i18n),
                     onPressed: () => _setMuted(!_muted),
-                    visualDensity: VisualDensity.compact,
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints.tightFor(
-                      width: 34,
-                      height: 34,
+                      width: 48,
+                      height: 48,
                     ),
                     icon: Icon(
                       _muted
@@ -733,9 +779,9 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                   ConstrainedBox(
                     constraints: BoxConstraints(
                       maxWidth: sideBySideControls
-                          ? (narrow ? 64 : 84)
+                          ? math.min(172.0, constraints.maxWidth - 224)
                           : narrow
-                          ? 96
+                          ? math.min(224.0, constraints.maxWidth - 48)
                           : _fullscreen
                           ? 110
                           : stacked
@@ -896,7 +942,7 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        if (_fullscreen)
+                        if (_fullscreen && constraints.maxWidth >= 352)
                           Row(
                             children: <Widget>[
                               Expanded(child: Center(child: transportControls)),
@@ -912,15 +958,10 @@ extension _SoothingMusicV2Stage on _SoothingMusicV2PageState {
                               transportControls,
                             ],
                           )
-                        else
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              volumeControl,
-                              const SizedBox(height: 8),
-                              transportControls,
-                            ],
-                          ),
+                        else ...[
+                          Center(child: transportControls),
+                          Center(child: volumeControl),
+                        ],
                         const SizedBox(height: 8),
                         progressBlock,
                       ],

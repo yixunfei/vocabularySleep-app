@@ -16,7 +16,8 @@ class LifeToolsHubPage extends StatefulWidget {
 }
 
 class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
-  String _query = '';
+  final _search = TextEditingController();
+  Map<_LifeTool, ({String name, String summary})>? _searchIndex;
   final Set<String> _expandedCategories = <String>{};
   final List<String> _quickAccessIds = <String>[];
   _LifeTool? _activeTool;
@@ -83,35 +84,43 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
     ),
   };
 
-  String _localizedToolSearchText(_LifeTool tool) {
-    return <String>[
+  ({String name, String summary}) _localizedToolSearchText(_LifeTool tool) => (
+    name: [
       tool.id,
       _lifeI18nText(context, tool.titleKey),
-      _lifeI18nText(context, tool.summaryKey),
-    ].join(' ').toLowerCase();
+    ].join(' ').toLowerCase(),
+    summary: _lifeI18nText(context, tool.summaryKey).toLowerCase(),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _searchIndex = null;
   }
 
-  List<_LifeTool> get _filteredTools {
-    return _lifeTools
-        .where((tool) {
-          if (_query.trim().isEmpty) return true;
-          final q = _query.toLowerCase();
-          return _localizedToolSearchText(tool).contains(q);
-        })
-        .toList(growable: false);
-  }
-
-  Map<String, List<_LifeTool>> _groupedTools() {
-    final map = <String, List<_LifeTool>>{};
-    for (final tool in _filteredTools) {
-      map.putIfAbsent(tool.category, () => []).add(tool);
+  Map<String, List<_LifeTool>> _groupedTools(String query) {
+    final groups = <String, List<_LifeTool>>{};
+    if (query.isNotEmpty) {
+      _searchIndex ??= {
+        for (final tool in _lifeTools) tool: _localizedToolSearchText(tool),
+      };
     }
-    return map;
-  }
-
-  bool get _allExpanded {
-    final grouped = _groupedTools();
-    return grouped.keys.every((c) => _expandedCategories.contains(c));
+    // Keep catalog order within each match type, with names first.
+    final summaryMatches = <_LifeTool>[];
+    for (final tool in _lifeTools) {
+      if (query.isNotEmpty) {
+        final entry = _searchIndex![tool]!;
+        if (!entry.name.contains(query)) {
+          if (entry.summary.contains(query)) summaryMatches.add(tool);
+          continue;
+        }
+      }
+      groups.putIfAbsent(tool.category, () => []).add(tool);
+    }
+    for (final tool in summaryMatches) {
+      groups.putIfAbsent(tool.category, () => []).add(tool);
+    }
+    return groups;
   }
 
   List<_LifeTool> get _quickAccessTools {
@@ -125,16 +134,17 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
   }
 
   @override
-  void initState() {
-    super.initState();
+  void dispose() {
+    _search.dispose();
+    super.dispose();
   }
 
-  void _toggleAll() {
+  void _toggleAll(Iterable<String> categories, bool expanded) {
     setState(() {
-      if (_allExpanded) {
+      if (expanded) {
         _expandedCategories.clear();
       } else {
-        _expandedCategories.addAll(_groupedTools().keys);
+        _expandedCategories.addAll(categories);
       }
     });
   }
@@ -253,10 +263,25 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
+    final addLabel = _lifeI18nText(
+      context,
+      'inline.plan294.life_hub.add_quick_tool_881c5f49',
+    );
+    if (quickTools.isEmpty) {
+      return OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+        onPressed: _showAddQuickAccessSheet,
+        icon: const Icon(Icons.add_rounded),
+        label: Text(addLabel),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Row(
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          runSpacing: 4,
           children: <Widget>[
             Text(
               _lifeI18nText(
@@ -268,17 +293,15 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
-            const Spacer(),
-            if (quickTools.isNotEmpty)
-              Text(
-                _lifeI18nText(
-                  context,
-                  'inline.plan294.life_hub.long_press_to_remove_c175edd4',
-                ),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                ),
+            Text(
+              _lifeI18nText(
+                context,
+                'inline.plan294.life_hub.long_press_to_remove_c175edd4',
               ),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -290,7 +313,10 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
             separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
               if (index == 0) {
-                return _AddQuickAccessButton(onTap: _showAddQuickAccessSheet);
+                return Tooltip(
+                  message: addLabel,
+                  child: _AddQuickAccessButton(onTap: _showAddQuickAccessSheet),
+                );
               }
               final tool = quickTools[index - 1];
               final meta = _categoryMeta[tool.category]!;
@@ -374,8 +400,10 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
     }
 
     final theme = Theme.of(context);
-    final grouped = _groupedTools();
-    final isSearching = _query.trim().isNotEmpty;
+    final query = _search.text.trim().toLowerCase();
+    final grouped = _groupedTools(query);
+    final isSearching = query.isNotEmpty;
+    final allExpanded = grouped.keys.every(_expandedCategories.contains);
 
     return ToolboxToolPage(
       title: _lifeI18nText(
@@ -403,42 +431,10 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          SectionHeader(
-            title: _lifeI18nText(
-              context,
-              'inline.plan294.life_hub.overview_451aa8b2',
-            ),
-            subtitle: _lifeI18nText(
-              context,
-              'inline.plan294.life_hub.search_by_keyword_or_expand_category_drawers_to__0a37b578',
-            ),
-            trailing: grouped.isNotEmpty && !isSearching
-                ? TextButton.icon(
-                    onPressed: _toggleAll,
-                    icon: Icon(
-                      _allExpanded
-                          ? Icons.unfold_less_rounded
-                          : Icons.unfold_more_rounded,
-                      size: 18,
-                    ),
-                    label: Text(
-                      _allExpanded
-                          ? _lifeI18nText(
-                              context,
-                              'inline.plan294.life_hub.collapse_all_ad827378',
-                            )
-                          : _lifeI18nText(
-                              context,
-                              'inline.plan294.life_hub.expand_all_a71926cb',
-                            ),
-                      style: theme.textTheme.labelMedium,
-                    ),
-                  )
-                : null,
-          ),
-          const SizedBox(height: 12),
           TextField(
             key: const ValueKey<String>('life_tools_search_field'),
+            controller: _search,
+            textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search_rounded),
               border: const OutlineInputBorder(),
@@ -446,19 +442,72 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
                 context,
                 'inline.plan294.life_hub.search_tools_fe1669f3',
               ),
-              suffixIcon: isSearching
+              suffixIcon: _search.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear_rounded),
-                      onPressed: () => setState(() => _query = ''),
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).clearButtonTooltip,
+                      onPressed: () => setState(_search.clear),
                     )
                   : null,
             ),
-            onChanged: (value) => setState(() => _query = value),
+            onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 14),
-          if (!isSearching) _buildQuickAccessBar(context),
-          const SizedBox(height: 14),
-          if (_filteredTools.isEmpty)
+          if (!isSearching) ...[
+            _buildQuickAccessBar(context),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                children: [
+                  Tooltip(
+                    message: _lifeI18nText(
+                      context,
+                      'inline.plan294.life_hub.search_by_keyword_or_expand_category_drawers_to__0a37b578',
+                    ),
+                    child: Text(
+                      _lifeI18nText(
+                        context,
+                        'inline.plan294.life_hub.overview_451aa8b2',
+                      ),
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
+                  if (grouped.isNotEmpty)
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: () => _toggleAll(grouped.keys, allExpanded),
+                      icon: Icon(
+                        allExpanded
+                            ? Icons.unfold_less_rounded
+                            : Icons.unfold_more_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        allExpanded
+                            ? _lifeI18nText(
+                                context,
+                                'inline.plan294.life_hub.collapse_all_ad827378',
+                              )
+                            : _lifeI18nText(
+                                context,
+                                'inline.plan294.life_hub.expand_all_a71926cb',
+                              ),
+                        style: theme.textTheme.labelMedium,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (grouped.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 48),
               child: Center(
@@ -493,6 +542,7 @@ class _LifeToolsHubPageState extends State<LifeToolsHubPage> {
               final meta = _categoryMeta[category]!;
               final expanded = _expandedCategories.contains(category);
               return _CategoryDrawer(
+                key: ValueKey(category),
                 category: category,
                 tools: tools,
                 meta: meta,
@@ -684,6 +734,7 @@ class _QuickAccessChip extends StatelessWidget {
 
 class _CategoryDrawer extends StatefulWidget {
   const _CategoryDrawer({
+    super.key,
     required this.category,
     required this.tools,
     required this.meta,
@@ -727,6 +778,7 @@ class _CategoryDrawerState extends State<_CategoryDrawer>
   void didUpdateWidget(covariant _CategoryDrawer oldWidget) {
     super.didUpdateWidget(oldWidget);
     final target = widget.isExpanded || widget.forceExpand;
+    if (target == (oldWidget.isExpanded || oldWidget.forceExpand)) return;
     if (target) {
       _accentController.forward();
     } else {
@@ -894,15 +946,20 @@ class _CategoryDrawerState extends State<_CategoryDrawer>
                                             ),
                                           ],
                                         ),
-                                        const SizedBox(height: 3),
-                                        Text(
-                                          _lifeI18nText(context, meta.descKey),
-                                          style: theme.textTheme.bodySmall
-                                              ?.copyWith(
-                                                color: colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                        ),
+                                        if (!widget.forceExpand) ...[
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            _lifeI18nText(
+                                              context,
+                                              meta.descKey,
+                                            ),
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color: colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
+                                          ),
+                                        ],
                                       ],
                                     ),
                                   ),

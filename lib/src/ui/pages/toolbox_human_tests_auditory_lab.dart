@@ -11,6 +11,8 @@ class AuditoryLabPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        const _AuditoryTestCard(),
+        const SizedBox(height: 12),
         SectionHeader(
           title: i18n.t(
             'inline.ui.pages.toolbox_human_tests_auditory_lab.volume_calibration_fdaebf',
@@ -21,8 +23,6 @@ class AuditoryLabPanel extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         const _AuditoryVolumeReadinessCard(),
-        const SizedBox(height: 12),
-        const _AuditoryTestCard(),
       ],
     );
   }
@@ -78,7 +78,7 @@ class AcousticExperimentPanel extends StatelessWidget {
           subtitle: i18n.t(
             'inline.ui.pages.toolbox_human_tests_auditory_lab.tracks_dbfs_peak_pitch_stability_sustain_smoothness_and_e7cdd6',
           ),
-          initiallyExpanded: true,
+          primaryContent: true,
           child: const _AuditoryMicLabCard(),
         ),
       ],
@@ -237,7 +237,7 @@ class _AuditoryVolumeReadinessCardState
     await showDialog<void>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
+        return _HumanDialog(
           title: Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_auditory_lab.adjust_system_volume_manually_88517b',
@@ -2469,7 +2469,7 @@ class _AuditoryMicLabCardState extends State<_AuditoryMicLabCard> {
           .map((mode) {
             final modeSpec = _modeSpecs[mode]!;
             return ChoiceChip(
-              avatar: Icon(modeSpec.icon, size: 18),
+              avatar: _mode == mode ? null : Icon(modeSpec.icon, size: 18),
               label: Text(modeSpec.label(i18n)),
               selected: _mode == mode,
               onSelected: _running || _starting || _switchingInput
@@ -2714,6 +2714,8 @@ class _AuditoryMicLabCardState extends State<_AuditoryMicLabCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          _buildModeSelector(i18n),
+          const SizedBox(height: 12),
           _AcousticProtocolPanel(
             icon: spec.icon,
             title: spec.label(i18n),
@@ -2764,81 +2766,76 @@ class _AuditoryMicLabCardState extends State<_AuditoryMicLabCard> {
     final activeCapture = _captures[_mode];
     final error = _error == null ? null : _errorMessage(i18n);
     final profileNotice = _profileNoticeMessage(i18n);
-    return _HumanPanel(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          _buildModeSelector(i18n),
-          const SizedBox(height: 12),
-          _buildSamplingGuideSection(i18n, theme, spec, meterColor),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        _AcousticLiveStage(
+          icon: spec.icon,
+          title: spec.label(i18n),
+          subtitle: spec.description(i18n),
+          summary: _modeSummary(i18n),
+          status: _statusLabel(i18n),
+          readiness: _captureReadiness(i18n),
+          primaryValue: _hasSeenFrame
+              ? '${_dbfs.toStringAsFixed(1)} dBFS'
+              : '-- dBFS',
+          secondaryValue: _mode == _MicLabMode.noise
+              ? _noiseLabel(i18n)
+              : pitchLabel,
+          levelPercent: levelPercent,
+          levelCaption: _mode == _MicLabMode.noise
+              ? '${_noiseLabel(i18n)} · ${_dbfs.toStringAsFixed(1)} dBFS'
+              : _mode == _MicLabMode.sustain
+              ? '${(_sustainScore * 100).round()}% · ${(_lastCurveSmoothness * 100).round()}%'
+              : '${(_pitchStability * 100).round()}% · ${(_lastCurveSmoothness * 100).round()}%',
+          levelHistory: _levelHistory,
+          accent: meterColor,
+        ),
+        if (error != null) ...<Widget>[
           const SizedBox(height: 10),
-          _buildDiagnosticsSection(i18n),
-          const SizedBox(height: 12),
-          _AcousticLiveStage(
-            icon: spec.icon,
-            title: spec.label(i18n),
-            subtitle: spec.description(i18n),
-            summary: _modeSummary(i18n),
-            status: _statusLabel(i18n),
-            readiness: _captureReadiness(i18n),
-            primaryValue: _hasSeenFrame
-                ? '${_dbfs.toStringAsFixed(1)} dBFS'
-                : '-- dBFS',
-            secondaryValue: _mode == _MicLabMode.noise
-                ? _noiseLabel(i18n)
-                : pitchLabel,
-            levelPercent: levelPercent,
-            levelCaption: _mode == _MicLabMode.noise
-                ? '${_noiseLabel(i18n)} · ${_dbfs.toStringAsFixed(1)} dBFS'
-                : _mode == _MicLabMode.sustain
-                ? '${(_sustainScore * 100).round()}% · ${(_lastCurveSmoothness * 100).round()}%'
-                : '${(_pitchStability * 100).round()}% · ${(_lastCurveSmoothness * 100).round()}%',
-            levelHistory: _levelHistory,
-            accent: meterColor,
-          ),
-          if (error != null) ...<Widget>[
-            const SizedBox(height: 10),
-            _AcousticStatusBanner(
-              icon: Icons.error_outline_rounded,
-              message: error,
-              color: theme.colorScheme.error,
-            ),
-          ],
-          if (profileNotice != null) ...<Widget>[
-            const SizedBox(height: 10),
-            _AcousticStatusBanner(
-              icon: Icons.alt_route_rounded,
-              message: profileNotice,
-              color: theme.colorScheme.primary,
-            ),
-          ],
-          const SizedBox(height: 12),
-          _buildActionRow(i18n),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: _buildCoreMetrics(i18n, pitchLabel, activeCapture),
-          ),
-          if (activeCapture != null) ...<Widget>[
-            const SizedBox(height: 10),
-            _AcousticCaptureSummary(
-              capture: activeCapture,
-              label: _captureQualityLabel(i18n, activeCapture.qualityScore),
-              accent: meterColor,
-            ),
-          ],
-          const SizedBox(height: 12),
-          _AcousticReportSummaryCard(
-            summary: _reportSummary(i18n),
-            nextStep: _recommendedNextStep(i18n),
-            completedText: '${_captures.length}/4',
-            onOpen: _showProfessionalReport,
-            i18n: i18n,
+          _AcousticStatusBanner(
+            icon: Icons.error_outline_rounded,
+            message: error,
+            color: theme.colorScheme.error,
           ),
         ],
-      ),
+        if (profileNotice != null) ...<Widget>[
+          const SizedBox(height: 10),
+          _AcousticStatusBanner(
+            icon: Icons.alt_route_rounded,
+            message: profileNotice,
+            color: theme.colorScheme.primary,
+          ),
+        ],
+        const SizedBox(height: 12),
+        _buildActionRow(i18n),
+        const SizedBox(height: 12),
+        _buildSamplingGuideSection(i18n, theme, spec, meterColor),
+        const SizedBox(height: 10),
+        _buildDiagnosticsSection(i18n),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: _buildCoreMetrics(i18n, pitchLabel, activeCapture),
+        ),
+        if (activeCapture != null) ...<Widget>[
+          const SizedBox(height: 10),
+          _AcousticCaptureSummary(
+            capture: activeCapture,
+            label: _captureQualityLabel(i18n, activeCapture.qualityScore),
+            accent: meterColor,
+          ),
+        ],
+        const SizedBox(height: 12),
+        _AcousticReportSummaryCard(
+          summary: _reportSummary(i18n),
+          nextStep: _recommendedNextStep(i18n),
+          completedText: '${_captures.length}/4',
+          onOpen: _showProfessionalReport,
+          i18n: i18n,
+        ),
+      ],
     );
   }
 }

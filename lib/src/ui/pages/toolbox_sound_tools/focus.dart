@@ -368,7 +368,10 @@ class _FocusBeatsToolState extends State<_FocusBeatsTool>
   );
   final List<int> _tapTempoIntervalsMs = <int>[];
   Timer? _transportTimer;
-  Timer? _persistTimer;
+  final _prefsWriter = ToolboxPreferenceWriter(
+    ToolboxFocusBeatsPrefsService.save,
+    delay: const Duration(milliseconds: 360),
+  );
   Timer? _immersiveHudTimer;
   DateTime? _lastTapTempoAt;
   Map<int, ToolboxRealisticEffectPlayer> _players =
@@ -499,7 +502,6 @@ class _FocusBeatsToolState extends State<_FocusBeatsTool>
     ]);
     _syncPulseAnimationDuration();
     _syncPatternFromArrangement(syncTemplate: false);
-    unawaited(_rebuildPlayers());
     unawaited(_loadPrefs());
     if (widget.autoStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -514,7 +516,7 @@ class _FocusBeatsToolState extends State<_FocusBeatsTool>
   @override
   void dispose() {
     _transportTimer?.cancel();
-    _persistTimer?.cancel();
+    unawaited(_prefsWriter.flush());
     _immersiveHudTimer?.cancel();
     _patternController.dispose();
     _pulseController.dispose();

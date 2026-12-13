@@ -1,0 +1,73 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "threatened aquatic species": [
+      "受威胁的水生物种",
+      "https://dictionary.cambridge.org/dictionary/english/aquatic"
+    ],
+    "durable timber": [
+      "耐用木材",
+      "https://dictionary.cambridge.org/dictionary/english/durable"
+    ],
+    "forest epiphyte": [
+      "森林附生植物",
+      "https://dictionary.cambridge.org/dictionary/english/epiphyte"
+    ],
+    "forest sanctuary": [
+      "森林保护区",
+      "https://dictionary.cambridge.org/dictionary/english/sanctuary"
+    ],
+    "gum digging": [
+      "挖掘树脂",
+      "https://www.doc.govt.nz/nature/native-plants/kauri"
+    ],
+    "pioneer settler": [
+      "先驱定居者",
+      "https://dictionary.cambridge.org/dictionary/english/settler"
+    ],
+    "plant and animal species": [
+      "动植物物种",
+      "https://dictionary.cambridge.org/dictionary/english/species"
+    ],
+    "avoidance of lightning strikes": [
+      "避免雷击",
+      "https://dictionary.cambridge.org/dictionary/english/lightning"
+    ],
+    "lightning hazard": [
+      "雷电危险",
+      "https://dictionary.cambridge.org/dictionary/english/hazard"
+    ],
+    "positive and negative charges": [
+      "正电荷和负电荷",
+      "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-causes-lightning-and-thunder"
+    ],
+    "chronic health problem": [
+      "慢性健康问题",
+      "https://dictionary.cambridge.org/dictionary/english/chronic"
+    ],
+    "domestic dwelling": [
+      "住宅",
+      "https://dictionary.cambridge.org/dictionary/english/dwelling"
+    ],
+    "lung and eye irritations": [
+      "肺部和眼部刺激",
+      "https://dictionary.cambridge.org/dictionary/english/irritation"
+    ],
+    "smoke-laden fog": [
+      "含烟的雾",
+      "https://dictionary.cambridge.org/dictionary/english/fog"
+    ],
+    "artificial pesticide": [
+      "人工合成农药",
+      "https://dictionary.cambridge.org/dictionary/english/pesticide"
+    ],
+    "nutritional benefit": [
+      "营养益处",
+      "https://dictionary.cambridge.org/dictionary/english/nutritional"
+    ],
+    "organic cultivation": [
+      "有机栽培",
+      "https://dictionary.cambridge.org/dictionary/english/organic"
+    ]
+  }
+}

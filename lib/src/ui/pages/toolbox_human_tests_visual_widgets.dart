@@ -235,136 +235,130 @@ class _ColorVisionReportDialog extends StatelessWidget {
           );
     final recommendation = _recommendation(i18n, weakestBand, weakestAxis);
 
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         i18n.t(
           'inline.ui.pages.toolbox_human_tests_visual_widgets.color_vision_report_b8cb18',
         ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.best_level_6b13a1',
-                    ),
-                    value: '${data.bestLevel}',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                    ),
-                    value: '${(data.accuracy * 100).round()}%',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t('rounds'),
-                    value: '${data.rounds}',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_visual_widgets.hints_1e1ac9',
-                    ),
-                    value: '${data.hintsUsed}',
-                  ),
-                ],
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.best_level_6b13a1',
+                ),
+                value: '${data.bestLevel}',
               ),
-              const SizedBox(height: 14),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_visual_widgets.overall_analysis_ee1b15',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
                 ),
-                child: Text(
-                  _overallSummary(i18n, weakestBand, weakestAxis),
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
+                value: '${(data.accuracy * 100).round()}%',
               ),
-              const SizedBox(height: 12),
-              if (data.records.length >= 2)
-                _ColorVisionReportSection(
-                  title: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_visual_widgets.recent_delta_records_8b9528',
-                  ),
-                  child: _ColorVisionRecentDeltaList(
-                    records: data.records,
-                    accent: accent,
-                  ),
-                ),
-              const SizedBox(height: 12),
-              if (bandStats.isNotEmpty)
-                _ColorVisionReportSection(
-                  title: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_visual_widgets.hue_groups_2c17f8',
-                  ),
-                  child: _ColorVisionBandStatList(
-                    stats: bandStats,
-                    labelFor: bandLabel,
-                    accent: accent,
-                  ),
-                ),
-              const SizedBox(height: 12),
-              if (axisStats.isNotEmpty)
-                _ColorVisionReportSection(
-                  title: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_visual_widgets.contrast_axes_e30257',
-                  ),
-                  child: _ColorVisionAxisStatList(
-                    stats: axisStats,
-                    labelFor: axisLabel,
-                    accent: accent,
-                  ),
-                ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.practice_session_page.session_settings_35f8c2',
-                ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(label: Text(modeLabel(data.mode))),
-                    Chip(label: Text(filterLabel(data.filter))),
-                    Chip(
-                      label: Text(
-                        '${data.initialGrid}x${data.initialGrid} -> ${data.maxGrid}x${data.maxGrid}',
-                      ),
-                    ),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_visual_widgets.avg_passed_delta_data_averagecorrectdelta_100_tostringas_6d823d',
-                          params: <String, Object?>{
-                            'dataAverageCorrectDelta':
-                                (data.averageCorrectDelta * 100)
-                                    .toStringAsFixed(1),
-                          },
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              _ColorVisionReportMetric(
+                label: i18n.t('rounds'),
+                value: '${data.rounds}',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_visual_widgets.hints_1e1ac9',
                 ),
-                child: Text(
-                  recommendation,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
+                value: '${data.hintsUsed}',
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 14),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_visual_widgets.overall_analysis_ee1b15',
+            ),
+            child: Text(
+              _overallSummary(i18n, weakestBand, weakestAxis),
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (data.records.length >= 2)
+            _ColorVisionReportSection(
+              title: i18n.t(
+                'inline.ui.pages.toolbox_human_tests_visual_widgets.recent_delta_records_8b9528',
+              ),
+              child: _ColorVisionRecentDeltaList(
+                records: data.records,
+                accent: accent,
+              ),
+            ),
+          const SizedBox(height: 12),
+          if (bandStats.isNotEmpty)
+            _ColorVisionReportSection(
+              title: i18n.t(
+                'inline.ui.pages.toolbox_human_tests_visual_widgets.hue_groups_2c17f8',
+              ),
+              child: _ColorVisionBandStatList(
+                stats: bandStats,
+                labelFor: bandLabel,
+                accent: accent,
+              ),
+            ),
+          const SizedBox(height: 12),
+          if (axisStats.isNotEmpty)
+            _ColorVisionReportSection(
+              title: i18n.t(
+                'inline.ui.pages.toolbox_human_tests_visual_widgets.contrast_axes_e30257',
+              ),
+              child: _ColorVisionAxisStatList(
+                stats: axisStats,
+                labelFor: axisLabel,
+                accent: accent,
+              ),
+            ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.practice_session_page.session_settings_35f8c2',
+            ),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Chip(label: Text(modeLabel(data.mode))),
+                Chip(label: Text(filterLabel(data.filter))),
+                Chip(
+                  label: Text(
+                    '${data.initialGrid}x${data.initialGrid} -> ${data.maxGrid}x${data.maxGrid}',
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_visual_widgets.avg_passed_delta_data_averagecorrectdelta_100_tostringas_6d823d',
+                      params: <String, Object?>{
+                        'dataAverageCorrectDelta':
+                            (data.averageCorrectDelta * 100).toStringAsFixed(1),
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+            ),
+            child: Text(
+              recommendation,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+          ),
+        ],
       ),
       actions: <Widget>[
         TextButton(

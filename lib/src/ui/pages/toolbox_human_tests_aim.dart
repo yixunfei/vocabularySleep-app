@@ -51,7 +51,7 @@ class _AimTestCardState extends State<_AimTestCard>
   final math.Random _random = math.Random();
   final Stopwatch _sessionStopwatch = Stopwatch();
   final Stopwatch _targetStopwatch = Stopwatch();
-  final List<int> _hitIntervals = <int>[];
+  int _hitTotalMs = 0;
 
   late final AnimationController _stageController;
 
@@ -90,19 +90,15 @@ class _AimTestCardState extends State<_AimTestCard>
   @override
   void initState() {
     super.initState();
-    _stageController =
-        AnimationController(
-            vsync: this,
-            duration: const Duration(milliseconds: 1600),
-          )
-          ..addListener(_handleAnimationTick)
-          ..addStatusListener(_handleAnimationStatus);
+    _stageController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    )..addStatusListener(_handleAnimationStatus);
   }
 
   @override
   void dispose() {
     _stageController
-      ..removeListener(_handleAnimationTick)
       ..removeStatusListener(_handleAnimationStatus)
       ..dispose();
     _sessionStopwatch.stop();
@@ -132,21 +128,7 @@ class _AimTestCardState extends State<_AimTestCard>
     return _hits / _attempts;
   }
 
-  double? get _averageHitMs {
-    if (_hitIntervals.isEmpty) {
-      return null;
-    }
-    return _hitIntervals.reduce((a, b) => a + b) / _hitIntervals.length;
-  }
-
-  void _handleAnimationTick() {
-    if (!_running) {
-      return;
-    }
-    if (_usesMovement || _usesRevealGrowth) {
-      setState(() {});
-    }
-  }
+  double? get _averageHitMs => _hits == 0 ? null : _hitTotalMs / _hits;
 
   void _handleAnimationStatus(AnimationStatus status) {
     if (!_running ||
@@ -164,7 +146,7 @@ class _AimTestCardState extends State<_AimTestCard>
     _sessionStopwatch
       ..reset()
       ..start();
-    _hitIntervals.clear();
+    _hitTotalMs = 0;
     setState(() {
       _resolvedTargets = 0;
       _hits = 0;
@@ -188,7 +170,7 @@ class _AimTestCardState extends State<_AimTestCard>
     _stageController.stop();
     _sessionStopwatch.stop();
     _targetStopwatch.stop();
-    _hitIntervals.clear();
+    _hitTotalMs = 0;
     setState(() {
       _target = null;
       _decoys = const <_AimTarget>[];
@@ -473,7 +455,7 @@ class _AimTestCardState extends State<_AimTestCard>
 
     if (kind == _AimFeedbackKind.hit) {
       final interval = _targetStopwatch.elapsedMilliseconds;
-      _hitIntervals.add(interval);
+      _hitTotalMs += interval;
       _latestHitMs = interval;
     }
 
@@ -780,16 +762,6 @@ class _AimTestCardState extends State<_AimTestCard>
           ],
         ),
         const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_aim.aim_settings_b68a1d',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_aim.modes_target_count_size_reveal_timing_movement_and_decoy_d63a00',
-          ),
-          child: _buildSettings(i18n),
-        ),
-        const SizedBox(height: 12),
         _HumanPanel(
           padding: EdgeInsets.zero,
           child: LayoutBuilder(
@@ -808,16 +780,28 @@ class _AimTestCardState extends State<_AimTestCard>
                     child: Stack(
                       children: <Widget>[
                         Positioned.fill(
-                          child: CustomPaint(
-                            painter: _AimStagePainter(
-                              accent: _accent,
-                              support: _support,
-                              progress: _stageController.value,
-                              running: _running,
+                          child: RepaintBoundary(
+                            child: AnimatedBuilder(
+                              animation: _stageController,
+                              builder: (context, _) => Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: CustomPaint(
+                                      painter: _AimStagePainter(
+                                        accent: _accent,
+                                        support: _support,
+                                        progress: _stageController.value,
+                                        running: _running,
+                                      ),
+                                    ),
+                                  ),
+                                  if (_running)
+                                    ..._buildTargetMarkers(stageSize),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                        if (_running) ..._buildTargetMarkers(stageSize),
                         Positioned(
                           left: 12,
                           right: 12,
@@ -896,6 +880,16 @@ class _AimTestCardState extends State<_AimTestCard>
               ),
           ],
         ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_aim.aim_settings_b68a1d',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_aim.modes_target_count_size_reveal_timing_movement_and_decoy_d63a00',
+          ),
+          child: _buildSettings(i18n),
+        ),
       ],
     );
   }
@@ -905,40 +899,30 @@ class _AimTestCardState extends State<_AimTestCard>
     if (target == null) {
       return const <Widget>[];
     }
-    final targets = <_AimTarget>[..._decoys, target];
-    return targets
-        .map((item) {
-          final diameter = _targetDisplayDiameter(item);
-          final center = _absoluteCenter(item, stageSize);
-          return Positioned(
-            left: (center.dx - diameter / 2).clamp(
-              0,
-              stageSize.width - diameter,
+    return List<Widget>.generate(_decoys.length + 1, (index) {
+      final item = index < _decoys.length ? _decoys[index] : target;
+      final diameter = _targetDisplayDiameter(item);
+      final center = _absoluteCenter(item, stageSize);
+      return Positioned(
+        left: (center.dx - diameter / 2).clamp(0, stageSize.width - diameter),
+        top: (center.dy - diameter / 2).clamp(0, stageSize.height - diameter),
+        width: diameter,
+        height: diameter,
+        child: IgnorePointer(
+          child: _AimTargetMarker(
+            key: ValueKey<String>(
+              item.decoy ? 'aim_decoy_marker_$index' : 'aim_real_target_marker',
             ),
-            top: (center.dy - diameter / 2).clamp(
-              0,
-              stageSize.height - diameter,
-            ),
-            width: diameter,
-            height: diameter,
-            child: IgnorePointer(
-              child: _AimTargetMarker(
-                key: ValueKey<String>(
-                  item.decoy
-                      ? 'aim_decoy_marker_${targets.indexOf(item)}'
-                      : 'aim_real_target_marker',
-                ),
-                accent: item.decoy ? _support : _accent,
-                decoy: item.decoy,
-                progress: _usesRevealGrowth && !item.decoy
-                    ? _stageController.value
-                    : 0,
-                simplePoint: _usesRevealGrowth && !item.decoy,
-              ),
-            ),
-          );
-        })
-        .toList(growable: false);
+            accent: item.decoy ? _support : _accent,
+            decoy: item.decoy,
+            progress: _usesRevealGrowth && !item.decoy
+                ? _stageController.value
+                : 0,
+            simplePoint: _usesRevealGrowth && !item.decoy,
+          ),
+        ),
+      );
+    }, growable: false);
   }
 
   Widget _buildSettings(AppI18n i18n) {

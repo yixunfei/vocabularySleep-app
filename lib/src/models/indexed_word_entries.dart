@@ -24,21 +24,44 @@ class IndexedWordEntries extends WordEntryWindow {
   IndexedWordEntries._(
     this.orderedIds,
     List<WordEntry> initial,
-    List<WordEntry> Function(List<int> ids) loadIds,
+    this._loadIds,
     this._snapshotLoader,
     this._loadHeadwords,
   ) : super(
         length: orderedIds.length,
         initialEntries: initial,
         loadPage: ({required limit, required offset}) {
-          return loadIds(orderedIds.sublist(offset, offset + limit));
+          return _loadIds(orderedIds.sublist(offset, offset + limit));
         },
       );
 
   final List<int> orderedIds;
+  final List<WordEntry> Function(List<int> ids) _loadIds;
   final Future<List<WordEntry>> Function()? _snapshotLoader;
 
   final List<String> Function(List<int> ids)? _loadHeadwords;
+
+  /// Reorder membership without reading rows. Each displayed page is loaded
+  /// directly by its IDs, avoiding scattered reads through the source cache.
+  IndexedWordEntries reordered(List<int> positions) {
+    final order = List<int>.unmodifiable(positions);
+    if (order.length != length || order.toSet().length != length) {
+      throw ArgumentError('Expected a complete index permutation');
+    }
+    for (final index in order) {
+      RangeError.checkValidIndex(index, this);
+    }
+    return IndexedWordEntries(
+      orderedIds: [for (final index in order) orderedIds[index]],
+      initialEntries: const [],
+      loadIds: _loadIds,
+      loadHeadwords: _loadHeadwords,
+      snapshotLoader: () async {
+        final entries = await snapshot();
+        return [for (final index in order) entries[index]];
+      },
+    );
+  }
 
   /// Scalar projection for sorting; does not populate or expand the row cache.
   List<String> headwordsAt(List<int> indices) {

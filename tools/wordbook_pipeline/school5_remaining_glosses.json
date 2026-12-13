@@ -1,0 +1,69 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "10th": [
+      "第十",
+      "https://dictionary.cambridge.org/dictionary/english/tenth"
+    ],
+    "12th": [
+      "第十二",
+      "https://dictionary.cambridge.org/dictionary/english/twelfth"
+    ],
+    "25th": [
+      "第二十五",
+      "https://dictionary.cambridge.org/grammar/british-grammar/number"
+    ],
+    "15th": [
+      "第十五",
+      "https://dictionary.cambridge.org/dictionary/english/fifteenth"
+    ],
+    "send an email": [
+      "发送一封电子邮件",
+      "https://dictionary.cambridge.org/dictionary/english/email"
+    ],
+    "send a short message": [
+      "发送一条短消息",
+      "https://dictionary.cambridge.org/dictionary/english/message"
+    ],
+    "mail a present": [
+      "邮寄一份礼物",
+      "https://dictionary.cambridge.org/dictionary/english/mail"
+    ],
+    "make a video call": [
+      "进行视频通话",
+      "https://dictionary.cambridge.org/dictionary/english/video-call"
+    ],
+    "started to speak": [
+      "开始说话",
+      "https://dictionary.cambridge.org/dictionary/english/speak"
+    ],
+    "learned to walk": [
+      "学会走路",
+      "https://dictionary.cambridge.org/dictionary/english/learn"
+    ],
+    "learned to ride a bike": [
+      "学会骑自行车",
+      "https://dictionary.cambridge.org/dictionary/english/learn"
+    ],
+    "went to kindergarten": [
+      "去了幼儿园",
+      "https://dictionary.cambridge.org/dictionary/english/kindergarten"
+    ],
+    "learned to swim": [
+      "学会游泳",
+      "https://dictionary.cambridge.org/dictionary/english/learn"
+    ],
+    "started to buy things": [
+      "开始买东西",
+      "https://dictionary.cambridge.org/dictionary/english/start"
+    ],
+    "started to study English": [
+      "开始学习英语",
+      "https://dictionary.cambridge.org/dictionary/english/start"
+    ],
+    "started to use a computer": [
+      "开始使用电脑",
+      "https://dictionary.cambridge.org/dictionary/english/start"
+    ]
+  }
+}

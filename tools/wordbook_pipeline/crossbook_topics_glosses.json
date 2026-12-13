@@ -1,0 +1,33 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "motor vehicle exhaust": [
+      "机动车尾气",
+      "https://www.epa.gov/sites/production/files/2017-12/documents/table_c_co_5-ccr-1001-02_common_provisions_regulation_0.pdf"
+    ],
+    "illegal ads": [
+      "违法广告",
+      "https://www.gov.uk/government/news/new-rules-crack-down-on-illegal-ads-and-protect-children-online"
+    ],
+    "job losses mount": [
+      "失去的工作岗位不断增加",
+      "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/9/us-job-losses-mount-in-ai-exposed-sectors-despite-labor-market-strength-105813021"
+    ],
+    "medal tally": [
+      "奖牌总数；奖牌统计",
+      "https://www.olympics.com/ioc/news/paris-2024-olympics-australia-medals-tally-winners-table"
+    ],
+    "diploma course": [
+      "文凭课程",
+      "https://warwick.ac.uk/fac/soc/economics/current/dip/handbook/diploma-courses/"
+    ],
+    "star-rated hotel": [
+      "星级酒店",
+      "https://www.sec.gov/Archives/edgar/vprr/0702/07023407.pdf"
+    ],
+    "congestion fee": [
+      "交通拥堵费",
+      "https://www.energy.gov/sites/prod/files/2014/05/f15/07%2520SEATTLE%2520Best%2520Practices%2520in%2520Transportation%2520Demand%2520Management.pdf"
+    ]
+  }
+}

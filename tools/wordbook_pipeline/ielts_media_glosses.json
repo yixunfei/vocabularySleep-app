@@ -1,0 +1,69 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "science and technology page": [
+      "科技版面",
+      "https://s3.amazonaws.com/thetech-production/issues/pdfs/000/009/591/original/N22.pdf?1706178508="
+    ],
+    "financial page": [
+      "财经版面",
+      "https://www.newyorker.com/news/the-financial-page"
+    ],
+    "advertisement page": [
+      "广告版面",
+      "https://www.archives.gov/files/research/mlk/releases/2025/0721/44-sl-775_742351_07-01-part_3_of_5.pdf"
+    ],
+    "daily circulation": [
+      "每日发行量",
+      "https://guides.library.cornell.edu/circulation_statistics"
+    ],
+    "gather news": [
+      "收集新闻信息；采访新闻",
+      "https://repository.lsu.edu/manship_pubs/180/"
+    ],
+    "advertise on TV": [
+      "在电视上做广告",
+      "https://dictionary.cambridge.org/us/dictionary/english/promote"
+    ],
+    "full-page advertisement": [
+      "整版广告",
+      "https://dictionary.cambridge.org/us/dictionary/english/full-page"
+    ],
+    "marriage announcement": [
+      "结婚公告",
+      "https://richesmi.cah.ucf.edu/omeka/items/show/10120"
+    ],
+    "transit ads": [
+      "公共交通广告",
+      "https://www.vta.gov/business-center/advertising"
+    ],
+    "station posters": [
+      "车站海报",
+      "https://www.bart.gov/about/business/advertising"
+    ],
+    "consumer credit card": [
+      "消费者信用卡",
+      "https://www.consumerfinance.gov/credit-cards/agreements/"
+    ],
+    "product advertisement": [
+      "产品广告",
+      "https://www.ftc.gov/system/files/ftc_gov/pdf/PCH-Complaint.pdf"
+    ],
+    "increase the sales": [
+      "增加销售；提高销量",
+      "https://legacy.sba.gov/event/90585"
+    ],
+    "promote the products": [
+      "推广产品",
+      "https://dictionary.cambridge.org/dictionary/english/promote"
+    ],
+    "provide information about products": [
+      "提供有关产品的信息",
+      "https://www.ftc.gov/sites/default/files/documents/reports/perspectives-marketing-self-regulation-childhood-obesity-report-joint-workshop-federal-trade/perspectivesonmarketingself-regulationchildhoodobesityftcandhhsreportonjointworkshop.pdf"
+    ],
+    "buy the products advertised": [
+      "购买广告宣传的产品",
+      "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+    ]
+  }
+}

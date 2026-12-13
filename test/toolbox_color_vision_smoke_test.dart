@@ -32,13 +32,18 @@ void main() {
     expect(find.text('Initial grid'), findsOneWidget);
     expect(find.text('Maximum grid'), findsOneWidget);
 
-    await tester.scrollUntilVisible(
-      find.text('Mixed match'),
-      260,
-      scrollable: find.byType(Scrollable).first,
-    );
+    final options = find.byKey(const ValueKey('human_page_options'));
+    await tester.tap(options);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mixed match'), warnIfMissed: false);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Mixed match'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Mixed match'))
+          .selected,
+      isTrue,
+    );
+    await tester.tap(options);
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(

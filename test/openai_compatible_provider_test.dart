@@ -211,6 +211,27 @@ void main() {
       );
     });
 
+    test('maps HTTP 429 to rateLimited', () async {
+      final provider = OpenAiCompatibleProvider(
+        endpoint: 'https://example.test/v1/chat/completions',
+        model: 'm',
+        apiKeyReader: () async => 'sk-test',
+        enabledReader: () async => true,
+        httpClient: _mockHttp((_) async => http.Response('Busy', 429)),
+      );
+
+      await expectLater(
+        provider.complete(_request()),
+        throwsA(
+          isA<AiAssistantException>().having(
+            (e) => e.kind,
+            'kind',
+            AiAssistantErrorKind.rateLimited,
+          ),
+        ),
+      );
+    });
+
     test('maps socket exception to offline', () async {
       final provider = OpenAiCompatibleProvider(
         endpoint: 'https://example.test/v1/chat/completions',

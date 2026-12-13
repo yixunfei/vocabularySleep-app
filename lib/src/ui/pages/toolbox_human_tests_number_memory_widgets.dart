@@ -137,14 +137,11 @@ class _NumberMemoryNumberInput extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          OutlinedButton.icon(
+          IconButton.filledTonal(
+            tooltip: i18n.t('lexicon.value.confirm'),
             onPressed: enabled ? onApply : null,
             icon: const Icon(Icons.check_rounded),
-            label: Text(i18n.t('toolbox.sound.soothing.apply')),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(88, 48),
-              textStyle: const TextStyle(fontWeight: FontWeight.w800),
-            ),
+            style: IconButton.styleFrom(minimumSize: const Size.square(48)),
           ),
         ],
       ),

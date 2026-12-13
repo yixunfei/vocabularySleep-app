@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../repositories/practice_writer_ownership.dart';
+import '../repositories/reading_library_store.dart';
 import '../models/todo_item.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/learning_activity_summary.dart';
@@ -28,12 +29,27 @@ import '../models/wordbook_schema_v1.dart';
 import '../utils/search_text_normalizer.dart' as search_text;
 import 'app_log_service_native.dart';
 import 'learning/learning_performance_trace.dart';
+import 'learning/reading_archive.dart';
 import 'built_in_wordbook_source.dart';
 import 'wordbook_import_service.dart';
 import 'wordbook_search_query.dart';
 import 'wordbook_search_scan.dart';
+import 'wordbook_scope_query.dart';
+import 'lexicon_reference_layout_v2.dart';
+import '../models/lexicon_legacy_materialization_v2.dart';
+import '../models/lexicon_collection_import_v2.dart';
+import 'lexicon_legacy_materialization_v2.dart';
+import 'lexicon_shadow_audit_v2.dart';
+import 'lexicon_legacy_write_guard_v2.dart';
+import 'lexicon_legacy_field_writer_v2.dart';
+import 'isolated_application_schema.dart';
+import 'database_application_schema.dart';
+
+export 'isolated_application_schema.dart'
+    show assertIsolatedApplicationConnection;
 
 part 'database_service_maintenance.dart';
+part 'database_service_restore_swap.dart';
 part 'database_service_wordbook_query.dart';
 part 'database_service_wordbook_page.dart';
 part 'database_service_wordbook_import.dart';
@@ -44,6 +60,9 @@ part 'database_service_practice_persistence.dart';
 part 'database_service_schema.dart';
 part 'database_service_learning_plan.dart';
 part 'database_service_collection_keys.dart';
+part 'database_service_isolated.dart';
+part 'database_service_lexicon_collections.dart';
+part 'database_service_legacy_materialization.dart';
 
 class WordbookMergeResult {
   const WordbookMergeResult({
@@ -187,6 +206,23 @@ class _WordImportInsertStatements {
 }
 
 class AppDatabaseService {
+  /// New-file-only opt-in application database; never discovers a user path.
+  static Future<AppDatabaseService> createIsolated(String path) =>
+      _createIsolatedApplicationDatabase(path);
+
+  /// Reopens only a database carrying the explicit isolated-application marker.
+  static Future<AppDatabaseService> openIsolated(String path) =>
+      _openIsolatedApplicationDatabase(path);
+
+  Database get isolatedConnection {
+    if (_isolationDirectory == null || !_initialized) {
+      throw StateError('An initialized isolated application is required');
+    }
+    return _db;
+  }
+
+  Directory? _isolationDirectory;
+
   /// Worker-only adapter. The caller owns and closes [connection]. No migration
   /// or platform channel is run here; the ledger validates the existing schema.
   factory AppDatabaseService.forPracticeWriter(
@@ -216,6 +252,16 @@ class AppDatabaseService {
   bool _initialized = false;
 
   bool get supportsAtomicPracticePersistence => _initialized;
+
+  ReadingLibraryStore get readingLibrary {
+    if (!_initialized || _safetyMaintenanceInProgress) {
+      throw StateError(
+        'Reading library unavailable during database maintenance',
+      );
+    }
+    return ReadingLibraryStore(_db);
+  }
+
   Future<void>? _initFuture;
   int _transactionDepth = 0;
   bool _safetyMaintenanceInProgress = false;
@@ -233,7 +279,6 @@ class AppDatabaseService {
     caseSensitive: false,
   );
   static const int _maxSqlVariablesPerStatement = 900;
-  static const int _currentSchemaVersion = 10;
   static const String _wordOrderClause = 'sort_index ASC, id ASC';
   static const String _dictBuiltinPathPrefix = 'builtin:dict:';
   static const String _hiddenBuiltInWordbooksSettingKey =
@@ -249,7 +294,8 @@ class AppDatabaseService {
 
   Future<void> _initImpl() async {
     try {
-      final supportDir = await getApplicationSupportDirectory();
+      final supportDir =
+          _isolationDirectory ?? await getApplicationSupportDirectory();
       if (!await supportDir.exists()) {
         await supportDir.create(recursive: true);
       }
@@ -257,7 +303,7 @@ class AppDatabaseService {
         dbPath = p.join(supportDir.path, 'vocabulary.db');
         _databasePathResolved = true;
       }
-      _openDatabase();
+      _openStartupDatabase();
       await _prepareDatabase();
       _initialized = true;
     } catch (_) {

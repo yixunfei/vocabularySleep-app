@@ -83,6 +83,8 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
 
   late final AudioPlayer _player;
   late final AnimationController _orbitController;
+  bool _reduceMotion = false;
+
   StreamSubscription<Duration>? _positionSubscription;
   StreamSubscription<Duration>? _durationSubscription;
   StreamSubscription<PlayerState>? _stateSubscription;
@@ -107,6 +109,7 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
   Duration _position = Duration.zero;
   Duration _duration = const Duration(minutes: 2);
   Duration? _sleepRemaining;
+  Duration? _sleepPreset;
   int _spectrumFrameIndex = -1;
   List<double> _stageBands = _defaultStageBands;
   String? _audioErrorLabelKey;
@@ -118,6 +121,15 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
   bool _handlingPlaybackCompletion = false;
   bool _disposed = false;
   Future<void> _playerMutationQueue = Future<void>.value();
+
+  void _syncOrbit() {
+    if (_disposed) return;
+    if (_reduceMotion || !_playing) {
+      _orbitController.stop();
+    } else if (!_orbitController.isAnimating) {
+      _orbitController.repeat();
+    }
+  }
 
   void _setViewState(VoidCallback updates) {
     if (!mounted) {
@@ -197,11 +209,7 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
       });
       _SoothingRuntimeStore.activePlaying = nextPlaying;
       _SoothingRuntimeStore.notifyChanged();
-      if (nextPlaying) {
-        _orbitController.repeat();
-      } else {
-        _orbitController.stop();
-      }
+      _syncOrbit();
     });
     _completeSubscription = _player.onPlayerComplete.listen((_) {
       unawaited(_handlePlaybackCompletion());
@@ -251,6 +259,8 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    _syncOrbit();
     CstCloudResourceCacheService? nextCache;
     try {
       nextCache = ref.read(cstCloudResourceCacheProvider);
@@ -567,31 +577,23 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
   void _startSleepTimer(Duration? value) {
     _sleepTimer?.cancel();
     setState(() {
+      _sleepPreset = value;
       _sleepRemaining = value;
     });
     if (value == null) return;
-
-    _sleepTimer = Timer.periodic(const Duration(seconds: 1), (timer) async {
-      final remaining = _sleepRemaining;
-      if (remaining == null) {
-        timer.cancel();
+    _sleepTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      // Timer.tick includes intervals missed when the app is suspended.
+      final remaining = value - Duration(seconds: timer.tick);
+      if (remaining > Duration.zero) {
+        setState(() => _sleepRemaining = remaining);
         return;
       }
-      if (remaining <= const Duration(seconds: 1)) {
-        timer.cancel();
-        await _player.pause();
-        _SoothingRuntimeStore.activePlaying = false;
-        _SoothingRuntimeStore.notifyChanged();
-        if (!mounted) return;
-        setState(() {
-          _sleepRemaining = null;
-        });
-        return;
-      }
-      if (!mounted) return;
+      timer.cancel();
       setState(() {
-        _sleepRemaining = remaining - const Duration(seconds: 1);
+        _sleepRemaining = null;
+        _sleepPreset = null;
       });
+      unawaited(_pausePlayback());
     });
   }
 
@@ -783,20 +785,13 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
                         ),
                       ],
                     )
-                  : Column(
-                      children: <Widget>[
-                        _buildCompactHeader(context, i18n, palette: palette),
-                        Expanded(
-                          child: _buildStageArea(
-                            context,
-                            i18n,
-                            palette: palette,
-                            compact: true,
-                            effectBoost: effectBoost,
-                            waveBoost: waveBoost,
-                          ),
-                        ),
-                      ],
+                  : _buildStageArea(
+                      context,
+                      i18n,
+                      palette: palette,
+                      compact: true,
+                      effectBoost: effectBoost,
+                      waveBoost: waveBoost,
                     ),
             ),
           );
@@ -1278,7 +1273,7 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
       const Duration(minutes: 45),
       const Duration(minutes: 60),
     ];
-    final selection = await showModalBottomSheet<Duration?>(
+    final selection = await showModalBottomSheet<int>(
       context: context,
       showDragHandle: true,
       useSafeArea: true,
@@ -1287,25 +1282,23 @@ class _SoothingMusicV2PageState extends ConsumerState<SoothingMusicV2Page>
           child: ListView(
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-            children: values
-                .map((value) {
-                  final label = _copySleepTimerOptionLabel(i18n, value);
-                  final selected = value == null
-                      ? _sleepRemaining == null
-                      : _sleepRemaining?.inMinutes == value.inMinutes;
-                  return ListTile(
-                    title: Text(label),
-                    trailing: selected ? const Icon(Icons.check_rounded) : null,
-                    onTap: () => Navigator.of(context).pop(value),
-                  );
-                })
-                .toList(growable: false),
+            children: List.generate(values.length, (index) {
+              final value = values[index];
+              final label = _copySleepTimerOptionLabel(i18n, value);
+              final selected = value == _sleepPreset;
+              return ListTile(
+                title: Text(label),
+                trailing: selected ? const Icon(Icons.check_rounded) : null,
+                selected: selected,
+                onTap: () => Navigator.of(context).pop(index),
+              );
+            }),
           ),
         );
       },
     );
-    if (!mounted) return;
-    _startSleepTimer(selection);
+    if (!mounted || selection == null) return;
+    _startSleepTimer(values[selection]);
   }
 
   Future<void> _showModeSheet(

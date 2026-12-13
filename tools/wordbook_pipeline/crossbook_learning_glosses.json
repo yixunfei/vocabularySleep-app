@@ -1,0 +1,33 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "be diligent in": [
+      "在……方面勤勉认真",
+      "https://dictionary.cambridge.org/dictionary/english/diligent"
+    ],
+    "in ample supply": [
+      "供应充足",
+      "https://dictionary.cambridge.org/example/english/ample-supply"
+    ],
+    "deliberate practice": [
+      "刻意练习",
+      "https://www.apa.org/education-career/k12/practice-acquisition"
+    ],
+    "low-risk investment": [
+      "低风险投资",
+      "https://www.investor.gov/introduction-investing/investing-basics/investment-products"
+    ],
+    "allegiance to": [
+      "对……的忠诚或拥护",
+      "https://dictionary.cambridge.org/dictionary/english/allegiance"
+    ],
+    "shirk one's responsibilities": [
+      "逃避自己的责任",
+      "https://dictionary.cambridge.org/dictionary/english/shirk"
+    ],
+    "exaggerate difficulties": [
+      "夸大困难",
+      "https://dictionary.cambridge.org/dictionary/english/exaggerate"
+    ]
+  }
+}

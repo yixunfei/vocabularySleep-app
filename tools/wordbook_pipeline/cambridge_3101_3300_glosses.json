@@ -1,0 +1,153 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "dry or itchy skin": [
+      "皮肤干燥或瘙痒",
+      "https://dictionary.cambridge.org/dictionary/english/itchy"
+    ],
+    "environmental irritant": [
+      "环境刺激物",
+      "https://dictionary.cambridge.org/dictionary/english/irritant"
+    ],
+    "individual susceptibility": [
+      "个体易感性",
+      "https://dictionary.cambridge.org/dictionary/english/susceptibility"
+    ],
+    "indoor air pollutant": [
+      "室内空气污染物",
+      "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+    ],
+    "indoor air quality problem": [
+      "室内空气质量问题",
+      "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+    ],
+    "non-environmental factor": [
+      "非环境因素",
+      "https://dictionary.cambridge.org/dictionary/english/factor"
+    ],
+    "periodic cleaning or replacement of filters": [
+      "定期清洁或更换过滤器",
+      "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+    ],
+    "respirable particulate matter": [
+      "可吸入颗粒物",
+      "https://www.epa.gov/sites/default/files/2020-01/documents/ca-2015-combined-na.pdf"
+    ],
+    "sensitivity to odours": [
+      "对气味的敏感性",
+      "https://dictionary.cambridge.org/dictionary/english/sensitivity"
+    ],
+    "toxic chemical constituent": [
+      "有毒化学成分",
+      "https://dictionary.cambridge.org/dictionary/english/constituent"
+    ],
+    "toxic compound": [
+      "有毒化合物",
+      "https://dictionary.cambridge.org/dictionary/english/compound"
+    ],
+    "acidic juices from the stomach": [
+      "来自胃部的酸性消化液",
+      "https://dictionary.cambridge.org/dictionary/english/gastric-juice"
+    ],
+    "cancer-causing compound": [
+      "致癌化合物",
+      "https://dictionary.cambridge.org/dictionary/english/carcinogen"
+    ],
+    "eye or respiratory irritants": [
+      "眼部或呼吸道刺激物",
+      "https://dictionary.cambridge.org/dictionary/english/irritant"
+    ],
+    "incidence of asthma": [
+      "哮喘发病率",
+      "https://dictionary.cambridge.org/dictionary/english/incidence"
+    ],
+    "incremental health insurance cost": [
+      "增加的健康保险费用",
+      "https://dictionary.cambridge.org/dictionary/english/incremental"
+    ],
+    "life-threatening disease": [
+      "危及生命的疾病",
+      "https://dictionary.cambridge.org/dictionary/english/life-threatening"
+    ],
+    "nicotine withdrawal symptom": [
+      "尼古丁戒断症状",
+      "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    ],
+    "severity of symptom": [
+      "症状严重程度",
+      "https://dictionary.cambridge.org/dictionary/english/severity"
+    ],
+    "smoke-free policy": [
+      "无烟政策",
+      "https://dictionary.cambridge.org/dictionary/english/smoke-free"
+    ],
+    "smoking cessation programme": [
+      "戒烟计划",
+      "https://dictionary.cambridge.org/dictionary/english/cessation"
+    ],
+    "sore eyes and throat": [
+      "眼睛和喉咙疼痛",
+      "https://dictionary.cambridge.org/dictionary/english/sore"
+    ],
+    "symptom of upper respiratory tract irritation": [
+      "上呼吸道刺激症状",
+      "https://dictionary.cambridge.org/dictionary/english/respiratory"
+    ],
+    "alternative and complementary medicine": [
+      "替代与补充医学",
+      "https://www.nccih.nih.gov/health/complementary-alternative-or-integrative-health-whats-in-a-name"
+    ],
+    "Chinese medical therapy": [
+      "中医疗法",
+      "https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know"
+    ],
+    "chronic and degenerative condition": [
+      "慢性和退行性疾病",
+      "https://dictionary.cambridge.org/dictionary/english/degenerative"
+    ],
+    "disease and ailment": [
+      "疾病和病症",
+      "https://dictionary.cambridge.org/dictionary/english/ailment"
+    ],
+    "herbal practitioner": [
+      "草药从业者",
+      "https://dictionary.cambridge.org/dictionary/english/herbalist"
+    ],
+    "natural therapy": [
+      "自然疗法",
+      "https://dictionary.cambridge.org/dictionary/english/therapy"
+    ],
+    "orthodox medical treatment": [
+      "常规医疗",
+      "https://dictionary.cambridge.org/dictionary/english/orthodox"
+    ],
+    "personalised and individual form of treatment": [
+      "个性化和个体化的治疗方式",
+      "https://dictionary.cambridge.org/dictionary/english/personalized"
+    ],
+    "restore normal function": [
+      "恢复正常功能",
+      "https://dictionary.cambridge.org/dictionary/english/restore"
+    ],
+    "therapeutic approach": [
+      "治疗方法",
+      "https://dictionary.cambridge.org/dictionary/english/therapeutic"
+    ],
+    "traditional philosophy of treatment": [
+      "传统治疗理念",
+      "https://dictionary.cambridge.org/dictionary/english/philosophy"
+    ],
+    "Western drug therapy": [
+      "西方药物疗法",
+      "https://dictionary.cambridge.org/dictionary/english/therapy"
+    ],
+    "Western herbal medicine": [
+      "西方草药医学",
+      "https://dictionary.cambridge.org/dictionary/english/herbal"
+    ],
+    "World Health Organisation": [
+      "世界卫生组织",
+      "https://iris.who.int/bitstream/handle/10665/206075/B3206.pdf?sequence=1"
+    ]
+  }
+}

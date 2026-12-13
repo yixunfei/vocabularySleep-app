@@ -994,9 +994,7 @@ extension _AppStatePractice on AppState {
           .where((id) => id > 0),
     };
     if (wordIds.isEmpty) {
-      _practiceStore.replaceWordMemoryProgress(
-        const <int, WordMemoryProgress>{},
-      );
+      _practiceStore.clearWordMemoryProgress();
       return;
     }
 
@@ -1054,7 +1052,7 @@ extension _AppStatePractice on AppState {
 
   void _clearMemoryProgressIndex() {
     _memoryProgressIndex.clear();
-    _practiceStore.replaceWordMemoryProgress(const <int, WordMemoryProgress>{});
+    _practiceStore.clearWordMemoryProgress();
   }
 
   List<WordEntry> _resolveTrackedPracticeEntries({

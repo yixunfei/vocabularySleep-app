@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../i18n/app_i18n.dart';
-import '../widgets/page_header.dart';
+import 'toolbox/toolbox_ui_components.dart';
 import 'toolbox/toolbox_ui_tokens.dart';
 
 class ToolboxEmbeddedNavigation extends InheritedWidget {
@@ -60,7 +59,7 @@ class ToolboxToolPage extends StatelessWidget {
                 onPressed: embeddedNavigation.onBack,
                 icon: const Icon(Icons.arrow_back_rounded),
               ),
-        title: Text(title),
+        title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: appBarActions,
       ),
       floatingActionButton: floatingActionButton,
@@ -81,15 +80,35 @@ class ToolboxToolPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  if (showPageHeader) ...<Widget>[
-                    PageHeader(
-                      eyebrow: AppI18n(
-                        Localizations.localeOf(context).languageCode,
-                      ).t('toolbox.hub.page.title'),
-                      title: title,
-                      subtitle: subtitle,
+                  if (showPageHeader && subtitle.trim().isNotEmpty) ...[
+                    ToolboxSurfaceCard(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      radius: ToolboxUiTokens.shellCardRadius,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
+                      borderColor: Theme.of(context).colorScheme.outlineVariant,
+                      shadowOpacity: 0,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.info_outline_rounded,
+                            size: 20,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              subtitle,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: ToolboxUiTokens.cardSpacing),
                   ],
                   child,
                 ],

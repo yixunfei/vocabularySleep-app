@@ -294,9 +294,30 @@ void main() {
       await h.drive(tester, () => h.state.selectWordbook(deferred));
       expect(h.state.selectedWordbookLoaded, isFalse);
       expect(h.state.learningGoalProgressReport, isNull);
-      await open(tester);
+
+      await tester.binding.setSurfaceSize(const Size(800, 1000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final progress = find.text(progressLabel(1));
+      await h.mount(
+        tester,
+        const Scaffold(
+          body: PracticePage(section: PracticeHubSection.progress),
+        ),
+        settle: false,
+      );
+      // Wordbook loading and collection preparation render separate frames.
+      await h.drive(tester, () async {
+        final elapsed = Stopwatch()..start();
+        while (progress.evaluate().isEmpty) {
+          if (elapsed.elapsed >= const Duration(seconds: 15)) {
+            throw StateError('Practice did not show the loaded goal progress');
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      }, settle: false);
       expect(h.state.selectedWordbookLoaded, isTrue);
-      expect(find.text(progressLabel(1)), findsOneWidget);
+      expect(progress, findsOneWidget);
       expect(tester.takeException(), isNull);
       await h.disposeUi(tester);
     },

@@ -1,0 +1,37 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "pleasant living environment": [
+      "宜人的生活环境",
+      "https://dictionary.cambridge.org/dictionary/english/pleasant"
+    ],
+    "unaffordable prices of medicines": [
+      "令人难以负担的药品价格",
+      "https://dictionary.cambridge.org/us/dictionary/english/unaffordable"
+    ],
+    "the market economy system": [
+      "市场经济体制",
+      "https://dictionary.cambridge.org/dictionary/english/market-economy"
+    ],
+    "poisonous milk powder": [
+      "有毒奶粉",
+      "https://dictionary.cambridge.org/us/dictionary/english/poisonous?topic=saddening-shocking-and-upsetting"
+    ],
+    "profound social and economic impact": [
+      "深远的社会和经济影响",
+      "https://dictionary.cambridge.org/dictionary/learner-english/profound"
+    ],
+    "sacrifice health": [
+      "牺牲健康",
+      "https://dictionary.cambridge.org/dictionary/english/sacrifice"
+    ],
+    "generate new employment": [
+      "创造新的就业机会",
+      "https://dictionary.cambridge.org/dictionary/english/employment"
+    ],
+    "water resource conservation zone": [
+      "水资源保护区",
+      "https://www.pref.hokkaido.lg.jp/ss/stt/mizusigen/237878.html"
+    ]
+  }
+}

@@ -1,13 +1,34 @@
 part of 'app_state.dart';
 
+extension TodayPlanLaunch on AppState {
+  /// Keep the confirmed plan current throughout asynchronous snapshot capture.
+  bool Function() todayPlanLaunchGuard(LearningTodayPlan plan) {
+    final revisionMatches = practiceRevisionListenable.value == plan.revision;
+    final memoryRevision = _practiceStore.wordMemoryProgressRevision;
+    final goal = learningGoal;
+    return () =>
+        revisionMatches &&
+        _todayPlanScopeReady &&
+        !plan.goalScopeMismatch &&
+        plan.wordbookId == selectedWordbook!.id &&
+        plan.scopeRevision == _wordsVersion &&
+        _sameTodayPlanDay(DateTime.now(), plan.generatedAt) &&
+        memoryRevision == _practiceStore.wordMemoryProgressRevision &&
+        identical(goal, learningGoal);
+  }
+}
+
 extension _AppStateTodayPlan on AppState {
-  bool get _todayPlanReady =>
+  bool get _todayPlanScopeReady =>
       !_disposed &&
       selectedWordbook != null &&
       selectedWordbookLoaded &&
       !busy &&
       !wordbookImportActive &&
-      _practiceSubmissionBarrier == null;
+      !lexiconMaintenanceActive;
+
+  bool get _todayPlanReady =>
+      _todayPlanScopeReady && _practiceSubmissionBarrier == null;
 
   Future<LearningTodayPlan?> _prepareTodayPlan({DateTime? now}) async {
     if (!_todayPlanReady) return null;
@@ -61,6 +82,7 @@ extension _AppStateTodayPlan on AppState {
       pendingAnswerCounts: pendingCounts,
       now: time,
       revision: revision,
+      scopeRevision: version,
       goal: goal,
     );
     if (!kIsWeb && path.isNotEmpty && path != ':memory:') {
@@ -104,6 +126,7 @@ LearningTodayPlan _restoreLoadedTodayPlanEntries(
     wordbookId: plan.wordbookId,
     generatedAt: plan.generatedAt,
     revision: plan.revision,
+    scopeRevision: plan.scopeRevision,
     newCompleted: plan.newCompleted,
     reviewCompleted: plan.reviewCompleted,
     overflowCount: plan.overflowCount,

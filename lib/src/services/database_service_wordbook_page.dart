@@ -14,14 +14,14 @@ extension AppDatabaseServiceWordbookPage on AppDatabaseService {
     final rows = _selectMaps(
       '''
       WITH target AS (
-        SELECT sort_index,id FROM words WHERE wordbook_id=? AND id=?
+        SELECT sort_index,id FROM words WHERE ${wordbookReadScope(_db, wordbookId)} AND id=?
       ), preceding AS (
         SELECT $_wordEntryLiteSelectColumns FROM words
-        WHERE wordbook_id=? AND (sort_index,id)<(SELECT sort_index,id FROM target)
+        WHERE ${wordbookReadScope(_db, wordbookId)} AND (sort_index,id)<(SELECT sort_index,id FROM target)
         ORDER BY sort_index DESC,id DESC LIMIT ?
       ), following AS (
         SELECT $_wordEntryLiteSelectColumns FROM words
-        WHERE wordbook_id=? AND (sort_index,id)>=(SELECT sort_index,id FROM target)
+        WHERE ${wordbookReadScope(_db, wordbookId)} AND (sort_index,id)>=(SELECT sort_index,id FROM target)
         ORDER BY sort_index,id LIMIT ?
       )
       SELECT $_wordEntryLiteSelectColumns FROM preceding
@@ -54,7 +54,7 @@ extension AppDatabaseServiceWordbookPage on AppDatabaseService {
     final comparison = cursor.before ? '<' : '>';
     final rows = _selectMaps(
       'SELECT $_wordEntryLiteSelectColumns FROM words '
-      'WHERE wordbook_id = ? AND (sort_index, id) $comparison (?, ?) '
+      'WHERE ${wordbookReadScope(_db, cursor.wordbookId)} AND (sort_index, id) $comparison (?, ?) '
       'ORDER BY sort_index $direction, id $direction LIMIT ?',
       <Object?>[cursor.wordbookId, cursor.sortIndex, cursor.wordId, limit],
     );

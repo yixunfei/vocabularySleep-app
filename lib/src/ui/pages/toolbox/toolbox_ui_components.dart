@@ -85,70 +85,68 @@ class ToolboxSelectablePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final pill = AnimatedScale(
-      scale: selected ? 1 : 0.985,
-      duration: AppDurations.quick,
-      curve: AppEasing.snappy,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(radius),
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: AppDurations.standard,
-            curve: AppEasing.standard,
-            padding: padding,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: <Color>[
-                  selected
-                      ? tint.withValues(alpha: 0.18)
-                      : theme.colorScheme.surfaceContainerLow,
-                  selected
-                      ? tint.withValues(alpha: 0.07)
-                      : theme.colorScheme.surface,
-                ],
-              ),
-              borderRadius: BorderRadius.circular(radius),
-              border: Border.all(
-                color: selected
-                    ? tint.withValues(alpha: 0.7)
-                    : theme.colorScheme.outlineVariant,
-              ),
-              boxShadow: selected
-                  ? <BoxShadow>[
-                      toolboxPanelShadow(
-                        tint,
-                        opacity: 0.14,
-                        blurRadius: 14,
-                        offsetY: 6,
-                      ),
-                    ]
-                  : const <BoxShadow>[],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (leading != null) ...<Widget>[
-                  leading!,
-                  if (showLabel) const SizedBox(width: 6),
-                ],
-                if (showLabel)
-                  Flexible(
-                    child: DefaultTextStyle(
-                      style: theme.textTheme.labelLarge!.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: selected
-                            ? tint
-                            : theme.colorScheme.onSurfaceVariant,
-                      ),
-                      child: label,
-                    ),
-                  ),
+    final pill = Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(radius),
+        onTap: onTap,
+        child: AnimatedContainer(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : AppDurations.standard,
+          curve: AppEasing.standard,
+          padding: padding,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: <Color>[
+                selected
+                    ? tint.withValues(alpha: 0.18)
+                    : theme.colorScheme.surfaceContainerLow,
+                selected
+                    ? tint.withValues(alpha: 0.07)
+                    : theme.colorScheme.surface,
               ],
             ),
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(
+              color: selected
+                  ? tint.withValues(alpha: 0.7)
+                  : theme.colorScheme.outlineVariant,
+            ),
+            boxShadow: selected
+                ? <BoxShadow>[
+                    toolboxPanelShadow(
+                      tint,
+                      opacity: 0.14,
+                      blurRadius: 14,
+                      offsetY: 6,
+                    ),
+                  ]
+                : const <BoxShadow>[],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (leading != null) ...<Widget>[
+                leading!,
+                if (showLabel) const SizedBox(width: 6),
+              ],
+              if (showLabel)
+                Flexible(
+                  child: DefaultTextStyle(
+                    style: theme.textTheme.labelLarge!.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: selected
+                          ? tint
+                          : theme.colorScheme.onSurfaceVariant,
+                    ),
+                    child: label,
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -156,12 +154,16 @@ class ToolboxSelectablePill extends StatelessWidget {
     final semanticPill = Semantics(
       button: true,
       selected: selected,
-      label: tooltip,
+      label: showLabel ? null : tooltip,
       child: pill,
     );
     return tooltip == null
         ? semanticPill
-        : Tooltip(message: tooltip!, child: semanticPill);
+        : Tooltip(
+            excludeFromSemantics: true,
+            message: tooltip!,
+            child: semanticPill,
+          );
   }
 }
 
@@ -275,6 +277,10 @@ class ToolboxIconPillButton extends StatelessWidget {
     if (tooltip == null || tooltip!.isEmpty) {
       return button;
     }
-    return Tooltip(message: tooltip!, child: button);
+    return Tooltip(
+      excludeFromSemantics: true,
+      message: tooltip!,
+      child: button,
+    );
   }
 }

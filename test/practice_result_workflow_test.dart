@@ -14,6 +14,7 @@ import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/follow_along_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_notebook_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_review_page.dart';
+import 'package:vocabulary_sleep_app/src/ui/pages/practice_result_words_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/word_detail_page.dart';
 import 'test_support/practice_recovery_harness.dart';
@@ -33,6 +34,7 @@ void main() {
     List<AnswerQuality> qualities, {
     String id = 'source',
     List<String>? reasons,
+    String questionType = 'flashcard',
   }) async {
     await tester.runAsync(() async {
       final definition = PracticeRecoveryContext(
@@ -58,7 +60,10 @@ void main() {
             remembered: quality.isRemembered,
             quality: quality,
             createdAt: DateTime.now(),
-            questionType: 'flashcard',
+            questionType: questionType,
+            objectiveCorrect: questionType == 'flashcard'
+                ? null
+                : quality.isRemembered,
             weakReasonIds: quality.isRemembered
                 ? []
                 : [reasons?[i] ?? 'spelling'],
@@ -157,6 +162,99 @@ void main() {
     await h.disposeUi(tester);
   });
 
+  testWidgets('feedback-off results open the exact homograph on a later page', (
+    tester,
+  ) async {
+    final words = (await tester.runAsync(() async {
+      await h.database.importWordbook(
+        sourcePath: 'custom:result-first',
+        name: 'Money and travel',
+        entries: [
+          const WordEntryPayload(
+            word: 'bank',
+            primaryGloss: 'financial institution',
+            fields: [],
+          ),
+          for (var i = 1; i <= 16; i++)
+            WordEntryPayload(
+              word: 'entry $i',
+              primaryGloss: 'meaning $i',
+              fields: [],
+            ),
+        ],
+      );
+      await h.database.importWordbook(
+        sourcePath: 'custom:result-last',
+        name: 'River terms',
+        entries: const [
+          WordEntryPayload(
+            word: 'bank',
+            primaryGloss: 'land beside a river',
+            fields: [],
+          ),
+        ],
+      );
+      await h.state.init();
+      h.state.setUiLanguage('en');
+      return [
+        for (final path in ['custom:result-first', 'custom:result-last'])
+          ...h.database.getWords(
+            h.database
+                .getWordbooks()
+                .singleWhere((book) => book.path == path)
+                .id,
+          ),
+      ];
+    }))!;
+    await persist(
+      tester,
+      words,
+      List.filled(words.length, AnswerQuality.again),
+      questionType: 'meaning_choice',
+    );
+    final saved = (await tester.runAsync(
+      () => h.state.readPracticeRecovery('source'),
+    ))!;
+    tester.view.physicalSize = const Size(375, 667);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final receipts = h.sql.select('SELECT * FROM practice_answer_receipts');
+    final events = h.sql.select('SELECT * FROM word_memory_events');
+    await h.mount(tester, PracticeSessionPage.recovered(saved), textScale: 1.4);
+    final subset = find.text('Entries to strengthen');
+    await reveal(tester, subset);
+    await h.tap(tester, subset);
+    await h.tap(tester, find.text('Browse all 18 words'));
+    expect(find.byType(PracticeResultWordsPage), findsOneWidget);
+    expect(find.textContaining('financial institution'), findsOneWidget);
+    final next = find.text('Next page');
+    await reveal(tester, next);
+    await h.tap(tester, next);
+    expect(next, findsNothing);
+    expect(find.textContaining('financial institution'), findsNothing);
+    final river = find.widgetWithText(ListTile, 'bank');
+    expect(find.textContaining('River terms'), findsOneWidget);
+    await h.tap(tester, river);
+    final detail = tester.widget<WordDetailPage>(find.byType(WordDetailPage));
+    expect(detail.lockToInitialEntry, isTrue);
+    expect(detail.initialWord.stableIdentityKey, words.last.stableIdentityKey);
+    expect(detail.initialWord.displayMeaning, 'land beside a river');
+    expect(
+      find.textContaining('land beside a river', findRichText: true),
+      findsWidgets,
+    );
+    await h.drive(tester, tester.binding.handlePopRoute);
+    expect(river, findsOneWidget);
+    expect(find.text('Previous page'), findsOneWidget);
+    await h.drive(tester, tester.binding.handlePopRoute);
+    expect(find.text('Browse all 18 words'), findsOneWidget);
+    expect(h.sql.select('SELECT * FROM practice_answer_receipts'), receipts);
+    expect(h.sql.select('SELECT * FROM word_memory_events'), events);
+    expect(tester.takeException(), isNull);
+    await h.disposeUi(tester);
+  });
+
   testWidgets(
     'report to due and reason filtered notebook to review updates report',
     (tester) async {
@@ -173,8 +271,11 @@ void main() {
 
       h.state.updatePracticeSessionPreferences(showAnswerFeedbackDialog: false);
       await h.mount(tester, const PracticeReviewPage());
+      const scopeNote =
+          'Showing current notebook entries. The date range applies to the report.';
       await h.tap(tester, find.byKey(const ValueKey('practice-report-review')));
       expect(find.byType(PracticeNotebookPage), findsOneWidget);
+      expect(find.textContaining(scopeNote), findsOneWidget);
       await h.tap(tester, find.widgetWithText(ChoiceChip, 'Due now'));
       await h.tap(tester, find.widgetWithText(ChoiceChip, 'Spelling'));
       final start = find.byKey(const ValueKey('practice-notebook-start'));
@@ -210,10 +311,56 @@ void main() {
       await reveal(tester, historyCard);
       expect(h.state.practiceSessionHistory.length, 2);
       expect(find.text('Wrong notebook review'), findsOneWidget);
+      final spelling = find.byKey(
+        const ValueKey('practice-report-reason-spelling'),
+      );
+      await reveal(tester, spelling);
+      await h.tap(tester, spelling);
+      expect(find.textContaining(scopeNote), findsOneWidget);
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Spelling'))
+            .selected,
+        isTrue,
+      );
       expect(tester.takeException(), isNull);
       await h.disposeUi(tester);
     },
   );
+
+  testWidgets('specialized notebook practice uses the displayed reason subset', (
+    tester,
+  ) async {
+    await persist(
+      tester,
+      h.words,
+      [AnswerQuality.again, AnswerQuality.again],
+      reasons: ['spelling', 'meaning'],
+    );
+    await h.mount(tester, const PracticeNotebookPage());
+    await h.tap(tester, find.widgetWithText(ChoiceChip, 'Due now'));
+    await h.tap(tester, find.widgetWithText(ChoiceChip, 'Spelling'));
+    final guidance = find.text('Practice this difficulty');
+    await reveal(tester, guidance);
+    await h.tap(tester, guidance);
+    expect(
+      find.text(
+        'Spell from the meaning, compare the differences, then try again with the answer hidden.',
+      ),
+      findsOneWidget,
+    );
+    await h.tap(tester, find.text('Practice the 1 filtered words'));
+    final stage = tester.widget<PracticeSessionPage>(
+      find.byType(PracticeSessionPage),
+    );
+    expect(stage.words.map((word) => word.id), [h.words.first.id]);
+    expect(stage.initialQuestionType, PracticeQuestionType.spelling);
+    expect(
+      h.sql.select('SELECT * FROM practice_answer_receipts'),
+      hasLength(2),
+    );
+    await h.disposeUi(tester);
+  });
 
   for (final type in [
     PracticeQuestionType.meaningChoice,
@@ -406,7 +553,10 @@ void main() {
       );
       await h.mount(
         tester,
-        PracticeNotebookPage(initialReason: 'meaning', initialDueOnly: true),
+        const PracticeNotebookPage(
+          initialReason: 'meaning',
+          initialDueOnly: true,
+        ),
       );
       final bookFilter = find.byKey(const ValueKey('practice-notebook-book'));
       await reveal(tester, bookFilter);
@@ -551,6 +701,78 @@ void main() {
     expect(tester.takeException(), isNull);
     await h.disposeUi(tester);
   });
+
+  testWidgets(
+    'narrow spelling keeps a multiline prompt and input above the keyboard',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 667);
+      tester.view.devicePixelRatio = 1;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 180);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetViewInsets);
+      h.state.updatePracticeSessionPreferences(
+        defaultQuestionType: PracticeQuestionType.spelling,
+        showAnswerFeedbackDialog: false,
+      );
+      const meaning = 'Move\nforward\nslowly\nthen turn.';
+      final word = h.words.first.copyWith(
+        meaning: meaning,
+        primaryGloss: meaning,
+      );
+      await h.mount(
+        tester,
+        PracticeSessionPage(title: 'Keyboard', words: [word]),
+        textScale: 1.4,
+      );
+      final field = find.byKey(const ValueKey('practice-spelling-input'));
+      final scrollable = find.byType(Scrollable).first;
+      final position = tester.state<ScrollableState>(scrollable).position;
+      await h.drive(tester, () => position.jumpTo(position.minScrollExtent));
+      expect(find.text(meaning), findsOneWidget);
+      final inputBounds = tester.getRect(field);
+      expect(
+        field.hitTestable(),
+        findsOneWidget,
+        reason: 'Spelling input at $inputBounds should be in the viewport',
+      );
+      expect(
+        inputBounds.bottom,
+        lessThanOrEqualTo(tester.getRect(scrollable).bottom),
+      );
+      expect(tester.getSize(field).height, greaterThanOrEqualTo(48));
+      final i18n = AppI18n('en');
+      expect(
+        tester.getSemantics(field).getSemanticsData().hint,
+        i18n.t(
+          'inline.ui.pages.practice_session_page.type_the_correct_spelling_from_the_meaning_8184d0',
+        ),
+      );
+
+      final settings = find.byKey(
+        const ValueKey('practice-session-settings-toggle'),
+      );
+      await h.tap(tester, settings);
+      expect(find.widgetWithText(ChoiceChip, 'Spelling'), findsOneWidget);
+      await h.tap(tester, settings);
+      expect(field.hitTestable(), findsOneWidget);
+
+      await tester.enterText(field, word.word);
+      await h.drive(
+        tester,
+        () => tester.testTextInput.receiveAction(TextInputAction.done),
+      );
+      final next = find.widgetWithText(
+        FilledButton,
+        i18n.t('toolbox.breathing.continue_select'),
+      );
+      await reveal(tester, next);
+      await h.tap(tester, next);
+      expect(h.state.practiceSessionHistory.single.objectiveCorrect, 1);
+      expect(tester.takeException(), isNull);
+      await h.disposeUi(tester);
+    },
+  );
 
   for (final language in ['zh', 'en', 'ja', 'de', 'fr', 'es', 'ru']) {
     testWidgets(

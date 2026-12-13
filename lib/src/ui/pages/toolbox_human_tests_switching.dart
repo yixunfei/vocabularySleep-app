@@ -171,7 +171,10 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
     _sequence = sequence;
   }
 
+  final _boardKey = GlobalKey();
+
   void _start() {
+    _revealHumanBoard(_boardKey);
     _transitionTimer?.cancel();
     _stopwatch
       ..stop()
@@ -347,6 +350,8 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
           ],
         ),
         const SizedBox(height: 12),
+        _buildStage(context, i18n),
+        const SizedBox(height: 12),
         _HumanSettingsSection(
           title: i18n.t(
             'inline.ui.pages.toolbox_human_tests_switching.dual_task_settings_50b3e3',
@@ -356,8 +361,6 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
           ),
           child: _buildSettings(context, i18n),
         ),
-        const SizedBox(height: 12),
-        _HumanPanel(child: _buildStage(context, i18n)),
       ],
     );
   }
@@ -367,69 +370,8 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            SegmentedButton<_SwitchPace>(
-              segments: <ButtonSegment<_SwitchPace>>[
-                ButtonSegment<_SwitchPace>(
-                  value: _SwitchPace.alternateEveryRound,
-                  label: Text(
-                    i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_switching.every_round_975a59',
-                    ),
-                  ),
-                ),
-                ButtonSegment<_SwitchPace>(
-                  value: _SwitchPace.alternateEveryTwo,
-                  label: Text(
-                    i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_switching.every_2_a73243',
-                    ),
-                  ),
-                ),
-                ButtonSegment<_SwitchPace>(
-                  value: _SwitchPace.alternateEveryThree,
-                  label: Text(
-                    i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_switching.every_3_cfc779',
-                    ),
-                  ),
-                ),
-                ButtonSegment<_SwitchPace>(
-                  value: _SwitchPace.randomBlocks,
-                  label: Text(
-                    i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_switching.random_blocks_aaac4b',
-                    ),
-                  ),
-                ),
-              ],
-              selected: <_SwitchPace>{_pace},
-              onSelectionChanged: _running
-                  ? null
-                  : (values) => _setPace(values.first),
-            ),
-            _HumanActionButton(
-              label: _running
-                  ? i18n.t(
-                      'inline.ui.pages.practice_session_page.restart_8b7fcc',
-                    )
-                  : i18n.t('toolbox.breathing.start'),
-              icon: _running ? Icons.replay_rounded : Icons.play_arrow_rounded,
-              onPressed: _start,
-            ),
-            OutlinedButton.icon(
-              onPressed: _reset,
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text(i18n.t('appearanceReset')),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
         _HumanPanel(
+          key: _boardKey,
           padding: const EdgeInsets.all(18),
           child: Column(
             children: <Widget>[
@@ -564,6 +506,28 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            _HumanActionButton(
+              label: _running
+                  ? i18n.t(
+                      'inline.ui.pages.practice_session_page.restart_8b7fcc',
+                    )
+                  : i18n.t('toolbox.breathing.start'),
+              icon: _running ? Icons.replay_rounded : Icons.play_arrow_rounded,
+              onPressed: _start,
+            ),
+            OutlinedButton.icon(
+              onPressed: _reset,
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(i18n.t('appearanceReset')),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -572,6 +536,32 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final pace in _SwitchPace.values)
+              ChoiceChip(
+                label: Text(switch (pace) {
+                  _SwitchPace.alternateEveryRound => i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_switching.every_round_975a59',
+                  ),
+                  _SwitchPace.alternateEveryTwo => i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_switching.every_2_a73243',
+                  ),
+                  _SwitchPace.alternateEveryThree => i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_switching.every_3_cfc779',
+                  ),
+                  _SwitchPace.randomBlocks => i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_switching.random_blocks_aaac4b',
+                  ),
+                }),
+                selected: _pace == pace,
+                onSelected: _running ? null : (_) => _setPace(pace),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
         Text(i18n.t('inline.plan294.breathing.rounds_06b0afec')),
         Wrap(
           spacing: 8,
@@ -611,76 +601,74 @@ class _DualTaskSwitchCardState extends State<_DualTaskSwitchCard> {
     await showDialog<void>(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return _HumanDialog(
           title: Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_switching.dual_task_report_441a6c',
             ),
           ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _HumanMetricWrap(
-                  metrics: <(String, String)>[
-                    (
-                      i18n.t(
-                        'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                      ),
-                      '${(_accuracy * 100).round()}%',
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _HumanMetricWrap(
+                metrics: <(String, String)>[
+                  (
+                    i18n.t(
+                      'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
                     ),
-                    (
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_switching.switch_cost_cab5df',
-                      ),
-                      _switchCost == 0 ? '-' : _formatMilliseconds(_switchCost),
+                    '${(_accuracy * 100).round()}%',
+                  ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_switching.switch_cost_cab5df',
                     ),
-                    (
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_switching.switch_rounds_cb06ac',
-                      ),
-                      '$_switchRounds',
+                    _switchCost == 0 ? '-' : _formatMilliseconds(_switchCost),
+                  ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_switching.switch_rounds_cb06ac',
                     ),
-                    (
+                    '$_switchRounds',
+                  ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
+                    ),
+                    '$_bestStreak',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              _HumanPanel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
                       i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
+                        'inline.ui.pages.toolbox_human_tests_switching.repeat_average_10022d',
                       ),
-                      '$_bestStreak',
+                    ),
+                    Text(
+                      _avgRepeatMs == 0
+                          ? '-'
+                          : _formatMilliseconds(_avgRepeatMs),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      i18n.t(
+                        'inline.ui.pages.toolbox_human_tests_switching.switch_average_901bc9',
+                      ),
+                    ),
+                    Text(
+                      _avgSwitchMs == 0
+                          ? '-'
+                          : _formatMilliseconds(_avgSwitchMs),
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                _HumanPanel(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_switching.repeat_average_10022d',
-                        ),
-                      ),
-                      Text(
-                        _avgRepeatMs == 0
-                            ? '-'
-                            : _formatMilliseconds(_avgRepeatMs),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_switching.switch_average_901bc9',
-                        ),
-                      ),
-                      Text(
-                        _avgSwitchMs == 0
-                            ? '-'
-                            : _formatMilliseconds(_avgSwitchMs),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
           actions: <Widget>[
             TextButton(

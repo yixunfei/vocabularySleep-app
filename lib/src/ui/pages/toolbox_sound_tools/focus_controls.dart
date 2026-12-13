@@ -205,11 +205,13 @@ class _FocusInfoPill extends StatelessWidget {
             color: emphasized ? emphasisTone : colorScheme.onSurfaceVariant,
           ),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: emphasized ? emphasisTone : colorScheme.onSurface,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: emphasized ? emphasisTone : colorScheme.onSurface,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],

@@ -278,11 +278,21 @@ class PlaybackService {
     await _ttsService.stop();
   }
 
-  Future<void> speakText(String text, PlayConfig config) async {
+  Future<void> speakText(
+    String text,
+    PlayConfig config, {
+    bool requireLocalLanguage = false,
+    bool Function()? shouldStartLocal,
+  }) async {
     _ensureNotDisposed();
     final content = text.trim();
     if (content.isEmpty) return;
-    await _ttsService.speak(content, config.tts);
+    await _ttsService.speak(
+      content,
+      config.tts,
+      requireLocalLanguage: requireLocalLanguage,
+      shouldStartLocal: shouldStartLocal,
+    );
   }
 
   Future<void> dispose() async {

@@ -9,6 +9,7 @@ plugins {
 val isReleaseBuild = gradle.startParameter.taskNames.any { taskName ->
     taskName.contains("release", ignoreCase = true)
 }
+val lexiconAcceptance = providers.gradleProperty("lexiconAcceptance").orNull == "true"
 val releaseSigningProperties = Properties()
 val releaseSigningPropertiesFile = rootProject.file("key.properties")
 if (releaseSigningPropertiesFile.exists()) {
@@ -94,6 +95,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (lexiconAcceptance) {
+                applicationIdSuffix = ".lexiconacceptance"
+            }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

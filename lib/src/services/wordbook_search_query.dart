@@ -1,5 +1,8 @@
 import '../utils/search_text_normalizer.dart' as search_text;
 
+const referencedWordbookScope =
+    'id IN (SELECT word_id FROM v2_wordbook_scope WHERE wordbook_id = ?)';
+
 class WordbookSearchSqlPlan {
   const WordbookSearchSqlPlan({
     required this.whereClause,
@@ -16,11 +19,16 @@ WordbookSearchSqlPlan buildWordbookSearchSqlPlan({
   required int wordbookId,
   required String query,
   required String mode,
+  bool referencedCollection = false,
+  String? readScope,
 }) {
+  final scope =
+      readScope ??
+      (referencedCollection ? referencedWordbookScope : 'wordbook_id = ?');
   final normalizedQuery = search_text.normalizeSearchText(query);
   if (normalizedQuery.isEmpty) {
     return WordbookSearchSqlPlan(
-      whereClause: 'wordbook_id = ?',
+      whereClause: scope,
       parameters: <Object?>[wordbookId],
     );
   }
@@ -33,17 +41,17 @@ WordbookSearchSqlPlan buildWordbookSearchSqlPlan({
   return switch (mode.trim()) {
     'word' => WordbookSearchSqlPlan(
       wordOnly: true,
-      whereClause: 'wordbook_id = ? AND search_word LIKE ?',
+      whereClause: '$scope AND search_word LIKE ?',
       parameters: <Object?>[wordbookId, likeQuery],
     ),
     'meaning' => WordbookSearchSqlPlan(
       whereClause:
-          'wordbook_id = ? AND (COALESCE(search_meaning, \'\') LIKE ? OR COALESCE(search_details, \'\') LIKE ?)',
+          '$scope AND (COALESCE(search_meaning, \'\') LIKE ? OR COALESCE(search_details, \'\') LIKE ?)',
       parameters: <Object?>[wordbookId, likeQuery, likeQuery],
     ),
     'fuzzy' => WordbookSearchSqlPlan(
       whereClause:
-          'wordbook_id = ? AND (search_word_compact LIKE ? OR COALESCE(search_details_compact, \'\') LIKE ?)',
+          '$scope AND (search_word_compact LIKE ? OR COALESCE(search_details_compact, \'\') LIKE ?)',
       parameters: <Object?>[
         wordbookId,
         resolvedFuzzyPattern,
@@ -52,7 +60,7 @@ WordbookSearchSqlPlan buildWordbookSearchSqlPlan({
     ),
     _ => WordbookSearchSqlPlan(
       whereClause:
-          'wordbook_id = ? AND (search_word LIKE ? OR COALESCE(search_meaning, \'\') LIKE ? OR COALESCE(search_details, \'\') LIKE ?)',
+          '$scope AND (search_word LIKE ? OR COALESCE(search_meaning, \'\') LIKE ? OR COALESCE(search_details, \'\') LIKE ?)',
       parameters: <Object?>[wordbookId, likeQuery, likeQuery, likeQuery],
     ),
   };

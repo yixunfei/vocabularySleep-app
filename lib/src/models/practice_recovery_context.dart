@@ -4,6 +4,7 @@ import 'practice_question_type.dart';
 import 'practice_session_limits.dart';
 import 'settings_dto.dart';
 import 'word_entry.dart';
+import 'lexicon_practice_content_snapshot_v2.dart';
 
 /// Immutable definition: persisted once, independent of the current wordbook.
 final class PracticeRecoveryContext {
@@ -18,7 +19,8 @@ final class PracticeRecoveryContext {
     this.rotationSourceCount,
     this.rotationBatchSize,
     this.rotationCursorAdvance,
-  }) : definition = jsonEncode({
+  }) : contentSnapshot = null,
+       definition = jsonEncode({
          'format': 2,
          'sessionId': sessionId,
          'title': title.trim(),
@@ -61,7 +63,42 @@ final class PracticeRecoveryContext {
       rotationSource = data['rotationSource'] as String?,
       rotationSourceCount = data['rotationSourceCount'] as int?,
       rotationBatchSize = data['rotationBatchSize'] as int?,
-      rotationCursorAdvance = data['rotationCursorAdvance'] as int?;
+      rotationCursorAdvance = data['rotationCursorAdvance'] as int?,
+      contentSnapshot = data['format'] == 3
+          ? LexiconPracticeContentSnapshotV2.fromJson(data['contentSnapshot'])
+          : null;
+
+  factory PracticeRecoveryContext.pinned({
+    required String sessionId,
+    required String title,
+    required LexiconPracticeContentSnapshotV2 contentSnapshot,
+    String? subtitle,
+    bool shuffled = false,
+    String? rotationKey,
+    String? rotationSource,
+    int? rotationSourceCount,
+    int? rotationBatchSize,
+    int? rotationCursorAdvance,
+  }) => PracticeRecoveryContext.fromDefinition(
+    jsonEncode({
+      'format': 3,
+      'sessionId': sessionId,
+      'title': title.trim(),
+      'subtitle': subtitle,
+      'shuffled': shuffled,
+      'sourceKind': rotationSource == null
+          ? 'explicit_queue'
+          : 'rotation_scope',
+      'rotationKey': rotationKey,
+      'rotationSource': rotationSource,
+      'rotationSourceCount': rotationSourceCount,
+      'rotationBatchSize': rotationBatchSize,
+      'rotationCursorAdvance': rotationCursorAdvance,
+      // For explicit queues this is the launch context, not all source books.
+      'wordbookIds': [contentSnapshot.wordbookId],
+      'contentSnapshot': contentSnapshot.toJson(),
+    }),
+  );
 
   factory PracticeRecoveryContext.fromDefinition(String raw) =>
       PracticeRecoveryContext._restored(validateDefinition(raw), raw);
@@ -74,13 +111,14 @@ final class PracticeRecoveryContext {
   final String? rotationSource;
   final int? rotationSourceCount, rotationBatchSize, rotationCursorAdvance;
   final String definition;
+  final LexiconPracticeContentSnapshotV2? contentSnapshot;
 
   static Map<String, dynamic> validateDefinition(String raw) {
     if (utf8.encode(raw).length > maxPracticeRecoveryDefinitionBytes) {
       throw const FormatException('Recovery definition too large');
     }
     final data = (jsonDecode(raw) as Map).cast<String, dynamic>();
-    if (data['format'] != 2 ||
+    if (![2, 3].contains(data['format']) ||
         data['sessionId'] is! String ||
         (data['sessionId'] as String).isEmpty ||
         (data['sessionId'] as String).length > 256 ||
@@ -91,6 +129,41 @@ final class PracticeRecoveryContext {
         data['wordbookIds'] is! List) {
       throw const FormatException('Invalid recovery definition');
     }
+    if (data['format'] == 3) {
+      const keys = {
+        'format',
+        'sessionId',
+        'title',
+        'subtitle',
+        'shuffled',
+        'sourceKind',
+        'rotationKey',
+        'rotationSource',
+        'rotationSourceCount',
+        'rotationBatchSize',
+        'rotationCursorAdvance',
+        'wordbookIds',
+        'contentSnapshot',
+      };
+      final snapshot = LexiconPracticeContentSnapshotV2.fromJson(
+        data['contentSnapshot'],
+      );
+      if (data.length != keys.length ||
+          !data.keys.toSet().containsAll(keys) ||
+          utf8.encode(raw).length > 16384 ||
+          data.containsKey('queue') ||
+          jsonEncode(data['wordbookIds']) !=
+              jsonEncode([snapshot.wordbookId])) {
+        throw const FormatException('Pinned recovery scope mismatch');
+      }
+    } else {
+      _validateLegacyQueue(data);
+    }
+    _validateRotation(data);
+    return data;
+  }
+
+  static void _validateLegacyQueue(Map<String, dynamic> data) {
     final queue = data['queue'] as List;
     if (queue.isEmpty || queue.length > maxPracticeSessionWords) {
       throw const FormatException('Invalid recovery queue');
@@ -121,6 +194,9 @@ final class PracticeRecoveryContext {
     if (jsonEncode(books) != jsonEncode(data['wordbookIds'])) {
       throw const FormatException('Recovery scope mismatch');
     }
+  }
+
+  static void _validateRotation(Map<String, dynamic> data) {
     for (final key in ['subtitle', 'rotationKey', 'rotationSource']) {
       if (data[key] != null &&
           (data[key] is! String || (data[key] as String).length > 2048)) {
@@ -142,7 +218,6 @@ final class PracticeRecoveryContext {
         throw const FormatException('Invalid rotation context');
       }
     }
-    return data;
   }
 
   static bool matches(Map entry, WordEntry word) =>

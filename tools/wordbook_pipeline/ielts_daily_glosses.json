@@ -1,0 +1,57 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "enjoy fresh air": [
+      "享受新鲜空气",
+      "https://www.cdc.gov/respiratory-viruses/prevention/air-quality.html"
+    ],
+    "pollute water": [
+      "污染水体",
+      "https://www.epa.gov/caddis/unspecified-toxic-chemicals"
+    ],
+    "inhale air": [
+      "吸入空气",
+      "https://dictionary.cambridge.org/dictionary/english/inhale"
+    ],
+    "solve the pollution problem": [
+      "解决污染问题",
+      "https://dictionary.cambridge.org/dictionary/english/solve"
+    ],
+    "poisonous chemicals": [
+      "有毒化学物质",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100GIOY.TXT"
+    ],
+    "spoil children": [
+      "溺爱孩子",
+      "https://dictionary.cambridge.org/dictionary/learner-english/spoil"
+    ],
+    "discipline the children": [
+      "管教孩子",
+      "https://dictionary.cambridge.org/us/dictionary/english/discipline"
+    ],
+    "be respected by others": [
+      "受到他人尊重",
+      "https://dictionary.cambridge.org/dictionary/english/respect"
+    ],
+    "have some privileges": [
+      "享有一些特权",
+      "https://dictionary.cambridge.org/dictionary/english/privilege"
+    ],
+    "lose freedom": [
+      "失去自由",
+      "https://dictionary.cambridge.org/us/dictionary/english/freedom"
+    ],
+    "lose privacy": [
+      "失去隐私",
+      "https://dictionary.cambridge.org/dictionary/english/privacy"
+    ],
+    "send emails": [
+      "发送电子邮件",
+      "https://dictionary.cambridge.org/dictionary/english/send"
+    ],
+    "write letters": [
+      "写信",
+      "https://dictionary.cambridge.org/dictionary/english/letter"
+    ]
+  }
+}

@@ -1,37 +1,18 @@
 part of 'toolbox_human_tests.dart';
 
-class JoystickHandEyeCoordinationTestPage extends StatelessWidget {
+class JoystickHandEyeCoordinationTestPage extends StatefulWidget {
   const JoystickHandEyeCoordinationTestPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    return _HumanTestScaffold(
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.joystick_coordination_128f3b',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.move_a_crosshair_with_a_virtual_joystick_like_a_mobile_g_bd435e',
-      ),
-      accent: const Color(0xFF8A6849),
-      icon: Icons.gamepad_rounded,
-      status: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.next_start_steer_and_fire_4a7f0d',
-      ),
-      child: const _JoystickHandEyeCard(),
-    );
-  }
+  State<JoystickHandEyeCoordinationTestPage> createState() =>
+      _JoystickHandEyeCardState();
 }
 
-class _JoystickHandEyeCard extends StatefulWidget {
-  const _JoystickHandEyeCard();
+class _JoystickHandEyeCardState
+    extends State<JoystickHandEyeCoordinationTestPage>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  bool _openingFullscreen = false;
 
-  @override
-  State<_JoystickHandEyeCard> createState() => _JoystickHandEyeCardState();
-}
-
-class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
-    with SingleTickerProviderStateMixin {
   static const Color _accent = Color(0xFF8A6849);
 
   final math.Random _random = math.Random();
@@ -54,6 +35,7 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
   Duration? _lastTick;
   int _token = 0;
   bool _reportDialogOpen = false;
+  _JoystickCompletionReportDialog? _lastReport;
   bool _fullscreenMotionActive = false;
 
   _JoystickTestMode _mode = _JoystickTestMode.timed;
@@ -108,6 +90,7 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _durationController = TextEditingController(text: '$_durationSeconds');
     _targetGoalController = TextEditingController(text: '$_targetGoal');
     _crosshairSpeedController = TextEditingController(
@@ -140,6 +123,7 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _token += 1;
     _spawnTimer?.cancel();
     _sessionTimer?.cancel();
@@ -162,11 +146,34 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
   }
 
   void _updateView(VoidCallback fn) {
-    setState(fn);
+    if (_fullscreenMotionActive) {
+      fn();
+    } else {
+      setState(fn);
+    }
     _notifyView();
   }
 
+  bool get _needsMotion =>
+      _running &&
+      (_joystickVector != Offset.zero ||
+          (_targetActive &&
+              (_targetMovementEnabled || _distractors.isNotEmpty)));
+
+  void _syncInlineMotion() {
+    if (_fullscreenMotionActive) return;
+    if (_needsMotion && !_motionController.isAnimating) {
+      _lastTick = Duration.zero;
+      _motionController.repeat();
+    } else if (!_needsMotion && _motionController.isAnimating) {
+      _motionController.stop();
+    }
+  }
+
+  final _boardKey = GlobalKey();
+
   void _start() {
+    if (!_fullscreenMotionActive) _revealHumanBoard(_boardKey);
     _token += 1;
     _spawnTimer?.cancel();
     _sessionTimer?.cancel();
@@ -181,6 +188,7 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
     _updateView(() {
       _running = true;
       _done = false;
+      _lastReport = null;
       _targetActive = false;
       _waitingTarget = false;
       _remainingTenths = _durationSeconds * 10;
@@ -193,22 +201,21 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
       _hitReactions.clear();
     });
     _lastTick = null;
-    if (!_fullscreenMotionActive) {
-      _motionController.repeat();
-    }
     if (_mode == _JoystickTestMode.timed) {
-      _sessionTimer = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      _sessionTimer = Timer.periodic(const Duration(milliseconds: 100), (
+        timer,
+      ) {
         if (!mounted || !_running) {
           return;
         }
-        final left = math.max(
-          0,
-          _durationSeconds * 10 -
-              (_sessionStopwatch.elapsedMilliseconds / 100).floor(),
+        final elapsed = math.max<int>(
+          timer.tick,
+          _sessionStopwatch.elapsedMilliseconds ~/ 100,
         );
+        final left = _durationSeconds * 10 - elapsed;
         if (left <= 0) {
           _finish();
-        } else {
+        } else if (_remainingTenths != left) {
           _updateView(() => _remainingTenths = left);
         }
       });
@@ -235,10 +242,13 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
       _joystickVector = Offset.zero;
       _distractors = const <_HandEyeDistractorTarget>[];
       if (_mode == _JoystickTestMode.timed) {
-        _remainingTenths = 0;
+        _remainingTenths = math.max(
+          0,
+          _durationSeconds * 10 - _sessionStopwatch.elapsedMilliseconds ~/ 100,
+        );
       }
     });
-    _showCompletionReport();
+    _showJoystickReport();
   }
 
   void _reset() {
@@ -256,6 +266,7 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
     _updateView(() {
       _running = false;
       _done = false;
+      _lastReport = null;
       _targetActive = false;
       _waitingTarget = false;
       _remainingTenths = _durationSeconds * 10;
@@ -284,6 +295,7 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
       _waitingTarget = true;
       _distractors = const <_HandEyeDistractorTarget>[];
     });
+    _syncInlineMotion();
     _spawnTimer = Timer(Duration(milliseconds: 260 + _random.nextInt(980)), () {
       if (!mounted || token != _token || !_running) {
         return;
@@ -336,17 +348,15 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
         targetEnd: end,
       );
     });
+    _syncInlineMotion();
   }
 
   double _targetEdgeFraction() {
-    if (!_fullscreenMotionActive) {
-      return (_targetDiameter / 320).clamp(0.07, 0.18).toDouble();
-    }
     final shortest = math.max(
       1.0,
       math.min(_stageSize.width, _stageSize.height),
     );
-    return ((_targetDiameter / 2 + 18) / shortest).clamp(0.06, 0.22).toDouble();
+    return ((_targetDiameter / 2 + 18) / shortest).clamp(0.06, 0.46).toDouble();
   }
 
   Offset _nearbyNormalizedPoint(Offset origin, double radius, double edge) {
@@ -431,8 +441,11 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
     if (previous == null) {
       return;
     }
-    final dt = (elapsed - previous).inMicroseconds / 1000000.0;
-    if (dt <= 0) {
+    final dt = math.min(.08, (elapsed - previous).inMicroseconds / 1000000.0);
+    if (dt <= 0 ||
+        (_joystickVector == Offset.zero &&
+            !_targetMovementEnabled &&
+            !_distractorEnabled)) {
       return;
     }
     final shortest = math.max(
@@ -443,17 +456,15 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
     final pixelsPerSecond = shortest * (0.42 + _crosshairSpeed * 0.42);
     final dx = input.dx * pixelsPerSecond * dt / _stageSize.width;
     final dy = input.dy * pixelsPerSecond * dt / _stageSize.height;
-    _updateView(() {
-      if (_joystickVector.distance > 0.001) {
-        _crosshair = Offset(
-          (_crosshair.dx + dx).clamp(0.04, 0.96),
-          (_crosshair.dy + dy).clamp(0.06, 0.94),
-        );
-      }
-      if (_running) {
-        _advanceMovingTarget(dt);
-      }
-    });
+    // The stage listens to the frame signal independently of the settings.
+    if (input != Offset.zero) {
+      _crosshair = Offset(
+        (_crosshair.dx + dx).clamp(0.04, 0.96),
+        (_crosshair.dy + dy).clamp(0.06, 0.94),
+      );
+    }
+    if (_running) _advanceMovingTarget(dt);
+    _notifyView();
   }
 
   void _activateFullscreenMotionDriver() {
@@ -464,9 +475,13 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
 
   void _deactivateFullscreenMotionDriver() {
     _fullscreenMotionActive = false;
+    _joystickVector = Offset.zero;
     _lastTick = null;
-    if (_running && mounted) {
-      _motionController.repeat();
+    if (mounted) {
+      _syncInlineMotion();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
     }
   }
 
@@ -513,7 +528,10 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
   }
 
   void _fire() {
-    if (!_running) {
+    if (!_running) return;
+    if (_mode == _JoystickTestMode.timed &&
+        _sessionStopwatch.elapsed >= Duration(seconds: _durationSeconds)) {
+      _finish();
       return;
     }
     if (!_targetActive) {
@@ -594,7 +612,9 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
   }
 
   void _setJoystickVector(Offset value) {
+    if (value == _joystickVector) return;
     _updateView(() => _joystickVector = value);
+    _syncInlineMotion();
   }
 
   void _setTargetDiameter(double value) {
@@ -662,21 +682,31 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
     apply((parsed / scale).clamp(min, max).toDouble());
   }
 
-  Future<void> _openFullscreen() async {
-    await _enterHumanTestLandscapeFullscreen();
-    if (!mounted) {
-      await _exitHumanTestFullscreen();
-      return;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      if (_running) _finish();
     }
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        fullscreenDialog: true,
-        builder: (_) => _JoystickFullscreenView(state: this),
-      ),
-    );
-    await _exitHumanTestFullscreen();
-    if (mounted) {
-      _updateView(() {});
+  }
+
+  Future<void> _openFullscreen() async {
+    if (_openingFullscreen) return;
+    _openingFullscreen = true;
+    FocusScope.of(context).unfocus();
+    try {
+      await _enterHumanTestLandscapeFullscreen();
+      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          fullscreenDialog: true,
+          builder: (_) => _JoystickFullscreenView(state: this),
+        ),
+      );
+    } finally {
+      await _exitHumanTestFullscreen();
+      _openingFullscreen = false;
+      if (mounted) _updateView(() {});
     }
   }
 
@@ -715,35 +745,30 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
     );
   }
 
-  void _showCompletionReport() {
-    _showJoystickReport();
-  }
-
   void _showJoystickReport() {
-    if (!mounted || _reportDialogOpen) {
+    if (!mounted || !_done || _reportDialogOpen) {
       return;
     }
+    final report = _lastReport ??= _JoystickCompletionReportDialog(
+      mode: _mode,
+      durationSeconds: _durationSeconds,
+      elapsed: _sessionStopwatch.elapsed,
+      targetGoal: _targetGoal,
+      hits: _hits,
+      shotsOff: _shotsOff,
+      falseTargetShots: _falseTargetShots,
+      reactions: List<Duration>.unmodifiable(_hitReactions),
+      targetDiameter: _targetDiameter,
+      targetMovementEnabled: _targetMovementEnabled,
+      accent: _accent,
+    );
     _reportDialogOpen = true;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) {
+      if (!mounted || !_done || _lastReport != report) {
         _reportDialogOpen = false;
         return;
       }
-      await showDialog<void>(
-        context: context,
-        builder: (_) => _JoystickCompletionReportDialog(
-          mode: _mode,
-          durationSeconds: _durationSeconds,
-          targetGoal: _targetGoal,
-          hits: _hits,
-          shotsOff: _shotsOff,
-          falseTargetShots: _falseTargetShots,
-          reactions: List<Duration>.unmodifiable(_hitReactions),
-          targetDiameter: _targetDiameter,
-          targetMovementEnabled: _targetMovementEnabled,
-          accent: _accent,
-        ),
-      );
+      await showDialog<void>(context: context, builder: (_) => report);
       _reportDialogOpen = false;
     });
   }
@@ -793,6 +818,26 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
+    return _HumanTestScaffold(
+      title: i18n.t(
+        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.joystick_coordination_128f3b',
+      ),
+      subtitle: i18n.t(
+        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.move_a_crosshair_with_a_virtual_joystick_like_a_mobile_g_bd435e',
+      ),
+      accent: const Color(0xFF8A6849),
+      icon: Icons.gamepad_rounded,
+      status: i18n.t(
+        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.next_start_steer_and_fire_4a7f0d',
+      ),
+      openFullscreen: _openFullscreen,
+      fullscreenKey: const ValueKey('joystick_hand_eye_fullscreen_button'),
+      child: _buildGame(context),
+    );
+  }
+
+  Widget _buildGame(BuildContext context) {
+    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
     final averageReaction = _averageReaction;
     final accuracy = _shots == 0 ? null : _hits / _shots * 100;
     final progress = _mode == _JoystickTestMode.timed
@@ -836,6 +881,24 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
           ],
         ),
         const SizedBox(height: 12),
+        _HumanPanel(
+          key: _boardKey,
+          padding: EdgeInsets.zero,
+          child: _JoystickPlayStage(
+            state: this,
+            heightForConstraints: (constraints) =>
+                math.min(380, constraints.maxWidth * 0.76),
+          ),
+        ),
+        const SizedBox(height: 12),
+        _JoystickControlDeck(state: this, fullscreen: false),
+        if (_done)
+          OutlinedButton.icon(
+            onPressed: _showJoystickReport,
+            icon: const Icon(Icons.assessment_outlined),
+            label: Text(i18n.t('toolbox.sleep.assist.reportCard')),
+          ),
+        const SizedBox(height: 12),
         _HumanSettingsSection(
           title: i18n.t(
             'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.joystick_settings_00005b',
@@ -865,27 +928,6 @@ class _JoystickHandEyeCardState extends State<_JoystickHandEyeCard>
           ),
           child: _buildJoystickDistractorSettings(i18n),
         ),
-        const SizedBox(height: 12),
-        _HumanPanel(
-          padding: EdgeInsets.zero,
-          child: _JoystickPlayStage(
-            state: this,
-            heightForConstraints: (constraints) =>
-                math.min(380, constraints.maxWidth * 0.76),
-          ),
-        ),
-        const SizedBox(height: 12),
-        _JoystickControlDeck(state: this, fullscreen: false),
-        const SizedBox(height: 10),
-        if (_showJoystickHandEyeFullscreenEntry)
-          OutlinedButton.icon(
-            key: const ValueKey<String>('joystick_hand_eye_fullscreen_button'),
-            onPressed: _openFullscreen,
-            icon: const Icon(Icons.fullscreen_rounded),
-            label: Text(
-              i18n.t('inline.plan295.daily_choice.fullscreen.d9ff7c0308b7'),
-            ),
-          ),
         if (_hitReactions.isNotEmpty) ...<Widget>[
           const SizedBox(height: 12),
           _JoystickResultPanel(reactions: _hitReactions, accent: _accent),

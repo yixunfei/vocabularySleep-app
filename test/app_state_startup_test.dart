@@ -22,7 +22,12 @@ class _PendingPreviewPlayback extends TrackingPlaybackService {
   final pending = <Completer<void>>[];
 
   @override
-  Future<void> speakText(String text, PlayConfig config) {
+  Future<void> speakText(
+    String text,
+    PlayConfig config, {
+    bool requireLocalLanguage = false,
+    bool Function()? shouldStartLocal,
+  }) {
     speakTextTexts.add(text);
     speakTextConfigs.add(config);
     final completion = Completer<void>();

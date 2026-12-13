@@ -11,6 +11,7 @@ import '../../services/asr_service.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../ui_copy.dart';
+import '../widgets/study_speech_guide.dart';
 
 part 'follow_along_page_scoring.dart';
 
@@ -417,6 +418,17 @@ class _FollowAlongPageState extends ConsumerState<FollowAlongPage> {
                     onPressed: _playReference,
                     icon: const Icon(Icons.volume_up_outlined),
                     label: Text(i18n.t('playPronunciation')),
+                  ),
+                  TextButton(
+                    onPressed: _isRecording || _isProcessing
+                        ? null
+                        : () => showStudySpeechGuide(
+                            context,
+                            i18n,
+                            widget.word,
+                            replay: _state.replayStudySpeech,
+                          ),
+                    child: Text(i18n.t('ai.speech.guide')),
                   ),
                   const SizedBox(height: 16),
                   Center(

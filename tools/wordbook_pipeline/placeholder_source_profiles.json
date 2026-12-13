@@ -1,0 +1,68 @@
+{
+  "profiles": [
+    {
+      "path": "1.全国各大教材版本中小学同步/人教版/人教版一年级起点三年级下.xlsx",
+      "git_blob_sha1": "065663774f6925604a6d2a745df0531ee3d30fc5",
+      "sha256": "6cdfd42758ffb104a8ea85a65b67fb3dfec30b8491054fb503136f119dcfb87d",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!41": {
+            "action": "correct_placeholder_gloss",
+            "before_sha256": "7f9c690883b747ec929de1c64c4d0c518f6921e032b4289ae705cb881f9c2437",
+            "column": 4,
+            "meaning": "制作一架模型飞机",
+            "reference": "https://github.com/lilinji/English/blob/6996d60339f21501efb7796a959165e083b5a7f5/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5/%E4%BA%BA%E6%95%99%E7%89%88/%E4%BA%BA%E6%95%99%E7%89%88%E4%B8%80%E5%B9%B4%E7%BA%A7%E8%B5%B7%E7%82%B9%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8B.xlsx"
+          },
+          "Sheet1!62": {
+            "action": "correct_placeholder_gloss",
+            "before_sha256": "e4634cb16589090894a8cf8ff5ad143d70874f9480291859d85949d621b0a083",
+            "column": 4,
+            "meaning": "遛狗",
+            "reference": "https://github.com/lilinji/English/blob/6996d60339f21501efb7796a959165e083b5a7f5/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5/%E4%BA%BA%E6%95%99%E7%89%88/%E4%BA%BA%E6%95%99%E7%89%88%E4%B8%80%E5%B9%B4%E7%BA%A7%E8%B5%B7%E7%82%B9%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8B.xlsx"
+          },
+          "Sheet1!63": {
+            "action": "correct_placeholder_gloss",
+            "before_sha256": "feea9249d88c197d9d1475297de1aaa0d302223fe09c7d3d46859c9afebe9e6a",
+            "column": 4,
+            "meaning": "给植物浇水",
+            "reference": "https://github.com/lilinji/English/blob/6996d60339f21501efb7796a959165e083b5a7f5/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5/%E4%BA%BA%E6%95%99%E7%89%88/%E4%BA%BA%E6%95%99%E7%89%88%E4%B8%80%E5%B9%B4%E7%BA%A7%E8%B5%B7%E7%82%B9%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8B.xlsx"
+          },
+          "Sheet1!64": {
+            "action": "correct_placeholder_gloss",
+            "before_sha256": "240ba95fdf1590aab32c2c616004017fcf0f92945cd4634af77b096a4a92fac8",
+            "column": 4,
+            "meaning": "打扫房间",
+            "reference": "https://github.com/lilinji/English/blob/6996d60339f21501efb7796a959165e083b5a7f5/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5/%E4%BA%BA%E6%95%99%E7%89%88/%E4%BA%BA%E6%95%99%E7%89%88%E4%B8%80%E5%B9%B4%E7%BA%A7%E8%B5%B7%E7%82%B9%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8B.xlsx"
+          },
+          "Sheet1!65": {
+            "action": "correct_placeholder_gloss",
+            "before_sha256": "d7a8687f1bc25d9aebd5a7e29657d92fcdb1a65a662162eac646571811f61cee",
+            "column": 4,
+            "meaning": "听音乐",
+            "reference": "https://github.com/lilinji/English/blob/6996d60339f21501efb7796a959165e083b5a7f5/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5/%E4%BA%BA%E6%95%99%E7%89%88/%E4%BA%BA%E6%95%99%E7%89%88%E4%B8%80%E5%B9%B4%E7%BA%A7%E8%B5%B7%E7%82%B9%E4%B8%89%E5%B9%B4%E7%BA%A7%E4%B8%8B.xlsx"
+          }
+        },
+        "sha256": "6cdfd42758ffb104a8ea85a65b67fb3dfec30b8491054fb503136f119dcfb87d"
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/人教版/人教版一年级起点二年级下.xlsx",
+      "git_blob_sha1": "06db40638b99b8b984caa95b973ec38b515b5ee9",
+      "sha256": "ad45b0e0c398f7e5e3f353b3d78e06539f9d571d7112c7e47dc5dabc1ad50561",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "rows": {
+          "Sheet1!5": {
+            "action": "correct_placeholder_gloss",
+            "before_sha256": "7f9c690883b747ec929de1c64c4d0c518f6921e032b4289ae705cb881f9c2437",
+            "column": 4,
+            "meaning": "制作一架模型飞机",
+            "reference": "https://github.com/lilinji/English/blob/6996d60339f21501efb7796a959165e083b5a7f5/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5/%E4%BA%BA%E6%95%99%E7%89%88/%E4%BA%BA%E6%95%99%E7%89%88%E4%B8%80%E5%B9%B4%E7%BA%A7%E8%B5%B7%E7%82%B9%E4%BA%8C%E5%B9%B4%E7%BA%A7%E4%B8%8B.xlsx"
+          }
+        },
+        "sha256": "ad45b0e0c398f7e5e3f353b3d78e06539f9d571d7112c7e47dc5dabc1ad50561"
+      }
+    }
+  ]
+}

@@ -44,6 +44,7 @@ class PlaybackStore {
   List<WordEntry> playingScopeWords = <WordEntry>[];
   int playingScopeIndex = 0;
   int playSessionId = 0;
+  int pauseRevision = 0;
   bool playbackScopeRestarting = false;
   int? queuedPlaybackScopeTarget;
   int wordbookPlaybackSyncToken = 0;

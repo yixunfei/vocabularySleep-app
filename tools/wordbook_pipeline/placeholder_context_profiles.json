@@ -1,0 +1,747 @@
+{
+  "profiles": [
+    {
+      "path": "5.考研/2014考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "cf5eae52252270ffc2cc0c6ee9d54e29aa1b6e47",
+      "sha256": "15f9b02b640a573e322df5b0224f59029087e1e75bbe0e0b998f67351c4d3ab9",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "15f9b02b640a573e322df5b0224f59029087e1e75bbe0e0b998f67351c4d3ab9",
+        "rows": {
+          "Sheet1!4529": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2015考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "e8b9fea2dd00e434b9aa429e528519c39e3230cc",
+      "sha256": "7a8eda25ebb9532902c169d32fd7f350cb05ef40cb9a7ac582a1eaaac6f73288",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "7a8eda25ebb9532902c169d32fd7f350cb05ef40cb9a7ac582a1eaaac6f73288",
+        "rows": {
+          "Sheet1!4527": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2016恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "43fa8b0c3972c3a77a6db7824aa83193c167ec4a",
+      "sha256": "6b4ece9a73ac491a5bd88c63e0a1f38762d82e534c039f7b40bdb6ec3c278da2",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "6b4ece9a73ac491a5bd88c63e0a1f38762d82e534c039f7b40bdb6ec3c278da2",
+        "rows": {
+          "Sheet1!387": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!832": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!846": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1136": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1476": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1618": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1619": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1729": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1730": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1795": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1861": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2205": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2016老蒋讲词汇考研英语（二）.xlsx",
+      "git_blob_sha1": "0877b386058f7f4e4aac6730977009c4d09089c5",
+      "sha256": "c56e4805a63555763919d693b23c869d156c1ddf023aaecb0465146ebfd8d19b",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "c56e4805a63555763919d693b23c869d156c1ddf023aaecb0465146ebfd8d19b",
+        "rows": {
+          "Sheet1!2798": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2016考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "dac03632f7cd999c24fa8ace8866859bf37eb214",
+      "sha256": "1891ae4a6a58b1ecad232746476c212cf309f09d7ff21f321caec350d22ac5f4",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "1891ae4a6a58b1ecad232746476c212cf309f09d7ff21f321caec350d22ac5f4",
+        "rows": {
+          "Sheet1!4528": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2017考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "1cf886f30ab3944e03ec9710a4223faec1ad645e",
+      "sha256": "279a00965a7358f359da4750cacd46a30c0cf3fb22fdb811956c349367537155",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "279a00965a7358f359da4750cacd46a30c0cf3fb22fdb811956c349367537155",
+        "rows": {
+          "Sheet1!4527": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2018恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "666f3854e32d94eb08c831d828cea8e1630d25ce",
+      "sha256": "0f8019e5d619d608e50759619cbfa9eff70c19a53245cfb470f0a9a15693ea1c",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "0f8019e5d619d608e50759619cbfa9eff70c19a53245cfb470f0a9a15693ea1c",
+        "rows": {
+          "Sheet1!390": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!836": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!850": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1139": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1480": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1622": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1623": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1732": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1733": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1798": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1864": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2203": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2018恋练有词考研高分锦囊.xlsx",
+      "git_blob_sha1": "256ed4646f52fe6ede545c12e6ada52b0413c940",
+      "sha256": "33c67cf4439a45aff165b84587760f3c83a58b1e206607b406b69bc67561745e",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "33c67cf4439a45aff165b84587760f3c83a58b1e206607b406b69bc67561745e",
+        "rows": {
+          "Sheet1!48": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!119": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!124": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!170": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!173": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!176": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!188": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!193": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!198": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!221": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!226": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2018考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "6fdce7a5c084c7c41574e1cdce20642cdd684c98",
+      "sha256": "39a58c31ec6ac2e27a9e3521fe5896e8eada736245b1847032b45b8e4ee6a518",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "39a58c31ec6ac2e27a9e3521fe5896e8eada736245b1847032b45b8e4ee6a518",
+        "rows": {
+          "Sheet1!4515": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2019恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "d23b58b9f509a26c52caeb30c96952c85a45ac65",
+      "sha256": "ffcb1fe33d40b897b3356a8e7f04279816fe0a4912b7838ecc1538eaf00f058d",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "ffcb1fe33d40b897b3356a8e7f04279816fe0a4912b7838ecc1538eaf00f058d",
+        "rows": {
+          "Sheet1!390": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!835": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!849": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1139": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1480": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1622": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1623": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1717": {"action": "correct_placeholder_gloss", "before_sha256": "d9067c8ccdb2cee6492363d03f1c17fb2439772f37dd75a9a1de754cda1ef8ab", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1732": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1733": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1799": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1865": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2207": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2019恋练有词考研高分锦囊.xlsx",
+      "git_blob_sha1": "886654868aaa719f25ee79c69ac00a7798f83b5d",
+      "sha256": "43623821d6e82bbcfeb9f744ca10bbfee3b9fd1cbb4be69201a2b0fd3dcced34",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "43623821d6e82bbcfeb9f744ca10bbfee3b9fd1cbb4be69201a2b0fd3dcced34",
+        "rows": {
+          "Sheet1!48": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!119": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!124": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!170": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!173": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!176": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!188": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!193": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!198": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!221": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!226": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2019老蒋8天搞定英二真题词汇.xlsx",
+      "git_blob_sha1": "ebed418e8f9ee2648fc8058b8b3ac93982bf3d10",
+      "sha256": "fd223505f5ca2f69a2f092d1fcf9725cf6fc822d5c5f76a973d853fb2e678bc1",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "fd223505f5ca2f69a2f092d1fcf9725cf6fc822d5c5f76a973d853fb2e678bc1",
+        "rows": {
+          "Sheet1!2481": {"action": "correct_placeholder_gloss", "before_sha256": "c836e4a28f38294c8300650ade8247388bc98b9c3d55bc42449d9fad8c1f2ae2", "column": 4, "meaning": "面向公众的免费社区跑步或步行活动", "reference": "https://magazine.parkrun.com/about/"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2019考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "bfc591a391ad7727067b382e488467c807ec6966",
+      "sha256": "9a796745082383ba66393aa03f58f0181df02737f70cd94be0eb45564d40eb50",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "9a796745082383ba66393aa03f58f0181df02737f70cd94be0eb45564d40eb50",
+        "rows": {
+          "Sheet1!4527": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020刘晓艳你还在背“单”词吗.xlsx",
+      "git_blob_sha1": "bcec204bc7ab00031a8a65d034ced7f37ca4978b",
+      "sha256": "ce2ca8b7f465f8461afd69a96ebc9cf0faee9ebcc235168fc0a23a715978965a",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "ce2ca8b7f465f8461afd69a96ebc9cf0faee9ebcc235168fc0a23a715978965a",
+        "rows": {
+          "Sheet1!1701": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020墨墨考研深度记忆宝典.xlsx",
+      "git_blob_sha1": "ef533fed86b5944cb42daef41c6d47d1774a0862",
+      "sha256": "e112e9fd8f052dc4aa95e2dbb16a3eca762fbee5f865801d04616a02281f6994",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "e112e9fd8f052dc4aa95e2dbb16a3eca762fbee5f865801d04616a02281f6994",
+        "rows": {
+          "Sheet1!3746": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "7584bfa8236c0de2f805c7bf56aad11e4c292d23",
+      "sha256": "4f3cd61be0fba1de261e384d4e6e1e0f577fe4c5d919fcb9fe876b7ef20995dd",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "4f3cd61be0fba1de261e384d4e6e1e0f577fe4c5d919fcb9fe876b7ef20995dd",
+        "rows": {
+          "Sheet1!390": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!836": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!850": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1140": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1480": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1622": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1623": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1717": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1732": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1733": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1799": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1865": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2207": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"},
+          "Sheet1!2230": {"action": "correct_placeholder_gloss", "before_sha256": "fec34582c16b00988e117e57ce46a13648c2a34b468a39cbe9f4b959d42bbd8c", "column": 4, "meaning": "把某人塑造成……", "reference": "https://dictionary.cambridge.org/dictionary/english/mold-into"},
+          "Sheet1!2231": {"action": "correct_placeholder_gloss", "before_sha256": "e327321eb2e4166901a85fa5e74e193a7d15a9610e758f13a0877a0b1709eb7b", "column": 4, "meaning": "把某物塑造成另一种形态", "reference": "https://dictionary.cambridge.org/dictionary/english/mold"},
+          "Sheet1!2384": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!2455": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!2460": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!2506": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!2509": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!2512": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!2524": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!2529": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!2534": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!2557": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!2562": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020恋练有词考研英语词组.xlsx",
+      "git_blob_sha1": "3686e8088f3e22738abe486441ef6940fde54e19",
+      "sha256": "09cc21a9f3803ae56d1ec6452b2027a7eaa4359c7fefec09b705f8a7920d4f34",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "09cc21a9f3803ae56d1ec6452b2027a7eaa4359c7fefec09b705f8a7920d4f34",
+        "rows": {
+          "Sheet1!163": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!565": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020恋词考研英语真题5500词.xlsx",
+      "git_blob_sha1": "ec15846db5ecfa030842de3bdfc8f161c10faf15",
+      "sha256": "8dac312994ed1c2eb99f5cc56a87a39e45d5590dd743cbdcdd8c00d09c0bc418",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "8dac312994ed1c2eb99f5cc56a87a39e45d5590dd743cbdcdd8c00d09c0bc418",
+        "rows": {
+          "Sheet1!391": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!839": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!853": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1142": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1480": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1623": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1624": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1720": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1735": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1736": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1802": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1868": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2208": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"},
+          "Sheet1!2231": {"action": "correct_placeholder_gloss", "before_sha256": "fec34582c16b00988e117e57ce46a13648c2a34b468a39cbe9f4b959d42bbd8c", "column": 4, "meaning": "把某人塑造成……", "reference": "https://dictionary.cambridge.org/dictionary/english/mold-into"},
+          "Sheet1!2386": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!2457": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!2462": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!2508": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!2511": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!2514": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!2526": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!2531": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!2536": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!2559": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!2564": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020老蒋讲词汇考研英语（二）.xlsx",
+      "git_blob_sha1": "ba22c341387fe98b454ab1b068affaf58015860b",
+      "sha256": "c8d99238738d54cfc27b1b959508fdade07069d3298b20a4d553d30576c21dd3",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "c8d99238738d54cfc27b1b959508fdade07069d3298b20a4d553d30576c21dd3",
+        "rows": {
+          "Sheet1!3207": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2020考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "1e1b17f64d9a69e74c045d70a75905e60e878df3",
+      "sha256": "492785f61d204bfaefffbadc0e0edc9bb062501e0a3191e23de7126b4fceab53",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "492785f61d204bfaefffbadc0e0edc9bb062501e0a3191e23de7126b4fceab53",
+        "rows": {
+          "Sheet1!4529": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021刘晓艳 你还在背“单”词吗？.xlsx",
+      "git_blob_sha1": "28c68a8d59a313c3f1b9f4402b40358fd1cc6b95",
+      "sha256": "9237bfa05148eecc9561fc3d12894f286571fa6d5b53bdd3a1629a957a2b20e5",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "9237bfa05148eecc9561fc3d12894f286571fa6d5b53bdd3a1629a957a2b20e5",
+        "rows": {
+          "Sheet1!1702": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021墨墨考研深度记忆宝典 全部单词.xlsx",
+      "git_blob_sha1": "1be4ab223dbfead69fd98e826214e61dbb0b6f6c",
+      "sha256": "d1d378f97ca377234d070b9e360476906cedbe8d7eaa7ce0f9124dd7996b5aa1",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "d1d378f97ca377234d070b9e360476906cedbe8d7eaa7ce0f9124dd7996b5aa1",
+        "rows": {
+          "Sheet1!2245": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021恋练有词考研英语词汇.xlsx",
+      "git_blob_sha1": "ce61e6a8268a721ca127244c4d42e83d7f8b08a7",
+      "sha256": "3014d7d3b7c27ee1b83b26e2f74e88ba196972e23ed260a265bffba6706665b6",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "3014d7d3b7c27ee1b83b26e2f74e88ba196972e23ed260a265bffba6706665b6",
+        "rows": {
+          "Sheet1!5227": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021恋词考研英语真题5500词.xlsx",
+      "git_blob_sha1": "bf2b7000f6cfbf2a9cfc1067d80c9bca263a0bf5",
+      "sha256": "d95dc253860c7abdbf6f5bcef40f59cb50ce72005a1a27f99c2dc707b9577f93",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "d95dc253860c7abdbf6f5bcef40f59cb50ce72005a1a27f99c2dc707b9577f93",
+        "rows": {
+          "Sheet1!391": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!839": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!853": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1142": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1480": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1623": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1624": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1720": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1735": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1736": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1802": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1868": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2208": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"},
+          "Sheet1!2231": {"action": "correct_placeholder_gloss", "before_sha256": "fec34582c16b00988e117e57ce46a13648c2a34b468a39cbe9f4b959d42bbd8c", "column": 4, "meaning": "把某人塑造成……", "reference": "https://dictionary.cambridge.org/dictionary/english/mold-into"},
+          "Sheet1!2386": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!2457": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!2462": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!2508": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!2511": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!2514": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!2526": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!2531": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!2536": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!2559": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!2564": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "9c0dffc9bed1f9c3a7229ba7a4ca43702ec085ad",
+      "sha256": "3e85d149b9deca7c86db2fc213f59cb861d21269874a24294125ffad4af13727",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "3e85d149b9deca7c86db2fc213f59cb861d21269874a24294125ffad4af13727",
+        "rows": {
+          "Sheet1!4536": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021考研英语（二）老蒋讲词汇.xlsx",
+      "git_blob_sha1": "27d5eafd3da082369b3d88811d18c07a329ffee0",
+      "sha256": "aa17b8dc46d990912d5e4c287d89d349a6474821dc83afd5465fcf20539cd869",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "aa17b8dc46d990912d5e4c287d89d349a6474821dc83afd5465fcf20539cd869",
+        "rows": {
+          "Sheet1!3592": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2021陈正康考研英语带你记母词.xlsx",
+      "git_blob_sha1": "6a0b00cbefe8fe439ba2461b31568d203e3d5281",
+      "sha256": "3ed35edf088ccc57d3f3ea93fb0e6be3e17efc0dcee68ea22496a6dbd144c7eb",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "3ed35edf088ccc57d3f3ea93fb0e6be3e17efc0dcee68ea22496a6dbd144c7eb",
+        "rows": {
+          "Sheet1!420": {"action": "correct_placeholder_gloss", "before_sha256": "5b167ba0ed8cfd6041a83209c3b3889397584fd036677868190467c1925d8af9", "column": 4, "meaning": "反垄断法案", "reference": "https://www.justice.gov/atr/antitrust-laws-and-you"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022刘晓艳 你还在背“单”词吗？.xlsx",
+      "git_blob_sha1": "6d5a4cc618dcdd366e6accfe975935110665375d",
+      "sha256": "ea4885a6c883830025045f82ab1c1c0be10c1ad5d60ac577db62a43006c2ec98",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "ea4885a6c883830025045f82ab1c1c0be10c1ad5d60ac577db62a43006c2ec98",
+        "rows": {
+          "Sheet1!1699": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022墨墨考研深度记忆宝典 全部单词.xlsx",
+      "git_blob_sha1": "73ebcc206dc4f275178f175bf44bafb54f03a2fa",
+      "sha256": "782080ebe7863d59bd8dba8c1c268c9b3038c2093a37573a0c0a9ec2ee27d231",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "782080ebe7863d59bd8dba8c1c268c9b3038c2093a37573a0c0a9ec2ee27d231",
+        "rows": {
+          "Sheet1!2257": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022恋练有词考研英语词汇 含加分宝.xlsx",
+      "git_blob_sha1": "ffb9c819b0c805d3a175fc6117838699dda49480",
+      "sha256": "bd7ba50d4cf6057888e11a416860fde7dd0dc4adc8ae632a618ae0118e5bea9a",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "bd7ba50d4cf6057888e11a416860fde7dd0dc4adc8ae632a618ae0118e5bea9a",
+        "rows": {
+          "Sheet1!5235": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022恋词考研英语真题5500词.xlsx",
+      "git_blob_sha1": "9129c3dd180b4ca803c387c4c154cc0ce08a6f7f",
+      "sha256": "5a0e358ff1e8ff54d9dc74870644d239ba5139179ad7d354a83cac3795326660",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "5a0e358ff1e8ff54d9dc74870644d239ba5139179ad7d354a83cac3795326660",
+        "rows": {
+          "Sheet1!391": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!837": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!850": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1138": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1478": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1621": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1622": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1716": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1731": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1732": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1799": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1865": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2201": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"},
+          "Sheet1!2224": {"action": "correct_placeholder_gloss", "before_sha256": "fec34582c16b00988e117e57ce46a13648c2a34b468a39cbe9f4b959d42bbd8c", "column": 4, "meaning": "把某人塑造成……", "reference": "https://dictionary.cambridge.org/dictionary/english/mold-into"},
+          "Sheet1!2429": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!2500": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!2505": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!2551": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!2554": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!2557": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!2569": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!2574": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!2579": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!2602": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!2607": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022考研英语真题5500词.xlsx",
+      "git_blob_sha1": "f9041286c244f724b90405519ec08ea3c6156d53",
+      "sha256": "4ac78341b43c3e22c90b6e4c913f1d3d6c00fc1d2e119c4a09717805fcd72ca4",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "4ac78341b43c3e22c90b6e4c913f1d3d6c00fc1d2e119c4a09717805fcd72ca4",
+        "rows": {
+          "Sheet1!391": {"action": "correct_placeholder_gloss", "before_sha256": "a2365811e03ce860b0b6bfce59acbedfc56eb97935108aabbe6c28a7b4d19c58", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!837": {"action": "correct_placeholder_gloss", "before_sha256": "782826649b9864bb9955a41529af40eba9bf881e9d5ee05c4955bec55329af2a", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!850": {"action": "correct_placeholder_gloss", "before_sha256": "1ce2d2f663a49f29cd385936f517537bb75d1d631f20d4bb4577c2afc9288a92", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1138": {"action": "correct_placeholder_gloss", "before_sha256": "5fa01325512421fe293220e56da10160fcb2b5139e5616105ca5b21f2bf48102", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1478": {"action": "correct_placeholder_gloss", "before_sha256": "346e69faa24dcde9f05ce33bce9cd9a68f8756155a9791f2fc64b83ac123aa3c", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1621": {"action": "correct_placeholder_gloss", "before_sha256": "c668bf8e732442c0f60e396c3b4cd130a4acb23ffb91f23114582da028118d0c", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1622": {"action": "correct_placeholder_gloss", "before_sha256": "7d9c6888027b41b677038b8c2d31771199b2aab172b730efb534c5016f7d7937", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1716": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1731": {"action": "correct_placeholder_gloss", "before_sha256": "c921761fdc984e1d04ba129875510eef071312b3210623a4cef7c7d9a42a00ab", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1732": {"action": "correct_placeholder_gloss", "before_sha256": "18e6a15b283d61adde7f6c76f05c63de918207e9679b784d8915f8044331ca8e", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1799": {"action": "correct_placeholder_gloss", "before_sha256": "2ad4ba3fdddc4e052eecc5d6175a6795632e38103d677bc1731042c6fbc0d23c", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!1865": {"action": "correct_placeholder_gloss", "before_sha256": "57e8e206080ebd7bbc267d79be4d3781dbc45d80374f1f3ecd5efc3caeb19f8d", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!2201": {"action": "correct_placeholder_gloss", "before_sha256": "e12176c56835042b542b3b8e881ce1b530bf880362b22c230e29a41667a612ae", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"},
+          "Sheet1!2224": {"action": "correct_placeholder_gloss", "before_sha256": "fec34582c16b00988e117e57ce46a13648c2a34b468a39cbe9f4b959d42bbd8c", "column": 4, "meaning": "把某人塑造成……", "reference": "https://dictionary.cambridge.org/dictionary/english/mold-into"},
+          "Sheet1!2429": {"action": "correct_placeholder_gloss", "before_sha256": "8d0a7bacb280d6e2adb489bf17bb57083fea1d4628bfe5506df31068f18c277c", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!2500": {"action": "correct_placeholder_gloss", "before_sha256": "1ac851224d51d3b9f87dcb8e92f8cf7ca1133ccea09fc3664dd730266c675116", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!2505": {"action": "correct_placeholder_gloss", "before_sha256": "b7376dfd44b2bc2e4f0cee5141944102be3e80a0b4997e4a14b7cc09ddead566", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!2551": {"action": "correct_placeholder_gloss", "before_sha256": "52dbd68cc5bc20e6cb07f5c33b18d4ca8e8401e94298979a75a2c587544fe63f", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!2554": {"action": "correct_placeholder_gloss", "before_sha256": "326873f5c5797302c43e4375bfe2f83dc21f9a841948ed53ce5d2ecfae048389", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!2557": {"action": "correct_placeholder_gloss", "before_sha256": "4eac09d151ff721432d2a7f23f9cb88329855b78df1bd406856d0603b76a3046", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!2569": {"action": "correct_placeholder_gloss", "before_sha256": "b2f71a308a8d0c2821c0c37ebc43021d899491ea3eefba0b529a7e5b355cf0ef", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!2574": {"action": "correct_placeholder_gloss", "before_sha256": "78b293c6f8286406398e37bee83bb22d854a9781d09102c6b8f3692c51afe604", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!2579": {"action": "correct_placeholder_gloss", "before_sha256": "172256f4c02e79ae2b9d122f9c3b2ef7d464c17a9eb8baaa509c7e842d65c2d0", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!2602": {"action": "correct_placeholder_gloss", "before_sha256": "d891b074b078ab77834489de5611169535680b96ead2a1413c7f7e01c1c77074", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!2607": {"action": "correct_placeholder_gloss", "before_sha256": "d5ce401962d6b4603a8aa3a90135caeff683e48131bdb9e0b0decc6d8df0a320", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "6873d824dad675d934117aaf323b6d2d28b8708f",
+      "sha256": "e31096213029d47b509ec1ef5fbaa6fecbc20ac67885329bbf921a9809418046",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "e31096213029d47b509ec1ef5fbaa6fecbc20ac67885329bbf921a9809418046",
+        "rows": {
+          "Sheet1!4533": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022考研英语（二）老蒋讲真题词汇.xlsx",
+      "git_blob_sha1": "61fd9c5b0f26cb1b8f52c5c115bec77cf653cbd3",
+      "sha256": "fe499b46e1f36fbafd808378d7fbfbcf11c6c592582426bf9b3bacc2c20d1c2a",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "fe499b46e1f36fbafd808378d7fbfbcf11c6c592582426bf9b3bacc2c20d1c2a",
+        "rows": {
+          "Sheet1!2072": {"action": "correct_placeholder_gloss", "before_sha256": "c836e4a28f38294c8300650ade8247388bc98b9c3d55bc42449d9fad8c1f2ae2", "column": 4, "meaning": "面向公众的免费社区跑步或步行活动", "reference": "https://magazine.parkrun.com/about/"},
+          "Sheet1!3809": {"action": "correct_placeholder_gloss", "before_sha256": "61d0ca38f45aefb841342cf0d1ec64cbb4fb119d88ff93380d4a383ba12e285d", "column": 4, "meaning": "HGTV 家居与园艺电视频道", "reference": "https://www.hgtv.com/about-us"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2022考研英语（二）老蒋讲词汇.xlsx",
+      "git_blob_sha1": "cc3603c6862902c579403e423ba01d03208af795",
+      "sha256": "48c1a7ce32979ccadfa1c0d37aa3a5e83e0f9fb02181e582b86e465430b2bee7",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "48c1a7ce32979ccadfa1c0d37aa3a5e83e0f9fb02181e582b86e465430b2bee7",
+        "rows": {
+          "Sheet1!3886": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023你还在“背”单词吗？.xlsx",
+      "git_blob_sha1": "eac3451d9043175a8a194f6475cc0c518d99e4cd",
+      "sha256": "c6949edc3c41af651be4ece129171b9f4b506db7bd1fa6a83a4c84c507a6ad40",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "c6949edc3c41af651be4ece129171b9f4b506db7bd1fa6a83a4c84c507a6ad40",
+        "rows": {
+          "Sheet1!1720": {"action": "correct_placeholder_gloss", "before_sha256": "275c8fad3888676f8b3b1986f9856ca813758e825d53af3b7324e17fc3be9a27", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023墨墨考研深度记忆宝典 全部单词.xlsx",
+      "git_blob_sha1": "15b8a99fd07abb19cfee857d1708d53b86d34109",
+      "sha256": "b15118d2e471bbd3c05775d091806e1c8b038c08cda9e5f21d2c218c0893807e",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "b15118d2e471bbd3c05775d091806e1c8b038c08cda9e5f21d2c218c0893807e",
+        "rows": {
+          "Sheet1!2263": {"action": "correct_placeholder_gloss", "before_sha256": "275c8fad3888676f8b3b1986f9856ca813758e825d53af3b7324e17fc3be9a27", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023考研英语真题5500词.xlsx",
+      "git_blob_sha1": "b9104bab86f20507706c1ae8027fa266a75ee764",
+      "sha256": "8923af4e4d356a3155929eb323cd2e160b9dd7e3c8a8bb6895703d3470f735b2",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "8923af4e4d356a3155929eb323cd2e160b9dd7e3c8a8bb6895703d3470f735b2",
+        "rows": {
+          "Sheet1!365": {"action": "correct_placeholder_gloss", "before_sha256": "38c84817451e20256e62e5b78c3c5084cacd7ee59550709941d7ff315359e9b7", "column": 4, "meaning": "确信无疑", "reference": "https://dictionary.cambridge.org/dictionary/english/doubt"},
+          "Sheet1!746": {"action": "correct_placeholder_gloss", "before_sha256": "faf49d274e7608cf802d5522a9f5c2d6f56f8ad9a4f36f477f45bc6285c95203", "column": 4, "meaning": "忽视某人或某事", "reference": "https://dictionary.cambridge.org/dictionary/english/neglectful-of"},
+          "Sheet1!918": {"action": "correct_placeholder_gloss", "before_sha256": "58b920377bd00ebbe4fd336e3d32f2d205e023336d96e2f64be694cc4ae65aba", "column": 4, "meaning": "环形公交线路", "reference": "https://dictionary.cambridge.org/dictionary/english/circular"},
+          "Sheet1!1277": {"action": "correct_placeholder_gloss", "before_sha256": "06295da1ac0365f5154ca7161b751df84f86c94cb32a56d01bea221ceba8438e", "column": 4, "meaning": "达到预期", "reference": "https://dictionary.cambridge.org/us/dictionary/english/meet"},
+          "Sheet1!1457": {"action": "correct_placeholder_gloss", "before_sha256": "820a3f799164f2b72f961a6290cee7ef8db3ffa00386ca5aa1da693c208f4fc7", "column": 4, "meaning": "不情愿做某事", "reference": "https://dictionary.cambridge.org/dictionary/english/reluctant"},
+          "Sheet1!1600": {"action": "correct_placeholder_gloss", "before_sha256": "021094125ea4b45475ecd6bf137518b5be6b5693acb63944ca090a5edd0888e8", "column": 4, "meaning": "因……感到挫败", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1601": {"action": "correct_placeholder_gloss", "before_sha256": "4bbdcbd8e7ca2f3da9798437ffa130e16fd8f9db30afb831721ea220c8e6e3f1", "column": 4, "meaning": "对……感到沮丧或懊恼", "reference": "https://dictionary.cambridge.org/dictionary/english/frustrated"},
+          "Sheet1!1755": {"action": "correct_placeholder_gloss", "before_sha256": "0993faeb74242866c30f05c0537774700dd6885cf652849335826351edcc301c", "column": 4, "meaning": "向……作出一些让步", "reference": "https://dictionary.cambridge.org/dictionary/english/concession"},
+          "Sheet1!1803": {"action": "correct_placeholder_gloss", "before_sha256": "fee6e9f39f88d60971e679d5a99b6f45458a827fa14e39d03a65b0ba3730ba2d", "column": 4, "meaning": "制止某人做某事", "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain"},
+          "Sheet1!1804": {"action": "correct_placeholder_gloss", "before_sha256": "8479c81212a7e3b2f52f6be61efb585a5f5cefcb79bd84418a19bfb945b83965", "column": 4, "meaning": "克制自己不做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english/refrain/"},
+          "Sheet1!1841": {"action": "correct_placeholder_gloss", "before_sha256": "76d9152e1da3f099d4bc739bc96a8288b1db990972568af5b39d25f7b64069fe", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!1986": {"action": "correct_placeholder_gloss", "before_sha256": "af4063bb9b1ba8e34eb58a58a9fedf0426350d57f342b03686d7b29fbcc34b33", "column": 4, "meaning": "没有能力胜任某事", "reference": "https://dictionary.cambridge.org/dictionary/english/incompetent"},
+          "Sheet1!2007": {"action": "correct_placeholder_gloss", "before_sha256": "06dcecd676605d5ccf79b29ac9a88466f531e1ea2e54d9601f63daa87913fa1a", "column": 4, "meaning": "预料某人会做某事", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/anticipate"},
+          "Sheet1!2084": {"action": "correct_placeholder_gloss", "before_sha256": "2e19469a2cd21604066a9551a595a90248613795370e4b6930c290f1fc9f89cf", "column": 4, "meaning": "把某人塑造成……", "reference": "https://dictionary.cambridge.org/dictionary/english/mold-into"},
+          "Sheet1!2085": {"action": "correct_placeholder_gloss", "before_sha256": "9e83dc4f204698118d575cc0ec4d1043a113199c39922217e5dd5278b3113969", "column": 4, "meaning": "把某物塑造成另一种形态", "reference": "https://dictionary.cambridge.org/dictionary/english/mold"},
+          "Sheet1!2426": {"action": "correct_placeholder_gloss", "before_sha256": "a552abf966d6ef87abd599831e3c3dcd00f14afbd39f081b279f11a5243b4772", "column": 4, "meaning": "阻止……做某事", "reference": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent"},
+          "Sheet1!2497": {"action": "correct_placeholder_gloss", "before_sha256": "d03ac8b58d2abf97ef76a5ad031f8a87410da59366287ebe9d99fa5d984e9844", "column": 4, "meaning": "相对于……占主导地位", "reference": "https://dictionary.cambridge.org/dictionary/english/dominant"},
+          "Sheet1!2502": {"action": "correct_placeholder_gloss", "before_sha256": "aec456d0bfc48ebecd0885387453d5dd7185f3ddf0b87a181c4edf39d9e29444", "column": 4, "meaning": "对……感到困惑", "reference": "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"},
+          "Sheet1!2548": {"action": "correct_placeholder_gloss", "before_sha256": "eb10f58583c98df60bb15974ae5aaa04a3a0982797fc9f959f3922e1d3688d94", "column": 4, "meaning": "对……持谨慎态度", "reference": "https://dictionary.cambridge.org/dictionary/english/cautious"},
+          "Sheet1!2551": {"action": "correct_placeholder_gloss", "before_sha256": "50e3880c5ae812951aae66d5f25543a19a480218169ad6a3ced2085dee522eeb", "column": 4, "meaning": "对某人慷慨大方", "reference": "https://dictionary.cambridge.org/us/dictionary/english-chinese-simplified/generous?q=generous_1"},
+          "Sheet1!2554": {"action": "correct_placeholder_gloss", "before_sha256": "6d736d9eedaffa4f297156e2dc1c68f180846bce8ea844cec3bd017b7711d00b", "column": 4, "meaning": "对……未做好准备", "reference": "https://dictionary.cambridge.org/us/dictionary/english/unprepared"},
+          "Sheet1!2566": {"action": "correct_placeholder_gloss", "before_sha256": "7204c799515d07d7fc0a739217547e5add0ef1ffdc9c276dffb86b4dba844160", "column": 4, "meaning": "对……不满", "reference": "https://dictionary.cambridge.org/dictionary/english/discontent"},
+          "Sheet1!2571": {"action": "correct_placeholder_gloss", "before_sha256": "bb60123b217c3da7ab0164d1f084bf9961fa8abb9c022d1ec299ebd3b2830d53", "column": 4, "meaning": "对……感到失望", "reference": "https://dictionary.cambridge.org/dictionary/english/disappointed"},
+          "Sheet1!2576": {"action": "correct_placeholder_gloss", "before_sha256": "4653d545fe7ef81041539aa4737b35cf983e90c847f283c9d5f20402f5e17b6e", "column": 4, "meaning": "对……缺乏了解", "reference": "https://dictionary.cambridge.org/dictionary/english/ignorance?topic=unaware"},
+          "Sheet1!2599": {"action": "correct_placeholder_gloss", "before_sha256": "4ccc57ac332918487b6b9a14d1dcd936c7fa7ec592a1f1ceabaf1ceee55a5a1c", "column": 4, "meaning": "对……表示同情", "reference": "https://dictionary.cambridge.org/dictionary/english/sympathy"},
+          "Sheet1!2604": {"action": "correct_placeholder_gloss", "before_sha256": "66d48ef8bc8a637c9c4ebd0d8f36f0b50af75f8c396dceeb6aea352d5629a188", "column": 4, "meaning": "强调……的重要性", "reference": "https://dictionary.cambridge.org/dictionary/english/stress"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023考研英语词汇红宝书.xlsx",
+      "git_blob_sha1": "c1e3b18674d09648d8c165b512761a1c11bd6be7",
+      "sha256": "a97b70c15044e8e04f0e152d5cefc20081cbcd4ca161442f27de16aae1adcd6f",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "a97b70c15044e8e04f0e152d5cefc20081cbcd4ca161442f27de16aae1adcd6f",
+        "rows": {
+          "Sheet1!4533": {"action": "correct_placeholder_gloss", "before_sha256": "275c8fad3888676f8b3b1986f9856ca813758e825d53af3b7324e17fc3be9a27", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023考研英语（二）老蒋讲真题必考词.xlsx",
+      "git_blob_sha1": "5da83e33e17026dc781c79416a28ef1f241214d5",
+      "sha256": "81d8b21268db358816c2c03483cfdb6af328cb2c4576c1b7290367c733bd9447",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "81d8b21268db358816c2c03483cfdb6af328cb2c4576c1b7290367c733bd9447",
+        "rows": {
+          "Sheet1!2066": {"action": "correct_placeholder_gloss", "before_sha256": "2b2f4c138b9e650741013d4cabdf8d7fc84ce56567ed6c1b543f375532338d2c", "column": 4, "meaning": "面向公众的免费社区跑步或步行活动", "reference": "https://magazine.parkrun.com/about/"},
+          "Sheet1!3840": {"action": "correct_placeholder_gloss", "before_sha256": "a83476351612ef16dd94af86578832163c3c3882cf89e3dcf860591d861bc27c", "column": 4, "meaning": "HGTV 家居与园艺电视频道", "reference": "https://www.hgtv.com/about-us"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/2023陈正康考研英语带你记母词.xlsx",
+      "git_blob_sha1": "3178dc9cf0ee02cb3b2007255aa0bdcb0c83e6eb",
+      "sha256": "9d4994bd880911716bd118d000d14f8e356c2bfda5f2fb3c65b31668462a24bb",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "9d4994bd880911716bd118d000d14f8e356c2bfda5f2fb3c65b31668462a24bb",
+        "rows": {
+          "Sheet1!617": {"action": "correct_placeholder_gloss", "before_sha256": "0b3bbd647d0180d6b2c76c0334ed3d5d2f06e04ff61a0135372f3eee9f60d9c8", "column": 4, "meaning": "反垄断法案", "reference": "https://www.justice.gov/atr/antitrust-laws-and-you"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/星火考研三三必刷词.xlsx",
+      "git_blob_sha1": "8659cfd3699acb1bf0d99ccff23835f311792501",
+      "sha256": "995ae2f7ae9cab230634df837dd064896589c023927d5ddb981b3bad8316a723",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "995ae2f7ae9cab230634df837dd064896589c023927d5ddb981b3bad8316a723",
+        "rows": {
+          "Sheet1!4874": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/星火考研英语大纲词汇表.xlsx",
+      "git_blob_sha1": "926cd37811d94d25262e593f2fc37bdbca134560",
+      "sha256": "c33007beb6385a89ba96462e8f792fb25ca9348bcf5b5b85bf0dfcf03f7df3e6",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "c33007beb6385a89ba96462e8f792fb25ca9348bcf5b5b85bf0dfcf03f7df3e6",
+        "rows": {
+          "Sheet1!1956": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/考研英语(二)词汇乱序版.xlsx",
+      "git_blob_sha1": "dd41604bae9e72fb88bf8ddbd44460eb08c7188a",
+      "sha256": "0b88e115dd360cbfb1d7fe918cab4104541d5ee3d1aa66795ecc821a43d0a8bc",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "0b88e115dd360cbfb1d7fe918cab4104541d5ee3d1aa66795ecc821a43d0a8bc",
+        "rows": {
+          "Sheet1!5130": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    },
+    {
+      "path": "5.考研/考研英语大纲词汇5500.xlsx",
+      "git_blob_sha1": "efbe522eeb039c9210b7cfb3c1ba6099d0b5ba19",
+      "sha256": "2808c047d18e3a4b0105fa16e603fdc91dc638f67395382f55660a6198a40d9e",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "2808c047d18e3a4b0105fa16e603fdc91dc638f67395382f55660a6198a40d9e",
+        "rows": {
+          "Sheet1!667": {"action": "correct_placeholder_gloss", "before_sha256": "e14d5f1d3dedd2537ef770ee5652170a0b65f09cfa74692b1347cf11e7c92849", "column": 4, "meaning": "咖啡馆或供应简餐的小餐馆", "reference": "https://dictionary.cambridge.org/us/dictionary/english/cafe?q=cafes"}
+        }
+      }
+    }
+  ]
+}

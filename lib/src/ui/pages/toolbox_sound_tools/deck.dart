@@ -227,9 +227,10 @@ class _HarpInstrumentDeckState extends State<_HarpInstrumentDeck> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = math.max(1.0, constraints.maxWidth);
-        final columns = availableWidth >= 560
-            ? 4
-            : (availableWidth >= 330 ? 3 : 2);
+        final scaledLabel = MediaQuery.textScalerOf(context).scale(12);
+        final columns = (availableWidth / math.max(132, 9 * scaledLabel))
+            .floor()
+            .clamp(1, 4);
         const spacing = 8.0;
         final tileWidth = (availableWidth - spacing * (columns - 1)) / columns;
         return Wrap(
@@ -413,7 +414,6 @@ class _DeckInstrumentTile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -422,8 +422,8 @@ class _DeckInstrumentTile extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 140),
             curve: Curves.easeOutCubic,
-            height: 58,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            constraints: const BoxConstraints(minHeight: 58),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: background,
               borderRadius: BorderRadius.circular(14),
@@ -444,8 +444,6 @@ class _DeckInstrumentTile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: selected ? color : theme.colorScheme.onSurface,
                       fontWeight: selected ? FontWeight.w800 : FontWeight.w700,

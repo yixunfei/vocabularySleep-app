@@ -1,0 +1,30 @@
+{
+  "format": "wordbook.local-source-review.v1",
+  "profiles": [
+    {
+      "book": "en_zh_15000_wordbook.json",
+      "source_sha256": "11941e6a13294b26d27173f4c891e1362bcee59805ce95aa2f749308345fe35d",
+      "action": "clear_generated_pos_usage",
+      "expected_rows": 15000
+    },
+    {
+      "book": "中文-希腊语_12000.json",
+      "source_sha256": "363012e4d21c7297502ea98cdb4f5e628f5f731648483e0985607210be1a8721",
+      "action": "restore_reviewed_v1_gloss",
+      "expected_rows": 1,
+      "edits": {
+        "/entries/10530": {
+          "entry_id": "el-τοστ",
+          "before_sha256": "1f43b7b7a653bc99ae2a7304d891b232e44e906abf249c70d0344820f2eb54f9",
+          "meaning": "烤三明治（通常夹奶酪和火腿）",
+          "language": "zh-Hans",
+          "notes": {
+            "etymology": "经法语 toast 借自英语 toast，取烤面包义。",
+            "roots": ""
+          },
+          "reference": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%84%CE%BF&page=13"
+        }
+      }
+    }
+  ]
+}

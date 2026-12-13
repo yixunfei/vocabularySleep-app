@@ -299,7 +299,11 @@ extension AppStateAmbientDomain on AppState {
   }
 
   Future<void> _runAmbientSync(int generation) async {
-    if (_disposed || generation != _ambientSyncGeneration) return;
+    if (_disposed ||
+        lexiconMaintenanceActive ||
+        generation != _ambientSyncGeneration) {
+      return;
+    }
     try {
       await _ambient.syncPlayback();
     } catch (error, stackTrace) {

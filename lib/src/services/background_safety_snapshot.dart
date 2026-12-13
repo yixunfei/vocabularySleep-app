@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
 import '../utils/play_config_api_key_persistence.dart';
+import '../repositories/reading_library_store.dart';
 import 'learning/learning_performance_trace.dart';
 
 /// Creates a verified snapshot off the caller isolate. The database service
@@ -93,6 +94,12 @@ String _createSnapshot(
       }
       snapshot.execute('PRAGMA journal_mode=DELETE');
       snapshot.execute('PRAGMA secure_delete=ON');
+      if (snapshot.select(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+        [ReadingLibraryStore.draftTable],
+      ).isNotEmpty) {
+        snapshot.execute('DELETE FROM ${ReadingLibraryStore.draftTable}');
+      }
       final rows = snapshot.select('SELECT value FROM settings WHERE key=?', [
         playConfigSettingKey,
       ]);

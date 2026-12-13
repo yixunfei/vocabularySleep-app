@@ -562,17 +562,6 @@ class _ColorVisionCardState extends State<_ColorVisionCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_visual.color_vision_settings_80e7ff',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_visual.mode_color_filter_lives_and_grid_settings_restart_the_cu_727da9',
-          ),
-          initiallyExpanded: true,
-          child: _buildSettings(context, i18n),
-        ),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -679,6 +668,16 @@ class _ColorVisionCardState extends State<_ColorVisionCard> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_visual.color_vision_settings_80e7ff',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_visual.mode_color_filter_lives_and_grid_settings_restart_the_cu_727da9',
+          ),
+          child: _buildSettings(context, i18n),
         ),
       ],
     );

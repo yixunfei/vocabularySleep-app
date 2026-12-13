@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:record/record.dart';
@@ -22,43 +23,64 @@ import 'toolbox_tool_shell.dart';
 part 'toolbox_human_tests_action.dart';
 part 'toolbox_human_tests_aim.dart';
 part 'toolbox_human_tests_aim_widgets.dart';
+part 'toolbox_human_tests_attention.dart';
+part 'toolbox_human_tests_auditory.dart';
+part 'toolbox_human_tests_auditory_lab.dart';
 part 'toolbox_human_tests_balance.dart';
+part 'toolbox_human_tests_balance_stage.dart';
+part 'toolbox_human_tests_balance_widgets.dart';
+part 'toolbox_human_tests_bimanual.dart';
+part 'toolbox_human_tests_bimanual_bounce.dart';
+part 'toolbox_human_tests_bimanual_climb.dart';
+part 'toolbox_human_tests_bimanual_fullscreen.dart';
+part 'toolbox_human_tests_bimanual_plans.dart';
+part 'toolbox_human_tests_bimanual_report.dart';
+part 'toolbox_human_tests_bimanual_rhythm.dart';
+part 'toolbox_human_tests_bimanual_rhythm_widgets.dart';
+part 'toolbox_human_tests_bimanual_settings.dart';
+part 'toolbox_human_tests_bimanual_stage.dart';
+part 'toolbox_human_tests_bimanual_trace.dart';
+part 'toolbox_human_tests_bimanual_trace_painter.dart';
 part 'toolbox_human_tests_cognition.dart';
+part 'toolbox_human_tests_dialog.dart';
+part 'toolbox_human_tests_drag_tracking.dart';
+part 'toolbox_human_tests_drag_tracking_course.dart';
+part 'toolbox_human_tests_drag_tracking_feedback.dart';
+part 'toolbox_human_tests_dynamic_vision.dart';
+part 'toolbox_human_tests_dynamic_vision_parts.dart';
+part 'toolbox_human_tests_dynamic_vision_ui.dart';
+part 'toolbox_human_tests_entries.dart';
+part 'toolbox_human_tests_hand_eye.dart';
+part 'toolbox_human_tests_hand_eye_fullscreen.dart';
+part 'toolbox_human_tests_hand_eye_joystick.dart';
+part 'toolbox_human_tests_hand_eye_parts.dart';
+part 'toolbox_human_tests_hand_eye_reports.dart';
+part 'toolbox_human_tests_hand_eye_settings.dart';
+part 'toolbox_human_tests_hand_eye_stage.dart';
+part 'toolbox_human_tests_memory.dart';
+part 'toolbox_human_tests_number_memory.dart';
+part 'toolbox_human_tests_number_memory_models.dart';
+part 'toolbox_human_tests_number_memory_view.dart';
+part 'toolbox_human_tests_number_memory_widgets.dart';
+part 'toolbox_human_tests_reaction.dart';
+part 'toolbox_human_tests_reaction_report.dart';
+part 'toolbox_human_tests_scaffold.dart';
+part 'toolbox_human_tests_shared.dart';
+part 'toolbox_human_tests_switching.dart';
+part 'toolbox_human_tests_time_perception.dart';
 part 'toolbox_human_tests_typing.dart';
 part 'toolbox_human_tests_typing_copy.dart';
 part 'toolbox_human_tests_typing_data.dart';
 part 'toolbox_human_tests_typing_widgets.dart';
-part 'toolbox_human_tests_dynamic_vision.dart';
-part 'toolbox_human_tests_dynamic_vision_parts.dart';
-part 'toolbox_human_tests_dynamic_vision_ui.dart';
-part 'toolbox_human_tests_visual_search.dart';
-part 'toolbox_human_tests_auditory.dart';
-part 'toolbox_human_tests_auditory_lab.dart';
-part 'toolbox_human_tests_switching.dart';
-part 'toolbox_human_tests_drag_tracking.dart';
-part 'toolbox_human_tests_bimanual.dart';
-part 'toolbox_human_tests_hand_eye.dart';
-part 'toolbox_human_tests_hand_eye_joystick.dart';
-part 'toolbox_human_tests_hand_eye_parts.dart';
-part 'toolbox_human_tests_hand_eye_fullscreen.dart';
-part 'toolbox_human_tests_hand_eye_reports.dart';
-part 'toolbox_human_tests_hand_eye_settings.dart';
-part 'toolbox_human_tests_reaction.dart';
-part 'toolbox_human_tests_number_memory_models.dart';
-part 'toolbox_human_tests_verbal_memory_data.dart';
-part 'toolbox_human_tests_number_memory.dart';
-part 'toolbox_human_tests_number_memory_view.dart';
-part 'toolbox_human_tests_number_memory_widgets.dart';
-part 'toolbox_human_tests_verbal_memory_models.dart';
 part 'toolbox_human_tests_verbal_memory.dart';
+part 'toolbox_human_tests_verbal_memory_data.dart';
+part 'toolbox_human_tests_verbal_memory_models.dart';
 part 'toolbox_human_tests_verbal_memory_view.dart';
 part 'toolbox_human_tests_verbal_memory_widgets.dart';
-part 'toolbox_human_tests_memory.dart';
-part 'toolbox_human_tests_shared.dart';
-part 'toolbox_human_tests_time_perception.dart';
+part 'toolbox_human_tests_visual.dart';
 part 'toolbox_human_tests_visual_memory.dart';
 part 'toolbox_human_tests_visual_memory_widgets.dart';
-part 'toolbox_human_tests_visual.dart';
+part 'toolbox_human_tests_visual_search.dart';
 part 'toolbox_human_tests_visual_widgets.dart';
 
 class HumanTestsToolPage extends StatelessWidget {
@@ -68,46 +90,52 @@ class HumanTestsToolPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
     return ToolboxToolPage(
-      title: i18n.t('inline.ui.module.module_access.human_tests_b16d34'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.a_set_of_quick_tests_for_reaction_memory_visual_search_h_42d9fd',
-      ),
+      title: i18n.t('toolbox.hub.entry.tests.title'),
+      subtitle: i18n.t('toolbox.hub.entry.tests.subtitle'),
+      showPageHeader: false,
+      appBarActions: [
+        IconButton(
+          tooltip: i18n.t(
+            'inline.ui.pages.toolbox_human_tests.test_hub_7a77cf',
+          ),
+          icon: const Icon(Icons.help_outline_rounded),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => _HumanDialog(
+              title: Text(
+                i18n.t('inline.ui.pages.toolbox_human_tests.test_hub_7a77cf'),
+              ),
+              content: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests.a_set_of_quick_tests_for_reaction_memory_visual_search_h_42d9fd',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests.choose_a_test_to_begin_results_stay_on_this_screen_for_q_215aaa',
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(
+                    MaterialLocalizations.of(context).closeButtonLabel,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
       child: const _HumanTestsHub(),
     );
   }
-}
-
-const List<DeviceOrientation> _humanTestAllOrientations = <DeviceOrientation>[
-  DeviceOrientation.portraitUp,
-  DeviceOrientation.portraitDown,
-  DeviceOrientation.landscapeLeft,
-  DeviceOrientation.landscapeRight,
-];
-
-bool _supportsHumanTestOrientationLock() {
-  if (kIsWeb) {
-    return false;
-  }
-  return defaultTargetPlatform == TargetPlatform.android ||
-      defaultTargetPlatform == TargetPlatform.iOS;
-}
-
-Future<void> _enterHumanTestLandscapeFullscreen() async {
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
-  if (_supportsHumanTestOrientationLock()) {
-    await SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
-  }
-}
-
-Future<void> _exitHumanTestFullscreen() async {
-  if (_supportsHumanTestOrientationLock()) {
-    await SystemChrome.setPreferredOrientations(_humanTestAllOrientations);
-  }
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 }
 
 class _HumanTestsHub extends StatefulWidget {
@@ -124,6 +152,15 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
   List<String> _entryOrder = const <String>[];
   List<String> _previewEntryOrder = const <String>[];
   Set<String> _quickEntryIds = const <String>{};
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
   final GlobalKey _quickDockLayoutKey = GlobalKey();
   String? _draggingEntryId;
   String? _hoveredEntryId;
@@ -154,71 +191,51 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
     return true;
   }
 
-  List<String> _normalizeEntryOrder(
-    List<String> preferredOrder,
-    List<_HumanTestEntry> entries,
-  ) {
-    final entriesById = <String, _HumanTestEntry>{
-      for (final entry in entries) entry.id: entry,
-    };
-    final normalizedIds = <String>[];
-    for (final id in preferredOrder) {
-      if (entriesById.containsKey(id) && !normalizedIds.contains(id)) {
-        normalizedIds.add(id);
-      }
-    }
-    for (final entry in entries) {
-      if (!normalizedIds.contains(entry.id)) {
-        normalizedIds.add(entry.id);
-      }
-    }
-    return normalizedIds;
+  late Map<String, _HumanTestEntry> _catalog;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
+    _catalog = {for (final entry in _humanTestEntries(i18n)) entry.id: entry};
   }
 
-  List<String> _defaultOrder(List<_HumanTestEntry> entries) {
-    const preferredOrder = <String>[
-      'reaction',
-      'visual_memory',
-      'dynamic_vision',
-      'balance',
-      'joystick',
-      'hand_eye',
-      'color_vision',
-      'sequence_memory',
-      'chimp',
-      'stroop',
-      'bimanual',
-      'luck',
-      'time_perception',
-      'aim',
-      'visual_search',
-      'number_memory',
-      'verbal_memory',
-      'tap_speed',
-      'auditory',
-      'acoustic_experiment',
-      'dual_task',
-      'calculation',
-      'sustained_attention',
-      'fine_drag',
-      'typing',
-    ];
-    final entryIds = entries.map((entry) => entry.id).toSet();
-    return <String>[
-      for (final id in preferredOrder)
-        if (entryIds.contains(id)) id,
-      for (final entry in entries)
-        if (!preferredOrder.contains(entry.id)) entry.id,
-    ];
-  }
+  List<String> _normalizeEntryOrder(Iterable<String> preferred) => {
+    ...preferred.where(_catalog.containsKey),
+    ..._catalog.keys,
+  }.toList(growable: false);
 
-  List<_HumanTestEntry> _orderedEntries(List<_HumanTestEntry> entries) {
-    final committedSource = _entryOrder.isEmpty
-        ? _defaultOrder(entries)
-        : _entryOrder;
+  static const _defaultOrder = <String>[
+    'reaction',
+    'visual_memory',
+    'dynamic_vision',
+    'balance',
+    'joystick',
+    'hand_eye',
+    'color_vision',
+    'sequence_memory',
+    'chimp',
+    'stroop',
+    'bimanual',
+    'luck',
+    'time_perception',
+    'aim',
+    'visual_search',
+    'number_memory',
+    'verbal_memory',
+    'tap_speed',
+    'auditory',
+    'acoustic_experiment',
+    'dual_task',
+    'calculation',
+    'sustained_attention',
+    'fine_drag',
+    'typing',
+  ];
+
+  List<_HumanTestEntry> _orderedEntries() {
     final normalizedCommittedIds = _normalizeEntryOrder(
-      committedSource,
-      entries,
+      _entryOrder.isEmpty ? _defaultOrder : _entryOrder,
     );
 
     if (_draggingEntryId == null) {
@@ -234,22 +251,22 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
         _previewEntryOrder = List<String>.from(normalizedCommittedIds);
       }
       return normalizedCommittedIds
-          .map((id) => entries.firstWhere((entry) => entry.id == id))
+          .map((id) => _catalog[id]!)
           .toList(growable: false);
     }
 
     final previewSource = _previewEntryOrder.isEmpty
         ? normalizedCommittedIds
         : _previewEntryOrder;
-    final normalizedPreviewIds = _normalizeEntryOrder(previewSource, entries);
+    final normalizedPreviewIds = _normalizeEntryOrder(previewSource);
     return normalizedPreviewIds
-        .map((id) => entries.firstWhere((entry) => entry.id == id))
+        .map((id) => _catalog[id]!)
         .toList(growable: false);
   }
 
   List<_HumanTestEntry> _quickEntries(List<_HumanTestEntry> orderedEntries) {
     final normalizedQuickIds = _quickEntryIds
-        .where((id) => orderedEntries.any((entry) => entry.id == id))
+        .where(_catalog.containsKey)
         .toSet();
     if (normalizedQuickIds.length != _quickEntryIds.length) {
       _quickEntryIds = normalizedQuickIds;
@@ -304,7 +321,7 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
   }
 
   void _previewMoveEntry(String draggedId, String targetId) {
-    if (draggedId == targetId) {
+    if (draggedId == targetId || _hoveredEntryId == targetId) {
       return;
     }
     setState(() {
@@ -315,11 +332,7 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
         return;
       }
       nextOrder.removeAt(oldIndex);
-      final adjustedTargetIndex = nextOrder.indexOf(targetId);
-      nextOrder.insert(
-        adjustedTargetIndex < 0 ? targetIndex : adjustedTargetIndex,
-        draggedId,
-      );
+      nextOrder.insert(targetIndex, draggedId);
       _previewEntryOrder = nextOrder;
       _hoveredEntryId = targetId;
     });
@@ -346,6 +359,7 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
   void _addQuickEntry(String entryId) {
     setState(() {
       _quickEntryIds = <String>{..._quickEntryIds, entryId};
+      _previewEntryOrder = List<String>.of(_entryOrder);
       _draggingEntryId = null;
       _hoveredEntryId = null;
       _quickTargetActive = false;
@@ -372,6 +386,12 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      constraints: BoxConstraints(
+        maxWidth: 600,
+        maxHeight: MediaQuery.sizeOf(context).height * .85,
+      ),
       builder: (context) {
         final theme = Theme.of(context);
         final colorScheme = theme.colorScheme;
@@ -430,16 +450,7 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
                         ),
                         title: Text(entry.title),
                         subtitle: Text(entry.subtitle),
-                        trailing: FilledButton.tonalIcon(
-                          onPressed: () {
-                            _addQuickEntry(entry.id);
-                            Navigator.of(context).pop();
-                          },
-                          icon: const Icon(Icons.add_rounded),
-                          label: Text(
-                            i18n.t('inline.plan295.life.add.d800ae076568'),
-                          ),
-                        ),
+                        trailing: const Icon(Icons.add_circle_outline_rounded),
                       ),
                     ),
                   ),
@@ -453,48 +464,91 @@ class _HumanTestsHubState extends State<_HumanTestsHub> {
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final entries = _orderedEntries(_humanTestEntries(i18n));
+    final entries = _orderedEntries();
     final quickEntries = _quickEntries(entries);
+    final matches = <_HumanTestEntry>[];
+    if (_query.isNotEmpty) {
+      final descriptions = <_HumanTestEntry>[];
+      for (final entry in entries) {
+        if (entry.title.toLowerCase().contains(_query) ||
+            entry.shortTitle.toLowerCase().contains(_query)) {
+          matches.add(entry);
+        } else if (entry.subtitle.toLowerCase().contains(_query)) {
+          descriptions.add(entry);
+        }
+      }
+      matches.addAll(descriptions);
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        SectionHeader(
-          title: i18n.t('inline.ui.pages.toolbox_human_tests.test_hub_7a77cf'),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests.choose_a_test_to_begin_results_stay_on_this_screen_for_q_215aaa',
+        TextField(
+          key: const ValueKey('human_search'),
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          onChanged: (value) =>
+              setState(() => _query = value.trim().toLowerCase()),
+          onTapOutside: (_) => FocusScope.of(context).unfocus(),
+          decoration: InputDecoration(
+            hintText: i18n.t('toolbox.human.search'),
+            prefixIcon: const Icon(Icons.search_rounded),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    icon: const Icon(Icons.clear_rounded),
+                    tooltip: i18n.t(
+                      'inline.plan295.life.clear_search.afdf6389103c',
+                    ),
+                    onPressed: () {
+                      _search.clear();
+                      setState(() => _query = '');
+                      FocusScope.of(context).unfocus();
+                    },
+                  ),
           ),
         ),
         const SizedBox(height: 12),
-        _HumanTestQuickDock(
-          layoutKey: _quickDockLayoutKey,
-          i18n: i18n,
-          entries: quickEntries,
-          active: _quickTargetActive,
-          onAddTap: () => _showAddQuickEntrySheet(context, i18n, entries),
-          onAccept: _addQuickEntry,
-          onRemove: _removeQuickEntry,
-          onDragEntered: () {
-            if (!_quickTargetActive) {
-              setState(() => _quickTargetActive = true);
-            }
-          },
-          onDragExited: () {
-            if (_quickTargetActive) {
-              setState(() => _quickTargetActive = false);
-            }
-          },
-          onDragEnd: () => _endDrag(accepted: true),
-        ),
-        const SizedBox(height: 14),
-        _HumanTestReorderGrid(
-          entries: entries,
-          draggingEntryId: _draggingEntryId,
-          hoveredEntryId: _hoveredEntryId,
-          onDragStarted: _startDrag,
-          onDragEnd: _endDrag,
-          onDragPosition: _handleEntryDragPosition,
-          onHover: _previewMoveEntry,
-        ),
+        if (_query.isNotEmpty) ...[
+          if (matches.isEmpty)
+            _HumanPanel(child: Text(i18n.t('toolbox.human.no_match'))),
+          for (final entry in matches)
+            Padding(
+              key: ValueKey('human_match_${entry.id}'),
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _HumanTestEntryCard(entry: entry),
+            ),
+        ] else ...[
+          _HumanTestQuickDock(
+            layoutKey: _quickDockLayoutKey,
+            i18n: i18n,
+            entries: quickEntries,
+            active: _quickTargetActive,
+            onAddTap: () => _showAddQuickEntrySheet(context, i18n, entries),
+            onAccept: _addQuickEntry,
+            onRemove: _removeQuickEntry,
+            onDragEntered: () {
+              if (!_quickTargetActive) {
+                setState(() => _quickTargetActive = true);
+              }
+            },
+            onDragExited: () {
+              if (_quickTargetActive) {
+                setState(() => _quickTargetActive = false);
+              }
+            },
+            onDragEnd: () => _endDrag(accepted: true),
+          ),
+          const SizedBox(height: 14),
+          _HumanTestReorderGrid(
+            entries: entries,
+            draggingEntryId: _draggingEntryId,
+            hoveredEntryId: _hoveredEntryId,
+            onDragStarted: _startDrag,
+            onDragEnd: _endDrag,
+            onDragPosition: _handleEntryDragPosition,
+            onHover: _previewMoveEntry,
+          ),
+        ],
       ],
     );
   }
@@ -613,9 +667,13 @@ class _HumanTestQuickDock extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests.add_or_drag_tests_7074f3',
-                            ),
+                            entries.isEmpty
+                                ? i18n.t(
+                                    'inline.ui.pages.toolbox_human_tests.no_quick_tools_yet_878194',
+                                  )
+                                : i18n.t(
+                                    'inline.ui.pages.toolbox_human_tests.add_or_drag_tests_7074f3',
+                                  ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall?.copyWith(
@@ -630,7 +688,10 @@ class _HumanTestQuickDock extends StatelessWidget {
                         'human_tests_add_quick_button',
                       ),
                       onPressed: onAddTap,
-                      visualDensity: VisualDensity.compact,
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
                       tooltip: i18n.t(
                         'inline.plan294.life_hub.add_quick_tool_881c5f49',
                       ),
@@ -638,44 +699,15 @@ class _HumanTestQuickDock extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                if (entries.isEmpty)
-                  Container(
-                    width: double.infinity,
-                    constraints: const BoxConstraints(minHeight: 52),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surface.withValues(alpha: 0.62),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: highlighted
-                            ? colorScheme.primary.withValues(alpha: 0.36)
-                            : colorScheme.outlineVariant.withValues(
-                                alpha: 0.50,
-                              ),
-                      ),
-                    ),
-                    alignment: Alignment.center,
+                if (entries.isEmpty && highlighted)
+                  Center(
                     child: Text(
-                      highlighted
-                          ? i18n.t(
-                              'inline.ui.pages.toolbox_human_tests.release_to_add_12ede1',
-                            )
-                          : i18n.t(
-                              'inline.ui.pages.toolbox_human_tests.no_quick_tools_yet_878194',
-                            ),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: highlighted
-                            ? colorScheme.primary
-                            : colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w800,
+                      i18n.t(
+                        'inline.ui.pages.toolbox_human_tests.release_to_add_12ede1',
                       ),
                     ),
                   )
-                else
+                else if (entries.isNotEmpty)
                   Wrap(
                     spacing: 10,
                     runSpacing: 10,
@@ -719,8 +751,11 @@ class _HumanTestQuickTile extends StatelessWidget {
         },
         onLongPress: onRemove,
         child: Ink(
-          width: 68,
-          height: 68,
+          width: 84,
+          height: math.max(
+            68,
+            42 + MediaQuery.textScalerOf(context).scale(10.5) * 2.2,
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
             color: entry.accent.withValues(alpha: 0.08),
@@ -839,18 +874,14 @@ class _HumanTestReorderGridState extends State<_HumanTestReorderGrid> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final double spacing;
-        final double cardHeight;
-        if (constraints.maxWidth < 360) {
-          spacing = 8.0;
-          cardHeight = 118.0;
-        } else if (constraints.maxWidth < 500) {
-          spacing = 10.0;
-          cardHeight = 118.0;
-        } else {
-          spacing = 12.0;
-          cardHeight = 118.0;
-        }
+        final spacing = constraints.maxWidth < 360
+            ? 8.0
+            : constraints.maxWidth < 500
+            ? 10.0
+            : 12.0;
+        final scaler = MediaQuery.textScalerOf(context);
+        // Keep the drag targets and feedback aligned with the two text lines.
+        final cardHeight = 118.0 + math.max(0.0, (scaler.scale(14) - 14) * 2.4);
         final columns = constraints.maxWidth < 260 ? 1 : 2;
         final cardWidth =
             (constraints.maxWidth - spacing * (columns - 1)) / columns;
@@ -967,7 +998,7 @@ class _HumanTestDraggableEntryCardState
                 widget.onDragEnd(accepted: details.wasAccepted),
             feedback: SizedBox(
               width: width,
-              height: 118,
+              height: constraints.maxHeight,
               child: IgnorePointer(
                 child: _HumanTestEntryCard(
                   entry: widget.entry,
@@ -995,336 +1026,4 @@ class _HumanTestDraggableEntryCardState
       },
     );
   }
-}
-
-List<_HumanTestEntry> _humanTestEntries(AppI18n i18n) {
-  return <_HumanTestEntry>[
-    _HumanTestEntry(
-      id: 'reaction',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.reaction_test_916776',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.reaction_4c2f3e'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.release_direction_swipe_and_color_match_reaction_modes_1675a2',
-      ),
-      icon: Icons.flash_on_rounded,
-      accent: const Color(0xFF2F8D8E),
-      pageBuilder: () => const ReactionTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'number_memory',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_number_memory.number_memory_f515d6',
-      ),
-      shortTitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_typing_copy.numbers_7ef41c',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.digit_strings_colored_digits_and_equation_memory_with_ad_605760',
-      ),
-      icon: Icons.pin_rounded,
-      accent: const Color(0xFF536CC7),
-      pageBuilder: () => const NumberMemoryTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'chimp',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_memory.chimp_test_705527',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.chimp_5f43bf'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.classic_sequential_number_and_color_sequence_modes_with_0a6f17',
-      ),
-      icon: Icons.grid_view_rounded,
-      accent: const Color(0xFF6C8D42),
-      pageBuilder: () => const ChimpTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'typing',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_typing.typing_test_13f37f',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.typing_e312b7'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.multi_language_typing_with_live_correction_stats_for_spe_414916',
-      ),
-      icon: Icons.keyboard_alt_rounded,
-      accent: const Color(0xFFC27A37),
-      pageBuilder: () => const TypingTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'visual_memory',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_visual_memory.visual_memory_152214',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.visual_975f26'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.remember_color_positions_in_dynamic_grids_with_stepped_d_36194a',
-      ),
-      icon: Icons.dashboard_customize_rounded,
-      accent: const Color(0xFF8B6BC8),
-      pageBuilder: () => const VisualMemoryTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'visual_search',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_visual_search.visual_search_71d706',
-      ),
-      shortTitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_visual_search.search_79b8d4',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.find_targets_in_dense_grids_or_spot_differences_between_b1f699',
-      ),
-      icon: Icons.manage_search_rounded,
-      accent: const Color(0xFF457B9D),
-      pageBuilder: () => const VisualSearchTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'aim',
-      title: i18n.t('inline.ui.pages.toolbox_human_tests_aim.aim_test_70f27c'),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.aim_55bc86'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.classic_reveal_grow_moving_and_decoy_target_modes_with_h_31a8cd',
-      ),
-      icon: Icons.adjust_rounded,
-      accent: const Color(0xFFC24D5A),
-      pageBuilder: () => const AimTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'color_vision',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_visual.color_vision_26e312',
-      ),
-      shortTitle: i18n.t('inline.plan300.human_tests.visual.short_title'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.odd_tile_and_mixed_match_modes_for_color_vision_and_cont_84a4d0',
-      ),
-      icon: Icons.palette_rounded,
-      accent: const Color(0xFF3F9A6B),
-      pageBuilder: () => const ColorVisionTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'auditory',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_auditory.auditory_test_65f8f1',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.hearing_04e950'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.frequency_sensitivity_and_spatial_hearing_tests_ba2339',
-      ),
-      icon: Icons.hearing_rounded,
-      accent: const Color(0xFF6E9BC3),
-      pageBuilder: () => const AuditoryReactionTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'acoustic_experiment',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_auditory_lab.acoustic_experiment_36e23d',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.acoustic_295bc5'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.use_the_microphone_to_observe_tone_vocal_sustain_and_amb_4839d1',
-      ),
-      icon: Icons.mic_external_on_rounded,
-      accent: const Color(0xFF7F8B55),
-      pageBuilder: () => const AcousticExperimentTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'stroop',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.stroop_test_171f46',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.stroop_34da2e'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.configure_3_12_colors_and_judge_meaning_vs_ink_consisten_72ac37',
-      ),
-      icon: Icons.contrast_rounded,
-      accent: const Color(0xFF5B82C2),
-      pageBuilder: () => const StroopTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'verbal_memory',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_verbal_memory.verbal_memory_4a3a76',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.verbal_5f5770'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.domain_word_banks_digit_strings_and_spatial_arrow_sequen_1f4328',
-      ),
-      icon: Icons.menu_book_rounded,
-      accent: const Color(0xFF8F6C45),
-      pageBuilder: () => const VerbalMemoryTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'sequence_memory',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_memory.sequence_memory_8c2989',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.sequence_530f88'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.remember_the_light_sequence_and_repeat_it_322e96',
-      ),
-      icon: Icons.auto_awesome_motion_rounded,
-      accent: const Color(0xFF7C6BC8),
-      pageBuilder: () => const SequenceMemoryTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'luck',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.luck_test_e69b0c',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.luck_0ddf94'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.single_10x_and_20x_draws_with_custom_odds_and_luck_index_ea46cd',
-      ),
-      icon: Icons.casino_rounded,
-      accent: const Color(0xFFD0923A),
-      pageBuilder: () => const LuckTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'tap_speed',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_action.tap_speed_1d5f49',
-      ),
-      shortTitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_action.tap_speed_1d5f49',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_action.classic_target_chase_and_rhythm_hit_modes_for_speed_and_349b91',
-      ),
-      icon: Icons.touch_app_rounded,
-      accent: const Color(0xFFC05180),
-      pageBuilder: () => const TapSpeedTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'time_perception',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_time_perception.time_perception_9a38e9',
-      ),
-      shortTitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_typing.time_b4685a',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.tap_buttons_at_planned_moments_to_test_continuous_time_p_e528f8',
-      ),
-      icon: Icons.timer_rounded,
-      accent: const Color(0xFF4D8C9E),
-      pageBuilder: () => const TimePerceptionTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'hand_eye',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye.hand_eye_coordination_b6b32b',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.hand_eye_2a6db7'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.tap_random_fast_moving_targets_and_track_hits_misses_and_e0f9fd',
-      ),
-      icon: Icons.center_focus_strong_rounded,
-      accent: const Color(0xFFB55D42),
-      pageBuilder: () => const HandEyeCoordinationTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'fine_drag',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_drag_tracking.fine_drag_tracking_85aebd',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.drag_60b8b4'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_drag_tracking.drag_a_cursor_along_a_narrow_track_for_fine_movement_con_b64547',
-      ),
-      icon: Icons.gesture_rounded,
-      accent: const Color(0xFF4E8B6B),
-      pageBuilder: () => const FineDragTrackingTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'joystick',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye_joystick.joystick_coordination_128f3b',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.joystick_d0f3fc'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.virtual_joystick_aim_and_fire_in_timed_or_target_count_m_a0a8ef',
-      ),
-      icon: Icons.gamepad_rounded,
-      accent: const Color(0xFF8A6849),
-      pageBuilder: () => const JoystickHandEyeCoordinationTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'bimanual',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_bimanual.bimanual_coordination_a59f9d',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.bimanual_eb9a34'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.both_hands_respond_to_separate_cues_training_independent_23d438',
-      ),
-      icon: Icons.pan_tool_alt_rounded,
-      accent: const Color(0xFFD08A3A),
-      pageBuilder: () => const BimanualCoordinationTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'calculation',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.calculation_test_b7f071',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.math_6e6d26'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.train_arithmetic_by_difficulty_and_operation_type_with_s_fa2af4',
-      ),
-      icon: Icons.calculate_rounded,
-      accent: const Color(0xFF6178B8),
-      pageBuilder: () => const CalculationTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'dynamic_vision',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_dynamic_vision.dynamic_vision_4255de',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.dynamic_cf5d86'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.fast_moving_symbol_recognition_and_ball_counting_with_le_2978ad',
-      ),
-      icon: Icons.remove_red_eye_rounded,
-      accent: const Color(0xFF407E92),
-      pageBuilder: () => const DynamicVisionTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'balance',
-      title: i18n.t('toolbox.human.balance.title'),
-      shortTitle: i18n.t('toolbox.human.balance.short_title'),
-      subtitle: i18n.t('toolbox.human.balance.entry_subtitle'),
-      icon: Icons.sports_gymnastics_rounded,
-      accent: const Color(0xFF3B9D7E),
-      pageBuilder: () => const BalanceTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'dual_task',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_switching.dual_task_switching_ed2cb8',
-      ),
-      shortTitle: i18n.t('inline.ui.pages.toolbox_human_tests.switch_1b50e5'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.alternate_between_digit_and_color_judgments_to_measure_s_cab194',
-      ),
-      icon: Icons.swap_horiz_rounded,
-      accent: const Color(0xFFB05C5C),
-      pageBuilder: () => const DualTaskSwitchTestPage(),
-    ),
-    _HumanTestEntry(
-      id: 'sustained_attention',
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_cognition.sustained_attention_4512af',
-      ),
-      shortTitle: i18n.t('ambientCategoryFocus'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests.go_no_go_oddball_and_n_back_tasks_with_hit_miss_and_reac_40075d',
-      ),
-      icon: Icons.track_changes_rounded,
-      accent: const Color(0xFF6D8657),
-      pageBuilder: () => const SustainedAttentionTestPage(),
-    ),
-  ];
 }

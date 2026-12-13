@@ -26,6 +26,7 @@ class TrackingPlaybackService implements PlaybackService {
   PlayConfig? lastConfig;
   PlayConfig? lastSpeakTextConfig;
   String? lastSpeakText;
+  bool? lastSpeakTextRequiredLocalLanguage;
   Object? speakTextError;
   final List<PlayConfig> speakTextConfigs = <PlayConfig>[];
   final List<String> speakTextTexts = <String>[];
@@ -118,10 +119,16 @@ class TrackingPlaybackService implements PlaybackService {
   Future<void> skipCurrentWord() async {}
 
   @override
-  Future<void> speakText(String text, PlayConfig config) async {
+  Future<void> speakText(
+    String text,
+    PlayConfig config, {
+    bool requireLocalLanguage = false,
+    bool Function()? shouldStartLocal,
+  }) async {
     speakTextCalls += 1;
     lastSpeakText = text;
     lastSpeakTextConfig = config;
+    lastSpeakTextRequiredLocalLanguage = requireLocalLanguage;
     speakTextTexts.add(text);
     speakTextConfigs.add(config);
     if (speakTextErrors.isNotEmpty) {

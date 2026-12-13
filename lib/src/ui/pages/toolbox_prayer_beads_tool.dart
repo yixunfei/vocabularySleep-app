@@ -6,6 +6,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../../i18n/app_i18n.dart';
+import '../../services/toolbox_preference_writer.dart';
 import '../../services/toolbox_audio_service.dart';
 import '../../services/toolbox_prayer_beads_prefs_service.dart';
 import 'toolbox/toolbox_ui_components.dart';
@@ -235,7 +236,10 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
 
   final Stopwatch _sessionStopwatch = Stopwatch();
   Timer? _elapsedTimer;
-  Timer? _persistTimer;
+  final _prefsWriter = ToolboxPreferenceWriter(
+    ToolboxPrayerBeadsPrefsService.save,
+    delay: const Duration(milliseconds: 220),
+  );
   Timer? _bannerTimer;
 
   late final AnimationController _interactionController;
@@ -316,13 +320,12 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
           }
         });
     unawaited(_loadPrefs());
-    unawaited(_rebuildPlayers());
   }
 
   @override
   void dispose() {
     _elapsedTimer?.cancel();
-    _persistTimer?.cancel();
+    unawaited(_prefsWriter.flush());
     _bannerTimer?.cancel();
     _sessionStopwatch.stop();
     _interactionController.dispose();
@@ -360,9 +363,14 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
     await _rebuildPlayers();
   }
 
+  int _audioRevision = 0;
+
   Future<void> _rebuildPlayers() async {
+    final revision = ++_audioRevision;
+    ToolboxRealisticEffectPlayer? regular;
+    ToolboxRealisticEffectPlayer? accent;
     try {
-      final regular = ToolboxRealisticEffectPlayer.build(
+      regular = ToolboxRealisticEffectPlayer.build(
         variants: _beadVariants,
         bytesForVariant: (variant) => ToolboxAudioBank.prayerBeadClick(
           style: _palette.soundStyle,
@@ -371,7 +379,7 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
         maxPlayers: 3,
         volumeJitter: 0.06,
       );
-      final accent = ToolboxRealisticEffectPlayer.build(
+      accent = ToolboxRealisticEffectPlayer.build(
         variants: _beadVariants,
         bytesForVariant: (variant) => ToolboxAudioBank.prayerBeadClick(
           style: _palette.soundStyle,
@@ -382,6 +390,11 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
         volumeJitter: 0.07,
       );
       await Future.wait(<Future<void>>[regular.warmUp(), accent.warmUp()]);
+      if (!mounted || revision != _audioRevision) {
+        unawaited(regular.dispose());
+        unawaited(accent.dispose());
+        return;
+      }
       final oldRegular = _regularPlayer;
       final oldAccent = _accentPlayer;
       _regularPlayer = regular;
@@ -393,6 +406,8 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
         unawaited(oldAccent.dispose());
       }
     } catch (_) {
+      unawaited(regular?.dispose());
+      unawaited(accent?.dispose());
       // Audio is best-effort and may be unavailable in tests or unsupported
       // environments.
     }
@@ -404,6 +419,8 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
     }
     _elapsedTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || !_sessionStopwatch.isRunning) {
+        _elapsedTimer?.cancel();
+        _elapsedTimer = null;
         return;
       }
       setState(() {
@@ -413,10 +430,7 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
   }
 
   void _schedulePersist() {
-    _persistTimer?.cancel();
-    _persistTimer = Timer(const Duration(milliseconds: 220), () {
-      unawaited(ToolboxPrayerBeadsPrefsService.save(_prefsState));
-    });
+    _prefsWriter.schedule(() => _prefsState);
   }
 
   void _showMoment(String label) {
@@ -573,6 +587,7 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
       _allTimeCount = math.max(0, _allTimeCount - 1);
     });
     if (_sessionCount == 0) {
+      _hasInteracted = false;
       _sessionStopwatch
         ..stop()
         ..reset();
@@ -846,6 +861,11 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
   }
 
   Widget _buildHeroCard(BuildContext context) {
+    String progress(int count) => _i18n.t(
+      'toolbox.prayerBeads.value_of_value_beads_in_this_cycle.7a5e7b46',
+      params: <String, Object?>{'cycleCount': count, 'beadCount': _beadCount},
+    );
+    final idle = _i18n.t('toolbox.prayerBeads.not_started_yet.315574a4');
     return ToolboxSurfaceCard(
       padding: const EdgeInsets.all(18),
       radius: 28,
@@ -853,9 +873,8 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: <Color>[
-          _palette.stageGradient[0],
-          _palette.stageGradient[1],
-          _palette.stageGradient[2].withValues(alpha: 0.96),
+          _palette.stageGradient.first,
+          _palette.stageGradient.last,
         ],
       ),
       borderColor: _palette.accent.withValues(alpha: 0.18),
@@ -872,14 +891,6 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
             backgroundColor: Colors.white.withValues(alpha: 0.54),
             textColor: _palette.accent,
           ),
-          const SizedBox(height: 12),
-          Text(
-            _i18n.t('toolbox.prayerBeads.prayer_bead_practice.900e39d0'),
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w900,
-              color: const Color(0xFF23180F),
-            ),
-          ),
           const SizedBox(height: 8),
           Text(
             _i18n.t(
@@ -889,13 +900,6 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
               height: 1.4,
               color: const Color(0xFF4F3D2F),
             ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            _materialHint(_material),
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: const Color(0xFF6E5B49)),
           ),
           const SizedBox(height: 16),
           ClipRRect(
@@ -908,19 +912,32 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            _cycleCount == 0
-                ? _i18n.t('toolbox.prayerBeads.not_started_yet.315574a4')
-                : _i18n.t(
-                    'toolbox.prayerBeads.value_of_value_beads_in_this_cycle.7a5e7b46',
-                    params: <String, Object?>{
-                      'cycleCount': _cycleCount,
-                      'beadCount': _beadCount,
-                    },
-                  ),
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          // Reserve space for both messages so a wrapping label cannot
+          // move the bead under a finger during the first swipe.
+          DefaultTextStyle(
+            style: Theme.of(context).textTheme.labelLarge!.copyWith(
               color: const Color(0xFF4B3A2C),
               fontWeight: FontWeight.w700,
+            ),
+            child: Stack(
+              children: [
+                Visibility(
+                  visible: _cycleCount == 0,
+                  maintainSize: true,
+                  maintainAnimation: true,
+                  maintainState: true,
+                  child: Text(idle),
+                ),
+                Visibility(
+                  visible: _cycleCount != 0,
+                  maintainSize: true,
+                  maintainAnimation: true,
+                  maintainState: true,
+                  child: Text(
+                    progress(_cycleCount == 0 ? _beadCount : _cycleCount),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -976,6 +993,7 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
             return Container(
               key: const Key('prayer-beads-stage'),
               height: stageHeight,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
                 gradient: LinearGradient(
@@ -1055,32 +1073,26 @@ class _PrayerBeadsPracticeCardState extends State<PrayerBeadsPracticeCard>
                           child: IgnorePointer(
                             child: Align(
                               alignment: Alignment.bottomCenter,
-                              child: Padding(
-                                padding: const EdgeInsets.only(bottom: 18),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    Icon(
-                                      Icons.swipe_down_alt_rounded,
-                                      color: const Color(
-                                        0xFF8B7767,
-                                      ).withValues(alpha: 0.8),
-                                      size: 22,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      _i18n.t(
-                                        'toolbox.prayerBeads.tap_or_pull_the_center_bead_down.38870ac4',
+                              child: Container(
+                                margin: const EdgeInsets.all(12),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.94),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text(
+                                  _i18n.t(
+                                    'toolbox.prayerBeads.tap_or_pull_the_center_bead_down.38870ac4',
+                                  ),
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.labelMedium
+                                      ?.copyWith(
+                                        color: const Color(0xFF594739),
+                                        fontWeight: FontWeight.w700,
                                       ),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge
-                                          ?.copyWith(
-                                            color: const Color(0xFF695749),
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                    ),
-                                  ],
                                 ),
                               ),
                             ),

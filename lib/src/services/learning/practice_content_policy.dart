@@ -23,13 +23,14 @@ class PracticeContentPolicy {
       );
 
   PracticeContentPolicy.fromIndex(PracticeContentIndex index, {Random? random})
+    : this.fromPool(index, random: random);
+
+  PracticeContentPolicy.fromPool(PracticeMeaningPool index, {Random? random})
     : _random = random ?? Random(),
       _index = index;
 
   final Random _random;
-  final PracticeContentIndex _index;
-  Map<String, int> get _meaningIndexes => _index.meaningIndexes;
-  List<String> get _meanings => _index.meanings;
+  final PracticeMeaningPool _index;
 
   PracticeContentGap? gap(WordEntry word, PracticeQuestionType requested) {
     if (requested == PracticeQuestionType.flashcard ||
@@ -43,8 +44,7 @@ class PracticeContentPolicy {
           ? PracticeContentGap.spelling
           : null;
     }
-    final eligible =
-        _meanings.length - (_meaningIndexes.containsKey(meaning) ? 1 : 0);
+    final eligible = _index.length - (_index.indexOf(meaning) != null ? 1 : 0);
     return eligible < 2 ? PracticeContentGap.distractors : null;
   }
 
@@ -61,8 +61,8 @@ class PracticeContentPolicy {
     if (gap(word, PracticeQuestionType.meaningChoice) != null) return const [];
     final correct = word.displayMeaning.trim();
     final key = normalizePracticeText(correct);
-    final excluded = _meaningIndexes[key];
-    final count = _meanings.length - (excluded == null ? 0 : 1);
+    final excluded = _index.indexOf(key);
+    final count = _index.length - (excluded == null ? 0 : 1);
     final swaps = <int, int>{};
     final distractors = <String>[];
     // Partial Fisher-Yates over virtual indices: uniform without replacement,
@@ -75,7 +75,7 @@ class PracticeContentPolicy {
       final index = excluded != null && candidate >= excluded
           ? candidate + 1
           : candidate;
-      distractors.add(_meanings[index]);
+      distractors.add(_index.at(index));
     }
     return [correct, ...distractors]..shuffle(_random);
   }

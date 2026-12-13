@@ -1,0 +1,33 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "online gossip": [
+      "网络上的闲话或传闻",
+      "https://dictionary.cambridge.org/dictionary/learner-english/gossip"
+    ],
+    "chatting on the Internet": [
+      "在互联网上聊天",
+      "https://dictionary.cambridge.org/dictionary/english/chat?topic=internet-terminology-and-abbreviations"
+    ],
+    "making friends online": [
+      "在网上结交朋友",
+      "https://dictionary.cambridge.org/dictionary/english/social-networking"
+    ],
+    "the pervasive advertisements on TV": [
+      "电视上广泛充斥的广告",
+      "https://dictionary.cambridge.org/dictionary/english/pervasive"
+    ],
+    "junk ads": [
+      "垃圾广告",
+      "https://dictionary.cambridge.org/dictionary/english/junk-mail"
+    ],
+    "mobile phone subscription": [
+      "移动电话服务订阅",
+      "https://dictionary.cambridge.org/dictionary/english/subscription"
+    ],
+    "irresponsible remarks": [
+      "不负责任的言论",
+      "https://dictionary.cambridge.org/dictionary/english/irresponsible"
+    ]
+  }
+}

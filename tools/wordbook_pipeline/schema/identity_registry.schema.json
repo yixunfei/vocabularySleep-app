@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "source_id",
+    "identities"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pipeline.v2.0"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  },
+  "additionalProperties": false
+}

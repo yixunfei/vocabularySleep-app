@@ -9,9 +9,12 @@ import '../../state/app_state_provider.dart';
 import '../modal_helpers.dart';
 import '../ui_copy.dart';
 import '../widgets/empty_state_view.dart';
+import '../widgets/lexicon_export_button.dart';
+import 'lexicon_collection_import_page.dart';
 import '../wordbook_localization.dart';
 import 'word_detail_page.dart';
 import 'word_editor_page.dart';
+import 'lexicon_book_update_page.dart';
 
 enum _WordbookWordAction { edit, delete }
 
@@ -169,6 +172,37 @@ class _WordbookEditorPageState extends ConsumerState<WordbookEditorPage> {
 
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          if (state.lexiconBookGeneration(widget.wordbookId) != null)
+            IconButton(
+              key: const ValueKey('lexicon-update'),
+              tooltip: i18n.t('lexicon.update.title'),
+              onPressed: state.busy
+                  ? null
+                  : () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => LexiconBookUpdatePage(
+                          wordbookId: widget.wordbookId,
+                        ),
+                      ),
+                    ),
+              icon: const Icon(Icons.update),
+            ),
+          LexiconExportButton(wordbookId: widget.wordbookId),
+          if (book != null && state.canImportLexiconCollection(book.id))
+            IconButton(
+              key: const ValueKey('lexicon-collection-import'),
+              tooltip: i18n.t('lexicon.collection_import.title'),
+              onPressed: state.busy
+                  ? null
+                  : () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => LexiconCollectionImportPage(book: book),
+                      ),
+                    ),
+              icon: const Icon(Icons.file_upload_outlined),
+            ),
+        ],
         title: Text(
           localizedWordbookName(
             i18n,
@@ -264,24 +298,26 @@ class _WordbookEditorPageState extends ConsumerState<WordbookEditorPage> {
                 const SizedBox(height: 8),
                 Expanded(
                   child: filteredWords.isEmpty
-                      ? EmptyStateView(
-                          icon: Icons.search_off_rounded,
-                          title: i18n.t(
-                            _searchController.text.trim().isEmpty
-                                ? 'wordbookEditor.empty.noWordsTitle'
-                                : 'wordbookEditor.empty.noMatchesTitle',
+                      ? _scrollableEmptyState(
+                          EmptyStateView(
+                            icon: Icons.search_off_rounded,
+                            title: i18n.t(
+                              _searchController.text.trim().isEmpty
+                                  ? 'wordbookEditor.empty.noWordsTitle'
+                                  : 'wordbookEditor.empty.noMatchesTitle',
+                            ),
+                            message: i18n.t(
+                              _searchController.text.trim().isEmpty
+                                  ? 'wordbookEditor.empty.noWordsMessage'
+                                  : 'wordbookEditor.empty.noMatchesMessage',
+                            ),
+                            actionLabel: _searchController.text.trim().isEmpty
+                                ? i18n.t('addWordTitle')
+                                : null,
+                            onAction: _searchController.text.trim().isEmpty
+                                ? () => _openWordEditor(context)
+                                : null,
                           ),
-                          message: i18n.t(
-                            _searchController.text.trim().isEmpty
-                                ? 'wordbookEditor.empty.noWordsMessage'
-                                : 'wordbookEditor.empty.noMatchesMessage',
-                          ),
-                          actionLabel: _searchController.text.trim().isEmpty
-                              ? i18n.t('addWordTitle')
-                              : null,
-                          onAction: _searchController.text.trim().isEmpty
-                              ? () => _openWordEditor(context)
-                              : null,
                         )
                       : ListView.separated(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -347,3 +383,13 @@ class _WordbookEditorPageState extends ConsumerState<WordbookEditorPage> {
     );
   }
 }
+
+// Long localized empty-state copy must remain reachable below the search panel.
+Widget _scrollableEmptyState(Widget child) => LayoutBuilder(
+  builder: (context, constraints) => SingleChildScrollView(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: constraints.maxHeight),
+      child: child,
+    ),
+  ),
+);

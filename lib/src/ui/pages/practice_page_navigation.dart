@@ -46,6 +46,7 @@ extension _PracticeHubNavigation on _PracticePageState {
             ),
             words: plan.queue,
             shuffle: false,
+            sourceIsCurrent: state.todayPlanLaunchGuard(plan),
           ),
         ),
         const SizedBox(height: 12),

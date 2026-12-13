@@ -35,16 +35,15 @@ class _HandEyeStageSurface extends StatelessWidget {
 
 class _HandEyePlayStage extends StatelessWidget {
   const _HandEyePlayStage({
+    super.key,
     required this.state,
     required this.heightForConstraints,
     required this.fullscreen,
-    this.activePadding = EdgeInsets.zero,
   });
 
   final _HandEyeCoordinationCardState state;
   final double Function(BoxConstraints constraints) heightForConstraints;
   final bool fullscreen;
-  final EdgeInsets activePadding;
 
   @override
   Widget build(BuildContext context) {
@@ -53,56 +52,57 @@ class _HandEyePlayStage extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final size = Size(width, heightForConstraints(constraints));
-        final left = activePadding.left.clamp(0.0, size.width * 0.25);
-        final right = activePadding.right.clamp(0.0, size.width * 0.25);
-        final top = activePadding.top.clamp(0.0, size.height * 0.30);
-        final bottom = activePadding.bottom.clamp(0.0, size.height * 0.30);
-        final activeOrigin = Offset(left, top);
         final activeSize = Size(
-          math.max(1, size.width - left - right),
-          math.max(1, size.height - top - bottom),
+          math.max(1, size.width),
+          math.max(1, size.height),
         );
         return _HumanPointerDragBoundary(
           enabled: state._active,
-          onPointerDown: (event) => state._handleStageTap(
-            activeSize,
-            event.localPosition - activeOrigin,
-          ),
+          onPointerDown: (event) =>
+              state._handleStageTap(activeSize, event.localPosition),
           child: SizedBox(
             width: size.width,
             height: size.height,
             child: AnimatedBuilder(
               animation: state._viewSignal,
               builder: (context, child) {
-                final center = state._targetCenter(activeSize) + activeOrigin;
+                final center = state._targetCenter(activeSize);
                 return Stack(
                   children: <Widget>[
                     Positioned.fill(
                       child: _HandEyeStageSurface(
                         accent: _HandEyeCoordinationCardState._accent,
-                        child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(18),
-                            child: Text(
-                              state._phaseText(i18n),
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w900,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
+                        child:
+                            !fullscreen &&
+                                (state._phase == _HandEyePhase.idle ||
+                                    state._phase == _HandEyePhase.done)
+                            ? const SizedBox.expand()
+                            : Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(18),
+                                  child: Text(
+                                    state._phaseText(i18n),
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w900,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
+                                        ),
                                   ),
-                            ),
-                          ),
-                        ),
+                                ),
+                              ),
                       ),
                     ),
                     if (state._phase == _HandEyePhase.visible)
                       ...state._distractors.map((target) {
-                        final distractorCenter =
-                            state._distractorCenter(activeSize, target) +
-                            activeOrigin;
+                        final distractorCenter = state._distractorCenter(
+                          activeSize,
+                          target,
+                        );
                         final distractorAccent = Color.lerp(
                           _HandEyeCoordinationCardState._accent,
                           Theme.of(context).colorScheme.error,
@@ -284,348 +284,6 @@ class _HumanTestFullscreenMetric extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _HandEyeFullscreenView extends StatefulWidget {
-  const _HandEyeFullscreenView({required this.state});
-
-  final _HandEyeCoordinationCardState state;
-
-  @override
-  State<_HandEyeFullscreenView> createState() => _HandEyeFullscreenViewState();
-}
-
-class _HandEyeFullscreenViewState extends State<_HandEyeFullscreenView>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _fullscreenTicker;
-  bool _settingsOpen = false;
-
-  _HandEyeCoordinationCardState get state => widget.state;
-
-  @override
-  void initState() {
-    super.initState();
-    state._pauseTargetMotionDriverForFullscreen();
-    _fullscreenTicker = AnimationController(
-      vsync: this,
-      duration: const Duration(days: 1),
-    )..addListener(_tick);
-    state._viewSignal.addListener(_syncTicker);
-    _syncTicker();
-  }
-
-  @override
-  void dispose() {
-    state._viewSignal.removeListener(_syncTicker);
-    _fullscreenTicker
-      ..removeListener(_tick)
-      ..dispose();
-    state._resumeTargetMotionDriverAfterFullscreen();
-    super.dispose();
-  }
-
-  void _tick() {
-    if (state._active && state._phase == _HandEyePhase.visible) {
-      state._notifyView();
-    }
-  }
-
-  void _syncTicker() {
-    final shouldRun = state._active && state._phase == _HandEyePhase.visible;
-    if (shouldRun && !_fullscreenTicker.isAnimating) {
-      _fullscreenTicker.repeat();
-      return;
-    }
-    if (!shouldRun && _fullscreenTicker.isAnimating) {
-      _fullscreenTicker.stop();
-    }
-  }
-
-  void _toggleSettings() {
-    setState(() => _settingsOpen = !_settingsOpen);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final colorScheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      key: const ValueKey<String>('hand_eye_fullscreen_view'),
-      backgroundColor: Colors.black,
-      body: AnimatedBuilder(
-        animation: state._viewSignal,
-        builder: (context, _) {
-          final averageReaction = state._averageReaction;
-          return OrientationBuilder(
-            builder: (context, orientation) {
-              final mediaSize = MediaQuery.sizeOf(context);
-              final compact = mediaSize.shortestSide < 380;
-              final settingsWidth = math.min(
-                compact ? 304.0 : 380.0,
-                math.max(240.0, mediaSize.width - 16),
-              );
-              return Stack(
-                children: <Widget>[
-                  Positioned.fill(
-                    child: _HandEyePlayStage(
-                      state: state,
-                      heightForConstraints: (constraints) =>
-                          constraints.maxHeight,
-                      fullscreen: true,
-                      activePadding: EdgeInsets.fromLTRB(
-                        8,
-                        compact ? 132 : 108,
-                        8,
-                        84,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    left: 8,
-                    child: SafeArea(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          _HumanTestFullscreenIconButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            icon: Icons.close_rounded,
-                            tooltip: MaterialLocalizations.of(
-                              context,
-                            ).closeButtonLabel,
-                          ),
-                          const SizedBox(width: 8),
-                          _HumanTestFullscreenIconButton(
-                            key: const ValueKey<String>(
-                              'hand_eye_fullscreen_settings_button',
-                            ),
-                            onPressed: _toggleSettings,
-                            icon: _settingsOpen
-                                ? Icons.tune_rounded
-                                : Icons.settings_rounded,
-                            tooltip: i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_hand_eye_parts.fullscreen_settings_c69bba',
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: compact ? 64 : 8,
-                    left: compact ? 8 : null,
-                    right: 8,
-                    child: SafeArea(
-                      child: IgnorePointer(
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: compact
-                                ? math.max(240, mediaSize.width - 16)
-                                : 520,
-                          ),
-                          child: _HumanTestFullscreenPanel(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: compact ? 10 : 12,
-                              vertical: compact ? 8 : 10,
-                            ),
-                            child: Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: <Widget>[
-                                _HumanTestFullscreenMetric(
-                                  label: i18n.t('rounds'),
-                                  value:
-                                      '${state._results.length}/${state._roundCount}',
-                                  accent: _HandEyeCoordinationCardState._accent,
-                                ),
-                                _HumanTestFullscreenMetric(
-                                  label: i18n.t(
-                                    'inline.ui.pages.toolbox_human_tests_action.hits_fe10b3',
-                                  ),
-                                  value: '${state._successes}',
-                                  accent: _HandEyeCoordinationCardState._accent,
-                                ),
-                                _HumanTestFullscreenMetric(
-                                  label: i18n.t(
-                                    'inline.ui.pages.toolbox_human_tests_hand_eye_parts.blanks_84a873',
-                                  ),
-                                  value: '${state._totalBlankTaps}',
-                                  accent: _HandEyeCoordinationCardState._accent,
-                                ),
-                                if (!compact)
-                                  _HumanTestFullscreenMetric(
-                                    label: i18n.t(
-                                      'inline.ui.pages.toolbox_human_tests_hand_eye_parts.avg_d1da1a',
-                                    ),
-                                    value: averageReaction == null
-                                        ? '-'
-                                        : _formatMilliseconds(
-                                            averageReaction.inMilliseconds,
-                                          ),
-                                    accent:
-                                        _HandEyeCoordinationCardState._accent,
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (_settingsOpen)
-                    Positioned(
-                      top: compact ? 132 : 82,
-                      right: 8,
-                      bottom: 82,
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
-                        child: SizedBox(
-                          width: settingsWidth,
-                          child: KeyedSubtree(
-                            key: const ValueKey<String>(
-                              'hand_eye_fullscreen_settings_panel',
-                            ),
-                            child: _HumanTestFullscreenPanel(
-                              padding: const EdgeInsets.all(12),
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Row(
-                                      children: <Widget>[
-                                        Expanded(
-                                          child: Text(
-                                            i18n.t(
-                                              'inline.ui.pages.toolbox_human_tests_hand_eye_parts.fullscreen_settings_c69bba',
-                                            ),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleSmall
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w900,
-                                                ),
-                                          ),
-                                        ),
-                                        IconButton(
-                                          onPressed: _toggleSettings,
-                                          icon: const Icon(Icons.close_rounded),
-                                          tooltip: MaterialLocalizations.of(
-                                            context,
-                                          ).closeButtonLabel,
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      i18n.t(
-                                        'inline.ui.pages.toolbox_human_tests_hand_eye_parts.adjust_before_starting_or_after_finishing_running_tests_483ff6',
-                                      ),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(height: 1.35),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    Text(
-                                      i18n.t(
-                                        'inline.ui.pages.toolbox_human_tests_hand_eye_parts.target_settings_7eb6ea',
-                                      ),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    state._buildTargetSettings(i18n),
-                                    const Divider(height: 24),
-                                    Text(
-                                      i18n.t(
-                                        'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.advanced_interference_7d48f7',
-                                      ),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    state._buildDistractorSettings(i18n),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  Positioned(
-                    left: 8,
-                    right: 8,
-                    bottom: 8,
-                    child: SafeArea(
-                      child: Align(
-                        alignment: orientation == Orientation.landscape
-                            ? Alignment.bottomRight
-                            : Alignment.bottomCenter,
-                        child: _HumanTestFullscreenPanel(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 8,
-                          ),
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: <Widget>[
-                              FilledButton.icon(
-                                key: const ValueKey<String>(
-                                  'hand_eye_fullscreen_start_button',
-                                ),
-                                onPressed: state._handlePrimaryAction,
-                                icon: Icon(state._primaryActionIcon()),
-                                label: Text(state._primaryActionLabel(i18n)),
-                                style: FilledButton.styleFrom(
-                                  minimumSize: const Size(108, 48),
-                                  textStyle: const TextStyle(
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                              ),
-                              OutlinedButton.icon(
-                                key: const ValueKey<String>(
-                                  'hand_eye_fullscreen_reset_button',
-                                ),
-                                onPressed: state._reset,
-                                icon: const Icon(Icons.restart_alt_rounded),
-                                label: Text(i18n.t('appearanceReset')),
-                                style: OutlinedButton.styleFrom(
-                                  minimumSize: const Size(96, 48),
-                                  textStyle: const TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                  backgroundColor: colorScheme.surface
-                                      .withValues(alpha: 0.58),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          );
-        },
       ),
     );
   }
@@ -1048,7 +706,11 @@ class _JoystickPlayStage extends StatelessWidget {
           math.max(1, size.width - left - right),
           math.max(1, size.height - top - bottom),
         );
-        state._stageSize = activeSize;
+        // The covered route also receives layout changes during rotation.
+        // Only the visible stage may define hit-test coordinates.
+        if (fullBleed == state._fullscreenMotionActive) {
+          state._stageSize = activeSize;
+        }
         return AnimatedBuilder(
           animation: state._viewSignal,
           builder: (context, _) {
@@ -1074,7 +736,9 @@ class _JoystickPlayStage extends StatelessWidget {
                       accent: _JoystickHandEyeCardState._accent,
                       fullBleed: fullBleed,
                       whiteSurface: whiteSurface,
-                      child: showStageStatus
+                      child:
+                          showStageStatus &&
+                              (state._running || !showStartOverlay)
                           ? Center(
                               child: Padding(
                                 padding: const EdgeInsets.all(18),

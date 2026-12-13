@@ -12,6 +12,19 @@ class _DynamicVisionBall {
   Offset velocity;
   final double radius;
   final Color color;
+
+  // Radius and colour are fixed for this ball throughout the round.
+  late final fill = Paint()
+    ..shader = RadialGradient(
+      center: const Alignment(-0.35, -0.45),
+      radius: 0.85,
+      colors: <Color>[
+        Colors.white.withValues(alpha: 0.92),
+        color.withValues(alpha: 0.92),
+        color.withValues(alpha: 0.62),
+      ],
+      stops: const <double>[0.0, 0.42, 1.0],
+    ).createShader(Rect.fromCircle(center: Offset.zero, radius: radius));
 }
 
 class _DynamicBallDifficulty {
@@ -73,35 +86,20 @@ class _DynamicVisionBallPainter extends CustomPainter {
       ..strokeWidth = 1;
     canvas.drawRRect(field.deflate(0.5), borderPaint);
 
+    final shadow = Paint()
+      ..color = Colors.black.withValues(alpha: 0.14)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
+    final rim = Paint()
+      ..color = Colors.white.withValues(alpha: 0.38)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
     for (final ball in balls) {
-      final shadowPaint = Paint()
-        ..color = Colors.black.withValues(alpha: 0.14)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
-      canvas.drawCircle(
-        ball.position + const Offset(1.5, 2.5),
-        ball.radius,
-        shadowPaint,
-      );
-      final ballPaint = Paint()
-        ..shader =
-            RadialGradient(
-              center: const Alignment(-0.35, -0.45),
-              radius: 0.85,
-              colors: <Color>[
-                Colors.white.withValues(alpha: 0.92),
-                ball.color.withValues(alpha: 0.92),
-                ball.color.withValues(alpha: 0.62),
-              ],
-              stops: const <double>[0.0, 0.42, 1.0],
-            ).createShader(
-              Rect.fromCircle(center: ball.position, radius: ball.radius),
-            );
-      canvas.drawCircle(ball.position, ball.radius, ballPaint);
-      final rimPaint = Paint()
-        ..color = Colors.white.withValues(alpha: 0.38)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1;
-      canvas.drawCircle(ball.position, ball.radius - 0.8, rimPaint);
+      canvas.save();
+      canvas.translate(ball.position.dx, ball.position.dy);
+      canvas.drawCircle(const Offset(1.5, 2.5), ball.radius, shadow);
+      canvas.drawCircle(Offset.zero, ball.radius, ball.fill);
+      canvas.drawCircle(Offset.zero, ball.radius - 0.8, rim);
+      canvas.restore();
     }
   }
 
@@ -233,105 +231,101 @@ class _DynamicSymbolReportDialog extends StatelessWidget {
         : i18n.t(
             'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.lower_speed_or_use_a_single_digits_letters_set_to_reduce_8639f7',
           );
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         i18n.t(
           'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.symbol_recognition_report_90675c',
         ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                    ),
-                    value: '${(accuracy * 100).round()}%',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.correct_rounds_ab0678',
-                    ),
-                    value: '$correct/${records.length}',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.avg_dwell_801074',
-                    ),
-                    value: _formatMilliseconds(avgDwell),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.fastest_dwell_092569',
-                    ),
-                    value: _formatMilliseconds(fastestDwell),
-                  ),
-                ],
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
+                ),
+                value: '${(accuracy * 100).round()}%',
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t('toolbox.breathing.session_setup'),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(label: Text(setLabel(records.last.set))),
-                    Chip(label: Text(pathLabel(records.last.path))),
-                    Chip(
-                      label: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.speed_records_last_speed_tostringasfixed_1_x_a67a1a',
-                          params: <String, Object?>{
-                            'recordsLastSpeed': records.last.speed
-                                .toStringAsFixed(1),
-                          },
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.correct_rounds_ab0678',
+                ),
+                value: '$correct/${records.length}',
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.avg_dwell_801074',
+                ),
+                value: _formatMilliseconds(avgDwell),
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.fastest_dwell_092569',
+                ),
+                value: _formatMilliseconds(fastestDwell),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t('toolbox.breathing.session_setup'),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Chip(label: Text(setLabel(records.last.set))),
+                Chip(label: Text(pathLabel(records.last.path))),
+                Chip(
+                  label: Text(
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.speed_records_last_speed_tostringasfixed_1_x_a67a1a',
+                      params: <String, Object?>{
+                        'recordsLastSpeed': records.last.speed.toStringAsFixed(
+                          1,
                         ),
-                      ),
+                      },
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
-                ),
-                child: Text(
-                  recommendation,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
-                ),
-              ),
-              if (missed.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                _ColorVisionReportSection(
-                  title: i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.missed_symbols_5a863b',
-                  ),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: missed
-                        .take(8)
-                        .map((record) {
-                          return Chip(
-                            label: Text('${record.target} -> ${record.choice}'),
-                          );
-                        })
-                        .toList(growable: false),
                   ),
                 ),
               ],
-            ],
+            ),
           ),
-        ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+            ),
+            child: Text(
+              recommendation,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+          ),
+          if (missed.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 12),
+            _ColorVisionReportSection(
+              title: i18n.t(
+                'inline.ui.pages.toolbox_human_tests_dynamic_vision_parts.missed_symbols_5a863b',
+              ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: missed
+                    .take(8)
+                    .map((record) {
+                      return Chip(
+                        label: Text('${record.target} -> ${record.choice}'),
+                      );
+                    })
+                    .toList(growable: false),
+              ),
+            ),
+          ],
+        ],
       ),
       actions: <Widget>[
         TextButton(

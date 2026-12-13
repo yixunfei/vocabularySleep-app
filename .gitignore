@@ -171,6 +171,8 @@ web/
 # Windows runner sources are required to reproduce published desktop builds.
 !third_party/audioplayers_windows/windows/
 !third_party/audioplayers_windows/windows/**
+!third_party/file_picker/lib/src/linux/
+!third_party/file_picker/lib/src/linux/**
 wordbooks/
 !/docs/wordbooks/
 

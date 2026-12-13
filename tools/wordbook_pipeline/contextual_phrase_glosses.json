@@ -1,0 +1,22 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "a huge amount of": ["大量的，后接不可数名词", "https://dictionary.cambridge.org/grammar/british-grammar/amount-of-number-of"],
+    "arouse controversy": ["引起争议", "https://dictionary.cambridge.org/dictionary/english/arouse"],
+    "be indispensable for": ["对于某项活动或目的不可或缺", "https://dictionary.cambridge.org/dictionary/english/indispensable"],
+    "by a large margin": ["以明显的差距，常指大幅领先", "https://dictionary.cambridge.org/collocation/english/margin"],
+    "by a small margin": ["以很小的差距", "https://dictionary.cambridge.org/collocation/english/margin"],
+    "car-free day": ["无车日，限制汽车通行并鼓励步行、骑行等方式的活动日", "https://mobilityweek.eu/campaign-resources/"],
+    "feel disappointed at": ["因结果或情况未达预期而失望", "https://dictionary.cambridge.org/dictionary/english/disappointed-at?topic=feeling-sad-and-unhappy"],
+    "gain control over": ["取得对某人或某事物的控制", "https://dictionary.cambridge.org/dictionary/english/control"],
+    "get off track": ["偏离原计划或目标，也指谈话离题", "https://dictionary.cambridge.org/us/dictionary/english/off-track"],
+    "have a population of": ["有某一数量的人口", "https://dictionary.cambridge.org/dictionary/english/population"],
+    "incur criticism": ["因所作所为招致批评", "https://dictionary.cambridge.org/dictionary/english/incur"],
+    "mold sth. into sth.": ["把某物塑成特定形状或样式", "https://dictionary.cambridge.org/dictionary/english/mold"],
+    "range from A to B": ["范围从 A 延伸到 B", "https://dictionary.cambridge.org/dictionary/english/range"],
+    "show sympathy for": ["表达对他人遭遇的同情和体谅", "https://dictionary.cambridge.org/dictionary/english/sympathy"],
+    "stress the importance of": ["着重指出某事的重要性", "https://dictionary.cambridge.org/dictionary/english/stress?topic=stressing-and-emphasizing"],
+    "take one's advice": ["按某人的建议去做", "https://dictionary.cambridge.org/dictionary/english/take-advice?topic=giving-advice"],
+    "with an average of": ["其平均数为……", "https://dictionary.cambridge.org/us/dictionary/english/average"]
+  }
+}

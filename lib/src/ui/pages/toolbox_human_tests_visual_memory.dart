@@ -939,16 +939,6 @@ class _VisualMemoryCardState extends State<_VisualMemoryCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_visual_memory.visual_memory_settings_82d48a',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_visual_memory.difficulty_mode_color_and_distractor_settings_apply_to_t_26d969',
-          ),
-          child: _buildSettings(context, i18n),
-        ),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1047,6 +1037,16 @@ class _VisualMemoryCardState extends State<_VisualMemoryCard> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_visual_memory.visual_memory_settings_82d48a',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_visual_memory.difficulty_mode_color_and_distractor_settings_apply_to_t_26d969',
+          ),
+          child: _buildSettings(context, i18n),
+        ),
       ],
     );
   }
@@ -1119,6 +1119,7 @@ class _VisualMemoryCardState extends State<_VisualMemoryCard> {
           children: _VisualMemoryPalette.values
               .map(
                 (palette) => ChoiceChip(
+                  showCheckmark: false,
                   avatar: _VisualMemoryPaletteDots(
                     colors: _paletteSpecs[palette]!.colors,
                   ),

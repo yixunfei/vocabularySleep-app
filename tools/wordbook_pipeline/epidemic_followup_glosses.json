@@ -1,0 +1,49 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "symptomless spreader": [
+      "无症状传播者",
+      "https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-COVID-19-how-is-it-transmitted"
+    ],
+    "patient in critical condition": [
+      "病情危重的患者",
+      "https://dictionary.cambridge.org/dictionary/english/critical"
+    ],
+    "fever, cough and difficulty in breathing": [
+      "发热、咳嗽和呼吸困难",
+      "https://www.who.int/en/emergencies/diseases/novel-coronavirus-2019/advice-for-public/"
+    ],
+    "acute respiratory infection symptom": [
+      "急性呼吸道感染的症状",
+      "https://ojs.wpro.who.int/ojs/index.php/wpsar/article/download/566/875"
+    ],
+    "contain the spread": [
+      "遏制传播",
+      "https://dictionary.cambridge.org/dictionary/english/contain"
+    ],
+    "combat the virus": [
+      "抗击病毒",
+      "https://dictionary.cambridge.org/dictionary/english/combat"
+    ],
+    "mobile cabin hospital": [
+      "方舱医院",
+      "https://english.scio.gov.cn/m/featured/chinakeywords/2020-09/09/content_76686097.htm"
+    ],
+    "the lockdown of a city": [
+      "城市封锁",
+      "https://dictionary.cambridge.org/dictionary/english/lockdown"
+    ],
+    "seal off the city": [
+      "封锁城市",
+      "https://dictionary.cambridge.org/dictionary/english-thai/seal-off"
+    ],
+    "evacuate diplomats": [
+      "撤离外交人员",
+      "https://dictionary.cambridge.org/dictionary/english/evacuate"
+    ],
+    "be under medical observation": [
+      "接受医学观察",
+      "https://www.who.int/Emergencies/Disease-Outbreak-News/Item/2020-DON229"
+    ]
+  }
+}

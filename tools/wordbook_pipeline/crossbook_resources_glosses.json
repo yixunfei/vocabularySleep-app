@@ -1,0 +1,37 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "ban the use of disposable plastic bags": [
+      "禁止使用一次性塑料袋",
+      "https://www.unep.org/unepmap/news/news/ban-single-use-plastic-bag-introduced-tunisia-unepmap-support"
+    ],
+    "prohibit the use of disposable plastic bags": [
+      "禁止使用一次性塑料袋",
+      "https://www.unep.org/unepmap/news/news/ban-single-use-plastic-bag-introduced-tunisia-unepmap-support"
+    ],
+    "limit the use of disposable plastic bags": [
+      "限制使用一次性塑料袋",
+      "https://wedocs.unep.org/items/87153148-e3fb-4697-9e7f-bcfd0bede745"
+    ],
+    "protect forests from overexploitation": [
+      "保护森林免遭过度开发",
+      "https://www.fao.org/sustainable-forest-management-toolbox/modules/reducing-forest-degradation/"
+    ],
+    "soot emissions": [
+      "烟炱排放",
+      "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/soot"
+    ],
+    "drive under the influence of alcohol": [
+      "在酒精影响下驾驶",
+      "https://www.nhtsa.gov/risky-driving/drug-impaired-driving"
+    ],
+    "state-owned business": [
+      "国有企业",
+      "https://2021-2025.state.gov/report/custom/bf839f4338/"
+    ],
+    "research productivity": [
+      "科研产出能力",
+      "https://www.k-state.edu/provost/policies-resources/evaluation-promotion-tenure/department-documents/ag/agecon/documents/AgEcon2012.pdf"
+    ]
+  }
+}

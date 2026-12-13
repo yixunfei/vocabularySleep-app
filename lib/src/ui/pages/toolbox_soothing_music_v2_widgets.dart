@@ -360,14 +360,10 @@ class _TransportIconButton extends StatelessWidget {
       ),
       child: IconButton(
         tooltip: tooltip,
-        visualDensity: VisualDensity.compact,
         onPressed: onPressed,
         iconSize: compact ? 20 : 24,
-        padding: EdgeInsets.all(compact ? 8 : 12),
-        constraints: BoxConstraints.tightFor(
-          width: compact ? 36 : 44,
-          height: compact ? 36 : 44,
-        ),
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints.tightFor(width: 48, height: 48),
         icon: Icon(icon, color: palette.textPrimary),
       ),
     );

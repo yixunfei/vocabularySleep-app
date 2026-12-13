@@ -416,6 +416,7 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
             "getEngines" -> getEngines(result)
             "getDefaultEngine" -> getDefaultEngine(result)
             "getDefaultVoice" -> getDefaultVoice(result)
+            "getCurrentVoice" -> result.success(voiceProperties(tts!!.voice))
             "setVoice" -> {
                 val voice: HashMap<String?, String>? = call.arguments()
                 setVoice(voice!!, result)
@@ -503,12 +504,8 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
 
     private fun setLanguage(language: String?, result: Result) {
         val locale: Locale = Locale.forLanguageTag(language!!)
-        if (isLanguageAvailable(locale)) {
-            tts!!.language = locale
-            result.success(1)
-        } else {
-            result.success(0)
-        }
+        val status = tts!!.setLanguage(locale)
+        result.success(if (status >= TextToSpeech.LANG_AVAILABLE) 1 else 0)
     }
 
     private fun setVoice(voice: HashMap<String?, String>, result: Result) {
@@ -516,8 +513,7 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
             if (ttsVoice.name == voice["name"] && ttsVoice.locale
                     .toLanguageTag() == voice["locale"]
             ) {
-                tts!!.voice = ttsVoice
-                result.success(1)
+                result.success(applyVoice(ttsVoice))
                 return
             }
         }
@@ -526,8 +522,14 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
     }
 
     private fun clearVoice(result: Result) {
-        tts!!.voice = tts!!.defaultVoice
-        result.success(1)
+        result.success(applyVoice(tts!!.defaultVoice))
+    }
+
+    private fun applyVoice(voice: Voice?): Int {
+        val engine = tts ?: return 0
+        if (voice == null || engine.setVoice(voice) != TextToSpeech.SUCCESS) return 0
+        val active = engine.voice ?: return 0
+        return if (active.name == voice.name && active.locale == voice.locale) 1 else 0
     }
 
     private fun setVolume(volume: Float, result: Result) {
@@ -607,12 +609,15 @@ class FlutterTtsPlugin : MethodCallHandler, FlutterPlugin {
     }
 
     private fun getDefaultVoice(result: Result) {
-        val defaultVoice: Voice? = tts!!.defaultVoice
+        result.success(voiceProperties(tts!!.defaultVoice))
+    }
+
+    private fun voiceProperties(selected: Voice?): Map<String, String> {
         val voice = HashMap<String, String>()
-        if (defaultVoice != null) {
-            readVoiceProperties(voice, defaultVoice)
+        if (selected != null) {
+            readVoiceProperties(voice, selected)
         }
-        result.success(voice)
+        return voice
     }
     // Add voice properties into the voice map
     fun readVoiceProperties(map: MutableMap<String, String>, voice: Voice) {

@@ -23,6 +23,9 @@ class LocalTemplateAiProvider implements AiAssistantProvider {
       AiCapability.suggestQuestions => 'ai.local.questions',
       AiCapability.summarizeSession => 'ai.local.summary',
       AiCapability.freeChat => 'ai.local.chat',
+      AiCapability.reading ||
+      AiCapability.wordUsage ||
+      AiCapability.sentenceReview => 'ai.failed',
     };
     return AiAssistantResponse(
       text: '',

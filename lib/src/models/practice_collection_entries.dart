@@ -7,15 +7,21 @@ class PracticeCollectionEntries {
     required this.wordbookId,
     required this.taskWords,
     required this.favoriteWords,
-    required this.isCurrent,
+    required bool Function() isCurrent,
+    bool Function()? isSourceCurrent,
     this.loadFullIds,
-  });
+  }) : isCurrent = isCurrent,
+       isSourceCurrent = isSourceCurrent ?? isCurrent;
 
   final int wordbookId;
   final List<WordEntry> taskWords;
   final List<WordEntry> favoriteWords;
   final bool Function() isCurrent;
 
-  /// Native Indexed selections need full content before entering a session.
+  /// Membership/version validity, including while this launch owns the writer.
+  /// Does not grant permission to start another concurrent operation.
+  final bool Function() isSourceCurrent;
+
+  /// Legacy native sessions need full content; canonical sessions capture IDs.
   final Future<List<WordEntry>> Function(List<int>)? loadFullIds;
 }

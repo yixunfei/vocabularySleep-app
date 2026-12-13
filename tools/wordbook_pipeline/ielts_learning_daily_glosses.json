@@ -1,0 +1,57 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "have a lot of toys": [
+      "有许多玩具",
+      "https://dictionary.cambridge.org/dictionary/english/toy"
+    ],
+    "learn all kinds of skills": [
+      "学习各种技能",
+      "https://dictionary.cambridge.org/dictionary/english/skill"
+    ],
+    "try to get good marks at schools": [
+      "努力在学校取得好成绩",
+      "https://dictionary.cambridge.org/dictionary/english/mark"
+    ],
+    "focus on the theoretical knowledge": [
+      "注重理论知识",
+      "https://dictionary.cambridge.org/dictionary/english/theoretical"
+    ],
+    "too monotonous": [
+      "过于单调乏味",
+      "https://dictionary.cambridge.org/dictionary/english/monotonous"
+    ],
+    "successful businessmen": [
+      "成功的商人",
+      "https://dictionary.cambridge.org/dictionary/english/businessman"
+    ],
+    "negative feelings": [
+      "负面感受",
+      "https://dictionary.cambridge.org/dictionary/english/feeling"
+    ],
+    "imitate their idols": [
+      "模仿他们的偶像",
+      "https://dictionary.cambridge.org/dictionary/english/imitate"
+    ],
+    "watch cartoons": [
+      "观看动画片",
+      "https://dictionary.cambridge.org/dictionary/english/cartoon"
+    ],
+    "retell the story": [
+      "复述故事",
+      "https://dictionary.cambridge.org/dictionary/english/retell"
+    ],
+    "stressful life": [
+      "充满压力的生活",
+      "https://dictionary.cambridge.org/dictionary/english/stressful"
+    ],
+    "prepare activities": [
+      "准备活动",
+      "https://dictionary.cambridge.org/dictionary/english/prepare"
+    ],
+    "get education": [
+      "接受教育",
+      "https://dictionary.cambridge.org/dictionary/english/education"
+    ]
+  }
+}

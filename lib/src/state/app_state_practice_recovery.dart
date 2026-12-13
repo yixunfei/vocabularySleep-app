@@ -15,7 +15,10 @@ extension _AppStatePracticeRecovery on AppState {
   Future<T> _withRecoveryWriter<T>(
     Future<T> Function(PracticeSessionWriter) action,
   ) => _withPracticeSubmissionBarrier(() async {
-    if (_disposed || _busy || wordbookImportActive) {
+    if (_disposed ||
+        _busy ||
+        lexiconMaintenanceActive ||
+        wordbookImportActive) {
       throw StateError('Practice recovery unavailable during maintenance');
     }
     if (!_supportsAtomicPracticePersistence ||

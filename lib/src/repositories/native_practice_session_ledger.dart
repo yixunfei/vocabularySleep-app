@@ -3,12 +3,17 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
+import 'package:uuid/uuid.dart';
+import '../models/answer_quality.dart';
+import '../models/pinned_practice_outcome.dart';
+import '../models/pinned_practice_launch_cursor.dart';
 
 import '../services/learning/learning_performance_trace.dart';
 import '../models/practice_recovery_context.dart';
-import '../models/practice_content_index.dart';
 import '../models/practice_session_limits.dart';
 import '../models/practice_recovered_session.dart';
+import '../models/practice_pinned_recovery_checkpoint.dart';
+import '../models/lexicon_practice_content_snapshot_v2.dart';
 import '../models/practice_persistence_batch.dart';
 import '../models/practice_session_record.dart';
 import '../models/settings_dto.dart';
@@ -16,11 +21,21 @@ import '../models/practice_answer_evaluation.dart';
 import '../models/word_entry.dart';
 import '../services/database_service_native.dart';
 import '../services/learning/practice_answer_draft.dart';
+import '../services/wordbook_scope_query.dart';
 import 'practice_session_ledger_schema.dart';
 import 'practice_writer_ownership.dart';
+import 'practice_pinned_reader.dart';
+import 'practice_pinned_content_source.dart';
+import 'practice_task_outbox_reader.dart';
+import 'practice_legacy_recovery_reader.dart';
+import 'practice_legacy_adoption_archive.dart';
 
 part 'practice_task_outbox_consumer.dart';
 part 'practice_session_recovery_store.dart';
+part 'practice_pinned_recovery_store.dart';
+part 'practice_pinned_outcome_store.dart';
+part 'practice_pinned_outcome_fork.dart';
+part 'practice_pinned_launch_store.dart';
 
 /// Explicitly acquired writer for an existing application database.
 /// Callers must first drain and coordinate legacy writes, including startup recovery.
@@ -59,6 +74,7 @@ final class NativePracticeSessionLedger {
     }
     final db = sqlite3.open(path, mode: OpenMode.readWrite);
     try {
+      assertCompletedLexiconAdoption(db);
       db.execute('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=250;');
       if (!PracticeWriterOwnership.isRecoverableOwner(owner)) {
         throw ArgumentError('Writer requires the mutex ownership protocol');
@@ -213,7 +229,7 @@ final class NativePracticeSessionLedger {
       [id],
     ).single;
     final recovery = db.select(
-      'SELECT status FROM practice_session_recovery WHERE session_id=?',
+      'SELECT status,format_version FROM practice_session_recovery WHERE session_id=?',
       [id],
     );
     if (recovery.isNotEmpty && recovery.single['status'] == 'abandoned') {
@@ -236,17 +252,16 @@ final class NativePracticeSessionLedger {
       throw StateError('Answer word identity mismatch');
     }
     final wordId = entry.id;
-    if (wordId != null && wordId > 0) {
-      final words = db.select(
-        'SELECT wordbook_id,word,entry_uid FROM words WHERE id=?',
-        [wordId],
-      );
-      if (words.isEmpty ||
-          words.single['wordbook_id'] != entry.wordbookId ||
-          words.single['word'] != entry.word ||
-          (words.single['entry_uid'] ?? '') != (entry.entryUid ?? '')) {
-        throw StateError('Answer content was deleted or replaced');
-      }
+    var effectEntry = entry;
+    final pinned =
+        recovery.isNotEmpty && recovery.single['format_version'] == 3;
+    if (pinned) {
+      _validatePinnedAnswer(id, index, entry, input);
+    } else if (input.containsKey('contentSnapshotId') ||
+        input.containsKey('contentReference')) {
+      throw StateError('Pinned answer requires a pinned recovery session');
+    } else {
+      effectEntry = _legacyAnswerEntry(id, index, entry, input['entry']);
     }
     final recoveryViewJson = input['recoveryView'] == null
         ? null
@@ -264,7 +279,7 @@ final class NativePracticeSessionLedger {
     final draft = PracticeAnswerDraft.prepare(
       before: PracticeDashboardState.fromJsonValue(beforeMap),
       rememberedWords: _remembered(),
-      entry: entry,
+      entry: effectEntry,
       remembered: input['remembered'] as bool,
       answerQuality: evaluation.quality,
       addToWrongNotebook: input['addToWrongNotebook'] as bool,
@@ -281,11 +296,10 @@ final class NativePracticeSessionLedger {
     if (index == 0) {
       next['totalSessions'] = before.totalSessions + 1;
     }
-    db.execute('INSERT INTO practice_answer_receipts VALUES(?,?,?)', [
-      id,
-      index,
-      payload,
-    ]);
+    db.execute(
+      'INSERT INTO practice_answer_receipts(session_id,question_index,payload) VALUES(?,?,?)',
+      [id, index, payload],
+    );
     db.execute(
       'UPDATE practice_sessions SET cursor=cursor+1,remembered=remembered+? WHERE session_id=?',
       [remembered ? 1 : 0, id],
@@ -310,14 +324,102 @@ final class NativePracticeSessionLedger {
     }
     _persistProjection(draft, next, row['title'] as String, remembered);
     if (!remembered && input['addToTask'] == true) {
-      db.execute('INSERT INTO practice_task_outbox VALUES(?,?,?)', [
-        id,
-        index,
-        jsonEncode(input['entry']),
-      ]);
+      db.execute(
+        'INSERT INTO practice_task_outbox(session_id,question_index,entry_json) VALUES(?,?,?)',
+        [
+          id,
+          index,
+          jsonEncode(pinned ? pinnedTaskIntent(input) : input['entry']),
+        ],
+      );
     }
     return _result(id, false);
   });
+
+  WordEntry _legacyAnswerEntry(
+    String id,
+    int index,
+    WordEntry entry,
+    Object? submitted,
+  ) {
+    final wordId = entry.id;
+    final archive = PracticeLegacyAdoptionArchive.find(db, id);
+    if (archive != null) {
+      final original = wordId != null && wordId > 0
+          ? archive.words([wordId])[wordId]
+          : _archivedTemporaryPracticeWord(archive, id, index);
+      if (original == null ||
+          jsonEncode(
+                PracticeTrackedEntrySnapshot.fromWordEntry(
+                  original,
+                ).toJsonMap(),
+              ) !=
+              jsonEncode(submitted)) {
+        throw StateError(
+          'Answer differs from archived legacy practice content',
+        );
+      }
+    }
+    if (wordId == null || wordId <= 0) return entry;
+    final words = db.select(
+      'SELECT wordbook_id,word,entry_uid FROM words WHERE id=?',
+      [wordId],
+    );
+    if (words.length != 1 || words.single['wordbook_id'] != entry.wordbookId) {
+      throw StateError('Answer content was deleted or replaced');
+    }
+    if (archive != null) {
+      final studyId = _archivedPracticeStudyId(wordId);
+      if (studyId != null) {
+        if (words.single['entry_uid'] != studyId) {
+          throw StateError(
+            'Archived answer has a mismatched current study identity',
+          );
+        }
+        // The original receipt still describes the word presented to the user.
+        return entry.copyWith(entryUid: studyId);
+      }
+    }
+    if (words.single['word'] != entry.word ||
+        (words.single['entry_uid'] ?? '') != (entry.entryUid ?? '')) {
+      throw StateError('Answer content was deleted or replaced');
+    }
+    return entry;
+  }
+
+  WordEntry _archivedTemporaryPracticeWord(
+    PracticeLegacyAdoptionArchive archive,
+    String id,
+    int index,
+  ) {
+    final raw =
+        db.select(
+              'SELECT definition_json FROM practice_session_recovery WHERE session_id=?',
+              [id],
+            ).single['definition_json']
+            as String;
+    archive.verifyDefinition(raw);
+    final queue =
+        PracticeRecoveryContext.validateDefinition(raw)['queue'] as List;
+    return WordEntry.fromJsonMap(
+      ((queue[index] as Map)['temporary'] as Map).cast<String, Object?>(),
+    );
+  }
+
+  String? _archivedPracticeStudyId(int wordId) {
+    final tables = db.select(
+      '''SELECT name FROM sqlite_master WHERE type='table'
+      AND name IN ('v2_app_word_refs','lexicon_rollback_study_items')''',
+    );
+    if (tables.isEmpty) return null;
+    final table = tables.single['name'] == 'v2_app_word_refs'
+        ? 'v2_app_word_refs'
+        : 'lexicon_rollback_study_items';
+    return db.select('SELECT study_id FROM $table WHERE word_id=?', [
+          wordId,
+        ]).singleOrNull?['study_id']
+        as String?;
+  }
 
   void _applyDailyTotals(
     PracticeDashboardState before,
@@ -383,6 +485,11 @@ final class NativePracticeSessionLedger {
       [id],
     ).single['cursor'],
     'dashboard': _dashboard().toJsonMap(),
+    if (db.select(
+      'SELECT 1 FROM practice_session_recovery WHERE session_id=? AND format_version=3',
+      [id],
+    ).isNotEmpty)
+      'pinnedCheckpoint': _readPinnedCheckpoint(id, validateQueue: false),
   };
 
   Map<String, Object?> _history(

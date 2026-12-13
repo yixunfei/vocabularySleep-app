@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/word_entry.dart';
 import '../../models/word_field.dart';
+import '../../services/lexicon_package_media_v2.dart';
 import '../ui_copy.dart';
+import 'lexicon_package_media_preview.dart';
 import 'section_header.dart';
 
 class WordDetailOverviewCard extends StatelessWidget {
@@ -160,6 +162,9 @@ class _WordFieldDetailTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final attachments = field.media
+        .whereType<LexiconPackageMediaItemV2>()
+        .toList();
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -180,6 +185,8 @@ class _WordFieldDetailTile extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _ExpandableFieldText(i18n: i18n, field: field),
+          if (attachments.isNotEmpty)
+            LexiconPackageMediaPreview(i18n: i18n, attachments: attachments),
         ],
       ),
     );

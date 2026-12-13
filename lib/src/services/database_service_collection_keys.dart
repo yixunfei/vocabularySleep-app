@@ -29,7 +29,7 @@ extension AppDatabaseServiceCollectionKeys on AppDatabaseService {
       }
       final ids = _db
           .select(
-            'SELECT id FROM words WHERE wordbook_id=? ORDER BY id LIMIT 101',
+            'SELECT id FROM words WHERE ${wordbookReadScope(_db, bookId)} ORDER BY id LIMIT 101',
             [bookId],
           )
           .map((row) => row['id'] as int)
@@ -50,7 +50,7 @@ extension AppDatabaseServiceCollectionKeys on AppDatabaseService {
     if (ids.length > 100) throw ArgumentError.value(ids.length, 'ids.length');
     if (ids.isEmpty) return const {};
     final rows = _selectMaps(
-      'SELECT $_wordEntryFullSelectColumns FROM words WHERE wordbook_id=? '
+      'SELECT ${_wordEntryFullSelectColumns(this)} FROM words WHERE ${wordbookReadScope(_db, wordbookId)} '
       'AND id IN (${List.filled(ids.length, '?').join(',')})',
       <Object?>[wordbookId, ...ids],
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../models/indexed_word_entries.dart';
 import '../../models/word_entry.dart';
 import '../../models/word_memory_progress.dart';
 import 'practice_support.dart';
@@ -30,6 +31,22 @@ _SortValue _capture(
   DateTime now,
   ReviewOrder order,
 ) {
+  return _captureMetadata(
+    progress,
+    now,
+    key: order == ReviewOrder.dueFirst || order == ReviewOrder.weakFirst
+        ? _entryKey(word)
+        : 0,
+    label: order == ReviewOrder.alphabetical ? word.word.toLowerCase() : '',
+  );
+}
+
+_SortValue _captureMetadata(
+  WordMemoryProgress? progress,
+  DateTime now, {
+  required Object key,
+  required String label,
+}) {
   final played = progress?.timesPlayed ?? 0;
   return (
     due: isPracticeReviewDue(progress, now),
@@ -38,10 +55,8 @@ _SortValue _capture(
         ? 0.0
         : ((progress?.timesCorrect ?? 0) / played).clamp(0.0, 1.0),
     played: played,
-    key: order == ReviewOrder.dueFirst || order == ReviewOrder.weakFirst
-        ? _entryKey(word)
-        : 0,
-    label: order == ReviewOrder.alphabetical ? word.word.toLowerCase() : '',
+    key: key,
+    label: label,
   );
 }
 
@@ -88,6 +103,46 @@ Future<ReviewPreparation?> prepareReviewAsync({
   final result = await compute(_sortReview, (values: values, order: order));
   if (!isCurrent()) return null;
   return _materialize(source, result);
+});
+
+/// Keep complete IDs and scalar sort values, never a complete entry list.
+/// Source/revision checks cover every yield and the worker response.
+Future<ReviewPreparation?> prepareIndexedReviewAsync({
+  required IndexedWordEntries words,
+  required ReviewOrder order,
+  required DateTime now,
+  required WordMemoryProgress? Function(int) progressForId,
+  required bool Function() isCurrent,
+}) => LearningPerformanceTrace.async('review.prepare_indexed', () async {
+  if (!isCurrent()) return null;
+  final ids = words.orderedIds;
+  final values = <_SortValue>[];
+  for (var offset = 0; offset < ids.length; offset += 512) {
+    await Future<void>.delayed(Duration.zero);
+    if (!isCurrent()) return null;
+    final end = (offset + 512).clamp(0, ids.length);
+    final labels = order == ReviewOrder.alphabetical
+        ? words.headwordsAt([for (var i = offset; i < end; i++) i])
+        : null;
+    for (var i = offset; i < end; i++) {
+      values.add(
+        _captureMetadata(
+          progressForId(ids[i]),
+          now,
+          key: ids[i],
+          label: labels == null ? '' : labels[i - offset].toLowerCase(),
+        ),
+      );
+    }
+  }
+  if (!isCurrent()) return null;
+  final result = await compute(_sortReview, (values: values, order: order));
+  if (!isCurrent()) return null;
+  return ReviewPreparation(
+    words.reordered(result.indices),
+    result.dueCount,
+    result.trackedCount,
+  );
 });
 
 _Result _sortReview(_Input input) {

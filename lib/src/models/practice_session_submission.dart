@@ -22,11 +22,16 @@ final class PracticeSessionSubmission {
     bool? objectiveCorrect,
     String adviceDecision = 'none',
     String? suggestedReason,
+    String? contentSnapshotId,
   }) : wordId = entry.id,
        sessionId = question.sessionId,
        questionIndex = question.index,
        payload = jsonEncode({
          'entry': PracticeTrackedEntrySnapshot.fromWordEntry(entry).toJsonMap(),
+         if (contentSnapshotId != null) ...{
+           'contentSnapshotId': contentSnapshotId,
+           'contentReference': jsonDecode(entry.sourcePayloadJson ?? 'null'),
+         },
          'remembered': remembered,
          'answerVersion': 2,
          'quality': (quality ?? AnswerQuality.fromRemembered(remembered))

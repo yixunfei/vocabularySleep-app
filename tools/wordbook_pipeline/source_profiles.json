@@ -1,0 +1,1252 @@
+{
+  "profiles": [
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "fa4bac0349c54c17a83f37dafd775ae7a08d3f93",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点三年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "d10a875d7176f32e341c54f2901afe293c1ccc1f4e491460d6a9c9ddc3d122eb",
+      "sheets": [
+        {
+          "rows": 128,
+          "samples": [
+            [
+              "hello",
+              "n. 表示问候， 惊奇或唤起注意时的用语\nint. 喂；哈罗\n"
+            ],
+            [
+              "orange",
+              "adj. 橙色的；橘色的\nn. 橙；橙色；桔子\n"
+            ],
+            [
+              "all",
+              "n. 全部\nadj. 全部的\nadv. 全然地；越发\npron. 全部\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 128
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "dd46e8b895f25e5ca70bbb2f28e3e6e0f5fb5a0f",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点三年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "61bb38210369ba4df3f2beb64b7d1a8b4012a7660d4221bf280ea3d6b63207de",
+      "sheets": [
+        {
+          "rows": 84,
+          "samples": [
+            [
+              "birthday",
+              "n. 生日，诞辰；诞生的日子"
+            ],
+            [
+              "London",
+              "n. 伦敦"
+            ],
+            [
+              "fun",
+              "n. 乐趣；玩笑；有趣的人或事\nadj. 供娱乐用的\nvi. 开玩笑"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 84
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "39454f0b5e5275faac83de0578f81d956cd72c04",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点五年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "c6befc2e07ef8c21f944ef60d0357d55ebdf90b285c05d18afee860844a0202f",
+      "sheets": [
+        {
+          "rows": 96,
+          "samples": [
+            [
+              "tall",
+              "adj. 高的；长的；过分的；夸大的\nadv. 夸大地\n"
+            ],
+            [
+              "play chess",
+              "na. 下象棋\n"
+            ],
+            [
+              "see",
+              "vi. 看；看见；领会\nvt. 看见；理解；领会\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 96
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "3fa18cf06f994b06040543d93783764f68486194",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点五年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "acff1cd3b3ad03fc52aa0950971a8deda07e61fb8ca72099f797dd155d4aa455",
+      "sheets": [
+        {
+          "rows": 101,
+          "samples": [
+            [
+              "was",
+              "be的第一和第三人称单数过去式"
+            ],
+            [
+              "get on",
+              "na. 上马；安上；过日子；相投 (with together)\n"
+            ],
+            [
+              "Mrs.",
+              "n. 先生"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 101
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "0ffc36aff5e1a837f7e50c066ec05fa2028b5e1b",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点六年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "704e615cf2da6385ea878c1416e053304c35907d434458208240c0bcff866a2d",
+      "sheets": [
+        {
+          "rows": 102,
+          "samples": [
+            [
+              "game",
+              "n. 游戏；比赛\nadj. 勇敢的\nvi. 赌博\n"
+            ],
+            [
+              "cap",
+              "n. 盖；帽子\nvt. 覆盖；胜过；给…戴帽；加盖于\nvi. 脱帽致意\n"
+            ],
+            [
+              "evening",
+              "n. 晚上；傍晚；（联欢性的）晚会；后期\nadj. 在晚上的；为晚上的；晚上用的\nint. 晚上好（等于good evening）"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 102
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "cd5167e5a3ab6e3d923996299cd7627b78be501a",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点六年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "d022ee67a7ce42232b551b65da8f14949b667f39100f98f858915927b68ab8e9",
+      "sheets": [
+        {
+          "rows": 75,
+          "samples": [
+            [
+              "anywhere",
+              "n. 任何地方\nadv. 在任何地方；无论何处"
+            ],
+            [
+              "kiss",
+              "vt. 吻；（风等）轻拂\nvi. 接吻；（风等）轻触\nn. 吻；轻拂\n"
+            ],
+            [
+              "leave",
+              "vt. 离开；留下；遗忘；委托\nvi. 离开，出发；留下\nn. 许可，同意；休假"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 75
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "739e05ecfd49021033fde487b3ef4656c08fc879",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点四年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "3f8117fa6ef2b9947f90021b7b7900a4ff484e9fa6dbc7670db40566f7af793d",
+      "sheets": [
+        {
+          "rows": 95,
+          "samples": [
+            [
+              "see",
+              "vi. 看；看见；领会\nvt. 看见；理解；领会\n"
+            ],
+            [
+              "winner",
+              "n. 胜利者\n"
+            ],
+            [
+              "say",
+              "vt. 讲；说明；例如；声称；假设；指明\nvi. 讲；表示；念；假定；背诵\n\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 95
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "72d8453bd084357d9031674908bb2dfae00a0d13",
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点四年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "1fc09a13658d75f790faabd6a8b3e569564516fb06f3512fdf6b63edc5830af4",
+      "sheets": [
+        {
+          "rows": 91,
+          "samples": [
+            [
+              "often",
+              "adv. 常常，时常"
+            ],
+            [
+              "need",
+              "n. 需要，要求；缺乏；必要之物\nvt. 需要\nvi. 需要"
+            ],
+            [
+              "basketball",
+              "n. 篮球；篮球运动"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 91
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "c6080aff4cd29a07633e5d74f97c60e6056f0493",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点三年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "539e273ca2e96f52d97c71b00ee84e3944fe0a1effaf1db79f3d61d2ff612372",
+      "sheets": [
+        {
+          "rows": 120,
+          "samples": [
+            [
+              "hello",
+              "n. 表示问候， 惊奇或唤起注意时的用语\nint. 喂；哈罗\n"
+            ],
+            [
+              "yes",
+              "n. 是（表示肯定）\nadv. 是, 是的"
+            ],
+            [
+              "seven",
+              "num. 七个，七\nn. 七个，七\nadj. 七的；七个的\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 120
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "8f21bfd13bc819d02baf06bd99c0d2cf9643f8f1",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点三年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "6484bb109150a09165b0e69ed5398f9ede4fc797087d7691c815c5de2833ed8b",
+      "sheets": [
+        {
+          "rows": 99,
+          "samples": [
+            [
+              "body",
+              "n. 身体；主体；大量；团体；主要部分\nvt. 赋以形体\n"
+            ],
+            [
+              "very much",
+              "adv. 非常\n"
+            ],
+            [
+              "its",
+              "pron. 它的\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 99
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "e5bea46386cb91315e16f4b3312430a93dea30b7",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点五年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "1db93e8b5bca846ef964d46563b5e63ba93daa5ba72b2177cfa8480396952a76",
+      "sheets": [
+        {
+          "rows": 102,
+          "samples": [
+            [
+              "time",
+              "n. 时间；时代；次数；节拍；倍数\nadj. 定时的；定期的；分期的\nvt. 计时；测定…的时间；安排…的速度\n"
+            ],
+            [
+              "here",
+              "n. 这里\nadv. 在这里；此时\nint. 嘿！；喂！\n"
+            ],
+            [
+              "far from",
+              "na. 远离；决不\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 102
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "9064c7a1180e6f8ebd75c764c5a1305c1209e35f",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点五年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "8674bd23724f2de97875a02c82fc6214f7171f0dd0319c38895bc504d1c06869",
+      "sheets": [
+        {
+          "rows": 137,
+          "samples": [
+            [
+              "feel",
+              "n. 感觉；触摸\nvi. 觉得；摸索\nvt. 感觉；认为；触摸；试探"
+            ],
+            [
+              "potato",
+              "n. [作物] 土豆，[作物] 马铃薯"
+            ],
+            [
+              "close",
+              "n. 结束\nadj. 紧密的；亲密的；亲近的\nvt. 关；结束；使靠近\nvi. 关；结束；关闭\nadv. 紧密地\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 137
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "5d6f7436a0855b587575741418ec84582831e91d",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点六年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "12a0e87eae2ff88be9e9f00e727e00ca6d2a033b71aeb5e6edad46f2f548552c",
+      "sheets": [
+        {
+          "rows": 122,
+          "samples": [
+            [
+              "violin",
+              "n. 小提琴；小提琴手\n"
+            ],
+            [
+              "basket",
+              "n. 篮子；（篮球比赛的）得分；一篮之量；篮筐\nvt. 装入篮"
+            ],
+            [
+              "finally",
+              "adv. 最后；终于；决定性地"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 122
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "1c1b28b556241a46d9149e2006967e3085fd15f3",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点六年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "34ab4c0ad3dd6610b51fd9f13078e2a4f0249d03f76f0508c1c48b926763c201",
+      "sheets": [
+        {
+          "rows": 112,
+          "samples": [
+            [
+              "speak to",
+              "na. 向…说；说到；招呼；恳求\n"
+            ],
+            [
+              "outgoing",
+              "adj. 对人友好的，开朗的；出发的，外出的；即将离职的；乐于助人的\nn. 外出；流出；开支\nv. 超过；优于（outgo的ing形式）"
+            ],
+            [
+              "believe",
+              "vi. 信任；料想；笃信宗教\nvt. 相信；认为；信任"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 112
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "6d729a36e9e1a40ff31cf6873c6195d618dfac40",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点四年级上.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "70b32d6e6aa66954fe3085f95eb60bafc01fd5792541ffa234192bf7b3d1d2d8",
+      "sheets": [
+        {
+          "rows": 106,
+          "samples": [
+            [
+              "nurse",
+              "vt. 看护，护理；照顾；培养；给…喂奶\nvi. 照料，护理；喂奶；当保姆\nn. 护士；奶妈，保姆\n"
+            ],
+            [
+              "library",
+              "n. 图书馆，藏书室；文库"
+            ],
+            [
+              "often",
+              "adv. 常常，时常"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 106
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "5ff1b05ef75d25301e611fadc4085a68e54b9a69",
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点四年级下.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "ef71ad7062dc3516b92770f6e24ea19d89ceae7950df250d034cbedeec47a43a",
+      "sheets": [
+        {
+          "rows": 119,
+          "samples": [
+            [
+              "new",
+              "adj. 新的，新鲜的；更新的；初见的\nadv. 新近\n"
+            ],
+            [
+              "bus stop",
+              "n. 公共汽车停靠站\n"
+            ],
+            [
+              "us",
+              "pron. 我们"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 119
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "03ff5ea475896f59da6be97a485551183bdc5a0f",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制七年级上册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "556b1dd1cab8756d677644d8ee8194212938a970b005d86334edacf1467e8dcc",
+      "sheets": [
+        {
+          "rows": 402,
+          "samples": [
+            [
+              "curly",
+              "adj. 卷曲的；卷毛的；（木材）有皱状纹理的；蜷缩的"
+            ],
+            [
+              "quite a few",
+              "na. 很多；许多；相当多\n"
+            ],
+            [
+              "China's Got Talent",
+              "无"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 402
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "93761470f4655c4c6ea2a5a6c0c5ef69a12ca13a",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制七年级下册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "0dad050220c663a4fbf3efdde186aee4bc09e18f9a83b5387acc264c7a856031",
+      "sheets": [
+        {
+          "rows": 397,
+          "samples": [
+            [
+              "sitcom",
+              "abbr. 情景喜剧（situation comedy）"
+            ],
+            [
+              "refuse",
+              "n. 垃圾；废物\nvi. 拒绝\nvt. 拒绝；不愿；抵制"
+            ],
+            [
+              "Mario",
+              "n. 马里奥（男子名）"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 397
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "c5dd82d0c3a2fef19bc67398807b017c00140a28",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制九年级全册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "d02c84099e633121e1a9e8bdbdd331ebc1fe804c265a223118383db300f2de4a",
+      "sheets": [
+        {
+          "rows": 460,
+          "samples": [
+            [
+              "heel",
+              "n. 脚后跟；踵\nvt. 倾侧\nvi. 倾侧\n"
+            ],
+            [
+              "get used to",
+              "na. 变得习惯于\n"
+            ],
+            [
+              "Trent",
+              "n. 特伦特（男子名）；特伦托河（英格兰中部河流）"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 460
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "cfae6581695aaec5a5191c59b3791e4067729943",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制八年级上册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "e0f8d4f945e33976fbe5ecc5c504f237d7edbe381fce766516481529d8ae30c1",
+      "sheets": [
+        {
+          "rows": 412,
+          "samples": [
+            [
+              "rubbish",
+              "n. 垃圾，废物；废话\nadj. 毫无价值的"
+            ],
+            [
+              "include",
+              "vt. 包含，包括"
+            ],
+            [
+              "hold",
+              "n. 控制；保留\nvi. 支持；有效；持续\nvt. 持有；拥有；保存；拘留；约束或控制\n又作“Hold住”使用，中英混用词汇，表示轻松掌控全局。\n[ 过去式 held 过去分词 held或holden 现在分词 holding ]"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 412
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "0f5bc7092ef09d6abcd431b9b812296cf81cd5f3",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制八年级下册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "dcc06414fa7293222311cd01761814e242450a510c6631d13e7f1b0c2d6a6e9a",
+      "sheets": [
+        {
+          "rows": 368,
+          "samples": [
+            [
+              "swimmer",
+              "n. 游泳者"
+            ],
+            [
+              "brain",
+              "n. 头脑，智力；脑袋\nvt. 猛击…的头部\n"
+            ],
+            [
+              "Pam",
+              "n. 梅花J\nabbr. 脉冲幅度调制\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 368
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "6c334f5bdde226cb111f497f3858699b2d830f95",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制六年级上册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "a47c9d40cf5918f5ddf21755532af167386595eeda62354f96402ae9c36e85da",
+      "sheets": [
+        {
+          "rows": 366,
+          "samples": [
+            [
+              "good",
+              "n. 好处；善行；慷慨的行为\nadj. 好的；优良的；愉快的；虔诚的\nadv. 好\n"
+            ],
+            [
+              "baseball",
+              "n. 棒球；棒球运动"
+            ],
+            [
+              "now",
+              "adv. 现在；如今；立刻\nadj. 现在的\nn. 现在；目前\nconj. 由于；既然"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 366
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "9fe10c509b3cd9a959e5f79c86680954aff6e4c3",
+      "path": "1.全国各大教材版本中小学同步/鲁教版/鲁教版五四学制六年级下册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "028276b39415f780cb0624ddee4ecdae57ebd5fcd448ddba6b58c1bc18af6758",
+      "sheets": [
+        {
+          "rows": 432,
+          "samples": [
+            [
+              "when",
+              "conj. 考虑到；既然；当…时；在…时；如果\nn. 时间，时候；日期；场合\nadv. 什么时候，何时；（用于时间的表达方式之后）在那时；其时；当时\npron. 那时；什么时侯"
+            ],
+            [
+              "dining",
+              "n. 吃饭，进餐\nv. 吃饭（dine的现在分词）"
+            ],
+            [
+              "money",
+              "n. 钱；货币；财富\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 432
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "bae21de3c2c89d291febb61f6c08db74c6acc93a",
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制三年级上册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "b5e3a6a9de146d16798a16b9a3211ac22ac03e6413a12c83616a6fba1c73540d",
+      "sheets": [
+        {
+          "rows": 119,
+          "samples": [
+            [
+              "hello",
+              "n. 表示问候， 惊奇或唤起注意时的用语\nint. 喂；哈罗\n"
+            ],
+            [
+              "have",
+              "aux. 已经\nvt. 有；让；拿；从事；允许\n"
+            ],
+            [
+              "birthday",
+              "n. 生日，诞辰；诞生的日子"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 119
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "be8e384190f415ad7b480f24c6b0b51a97d4075f",
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制三年级下册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "029a7c2cb87843df3d04bcbe0a519866752f37d5a9a7519321ee30c413d5f3f1",
+      "sheets": [
+        {
+          "rows": 106,
+          "samples": [
+            [
+              "breakfast",
+              "n. 早餐；早饭\nvt. 为…供应早餐\nvi. 吃早餐"
+            ],
+            [
+              "fifteen",
+              "n. 十五；十五个；十五人组成的橄榄球队\nnum. 十五\nadj. 十五的"
+            ],
+            [
+              "night",
+              "n. 夜晚，晚上；黑暗，黑夜\nadj. 夜晚的，夜间的"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 106
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "35987e49b1f2ff9f8815c4c95e2e50fc4f0dfb85",
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制五年级上册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "6336c492fd83ec55ecf4fcf816aa963ffdd8edbc4f74166089d4afbf07090e44",
+      "sheets": [
+        {
+          "rows": 146,
+          "samples": [
+            [
+              "card",
+              "n. 卡片；纸牌；明信片\nvt. 记于卡片上\n"
+            ],
+            [
+              "gym",
+              "n. 健身房；体育；体育馆"
+            ],
+            [
+              "next",
+              "adv. 然后；下次；其次\nadj. 下一个的；其次的；贴近的\nn. 下一个\nprep. 靠近；居于…之后"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 146
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "0dfd97285d4f8e4e8c2ef78f34b9eb88ffb47d3c",
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制五年级下册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "c96c4b9bd8fbd59fac4b32c221df95de2f9780f444ad326342684d1757f082bd",
+      "sheets": [
+        {
+          "rows": 144,
+          "samples": [
+            [
+              "holiday",
+              "n. 假日；节日；休息日\nvi. 外出度假\n"
+            ],
+            [
+              "health",
+              "n. 健康；卫生；保健；兴旺"
+            ],
+            [
+              "exciting",
+              "adj. 令人兴奋的；使人激动的\nv. 激动；刺激（excite的ing形式）；唤起"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 144
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "480ff122931101574b80651eef9b17987355083c",
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制四年级上册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "b00dfe66ce1280a29dca3102f51b74029b92f1d4c9b9cba91e6fd8c1bd1983cd",
+      "sheets": [
+        {
+          "rows": 104,
+          "samples": [
+            [
+              "classmate",
+              "n. 同班同学"
+            ],
+            [
+              "fly",
+              "n. 飞行；苍蝇；两翼昆虫\nadj. 敏捷的\nvi. 飞；驾驶飞机；飘扬\nvt. 飞行；飞越；使飘扬\n"
+            ],
+            [
+              "come on",
+              "na. (演员)出台；进行(很好)；(暴风雨等)起；(病,苦痛等)加深\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 104
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "eeb42352a7bbdea4ba97d51c514a20bc2d09ed87",
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制四年级下册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "53bcce016e4e9ec1c1f24efa3c95ad463eb7767605b78f58290a4f934ddc6ca8",
+      "sheets": [
+        {
+          "rows": 95,
+          "samples": [
+            [
+              "China",
+              "n. 中国\nn. china，瓷器\nadj. 中国的；中国制造的\nadj. china，瓷制的"
+            ],
+            [
+              "museum",
+              "n. 博物馆"
+            ],
+            [
+              "have a good time",
+              "na. 过得愉快；很愉快\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 95
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "fcb8dbc5bdb9a36ee2157d8a158690223e427951",
+      "path": "2.高考/高级英语2（第三版）.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "ed93442a4629c51f6b92b1ec725b9823bfb2674c39dbc4f184e751a5779e0884",
+      "sheets": [
+        {
+          "rows": 305,
+          "samples": [
+            [
+              "musketeer",
+              "n. 步兵；火枪手；持步枪的士兵"
+            ],
+            [
+              "caper",
+              "n. 跳跃，雀跃；刺山柑花蕾；不法活动\nvi. 雀跃"
+            ],
+            [
+              "magnetic tape",
+              "n. 磁带\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 305
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "3a3f89ac60aea01c6cdcd5bde0e3446702c81e37",
+      "path": "5.考研/2019陈正康考研分频第4版全册.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "e874b1677a0650d6f15de8094930f28130e31702d4a5c50fe6949326bf5e8fa9",
+      "sheets": [
+        {
+          "rows": 5108,
+          "samples": [
+            [
+              "account",
+              "n. 账户；解释；账目，账单；理由；描述\nvt. 认为；把…视为\nvi. 解释；导致；报账"
+            ],
+            [
+              "upgrade",
+              "n. 升级；上升；上坡\nvt. 使升级；提升；改良品种\nadj. 向上的\nadv. 往上"
+            ],
+            [
+              "zip",
+              "n. 拉链; 精力，活力; 尖啸声; 一种程序压缩格式\nvt. 给予…速度; 用拉链拉上或扣上\nvt.& vi. 尖啸而过; （使沿某方向）快速移动"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 5108
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "0d46d16ade22bf8a31272500281bad4a69f55b8e",
+      "path": "5.考研/20天突破考研英语核心短语.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "984337ccebe48ca5de89825d4533f72dbb286a619497f5ef5c8712eec843d85b",
+      "sheets": [
+        {
+          "rows": 2469,
+          "samples": [
+            [
+              "a bit",
+              "na. 有点儿〔作副词用〕\n"
+            ],
+            [
+              "in perspective",
+              "na. 按照透视画法的[地]；展望中的[地]；正确的[地]\n"
+            ],
+            [
+              "zeal for",
+              "v. 热心于\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 2469
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "0d677a7bfe97aac73ce7ed8d7d138386c38aad30",
+      "path": "5.考研/20天背完考研英语二核心词汇.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "e63d1d75d0f8257bd11b324830a5ade0b78501ab31650b885a9aadc7b162e9d2",
+      "sheets": [
+        {
+          "rows": 2000,
+          "samples": [
+            [
+              "solve",
+              "vt. 解决；解答；溶解\nvi. 作解答"
+            ],
+            [
+              "superior",
+              "n. 上级，长官；优胜者，高手；长者\nadj. 上级的；优秀的，出众的；高傲的"
+            ],
+            [
+              "slope",
+              "n. 斜坡；倾斜；斜率；扛枪姿势\nvt. 倾斜；使倾斜；扛\nvi. 倾斜；逃走"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 2000
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "82ca12d94288bfe631a9aa1da62dfcb97bbe65f2",
+      "path": "5.考研/22个故事搞定考研核心词汇.xlsx",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "ee5013586da49031eec7a004179c76d58a167b2f96b0d8f1916d64610eab5577",
+      "sheets": [
+        {
+          "rows": 1190,
+          "samples": [
+            [
+              "bowel",
+              "n. 肠；内部；同情\nvt. 将……的肚肠取出"
+            ],
+            [
+              "tumble",
+              "n. 跌倒；翻筋斗；跌跤\nvt. 使摔倒；使滚翻；弄乱\nvi. 摔倒；倒塌；滚动；打滚；仓惶地行动\n[ 过去式tumbled 过去分词tumbled 现在分词tumbling ]"
+            ],
+            [
+              "ward",
+              "n. 病房；保卫；监视\nvt. 避开；保卫；守护\n"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 1190
+          }
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "f6eeca10fee9696eac1584842a96d1570b20be94",
+      "path": "9.扇贝英语（IT）/Python词汇（基础版）.xls",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac",
+      "sheets": [
+        {
+          "rows": 1641,
+          "samples": [
+            [
+              "local variable",
+              "phrase.局部变量【详解】函数内部定义的变量，只能在函数内部使用。"
+            ],
+            [
+              "hyphen",
+              "n.连字符"
+            ],
+            [
+              "studio",
+              "n.录音室，录像室，录音棚；工作室；单间公寓"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 1641
+          }
+        },
+        {
+          "rows": 0,
+          "samples": [],
+          "sheet": "Sheet2",
+          "widths": {}
+        },
+        {
+          "rows": 0,
+          "samples": [],
+          "sheet": "Sheet3",
+          "widths": {}
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    },
+    {
+      "columns": [
+        "word",
+        "meaning"
+      ],
+      "git_blob_sha1": "0f5e55f2928a10c3c0ce455a54016d0d5bb67670",
+      "path": "9.扇贝英语（IT）/计算机专业英语词汇.xls",
+      "review_status": "column_mapping_reviewed",
+      "sha256": "9cac4654e19dbfe2a4f1f8db771d413c20adee756640683bfe925364b7780c40",
+      "sheets": [
+        {
+          "rows": 1641,
+          "samples": [
+            [
+              "file",
+              "n.档案, 文件夹, 锉, 锉刀"
+            ],
+            [
+              "hyphen",
+              "n.连字符"
+            ],
+            [
+              "studio",
+              "n.录音室，录像室，录音棚；工作室；单间公寓"
+            ]
+          ],
+          "sheet": "Sheet1",
+          "widths": {
+            "2": 1641
+          }
+        },
+        {
+          "rows": 0,
+          "samples": [],
+          "sheet": "Sheet2",
+          "widths": {}
+        },
+        {
+          "rows": 0,
+          "samples": [],
+          "sheet": "Sheet3",
+          "widths": {}
+        }
+      ],
+      "review_scope": "All sheet row widths plus first/middle/last samples; maps columns only, not semantic approval"
+    }
+  ]
+}

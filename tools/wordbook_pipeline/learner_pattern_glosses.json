@@ -1,0 +1,20 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "at sb.'s disposal": ["任某人支配或调用", "https://dictionary.cambridge.org/dictionary/english/at-disposal"],
+    "be nervous about": ["想到即将发生的事而感到紧张", "https://dictionary.cambridge.org/dictionary/english/nervous-about"],
+    "be used to do": ["被用来做某事，表示用途", "https://dictionary.cambridge.org/dictionary/english/use"],
+    "be used to doing sth.": ["已经习惯做某事", "https://dictionary.cambridge.org/dictionary/learner-english/used"],
+    "distinguish between ... and ...": ["辨别两者的差异", "https://dictionary.cambridge.org/dictionary/english/distinguish"],
+    "have difficulty doing sth.": ["做某事有困难", "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-have-difficulty-doing-something"],
+    "have difficulty in doing sth.": ["做某事有困难", "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-have-difficulty-doing-something"],
+    "have some bearing on": ["与某事有一定关联，或对其产生一定影响", "https://dictionary.cambridge.org/dictionary/english/have-a-bearing-on"],
+    "in sb.'s way": ["挡住某人的去路或妨碍其行动", "https://dictionary.cambridge.org/grammar/british-grammar/in-the-way-or-on-the-way"],
+    "look forward to doing sth.": ["期待做某事，to 后接动词的 -ing 形式", "https://dictionary.cambridge.org/grammar/british-grammar/look-forward-to"],
+    "not as ... as": ["在某个方面不及另一方", "https://dictionary.cambridge.org/grammar/british-grammar/as-as"],
+    "not only ... but ...": ["不只涉及前一项，还涉及后一项", "https://dictionary.cambridge.org/grammar/british-grammar/not-only-but-also"],
+    "on one's way to": ["在前往某处的途中，也可指正朝某一结果迈进", "https://dictionary.cambridge.org/grammar/british-grammar/in-the-way-or-on-the-way"],
+    "take a page from": ["借鉴他人的做法", "https://dictionary.cambridge.org/dictionary/english/take-a-page-from"],
+    "take sb.'s breath away": ["因美丽或出人意料而使某人赞叹不已", "https://dictionary.cambridge.org/dictionary/english/take-breath-away"]
+  }
+}

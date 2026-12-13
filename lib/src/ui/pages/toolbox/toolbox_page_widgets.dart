@@ -38,9 +38,11 @@ class ToolboxIntroPanel extends StatelessWidget {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: <Color>[
-          colorScheme.primaryContainer.withValues(alpha: 0.44),
+          Color.alphaBlend(
+            colorScheme.primaryContainer.withValues(alpha: 0.44),
+            colorScheme.surfaceContainerLowest,
+          ),
           colorScheme.surfaceContainerLowest,
-          colorScheme.secondaryContainer.withValues(alpha: 0.28),
         ],
       ),
       borderColor: colorScheme.outlineVariant.withValues(alpha: 0.68),
@@ -171,21 +173,24 @@ class ToolboxIntroPanel extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: highlights
-                    .map(
-                      (item) => ToolboxInfoPill(
-                        text: item,
-                        accent: colorScheme.outlineVariant,
-                        backgroundColor: colorScheme.surfaceContainerLow
-                            .withValues(alpha: 0.82),
-                        textColor: colorScheme.onSurface,
+              for (final hint in highlights)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.check_rounded,
+                        size: 18,
+                        color: colorScheme.primary,
                       ),
-                    )
-                    .toList(growable: false),
-              ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(hint, style: theme.textTheme.bodyMedium),
+                      ),
+                    ],
+                  ),
+                ),
             ],
           ),
         );
@@ -230,7 +235,11 @@ class ToolboxSection extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final widthTier = AppWidthBreakpoints.tierFor(constraints.maxWidth);
-            final columns = widthTier.isExpanded ? 2 : 1;
+            final columns =
+                widthTier.isExpanded &&
+                    MediaQuery.textScalerOf(context).scale(14) <= 16
+                ? 2
+                : 1;
             final spacing = ToolboxUiTokens.cardSpacing;
             final availableWidth =
                 constraints.maxWidth - spacing * (columns - 1);
@@ -319,6 +328,7 @@ class _ToolboxEntryTileState extends State<_ToolboxEntryTile> {
     }
     return LongPressDraggable<ToolboxEntryData>(
       key: ValueKey<String>('toolbox_entry_draggable_${widget.entry.moduleId}'),
+      maxSimultaneousDrags: 1,
       data: widget.entry,
       onDragStarted: () {
         final renderBox = context.findRenderObject()! as RenderBox;
@@ -339,7 +349,10 @@ class _ToolboxEntryTileState extends State<_ToolboxEntryTile> {
       feedback: Material(
         color: Colors.transparent,
         child: SizedBox(
-          width: MediaQuery.sizeOf(context).width - 32,
+          width: (MediaQuery.sizeOf(context).width - 32).clamp(
+            0,
+            ToolboxUiTokens.contentMaxWidth,
+          ),
           child: Opacity(opacity: 0.94, child: card),
         ),
       ),
@@ -387,7 +400,7 @@ class _ToolboxEntryCardState extends ConsumerState<ToolboxEntryCard> {
     final radius = BorderRadius.circular(ToolboxUiTokens.cardRadius);
 
     return AnimatedScale(
-      scale: _pressed ? 0.985 : 1,
+      scale: _pressed && !MediaQuery.disableAnimationsOf(context) ? 0.985 : 1,
       duration: AppDurations.quick,
       curve: AppEasing.snappy,
       // [风险] 用 minHeight 而非固定 height：大字号或长语言下标题/摘要
@@ -406,9 +419,11 @@ class _ToolboxEntryCardState extends ConsumerState<ToolboxEntryCard> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: <Color>[
-              accent.withValues(alpha: _pressed ? 0.05 : 0.11),
-              colorScheme.surface.withValues(alpha: 0.98),
-              accent.withValues(alpha: _pressed ? 0.015 : 0.035),
+              Color.alphaBlend(
+                accent.withValues(alpha: _pressed ? 0.16 : 0.09),
+                colorScheme.surface,
+              ),
+              colorScheme.surface,
             ],
           ),
           border: Border.all(
@@ -428,28 +443,26 @@ class _ToolboxEntryCardState extends ConsumerState<ToolboxEntryCard> {
                 _pressed = value;
               });
             },
-            onTap: () {
-              if (widget.editing) {
-                return;
-              }
-              final onOpen = widget.onOpen;
-              if (onOpen != null) {
-                onOpen(entry);
-                return;
-              }
-              final appState = ref.read(appStateProvider);
-              pushModuleRoute<void>(
-                context,
-                state: appState,
-                moduleId: entry.moduleId,
-                builder: (_) => entry.pageBuilder(),
-              );
-            },
+            onTap: widget.editing
+                ? null
+                : () {
+                    final onOpen = widget.onOpen;
+                    if (onOpen != null) {
+                      onOpen(entry);
+                      return;
+                    }
+                    final appState = ref.read(appStateProvider);
+                    pushModuleRoute<void>(
+                      context,
+                      state: appState,
+                      moduleId: entry.moduleId,
+                      builder: (_) => entry.pageBuilder(),
+                    );
+                  },
             onLongPress: widget.onLongPress,
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Container(
                     width: ToolboxUiTokens.iconSize,
@@ -478,8 +491,6 @@ class _ToolboxEntryCardState extends ConsumerState<ToolboxEntryCard> {
                       children: <Widget>[
                         Text(
                           entry.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                             color: colorScheme.onSurface,
@@ -488,8 +499,6 @@ class _ToolboxEntryCardState extends ConsumerState<ToolboxEntryCard> {
                         const SizedBox(height: 4),
                         Text(
                           entry.subtitle,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodySmall?.copyWith(
                             height: 1.35,
                             color: colorScheme.onSurfaceVariant,
@@ -514,45 +523,10 @@ class _ToolboxEntryCardState extends ConsumerState<ToolboxEntryCard> {
                       ),
                     )
                   else
-                    SizedBox(
-                      height: 52,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          AnimatedContainer(
-                            duration: AppDurations.quick,
-                            curve: AppEasing.snappy,
-                            width: 30,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: accent.withValues(
-                                alpha: _pressed ? 0.12 : 0.08,
-                              ),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 18,
-                              color: accent.withValues(
-                                alpha: _pressed ? 0.98 : 0.84,
-                              ),
-                            ),
-                          ),
-                          AnimatedOpacity(
-                            duration: AppDurations.quick,
-                            curve: AppEasing.gentle,
-                            opacity: _pressed ? 0.12 : 1,
-                            child: Container(
-                              width: 18,
-                              height: 3,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(999),
-                                color: accent.withValues(alpha: 0.42),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 24,
+                      color: colorScheme.onSurfaceVariant,
                     ),
                 ],
               ),

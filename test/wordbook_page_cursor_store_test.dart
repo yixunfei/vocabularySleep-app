@@ -31,6 +31,13 @@ void main() {
     ),
   );
 
+  test('reference scope overrides source wordbook for paging boundaries', () {
+    final store = WordbookPageCursorStore();
+    store.record(0, page(0), scopeWordbookId: 99);
+    expect(store.find(99, 60, 60)!.wordbookId, 99);
+    expect(store.find(1, 60, 60), isNull);
+  });
+
   test('boundaries support either direction without retaining rows', () {
     final store = WordbookPageCursorStore();
     store.record(120, page(120));

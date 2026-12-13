@@ -3,21 +3,46 @@ part of 'native_practice_session_ledger.dart';
 extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
   void registerRecovery(
     String definition,
-    Map<String, Object?> view,
-  ) => _owned(() {
+    Map<String, Object?> view, {
+    bool startPaused = false,
+  }) => _owned(() {
     final data = PracticeRecoveryContext.validateDefinition(definition);
     final preferences = PracticeRecoveryContext.validateView(view);
     final id = data['sessionId'] as String;
-    final queue = data['queue'] as List;
-    startSession(
-      id,
-      data['title'] as String,
-      queue.map((w) => (w as Map)['id'] as int?).toList(),
-    );
+    final title = data['title'] as String;
+    final source = data['format'] == 3
+        ? PracticePinnedContentSource.snapshot(
+            db,
+            LexiconPracticeContentSnapshotV2.fromJson(
+              data['contentSnapshot'],
+            ).id,
+          )
+        : null;
+    source?.prepareRegistration();
     final previous = db.select(
       'SELECT definition_json FROM practice_session_recovery WHERE session_id=?',
       [id],
     );
+    if (source != null && previous.isNotEmpty) {
+      if (id.trim().isEmpty || title != title.trim()) {
+        throw StateError('Session identity reused');
+      }
+      if (previous.single['definition_json'] != definition) {
+        throw StateError('Recovery definition changed');
+      }
+      final checkpoint = _readPinnedCheckpoint(id, validateQueue: false);
+      _pinnedReader.validateLedger(
+        id,
+        checkpoint.contentSnapshot,
+        checkpoint,
+        requireCanonicalQueue: true,
+      );
+      return;
+    }
+    final ids = source != null
+        ? _pinnedRecoveryIds(data)
+        : (data['queue'] as List).map((w) => (w as Map)['id'] as int?).toList();
+    startSession(id, title, ids);
     if (previous.isNotEmpty) {
       if (previous.single['definition_json'] != definition) {
         throw StateError('Recovery definition changed');
@@ -33,9 +58,23 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
     }
     final now = DateTime.now().toUtc().toIso8601String();
     db.execute(
-      "INSERT INTO practice_session_recovery VALUES(?,2,?,?,'active',?,?)",
-      [id, definition, jsonEncode(preferences), now, now],
+      'INSERT INTO practice_session_recovery(session_id,format_version,definition_json,view_json,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)',
+      [
+        id,
+        data['format'],
+        definition,
+        jsonEncode(preferences),
+        startPaused ? 'paused' : 'active',
+        now,
+        now,
+      ],
     );
+    if (source != null) {
+      db.execute(
+        'INSERT INTO ${source.bindings}(session_id,snapshot_id) VALUES(?,?)',
+        [id, source.id],
+      );
+    }
   });
 
   void updateRecoveryView(
@@ -105,6 +144,8 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
             ...r,
             'recoverability': r['format_version'] == null
                 ? 'legacy_context_missing'
+                : r['format_version'] == 3
+                ? 'pinned_content'
                 : r['format_version'] == 2
                 ? 'complete'
                 : 'unsupported_format',
@@ -113,90 +154,10 @@ extension PracticeSessionRecoveryStore on NativePracticeSessionLedger {
         .toList();
   });
 
-  PracticeRecoveredSession readRecovery(String id) => _owned(() {
-    final rows = db.select(
-      'SELECT s.*,r.definition_json,r.view_json,r.status,r.format_version FROM practice_sessions s LEFT JOIN practice_session_recovery r USING(session_id) WHERE session_id=?',
-      [id],
-    );
-    if (rows.isEmpty) throw StateError('Missing recovery session');
-    final row = rows.single;
-    if (row['format_version'] != 2) {
-      throw StateError(
-        'Legacy or unsupported recovery format; committed data retained',
-      );
-    }
-    final definition = row['definition_json'] as String;
-    final data = PracticeRecoveryContext.validateDefinition(definition);
-    final queue = data['queue'] as List;
-    final ids = queue.map((w) => (w as Map)['id']).toList();
-    if (data['sessionId'] != id ||
-        data['title'] != row['title'] ||
-        queue.length != row['total'] ||
-        jsonEncode(ids) != row['queue_json']) {
-      throw const FormatException('Recovery definition/ledger mismatch');
-    }
-    final storedQueue = db.select(
-      'SELECT question_index,word_id FROM practice_session_queue WHERE session_id=? ORDER BY question_index',
-      [id],
-    );
-    if (storedQueue.length != queue.length) {
-      throw const FormatException('Recovery queue incomplete');
-    }
-    final words = <WordEntry>[];
-    var batchWords = const <int, WordEntry>{};
-    for (var i = 0; i < queue.length; i++) {
-      if (i % 100 == 0) {
-        final end = (i + 100).clamp(0, queue.length);
-        batchWords = projections.getFullWordsByIds([
-          for (var index = i; index < end; index++)
-            if ((queue[index] as Map)['id'] case final int id when id > 0) id,
-        ]);
-      }
-      final spec = queue[i] as Map;
-      if (storedQueue[i]['question_index'] != i ||
-          storedQueue[i]['word_id'] != spec['id']) {
-        throw const FormatException('Recovery queue identity mismatch');
-      }
-      WordEntry? word;
-      if (spec['id'] == null || (spec['id'] as int) <= 0) {
-        word = WordEntry.fromJsonMap(
-          (spec['temporary'] as Map).cast<String, Object?>(),
-        );
-      } else {
-        word = batchWords[spec['id']];
-      }
-      if (word == null || !PracticeRecoveryContext.matches(spec, word)) {
-        throw StateError('Recovery word deleted or identity changed');
-      }
-      words.add(word);
-    }
-    final answers = db
-        .select(
-          'SELECT question_index,payload FROM practice_answer_receipts WHERE session_id=? ORDER BY question_index',
-          [id],
-        )
-        .map(
-          (r) => PracticeRecoveredAnswer(
-            r['question_index'] as int,
-            r['payload'] as String,
-          ),
-        )
-        .toList();
-    final result = PracticeRecoveredSession(
-      definition: definition,
-      view: jsonDecode(row['view_json'] as String) as Map,
-      status: row['status'] as String,
-      cursor: row['cursor'] as int,
-      words: words,
-      answers: answers,
-      contentIndex: PracticeContentIndex(words.map((w) => w.displayMeaning)),
-    );
-    if (answers.where((a) => a.remembered).length != row['remembered']) {
-      throw const FormatException('Recovery remembered count mismatch');
-    }
-    // All external database data has passed the constructor and ledger checks.
-    // Prewarm only small metadata; do not retain the parsed 50k queue tree.
-    result.recoveryContext;
-    return result;
-  });
+  PracticeRecoveredSession readRecovery(String id) => _owned(
+    () => PracticeLegacyRecoveryReader(
+      db,
+      projections.getFullWordsByIds,
+    ).recover(id),
+  );
 }

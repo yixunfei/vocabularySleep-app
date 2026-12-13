@@ -1,0 +1,205 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "modern facility": [
+      "现代设施",
+      "https://dictionary.cambridge.org/dictionary/english/facility"
+    ],
+    "yellow rose": [
+      "黄色玫瑰",
+      "https://dictionary.cambridge.org/dictionary/english/rose"
+    ],
+    "open a new business": [
+      "开办新业务",
+      "https://dictionary.cambridge.org/dictionary/english/business"
+    ],
+    "happy atmosphere": [
+      "愉快的氛围",
+      "https://dictionary.cambridge.org/dictionary/english/atmosphere"
+    ],
+    "cozy and romantic": [
+      "舒适浪漫",
+      "https://dictionary.cambridge.org/dictionary/english/romantic"
+    ],
+    "memorize words": [
+      "记忆单词",
+      "https://dictionary.cambridge.org/dictionary/english/memorize"
+    ],
+    "importance of English": [
+      "英语的重要性",
+      "https://dictionary.cambridge.org/dictionary/english/importance"
+    ],
+    "tell English stories": [
+      "讲英语故事",
+      "https://dictionary.cambridge.org/dictionary/english/story"
+    ],
+    "arouse the interest": [
+      "激发兴趣",
+      "https://dictionary.cambridge.org/dictionary/english/arouse"
+    ],
+    "useful for communication": [
+      "有助于交流",
+      "https://dictionary.cambridge.org/dictionary/english/communication"
+    ],
+    "grasp the language": [
+      "掌握这门语言",
+      "https://dictionary.cambridge.org/dictionary/english/grasp"
+    ],
+    "English speaking environment": [
+      "英语口语环境",
+      "https://dictionary.cambridge.org/dictionary/english/environment"
+    ],
+    "pass a bill": [
+      "通过法案",
+      "https://dictionary.cambridge.org/dictionary/english/bill"
+    ],
+    "promulgate a law": [
+      "公布法律",
+      "https://dictionary.cambridge.org/dictionary/english/promulgate"
+    ],
+    "infringe a law": [
+      "违反法律",
+      "https://dictionary.cambridge.org/dictionary/english/infringe"
+    ],
+    "practical ideas": [
+      "切实可行的想法",
+      "https://dictionary.cambridge.org/dictionary/english/practical"
+    ],
+    "business foresight": [
+      "商业远见",
+      "https://dictionary.cambridge.org/dictionary/english/foresight"
+    ],
+    "traditional and conservative": [
+      "传统而保守",
+      "https://dictionary.cambridge.org/dictionary/english/conservative"
+    ],
+    "contact friends": [
+      "联系朋友",
+      "https://dictionary.cambridge.org/dictionary/english/contact"
+    ],
+    "stamps and envelopes": [
+      "邮票和信封",
+      "https://dictionary.cambridge.org/dictionary/english/envelope"
+    ],
+    "resignation letter": [
+      "辞职信",
+      "https://dictionary.cambridge.org/dictionary/english/resignation"
+    ],
+    "rural library": [
+      "乡村图书馆",
+      "https://dictionary.cambridge.org/dictionary/english/rural"
+    ],
+    "provincial library": [
+      "省级图书馆",
+      "https://dictionary.cambridge.org/dictionary/english/provincial"
+    ],
+    "municipal library": [
+      "市立图书馆",
+      "https://dictionary.cambridge.org/dictionary/english/municipal"
+    ],
+    "county library": [
+      "县图书馆",
+      "https://dictionary.cambridge.org/dictionary/english/county"
+    ],
+    "rare books division": [
+      "珍本书部门",
+      "https://dictionary.cambridge.org/dictionary/english/rare"
+    ],
+    "reference reading room": [
+      "参考阅览室",
+      "https://dictionary.cambridge.org/dictionary/english/reference"
+    ],
+    "catalogue of titles": [
+      "书名目录",
+      "https://dictionary.cambridge.org/dictionary/english/catalogue"
+    ],
+    "loan registration": [
+      "借阅登记",
+      "https://dictionary.cambridge.org/dictionary/english/loan"
+    ],
+    "book borrower": [
+      "借书人",
+      "https://dictionary.cambridge.org/dictionary/english/borrower"
+    ],
+    "periodical rack": [
+      "期刊架",
+      "https://dictionary.cambridge.org/dictionary/english/periodical"
+    ],
+    "the only existing copy": [
+      "唯一现存的副本",
+      "https://dictionary.cambridge.org/dictionary/english/copy"
+    ],
+    "treasured copy of a rare book": [
+      "珍藏的珍本",
+      "https://dictionary.cambridge.org/dictionary/english/treasure"
+    ],
+    "adapted edition": [
+      "改编版",
+      "https://dictionary.cambridge.org/dictionary/english/adapt"
+    ],
+    "recommended book": [
+      "推荐的书",
+      "https://dictionary.cambridge.org/dictionary/english/recommend"
+    ],
+    "scientific and technical books": [
+      "科学技术书籍",
+      "https://dictionary.cambridge.org/dictionary/english/technical"
+    ],
+    "medical books": [
+      "医学书籍",
+      "https://dictionary.cambridge.org/dictionary/english/medical"
+    ],
+    "agricultural books": [
+      "农业书籍",
+      "https://dictionary.cambridge.org/dictionary/english/agricultural"
+    ],
+    "religious books": [
+      "宗教书籍",
+      "https://dictionary.cambridge.org/dictionary/english/religious"
+    ],
+    "official newspaper": [
+      "官方报纸",
+      "https://dictionary.cambridge.org/dictionary/english/official"
+    ],
+    "periodical publication": [
+      "定期出版物",
+      "https://dictionary.cambridge.org/dictionary/english/periodical"
+    ],
+    "educational journal": [
+      "教育期刊",
+      "https://dictionary.cambridge.org/dictionary/english/educational"
+    ],
+    "ladies' magazine": [
+      "女性杂志",
+      "https://dictionary.cambridge.org/dictionary/english/magazine"
+    ],
+    "theoretical magazine": [
+      "理论杂志",
+      "https://dictionary.cambridge.org/dictionary/english/theoretical"
+    ],
+    "military magazine": [
+      "军事杂志",
+      "https://dictionary.cambridge.org/dictionary/english/military"
+    ],
+    "quarterly magazine": [
+      "季刊",
+      "https://dictionary.cambridge.org/dictionary/english/quarterly"
+    ],
+    "Constitutional Law and Administrative Law": [
+      "宪法学与行政法学",
+      "https://lb.bfsu.edu.cn/info/2382/5431.htm"
+    ],
+    "Science of Procedure Laws": [
+      "诉讼法学",
+      "https://gradsch1.cau.edu.cn/art/2024/10/9/art_40279_1040042.html"
+    ],
+    "Science of Economic Law": [
+      "经济法学",
+      "https://oice.ustb.edu.cn/lxkd/zsxx/bjkjdxbks/586ba77aa13e4706943bd3aaed994faf.htm"
+    ],
+    "Science of Military Law": [
+      "军事法学",
+      "https://opac.lib.uibe.edu.cn/opac/book/aa146d5815298087a7ca4f38e5fdce2b"
+    ]
+  }
+}

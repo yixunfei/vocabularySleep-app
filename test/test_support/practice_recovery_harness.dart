@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart' show ChangeNotifierProvider;
 import 'package:sqlite3/sqlite3.dart';
+import 'package:vocabulary_sleep_app/src/models/answer_quality.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_recovered_session.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_recovery_context.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_session_snapshot.dart';
@@ -14,6 +15,7 @@ import 'package:vocabulary_sleep_app/src/models/practice_session_submission.dart
 import 'package:vocabulary_sleep_app/src/models/settings_dto.dart';
 import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/models/practice_collection_entries.dart';
+import 'package:vocabulary_sleep_app/src/repositories/wordbook_repository.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
 import 'package:vocabulary_sleep_app/src/services/database_service.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
@@ -108,6 +110,14 @@ class RecoveryUiState extends AppState {
 }
 
 class PracticeRecoveryHarness {
+  PracticeRecoveryHarness({
+    this.createWordbookRepository,
+    this.playbackOverride,
+  });
+
+  final WordbookRepository Function(AppDatabaseService)?
+  createWordbookRepository;
+  final TrackingPlaybackService? playbackOverride;
   static const channel = MethodChannel('plugins.flutter.io/path_provider');
   static const preferences = PracticeSessionPreferences(
     showAnswerFeedbackDialog: false,
@@ -136,8 +146,9 @@ class PracticeRecoveryHarness {
     final settings = SettingsService(database);
     return RecoveryUiState(
       database: database,
+      wordbookRepository: createWordbookRepository?.call(database),
       settings: settings,
-      playback: TrackingPlaybackService(),
+      playback: playbackOverride ?? TrackingPlaybackService(),
       ambient: StubAmbientService(),
       asr: StubAsrService(),
       focusService: StubFocusService(database, settings: settings),
@@ -191,6 +202,7 @@ class PracticeRecoveryHarness {
     List<WordEntry>? queue,
     int answered = 1,
     bool shuffled = true,
+    List<AnswerQuality>? qualities,
   }) async {
     final entries = queue ?? words;
     final definition = PracticeRecoveryContext(
@@ -209,7 +221,8 @@ class PracticeRecoveryHarness {
       final input = PracticeSessionSubmission(
         question: PracticeQuestionIdentity(sessionId: id, index: i),
         entry: entries[i],
-        remembered: i.isOdd,
+        remembered: qualities?[i].isRemembered ?? i.isOdd,
+        quality: qualities?[i],
         createdAt: DateTime.now(),
         weakReasonIds: i.isOdd ? [] : ['spelling'],
         addToWrongNotebook: false,

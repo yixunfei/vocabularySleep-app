@@ -45,6 +45,8 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
   int _remainingTenths = 100;
   int _targetSlot = 4;
   int _rhythmSlot = 4;
+  bool _beatHit = false;
+  final _elapsed = Stopwatch();
   bool _running = false;
   bool _done = false;
   bool? _lastHit;
@@ -52,9 +54,12 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
 
   int get _totalTenths => _durationSeconds * 10;
 
-  double get _cps => _durationSeconds <= 0 ? 0 : _count / _durationSeconds;
+  double get _cps {
+    final elapsedTenths = _totalTenths - _remainingTenths;
+    return elapsedTenths == 0 ? 0 : 10 * _count / elapsedTenths;
+  }
 
-  double get _accuracy => _attempts <= 0 ? 1 : _count / _attempts;
+  double get _accuracy => _attempts <= 0 ? 0 : _count / _attempts;
 
   @override
   void dispose() {
@@ -72,36 +77,50 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
       _remainingTenths = _totalTenths;
       _targetSlot = _random.nextInt(9);
       _rhythmSlot = 4;
+      _beatHit = false;
       _running = true;
       _done = false;
       _lastHit = null;
       _feedbackSerial = 0;
     });
+    _elapsed
+      ..reset()
+      ..start();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
-      if (!mounted) {
-        return;
-      }
-      if (_remainingTenths <= 1) {
-        timer.cancel();
-        setState(() {
-          _remainingTenths = 0;
-          _running = false;
-          _done = true;
-        });
-        unawaited(_showReport());
+      if (!mounted || !_running) return;
+      final elapsed = math.max(timer.tick, _elapsed.elapsedMilliseconds ~/ 100);
+      if (elapsed >= _totalTenths) {
+        _finish();
         return;
       }
       setState(() {
-        _remainingTenths -= 1;
-        if (_mode == _TapSpeedMode.rhythm && _remainingTenths % 5 == 0) {
-          _rhythmSlot = _random.nextInt(9);
+        final previousBeat = (_totalTenths - _remainingTenths) ~/ 5;
+        _remainingTenths = _totalTenths - elapsed;
+        final beat = elapsed ~/ 5;
+        if (_mode == _TapSpeedMode.rhythm && previousBeat != beat) {
+          if (!_beatHit || beat > previousBeat + 1) _combo = 0;
+          _beatHit = false;
+          _rhythmSlot = _nextDifferentSlot(_rhythmSlot);
         }
       });
     });
   }
 
+  void _finish() {
+    if (!_running) return;
+    _timer?.cancel();
+    _elapsed.stop();
+    setState(() {
+      _remainingTenths = 0;
+      _running = false;
+      _done = true;
+    });
+    unawaited(_showReport());
+  }
+
   void _restart() {
     _timer?.cancel();
+    _elapsed.stop();
     setState(() {
       _count = 0;
       _attempts = 0;
@@ -122,8 +141,14 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
       _start();
       return;
     }
+    if (_elapsed.elapsedMilliseconds >= _durationSeconds * 1000) {
+      _finish();
+      return;
+    }
+    if (_mode == _TapSpeedMode.rhythm && _beatHit) return;
     setState(() {
       _attempts += 1;
+      if (_mode == _TapSpeedMode.rhythm && hit) _beatHit = true;
       if (hit) {
         _count += 1;
         _combo += 1;
@@ -140,28 +165,17 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
   }
 
   int _nextDifferentSlot(int current) {
-    var next = _random.nextInt(9);
-    var guard = 0;
-    while (next == current && guard < 8) {
-      guard += 1;
-      next = _random.nextInt(9);
-    }
-    return next;
+    return (current + 1 + _random.nextInt(8)) % 9;
   }
 
   void _setMode(_TapSpeedMode mode) {
-    if (_running) {
-      return;
-    }
-    setState(() {
-      _mode = mode;
-      _done = false;
-      _lastHit = null;
-    });
+    if (_running || _mode == mode) return;
+    _mode = mode;
+    _restart();
   }
 
   Future<void> _showReport() async {
-    if (!mounted || (!_done && _attempts <= 0)) {
+    if (!mounted || !_done) {
       return;
     }
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
@@ -170,6 +184,7 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
       builder: (context) => _TapSpeedReportDialog(
         i18n: i18n,
         mode: _modeLabel(i18n, _mode),
+        rhythmic: _mode == _TapSpeedMode.rhythm,
         taps: _count,
         attempts: _attempts,
         cps: _cps,
@@ -243,8 +258,6 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _buildTapSettingsSection(i18n, theme),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -261,7 +274,7 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
                 mode: _mode,
                 running: _running,
                 targetSlot: _mode == _TapSpeedMode.rhythm
-                    ? _rhythmSlot
+                    ? (_beatHit ? -1 : _rhythmSlot)
                     : _targetSlot,
                 lastHit: _lastHit,
                 feedbackSerial: _feedbackSerial,
@@ -306,9 +319,7 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
                     ),
                   ),
                   OutlinedButton.icon(
-                    onPressed: _attempts <= 0
-                        ? null
-                        : () => unawaited(_showReport()),
+                    onPressed: !_done ? null : () => unawaited(_showReport()),
                     icon: const Icon(Icons.analytics_rounded),
                     label: Text(i18n.t('toolbox.sleep.assist.reportCard')),
                   ),
@@ -317,6 +328,8 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _buildTapSettingsSection(i18n, theme),
       ],
     );
   }
@@ -329,7 +342,6 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
       subtitle: i18n.t(
         'inline.ui.pages.toolbox_human_tests_action.choose_mode_and_duration_settings_lock_while_running_124529',
       ),
-      initiallyExpanded: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -357,7 +369,7 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
           ),
           const SizedBox(height: 10),
           Text(
-            i18n.t('toolbox.breathing.duration'),
+            '${i18n.t('toolbox.breathing.duration')} · $_durationSeconds s',
             style: theme.textTheme.labelLarge,
           ),
           Slider(
@@ -368,7 +380,11 @@ class _TapSpeedTestCardState extends State<_TapSpeedTestCard> {
             label: '$_durationSeconds s',
             onChanged: _running
                 ? null
-                : (value) => setState(() => _durationSeconds = value.round()),
+                : (value) {
+                    if (value.round() == _durationSeconds) return;
+                    _durationSeconds = value.round();
+                    _restart();
+                  },
           ),
         ],
       ),
@@ -557,6 +573,7 @@ class _TapSpeedReportDialog extends StatelessWidget {
   const _TapSpeedReportDialog({
     required this.i18n,
     required this.mode,
+    required this.rhythmic,
     required this.taps,
     required this.attempts,
     required this.cps,
@@ -567,6 +584,7 @@ class _TapSpeedReportDialog extends StatelessWidget {
 
   final AppI18n i18n;
   final String mode;
+  final bool rhythmic;
   final int taps;
   final int attempts;
   final double cps;
@@ -592,81 +610,90 @@ class _TapSpeedReportDialog extends StatelessWidget {
         : i18n.t(
             'inline.ui.pages.toolbox_human_tests_action.steady_practice_c21f29',
           );
-    return AlertDialog(
+    return _HumanDialog(
       title: Text(
         i18n.t(
           'inline.ui.pages.toolbox_human_tests_action.tap_speed_report_53d3f2',
         ),
       ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: <Widget>[
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  _ColorVisionReportMetric(
-                    label: i18n.t('noteTitle'),
-                    value: title,
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_action.per_sec_600db1',
-                    ),
-                    value: cps.toStringAsFixed(1),
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_action.hits_attempts_e2479b',
-                    ),
-                    value: '$taps/$attempts',
-                  ),
-                  _ColorVisionReportMetric(
-                    label: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_action.best_combo_65a7d7',
-                    ),
-                    value: '$bestCombo',
-                  ),
-                ],
+              if (rhythmic)
+                _ColorVisionReportMetric(
+                  label: i18n.t('toolbox.human.tap.rhythm_hits'),
+                  value: '$taps/${durationSeconds * 2}',
+                ),
+              _ColorVisionReportMetric(
+                label: i18n.t('noteTitle'),
+                value: attempts == 0 ? '-' : title,
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.practice_session_page.session_settings_35f8c2',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_action.per_sec_600db1',
                 ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: <Widget>[
-                    Chip(label: Text(mode)),
-                    Chip(label: Text('$durationSeconds s')),
-                    Chip(label: Text('${(accuracy * 100).round()}% accuracy')),
-                  ],
-                ),
+                value: cps.toStringAsFixed(1),
               ),
-              const SizedBox(height: 12),
-              _ColorVisionReportSection(
-                title: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_action.hits_attempts_e2479b',
                 ),
-                child: Text(
-                  accuracy < 0.8
-                      ? i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_action.reduce_mis_taps_first_in_target_chase_return_to_center_b_99b2d1',
-                        )
-                      : i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_action.accuracy_is_stable_shorten_rests_or_switch_to_rhythm_hit_9283c9',
-                        ),
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                value: '$taps/$attempts',
+              ),
+              _ColorVisionReportMetric(
+                label: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_action.best_combo_65a7d7',
                 ),
+                value: '$bestCombo',
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.practice_session_page.session_settings_35f8c2',
+            ),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Chip(label: Text(mode)),
+                Chip(label: Text('$durationSeconds s')),
+                _ColorVisionReportMetric(
+                  label: i18n.t(
+                    'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
+                  ),
+                  value: attempts == 0 ? '-' : '${(accuracy * 100).round()}%',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          _ColorVisionReportSection(
+            title: i18n.t(
+              'inline.ui.pages.toolbox_human_tests_action.training_note_0dc151',
+            ),
+            child: Text(
+              attempts == 0
+                  ? i18n.t('toolbox.human.report.no_sample')
+                  : rhythmic
+                  ? i18n.t('toolbox.human.tap.rhythm_tip')
+                  : accuracy < 0.8
+                  ? i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_action.reduce_mis_taps_first_in_target_chase_return_to_center_b_99b2d1',
+                    )
+                  : i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_action.accuracy_is_stable_shorten_rests_or_switch_to_rhythm_hit_9283c9',
+                    ),
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+          ),
+        ],
       ),
       actions: <Widget>[
         TextButton(

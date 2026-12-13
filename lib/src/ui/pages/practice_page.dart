@@ -16,6 +16,8 @@ import '../../state/app_state_provider.dart';
 import '../../services/app_log_service.dart';
 import '../../services/learning/learning_performance_trace.dart';
 import '../module/module_access.dart';
+import '../reading/reading_selection_page.dart';
+import '../reading/reading_create_page.dart';
 import '../wordbook_localization.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/page_header.dart';
@@ -31,6 +33,7 @@ import 'practice_notebook_page.dart';
 import 'practice_review_page.dart';
 import 'practice_support.dart';
 import 'practice_session_page.dart';
+import 'practice_session_launch_page.dart';
 import 'practice_recovery_page.dart';
 import 'review_session_page.dart';
 
@@ -778,6 +781,24 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 words: weakWords,
               ),
             ),
+            if (state.isModuleEnabled(ModuleIds.studyReading))
+              OutlinedButton(
+                onPressed: state.wordbookImportActive
+                    ? null
+                    : () => openReadingCreation(
+                        context,
+                        state: state,
+                        sources: [
+                          ReadingWordSource.entries(
+                            i18n.t(
+                              'inline.ui.pages.practice_page_helpers.recent_weak_words_9759a1',
+                            ),
+                            weakWords,
+                          ),
+                        ],
+                      ),
+                child: Text(i18n.t('reading.source.create')),
+              ),
           ],
           const SizedBox(height: 12),
           SettingTile(

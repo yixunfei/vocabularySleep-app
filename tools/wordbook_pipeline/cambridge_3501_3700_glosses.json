@@ -1,0 +1,77 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "steel girder bridge": [
+      "钢梁桥",
+      "https://dictionary.cambridge.org/dictionary/english/girder"
+    ],
+    "structural deformation survey": [
+      "结构变形测量",
+      "https://dictionary.cambridge.org/dictionary/english/deformation"
+    ],
+    "timber bridge deck": [
+      "木质桥面",
+      "https://dictionary.cambridge.org/dictionary/english/timber"
+    ],
+    "ultrasonic field inspection": [
+      "现场超声检测",
+      "https://dictionary.cambridge.org/dictionary/english/ultrasonic"
+    ],
+    "wireless data transmission": [
+      "无线数据传输",
+      "https://dictionary.cambridge.org/dictionary/english/wireless"
+    ],
+    "wireless bridge monitoring system": [
+      "无线桥梁监测系统",
+      "https://dictionary.cambridge.org/dictionary/english/monitor"
+    ],
+    "wireless strain measurement system": [
+      "无线应变测量系统",
+      "https://dictionary.cambridge.org/dictionary/english/strain"
+    ],
+    "wood degradation": [
+      "木材降解",
+      "https://research.fs.usda.gov/treesearch/62262"
+    ],
+    "aniline oxidation": [
+      "苯胺氧化",
+      "https://dictionary.cambridge.org/dictionary/english/oxidation"
+    ],
+    "chemical oxidising agent": [
+      "化学氧化剂",
+      "https://dictionary.cambridge.org/dictionary/english/oxidizing-agent"
+    ],
+    "textile dyeing industry": [
+      "纺织染色行业",
+      "https://19january2021snapshot.epa.gov/sites/static/files/2020-04/documents/best-management-practices-textile-industry-manual.pdf"
+    ],
+    "water-insoluble dye": [
+      "不溶于水的染料",
+      "https://dictionary.cambridge.org/dictionary/english/insoluble"
+    ],
+    "water-soluble compound": [
+      "水溶性化合物",
+      "https://dictionary.cambridge.org/dictionary/english/soluble"
+    ],
+    "colonial possession": [
+      "殖民地领地",
+      "https://dictionary.cambridge.org/dictionary/english/possession"
+    ],
+    "colonial settlement": [
+      "殖民定居地",
+      "https://dictionary.cambridge.org/dictionary/english/settlement"
+    ],
+    "continental outline": [
+      "大陆轮廓",
+      "https://dictionary.cambridge.org/dictionary/english/outline"
+    ],
+    "copperplate map": [
+      "铜版地图",
+      "https://guides.loc.gov/maps-illustrated-guide/european-atlases"
+    ],
+    "cosmological map": [
+      "宇宙图",
+      "https://dictionary.cambridge.org/dictionary/english/cosmology"
+    ]
+  }
+}

@@ -65,6 +65,71 @@ void main() {
   );
 
   test(
+    'online confirmation belongs to the approved connection version',
+    () async {
+      var clients = 0;
+      final headers = <String?>[];
+      http.Client createClient() {
+        clients++;
+        return MockClient((request) async {
+          headers.add(request.headers['authorization']);
+          return answer();
+        });
+      }
+
+      final h = AiStudyHarness(clientFactory: createClient);
+      final another = AiStudyHarness(clientFactory: createClient);
+      addTearDown(h.controller.dispose);
+      addTearDown(another.controller.dispose);
+      await h.enable();
+      await another.enable();
+      final before = h.controller.onlineConnection!;
+      final changed = throwsA(
+        isA<AiAssistantException>().having(
+          (error) => error.kind,
+          'kind',
+          AiAssistantErrorKind.connectionChanged,
+        ),
+      );
+      await h.controller.clearCache();
+      expect(h.controller.isCurrentOnlineConnection(before), isTrue);
+      await expectLater(
+        another.controller.complete(request(), confirmedConnection: before),
+        changed,
+      );
+      await h.controller.save(
+        enabled: true,
+        endpoint: before.endpoint,
+        model: before.model,
+        apiKey: 'rotated-fake-key',
+      );
+      expect(h.controller.endpoint, before.endpoint);
+      expect(h.controller.model, before.model);
+      await expectLater(
+        h.controller.complete(request(), confirmedConnection: before),
+        changed,
+      );
+      expect(clients, 0);
+      final approved = h.controller.onlineConnection!;
+      await h.controller.complete(request(), confirmedConnection: approved);
+      expect(clients, 1);
+      expect(headers, ['Bearer rotated-fake-key']);
+
+      await h.controller.save(
+        enabled: false,
+        endpoint: approved.endpoint,
+        model: approved.model,
+      );
+      await h.enable();
+      await expectLater(
+        h.controller.complete(request(), confirmedConnection: approved),
+        changed,
+      );
+      expect(clients, 1);
+    },
+  );
+
+  test(
     'bounded cache evicts the least recently used response within its TTL',
     () async {
       var now = DateTime(2026, 11, 1);
@@ -97,6 +162,79 @@ void main() {
       );
       expect(calls, 34);
       h.controller.dispose();
+    },
+  );
+
+  test(
+    'summary requires current consent before network and cache lookup',
+    () async {
+      final payloads = <Object?>[];
+      final h = AiStudyHarness(
+        clientFactory: () => MockClient((request) async {
+          final body = jsonDecode(request.body) as Map;
+          final prompt = (body['messages'] as List).last['content'] as String;
+          payloads.add(jsonDecode(prompt.split('\n').last));
+          return answer();
+        }),
+      );
+      addTearDown(h.controller.dispose);
+      final summary = List.filled(612, '𠮷').join();
+      AiAssistantRequest buildSummary({bool confirmed = false}) =>
+          buildAiStudyRequest(
+            capability: AiCapability.summarizeSession,
+            languageCode: 'en',
+            word: 'private word',
+            meaning: 'private meaning',
+            reasons: const ['meaning'],
+            submitted: 'prior answer',
+            questionType: 'meaning_choice',
+            summary: summary,
+            question: 'unsent question',
+            online: true,
+            summaryConfirmed: confirmed,
+          );
+      final approved = buildSummary(confirmed: true);
+      final unapproved = buildSummary();
+      expect(approved.context.sessionSummary!.runes, hasLength(600));
+      expect(
+        (await h.controller.complete(approved)).localTextKey,
+        'ai.local.summary',
+      );
+
+      await h.enable();
+      final connection = h.controller.onlineConnection!;
+      expect(
+        (await h.controller.complete(
+          unapproved,
+          confirmedConnection: connection,
+        )).localTextKey,
+        'ai.local.summary',
+      );
+      expect(
+        (await h.controller.complete(approved)).localTextKey,
+        'ai.local.summary',
+      );
+      expect(payloads, isEmpty);
+
+      expect(
+        (await h.controller.complete(
+          approved,
+          confirmedConnection: connection,
+        )).localTextKey,
+        isNull,
+      );
+      expect(payloads.single, {'summary': approved.context.sessionSummary});
+      final withoutConfirmation = await h.controller.complete(approved);
+      expect(withoutConfirmation.localTextKey, 'ai.local.summary');
+      expect(withoutConfirmation.fromCache, isFalse);
+      expect(
+        (await h.controller.complete(
+          approved,
+          confirmedConnection: connection,
+        )).fromCache,
+        isTrue,
+      );
+      expect(payloads, hasLength(1));
     },
   );
   test(

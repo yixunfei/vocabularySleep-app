@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../i18n/app_i18n.dart';
+import '../../models/practice_question_type.dart';
+import '../../models/study_sense_snapshot.dart';
 import 'ai_study_page.dart';
 import 'ai_study_provider.dart';
 
@@ -13,6 +15,8 @@ class AiStudyEntry extends ConsumerWidget {
     this.reasons = const [],
     this.summary = '',
     this.compact = false,
+    this.submitted,
+    this.questionType,
   });
   final AppI18n i18n;
   final String word;
@@ -20,6 +24,8 @@ class AiStudyEntry extends ConsumerWidget {
   final List<String> reasons;
   final String summary;
   final bool compact;
+  final String? submitted;
+  final PracticeQuestionType? questionType;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(aiStudyProvider) == null) return const SizedBox.shrink();
@@ -30,6 +36,8 @@ class AiStudyEntry extends ConsumerWidget {
           meaning: String.fromCharCodes(meaning.runes.take(600)),
           reasons: reasons.take(4).toList(),
           summary: String.fromCharCodes(summary.runes.take(600)),
+          submitted: submitted == null ? null : clipStudyText(submitted!, 600),
+          questionType: questionType,
         ),
       ),
     );

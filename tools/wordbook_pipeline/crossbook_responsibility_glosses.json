@@ -1,0 +1,37 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "shun one's responsibilities": [
+      "逃避自己的责任",
+      "https://dictionary.cambridge.org/dictionary/english/shun"
+    ],
+    "underestimate one's abilities": [
+      "低估自己的能力",
+      "https://dictionary.cambridge.org/dictionary/english/underestimate"
+    ],
+    "overestimate difficulties": [
+      "高估困难",
+      "https://dictionary.cambridge.org/us/dictionary/learner-english/overestimate"
+    ],
+    "undertake one's duties": [
+      "承担自己的职责",
+      "https://dictionary.cambridge.org/dictionary/english/undertake"
+    ],
+    "undertake one's responsibilities": [
+      "承担自己的责任",
+      "https://dictionary.cambridge.org/dictionary/english/undertake"
+    ],
+    "shift the blame onto ...": [
+      "把责任推给……",
+      "https://dictionary.cambridge.org/dictionary/english-portuguese/shift"
+    ],
+    "keep optimistic": [
+      "保持乐观",
+      "https://dictionary.cambridge.org/dictionary/english/optimistic?topic=hoping-and-hopefulness"
+    ],
+    "be pessimistic": [
+      "感到悲观",
+      "https://dictionary.cambridge.org/dictionary/english/pessimistic"
+    ]
+  }
+}

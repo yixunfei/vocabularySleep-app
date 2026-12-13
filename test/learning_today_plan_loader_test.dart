@@ -4,15 +4,21 @@ import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_today_plan.dart';
 import 'package:vocabulary_sleep_app/src/services/learning/learning_today_plan_loader.dart';
 
-LearningTodayPlan plan([int revision = 0]) => LearningTodayPlan(
+LearningTodayPlan plan({
+  int revision = 0,
+  bool due = false,
+  int overflow = 0,
+  int scope = 0,
+}) => LearningTodayPlan(
   wordbookId: 1,
   generatedAt: DateTime(2026, 11, 6),
   revision: revision,
+  scopeRevision: scope,
   newCompleted: 0,
   reviewCompleted: 0,
-  overflowCount: 0,
-  due: [],
-  fresh: [const WordEntry(id: 1, wordbookId: 1, word: 'one')],
+  overflowCount: overflow,
+  due: [if (due) const WordEntry(id: 1, wordbookId: 1, word: 'one')],
+  fresh: [if (!due) const WordEntry(id: 1, wordbookId: 1, word: 'one')],
   goalScopeMismatch: false,
 );
 
@@ -40,7 +46,7 @@ void main() {
       await tester.pump(Duration.zero);
       expect(loader.plan, isNull);
       expect(calls, hasLength(2));
-      final fresh = plan(1);
+      final fresh = plan(revision: 1);
       calls.last.complete(fresh);
       await tester.pump(Duration.zero);
       expect(loader.plan, same(fresh));
@@ -115,7 +121,7 @@ void main() {
       final first = loader.start(launch);
       await loader.start(launch);
       expect(reads, 2);
-      gate.complete(plan(1));
+      gate.complete(plan(revision: 1));
       await first;
       expect(launches, 0);
       expect(loader.changed, true);
@@ -153,4 +159,34 @@ void main() {
     await start;
     expect(launches, 0);
   });
+
+  for (final (label, changedPlan) in [
+    ('due and new split', plan(due: true)),
+    ('review overflow', plan(overflow: 1)),
+    ('loaded book scope', plan(scope: 1)),
+  ]) {
+    testWidgets('start refreshes changed $label with the same queue', (
+      tester,
+    ) async {
+      var current = plan();
+      final loader = LearningTodayPlanLoader(() async => current);
+      addTearDown(loader.dispose);
+      loader.setVisible(true);
+      await tester.pump(Duration.zero);
+      expect(
+        loader.plan!.queue.map((w) => w.id),
+        changedPlan.queue.map((w) => w.id),
+      );
+
+      current = changedPlan;
+      LearningTodayPlan? launched;
+      await loader.start((value) => launched = value);
+      expect(launched, isNull);
+      expect(loader.plan, same(changedPlan));
+      expect(loader.changed, isTrue);
+
+      await loader.start((value) => launched = value);
+      expect(launched, same(changedPlan));
+    });
+  }
 }

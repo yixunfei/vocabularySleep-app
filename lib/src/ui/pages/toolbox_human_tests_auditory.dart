@@ -1395,6 +1395,8 @@ class _AuditoryTestCardState extends State<_AuditoryTestCard> {
       children: <Widget>[
         _HumanMetricWrap(metrics: _metrics(i18n)),
         const SizedBox(height: 12),
+        _HumanPanel(child: _buildStage(context, i18n)),
+        const SizedBox(height: 12),
         _HumanSettingsSection(
           title: i18n.t(
             'inline.ui.pages.toolbox_human_tests_auditory.auditory_settings_c7e5b6',
@@ -1402,11 +1404,8 @@ class _AuditoryTestCardState extends State<_AuditoryTestCard> {
           subtitle: i18n.t(
             'inline.ui.pages.toolbox_human_tests_auditory.adjust_frequency_groups_volume_ladders_spatial_direction_a77db3',
           ),
-          initiallyExpanded: true,
           child: _buildSettings(context, i18n),
         ),
-        const SizedBox(height: 12),
-        _HumanPanel(child: _buildStage(context, i18n)),
       ],
     );
   }
@@ -1445,23 +1444,6 @@ class _AuditoryTestCardState extends State<_AuditoryTestCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            ..._modeOrder.map((mode) {
-              final copy = _modeCopies[mode]!;
-              return ChoiceChip(
-                avatar: Icon(copy.icon, size: 18),
-                label: Text(copy.label(i18n)),
-                selected: _mode == mode,
-                onSelected: _busy ? null : (_) => _setMode(mode),
-              );
-            }),
-          ],
-        ),
-        const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -1613,34 +1595,6 @@ class _AuditoryTestCardState extends State<_AuditoryTestCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        SegmentedButton<_SpatialInputMode>(
-          segments: <ButtonSegment<_SpatialInputMode>>[
-            ButtonSegment<_SpatialInputMode>(
-              value: _SpatialInputMode.pad,
-              label: Text(
-                i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_auditory.8_way_pad_e0afed',
-                ),
-              ),
-              icon: const Icon(Icons.diamond_outlined),
-            ),
-            ButtonSegment<_SpatialInputMode>(
-              value: _SpatialInputMode.pointer,
-              label: Text(
-                i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_auditory.pointer_5c53b2',
-                ),
-              ),
-              icon: const Icon(Icons.tune_rounded),
-            ),
-          ],
-          selected: <_SpatialInputMode>{_spatialInputMode},
-          onSelectionChanged: _busy
-              ? null
-              : (selection) =>
-                    setState(() => _spatialInputMode = selection.first),
-        ),
-        const SizedBox(height: 12),
         if (_spatialInputMode == _SpatialInputMode.pad)
           _SpatialSpeakerPad(
             selectedDegrees: selectedDegrees,
@@ -1725,6 +1679,48 @@ class _AuditoryTestCardState extends State<_AuditoryTestCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            ..._modeOrder.map((mode) {
+              final copy = _modeCopies[mode]!;
+              return ChoiceChip(
+                avatar: _mode == mode ? null : Icon(copy.icon, size: 18),
+                label: Text(copy.label(i18n)),
+                selected: _mode == mode,
+                onSelected: _busy ? null : (_) => _setMode(mode),
+              );
+            }),
+          ],
+        ),
+        const SizedBox(height: 14),
+        if (_mode == _AuditoryMode.spatial) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final input in _SpatialInputMode.values)
+                ChoiceChip(
+                  selected: _spatialInputMode == input,
+                  label: Text(
+                    input == _SpatialInputMode.pad
+                        ? i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_auditory.8_way_pad_e0afed',
+                          )
+                        : i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_auditory.pointer_5c53b2',
+                          ),
+                  ),
+                  onSelected: _busy
+                      ? null
+                      : (_) => setState(() => _spatialInputMode = input),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
         _AuditorySettingSlider(
           label: i18n.t('rounds'),
           valueText: i18n.t(
@@ -2167,68 +2163,66 @@ class _AuditoryTestCardState extends State<_AuditoryTestCard> {
     await showDialog<void>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
+        return _HumanDialog(
           title: Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_auditory.auditory_test_report_685711',
             ),
           ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _HumanMetricWrap(
-                  metrics: <(String, String)>[
-                    (
-                      _mode == _AuditoryMode.spatial
-                          ? i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_auditory.localization_7eacab',
-                            )
-                          : i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_auditory.heard_rate_21be7e',
-                            ),
-                      '${(_scoreRatio * 100).round()}%',
-                    ),
-                    (
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_auditory.avg_response_3140b8',
-                      ),
-                      _averageMs == 0 ? '-' : _formatMilliseconds(_averageMs),
-                    ),
-                    (
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
-                      ),
-                      '$_bestStreak',
-                    ),
-                    (
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_auditory.misses_bcc2a1',
-                      ),
-                      '$_misses',
-                    ),
-                    (
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_auditory.false_starts_9a365d',
-                      ),
-                      '$_falseStarts',
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                if (_showGroupReport) _buildGroupReport(i18n),
-                const SizedBox(height: 10),
-                _HumanPanel(child: Text(_recommendation(i18n))),
-                const SizedBox(height: 10),
-                if (_showRawData) _buildRawRecords(i18n),
-                Text(
-                  i18n.t(
-                    'inline.ui.pages.toolbox_human_tests_auditory.note_device_headphones_and_room_conditions_can_affect_re_aedd19',
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _HumanMetricWrap(
+                metrics: <(String, String)>[
+                  (
+                    _mode == _AuditoryMode.spatial
+                        ? i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_auditory.localization_7eacab',
+                          )
+                        : i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_auditory.heard_rate_21be7e',
+                          ),
+                    '${(_scoreRatio * 100).round()}%',
                   ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_auditory.avg_response_3140b8',
+                    ),
+                    _averageMs == 0 ? '-' : _formatMilliseconds(_averageMs),
+                  ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
+                    ),
+                    '$_bestStreak',
+                  ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_auditory.misses_bcc2a1',
+                    ),
+                    '$_misses',
+                  ),
+                  (
+                    i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_auditory.false_starts_9a365d',
+                    ),
+                    '$_falseStarts',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (_showGroupReport) _buildGroupReport(i18n),
+              const SizedBox(height: 10),
+              _HumanPanel(child: Text(_recommendation(i18n))),
+              const SizedBox(height: 10),
+              if (_showRawData) _buildRawRecords(i18n),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_auditory.note_device_headphones_and_room_conditions_can_affect_re_aedd19',
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           actions: <Widget>[
             TextButton(

@@ -1,0 +1,57 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "suspension of fishing license": [
+      "暂停捕鱼许可证",
+      "https://dictionary.cambridge.org/dictionary/english/suspension"
+    ],
+    "terrestrial mammal": [
+      "陆生哺乳动物",
+      "https://dictionary.cambridge.org/dictionary/english/terrestrial"
+    ],
+    "internal body clock": [
+      "体内生物钟",
+      "https://dictionary.cambridge.org/dictionary/english/body-clock"
+    ],
+    "ovarian development": [
+      "卵巢发育",
+      "https://dictionary.cambridge.org/dictionary/english/ovary"
+    ],
+    "overwintering aggregation": [
+      "越冬聚集",
+      "https://www.fs.usda.gov/wildflowers/pollinators/documents/Monarch_Butterfly.pdf"
+    ],
+    "rainforest habitat": [
+      "雨林栖息地",
+      "https://dictionary.cambridge.org/dictionary/english/rainforest"
+    ],
+    "fossil evidence": [
+      "化石证据",
+      "https://dictionary.cambridge.org/dictionary/english/fossil"
+    ],
+    "architectural miracle": [
+      "建筑奇迹",
+      "https://dictionary.cambridge.org/dictionary/english/architectural"
+    ],
+    "drone bee": [
+      "雄蜂",
+      "https://dictionary.cambridge.org/dictionary/english/drone"
+    ],
+    "honey production": [
+      "蜂蜜生产",
+      "https://dictionary.cambridge.org/dictionary/english/honey"
+    ],
+    "intestinal function": [
+      "肠道功能",
+      "https://dictionary.cambridge.org/dictionary/english/intestinal"
+    ],
+    "respiratory obstruction or failure": [
+      "呼吸道阻塞或呼吸衰竭",
+      "https://dictionary.cambridge.org/dictionary/english/respiratory"
+    ],
+    "aerodynamic shape": [
+      "符合空气动力学的形状",
+      "https://dictionary.cambridge.org/dictionary/english/aerodynamic"
+    ]
+  }
+}

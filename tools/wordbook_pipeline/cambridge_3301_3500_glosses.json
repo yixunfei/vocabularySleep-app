@@ -1,0 +1,177 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "automated teleprinter technology": [
+      "自动电传技术",
+      "https://dictionary.cambridge.org/dictionary/english/teleprinter"
+    ],
+    "commercial telegram service": [
+      "商业电报服务",
+      "https://dictionary.cambridge.org/dictionary/english/telegram"
+    ],
+    "inferior quality wire": [
+      "质量较差的导线",
+      "https://dictionary.cambridge.org/dictionary/english/wire"
+    ],
+    "Morse operator": [
+      "摩尔斯电码报务员",
+      "https://dictionary.cambridge.org/dictionary/english/morse-code"
+    ],
+    "sending device": [
+      "发送设备",
+      "https://dictionary.cambridge.org/dictionary/english/device"
+    ],
+    "the Morse system of telegraphy": [
+      "摩尔斯电报系统",
+      "https://dictionary.cambridge.org/dictionary/english/morse-code"
+    ],
+    "transmitting and receiving instruments": [
+      "发送和接收仪器",
+      "https://dictionary.cambridge.org/dictionary/english/transmit"
+    ],
+    "troop deployment and intelligence": [
+      "部队部署与情报",
+      "https://dictionary.cambridge.org/dictionary/english/deployment"
+    ],
+    "aging timber structure": [
+      "老化的木结构",
+      "https://dictionary.cambridge.org/dictionary/english/timber"
+    ],
+    "automated defect identification software": [
+      "自动缺陷识别软件",
+      "https://infotechnology.fhwa.dot.gov/infrared-ir-thermography/"
+    ],
+    "automated lumber grading system": [
+      "自动木材分级系统",
+      "https://dictionary.cambridge.org/dictionary/english/lumber"
+    ],
+    "bare concrete and asphalt-covered concrete": [
+      "裸露混凝土与沥青覆盖混凝土",
+      "https://dictionary.cambridge.org/dictionary/english/concrete"
+    ],
+    "broken or corroded wire": [
+      "断裂或腐蚀的钢丝",
+      "https://infotechnology.fhwa.dot.gov/magnetic-flux-leakage-mfl/"
+    ],
+    "conventional radiographic technique": [
+      "常规射线照相技术",
+      "https://dictionary.cambridge.org/dictionary/english/radiography"
+    ],
+    "cumulative fatigue loading": [
+      "累积疲劳载荷",
+      "https://dictionary.cambridge.org/dictionary/english/fatigue"
+    ],
+    "data error checking": [
+      "数据错误检查",
+      "https://dictionary.cambridge.org/dictionary/english/error"
+    ],
+    "detect and measure": [
+      "检测与测量",
+      "https://dictionary.cambridge.org/dictionary/english/measure"
+    ],
+    "digital spread spectrum radio telemetry": [
+      "数字扩频无线电遥测",
+      "https://dictionary.cambridge.org/dictionary/english/telemetry"
+    ],
+    "dual-band infrared thermography": [
+      "双波段红外热成像",
+      "https://infotechnology.fhwa.dot.gov/infrared-ir-thermography/"
+    ],
+    "dynamic or static loading": [
+      "动态或静态载荷",
+      "https://dictionary.cambridge.org/dictionary/english/static"
+    ],
+    "dynamic stress measurement": [
+      "动态应力测量",
+      "https://dictionary.cambridge.org/dictionary/english/stress"
+    ],
+    "embedded microsensor": [
+      "嵌入式微型传感器",
+      "https://dictionary.cambridge.org/dictionary/english/sensor"
+    ],
+    "experimental vibrational data": [
+      "实验振动数据",
+      "https://dictionary.cambridge.org/dictionary/english/vibration"
+    ],
+    "high frequency stress wave": [
+      "高频应力波",
+      "https://dictionary.cambridge.org/dictionary/english/frequency"
+    ],
+    "high resolution thermographic imaging system": [
+      "高分辨率热成像系统",
+      "https://infotechnology.fhwa.dot.gov/infrared-ir-thermography/"
+    ],
+    "infrared imaging technology": [
+      "红外成像技术",
+      "https://infotechnology.fhwa.dot.gov/infrared-ir-thermography/"
+    ],
+    "localised flaw": [
+      "局部缺陷",
+      "https://dictionary.cambridge.org/dictionary/english/flaw"
+    ],
+    "localised wood density": [
+      "局部木材密度",
+      "https://dictionary.cambridge.org/dictionary/english/density"
+    ],
+    "longitudinal wave energy": [
+      "纵波能量",
+      "https://dictionary.cambridge.org/dictionary/english/longitudinal"
+    ],
+    "magnetic flux leakage inspection system": [
+      "漏磁检测系统",
+      "https://infotechnology.fhwa.dot.gov/magnetic-flux-leakage-mfl/"
+    ],
+    "magnetic scanning head": [
+      "磁扫描头",
+      "https://infotechnology.fhwa.dot.gov/magnetic-flux-leakage-mfl/"
+    ],
+    "material integrity and structural capacity": [
+      "材料完整性与结构承载能力",
+      "https://dictionary.cambridge.org/dictionary/english/integrity"
+    ],
+    "microwave and millimeter wave inspection technique": [
+      "微波与毫米波检测技术",
+      "https://dictionary.cambridge.org/dictionary/english/microwave"
+    ],
+    "multi-path redundancy": [
+      "多路径冗余",
+      "https://dictionary.cambridge.org/dictionary/english/redundancy"
+    ],
+    "nondestructive evaluation technique": [
+      "无损评价技术",
+      "https://infotechnology.fhwa.dot.gov/infrared-ir-thermography/"
+    ],
+    "overall structural integrity and strength": [
+      "整体结构完整性与强度",
+      "https://dictionary.cambridge.org/dictionary/english/strength"
+    ],
+    "portable and versatile inspection tool": [
+      "便携多用途检测工具",
+      "https://dictionary.cambridge.org/dictionary/english/portable"
+    ],
+    "portable laser scanning system": [
+      "便携式激光扫描系统",
+      "https://dictionary.cambridge.org/dictionary/english/laser"
+    ],
+    "pulse travel time": [
+      "脉冲传播时间",
+      "https://dictionary.cambridge.org/dictionary/english/pulse"
+    ],
+    "quantitative bridge assessment": [
+      "桥梁定量评估",
+      "https://dictionary.cambridge.org/dictionary/english/quantitative"
+    ],
+    "radio transponder module": [
+      "无线电应答器模块",
+      "https://dictionary.cambridge.org/dictionary/english/transponder"
+    ],
+    "signal processing and imaging algorithm": [
+      "信号处理与成像算法",
+      "https://dictionary.cambridge.org/dictionary/english/algorithm"
+    ],
+    "standard data acquisition system": [
+      "标准数据采集系统",
+      "https://dictionary.cambridge.org/dictionary/english/acquisition"
+    ]
+  }
+}

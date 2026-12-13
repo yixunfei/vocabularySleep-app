@@ -208,7 +208,10 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
     }
   }
 
+  final _boardKey = GlobalKey();
+
   void _start() {
+    _revealHumanBoard(_boardKey);
     _transitionTimer?.cancel();
     _ticker?.cancel();
     _stopwatch
@@ -282,7 +285,7 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
 
   void _startTicker() {
     _ticker?.cancel();
-    _ticker = Timer.periodic(const Duration(milliseconds: 250), (_) {
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || !_running || !_linkMode) {
         return;
       }
@@ -977,6 +980,8 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
       children: <Widget>[
         _HumanMetricWrap(metrics: _metricItems(i18n)),
         const SizedBox(height: 12),
+        _HumanPanel(key: _boardKey, child: _buildStage(context, i18n)),
+        const SizedBox(height: 12),
         _HumanSettingsSection(
           title: i18n.t(
             'inline.ui.pages.toolbox_human_tests_visual_search.visual_search_settings_fb0e87',
@@ -986,8 +991,6 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
           ),
           child: _buildSettings(context, i18n),
         ),
-        const SizedBox(height: 12),
-        _HumanPanel(child: _buildStage(context, i18n)),
       ],
     );
   }
@@ -1039,19 +1042,27 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        Text(
+          _stagePrompt(i18n),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 12),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          child: switch (_mode) {
+            _VisualSearchMode.search => _buildSearchGrid(context, i18n),
+            _VisualSearchMode.difference => _buildDifferenceGrid(context, i18n),
+            _VisualSearchMode.linkMatch => _buildLinkMatchGrid(context, i18n),
+          },
+        ),
+        const SizedBox(height: 12),
         Wrap(
           spacing: 10,
           runSpacing: 10,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
-            ..._VisualSearchMode.values.map(
-              (mode) => ChoiceChip(
-                avatar: Icon(_modeIcon(mode), size: 18),
-                label: Text(_modeLabel(i18n, mode)),
-                selected: _mode == mode,
-                onSelected: _running ? null : (_) => _setMode(mode),
-              ),
-            ),
             _HumanActionButton(
               label: _running
                   ? i18n.t(
@@ -1067,22 +1078,6 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
               label: Text(i18n.t('appearanceReset')),
             ),
           ],
-        ),
-        const SizedBox(height: 12),
-        Text(
-          _stagePrompt(i18n),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 12),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 180),
-          child: switch (_mode) {
-            _VisualSearchMode.search => _buildSearchGrid(context, i18n),
-            _VisualSearchMode.difference => _buildDifferenceGrid(context, i18n),
-            _VisualSearchMode.linkMatch => _buildLinkMatchGrid(context, i18n),
-          },
         ),
       ],
     );
@@ -1502,6 +1497,22 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            ..._VisualSearchMode.values.map(
+              (mode) => ChoiceChip(
+                avatar: _mode == mode ? null : Icon(_modeIcon(mode), size: 18),
+                label: Text(_modeLabel(i18n, mode)),
+                selected: _mode == mode,
+                onSelected: _running ? null : (_) => _setMode(mode),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         if (!_linkMode) ...<Widget>[
           Text(i18n.t('inline.plan294.breathing.rounds_06b0afec')),
           Wrap(
@@ -1597,94 +1608,92 @@ class _VisualSearchCardState extends State<_VisualSearchCard> {
     await showDialog<void>(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return _HumanDialog(
           title: Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_visual_search.visual_search_report_4b9d2b',
             ),
           ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _HumanMetricWrap(
-                  metrics: linkMode
-                      ? <(String, String)>[
-                          (
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_visual_search.pairs_cleared_2d5ac4',
-                            ),
-                            '$_matches/$_linkPairCount',
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _HumanMetricWrap(
+                metrics: linkMode
+                    ? <(String, String)>[
+                        (
+                          i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_visual_search.pairs_cleared_2d5ac4',
                           ),
-                          (
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_visual_search.moves_a2ac6c',
-                            ),
-                            '$_moves',
+                          '$_matches/$_linkPairCount',
+                        ),
+                        (
+                          i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_visual_search.moves_a2ac6c',
                           ),
-                          (
-                            i18n.t('inline.plan295.life.time.bf469a617001'),
-                            _formatLinkDuration(_elapsed),
+                          '$_moves',
+                        ),
+                        (
+                          i18n.t('inline.plan295.life.time.bf469a617001'),
+                          _formatLinkDuration(_elapsed),
+                        ),
+                        (
+                          i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
                           ),
-                          (
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
-                            ),
-                            '$_bestStreak',
+                          '$_bestStreak',
+                        ),
+                      ]
+                    : <(String, String)>[
+                        (
+                          i18n.t(
+                            'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
                           ),
-                        ]
-                      : <(String, String)>[
-                          (
-                            i18n.t(
-                              'inline.ui.pages.practice_review_page.accuracy_8cf5a1',
-                            ),
-                            '${(_accuracy * 100).round()}%',
+                          '${(_accuracy * 100).round()}%',
+                        ),
+                        (
+                          i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_cognition.avg_time_a74bf4',
                           ),
-                          (
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_cognition.avg_time_a74bf4',
-                            ),
-                            _records.isEmpty
-                                ? '-'
-                                : _formatMilliseconds(_averageMs),
+                          _records.isEmpty
+                              ? '-'
+                              : _formatMilliseconds(_averageMs),
+                        ),
+                        (
+                          i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
                           ),
-                          (
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_aim_widgets.best_streak_5a5a71',
-                            ),
-                            '$_bestStreak',
+                          '$_bestStreak',
+                        ),
+                        (
+                          i18n.t(
+                            'inline.ui.pages.toolbox_human_tests_visual_memory.grid_39884f',
                           ),
-                          (
-                            i18n.t(
-                              'inline.ui.pages.toolbox_human_tests_visual_memory.grid_39884f',
-                            ),
-                            '${_activeGridSize}x$_activeGridSize',
-                          ),
-                        ],
+                          '${_activeGridSize}x$_activeGridSize',
+                        ),
+                      ],
+              ),
+              const SizedBox(height: 14),
+              _HumanPanel(
+                child: Text(
+                  linkMode
+                      ? _linkIgnorePath
+                            ? i18n.t(
+                                'inline.ui.pages.toolbox_human_tests_visual_search.icon_only_match_is_on_turn_it_off_next_to_keep_training_b5a8b9',
+                              )
+                            : i18n.t(
+                                'inline.ui.pages.toolbox_human_tests_visual_search.link_match_trains_grouping_route_planning_and_short_rang_fb5a09',
+                              )
+                      : _accuracy >= 0.85
+                      ? i18n.t(
+                          'inline.ui.pages.toolbox_human_tests_visual_search.scanning_is_stable_increase_grid_density_or_switch_into_897f5b',
+                        )
+                      : i18n.t(
+                          'inline.ui.pages.toolbox_human_tests_visual_search.lower_the_density_and_keep_a_fixed_left_to_right_top_to_7b4316',
+                        ),
                 ),
-                const SizedBox(height: 14),
-                _HumanPanel(
-                  child: Text(
-                    linkMode
-                        ? _linkIgnorePath
-                              ? i18n.t(
-                                  'inline.ui.pages.toolbox_human_tests_visual_search.icon_only_match_is_on_turn_it_off_next_to_keep_training_b5a8b9',
-                                )
-                              : i18n.t(
-                                  'inline.ui.pages.toolbox_human_tests_visual_search.link_match_trains_grouping_route_planning_and_short_rang_fb5a09',
-                                )
-                        : _accuracy >= 0.85
-                        ? i18n.t(
-                            'inline.ui.pages.toolbox_human_tests_visual_search.scanning_is_stable_increase_grid_density_or_switch_into_897f5b',
-                          )
-                        : i18n.t(
-                            'inline.ui.pages.toolbox_human_tests_visual_search.lower_the_density_and_keep_a_fixed_left_to_right_top_to_7b4316',
-                          ),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
           actions: <Widget>[
             TextButton(

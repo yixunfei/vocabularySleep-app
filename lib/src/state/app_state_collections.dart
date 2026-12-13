@@ -1,14 +1,16 @@
 part of 'app_state.dart';
 
 extension _AppStateCollections on AppState {
-  bool get _collectionsReady =>
+  bool get _collectionsSourceReady =>
       !_disposed &&
       selectedWordbook != null &&
       selectedWordbookLoaded &&
       _loadedWordbookId == selectedWordbook!.id &&
       !busy &&
-      !wordbookImportActive &&
-      _practiceSubmissionBarrier == null;
+      !wordbookImportActive;
+
+  bool get _collectionsReady =>
+      _collectionsSourceReady && _practiceSubmissionBarrier == null;
 
   Future<PracticeCollectionEntries?> _preparePracticeCollections() async {
     if (!_collectionsReady) return null;
@@ -18,8 +20,8 @@ extension _AppStateCollections on AppState {
     final tasks = _taskWords, favorites = _favorites;
     final taskKeys = Set<String>.of(tasks);
     final favoriteKeys = Set<String>.of(favorites);
-    bool isCurrent() =>
-        _collectionsReady &&
+    bool isSourceCurrent() =>
+        _collectionsSourceReady &&
         _loadedWordbookId == bookId &&
         identical(_words, scope) &&
         _wordsVersion == version &&
@@ -28,6 +30,7 @@ extension _AppStateCollections on AppState {
         identical(_favorites, favorites) &&
         setEquals(_taskWords, taskKeys) &&
         setEquals(_favorites, favoriteKeys);
+    bool isCurrent() => _practiceSubmissionBarrier == null && isSourceCurrent();
 
     PracticeCollectionEntries result(
       List<WordEntry> taskWords,
@@ -37,6 +40,7 @@ extension _AppStateCollections on AppState {
       taskWords: taskWords,
       favoriteWords: favoriteWords,
       isCurrent: isCurrent,
+      isSourceCurrent: isSourceCurrent,
     );
     final repository = _wordbookRepository;
     final path = repository.databasePath;
@@ -76,6 +80,7 @@ extension _AppStateCollections on AppState {
         taskWords: view(ids.taskIds),
         favoriteWords: view(ids.favoriteIds),
         isCurrent: isCurrent,
+        isSourceCurrent: isSourceCurrent,
         loadFullIds: (selectedIds) => loadPracticeCollectionSnapshot(
           databasePath: path,
           wordbookId: bookId,

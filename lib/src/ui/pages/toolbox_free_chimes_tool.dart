@@ -100,7 +100,7 @@ class _ToolboxFreeChimesToolPageState
     unawaited(_motionSub?.cancel());
     unawaited(_windMicSub?.cancel());
     unawaited(_windMicService.dispose());
-    _playbackLimiter.reset();
+    _resetPlaybackSlots();
     _disposePlayers();
     super.dispose();
   }
@@ -123,7 +123,9 @@ class _ToolboxFreeChimesToolPageState
 
   AppI18n _i18n(BuildContext context) {
     try {
-      return AppI18n(ref.watch(appStateProvider).uiLanguage);
+      return AppI18n(
+        ref.watch(appStateProvider.select((state) => state.uiLanguage)),
+      );
     } on StateError {
       return AppI18n(Localizations.localeOf(context).languageCode);
     }
@@ -230,7 +232,7 @@ class _ToolboxFreeChimesToolPageState
     _motionSub = null;
     await _stopNaturalWindListening(resetUi: true);
     _controller.resetTiming();
-    _playbackLimiter.reset();
+    _resetPlaybackSlots();
     if (!mounted) return;
     setState(() {
       _listening = false;
@@ -423,6 +425,17 @@ class _ToolboxFreeChimesToolPageState
     return mixes.where((mix) => mix.amount > 0.02).toList(growable: false);
   }
 
+  final _releaseTimers = <Timer>{};
+
+  void _resetPlaybackSlots() {
+    // Releases from an old preset must not free slots claimed by a new one.
+    for (final timer in _releaseTimers) {
+      timer.cancel();
+    }
+    _releaseTimers.clear();
+    _playbackLimiter.reset();
+  }
+
   void _playTrigger(ToolboxFreeChimeTrigger trigger) {
     if (_disposed || trigger.hits.isEmpty) return;
     final prioritizedHits = trigger.hits.toList(growable: false)
@@ -440,9 +453,12 @@ class _ToolboxFreeChimesToolPageState
       _ => HapticFeedback.selectionClick(),
     };
     unawaited(feedback);
-    Timer(_slotHoldForHits(playableHits), () {
+    late final Timer release;
+    release = Timer(_slotHoldForHits(playableHits), () {
+      _releaseTimers.remove(release);
       _playbackLimiter.release(claimedSlots);
     });
+    _releaseTimers.add(release);
     unawaited(
       Future.wait<void>(<Future<void>>[
         for (final hit in playableHits)
@@ -642,7 +658,7 @@ class _ToolboxFreeChimesToolPageState
         ..clear()
         ..addAll(values);
     });
-    _playbackLimiter.reset();
+    _resetPlaybackSlots();
   }
 
   void _saveCustomPreset() {
@@ -717,7 +733,7 @@ class _ToolboxFreeChimesToolPageState
       _lastHitCount = 0;
     });
     _controller.resetTiming();
-    _playbackLimiter.reset();
+    _resetPlaybackSlots();
     _disposePlayers();
   }
 

@@ -1,0 +1,310 @@
+{
+  "profiles": [
+    {
+      "path": "9.扇贝英语（IT）/四级真题核心词汇书.txt",
+      "git_blob_sha1": "cb3c8c07a8291ae628b7d0657a51903f6a73a184",
+      "sha256": "e89287c6354299f3bcf6b2c0363af604b61d87411b4c7fc06deb2002220a4b6e",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "e89287c6354299f3bcf6b2c0363af604b61d87411b4c7fc06deb2002220a4b6e",
+        "encoding": "utf-8-sig",
+        "pos_lines": {},
+        "blank_lines": [
+          773,
+          1137
+        ],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/四级考纲词汇(精简版).txt",
+      "git_blob_sha1": "1302efd4f7c6df201eecd491f5423b29c9122ff6",
+      "sha256": "04736d6010ed7c704e46df9949e95bcb4b4780fc36fde99c9bd6f7f7f1f625f9",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "04736d6010ed7c704e46df9949e95bcb4b4780fc36fde99c9bd6f7f7f1f625f9",
+        "encoding": "utf-8-sig",
+        "pos_lines": {},
+        "blank_lines": [
+          1673
+        ],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/完全版六级考纲词汇（乱序）.txt",
+      "git_blob_sha1": "1ce0849e0fa8df64488dcae37c3b7d504f6e1ba9",
+      "sha256": "5b7995088eb950c190770d1d6751d0b58b7c44bffa45316260944ec43e65efe3",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "5b7995088eb950c190770d1d6751d0b58b7c44bffa45316260944ec43e65efe3",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "112": "int",
+          "802": "linkv",
+          "1090": "auxv",
+          "1957": "int",
+          "2220": "linkv",
+          "2241": "linkv",
+          "2415": "int",
+          "2449": "auxv",
+          "2485": "int",
+          "2568": "int",
+          "2977": "int",
+          "3904": "phrase",
+          "3951": "auxv",
+          "4051": "article",
+          "4228": "auxv",
+          "4306": "linkv",
+          "4718": "phrase",
+          "4770": "linkv",
+          "5074": "int",
+          "5115": "phrase",
+          "5129": "linkv",
+          "5640": "int",
+          "5692": "int",
+          "5777": "auxv",
+          "5801": "int",
+          "5978": "linkv",
+          "5999": "modalv",
+          "6164": "linkv",
+          "6288": "phrase",
+          "6477": "phrase",
+          "6562": "article",
+          "6961": "int",
+          "7275": "int",
+          "7464": "phrase",
+          "7658": "linkv",
+          "7720": "int"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/完全版四级考纲词汇（乱序）.txt",
+      "git_blob_sha1": "ba66a158beef7f345b20ddf240ebd048cf0a9452",
+      "sha256": "b3d9ccaf82c080249c456e320a74dc455d1b348449783998ede7fcb64cd62914",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "b3d9ccaf82c080249c456e320a74dc455d1b348449783998ede7fcb64cd62914",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "321": "int",
+          "841": "int",
+          "1107": "linkv",
+          "1122": "phrase",
+          "1245": "auxv",
+          "1371": "linkv",
+          "1820": "int",
+          "1869": "int",
+          "1931": "modalv",
+          "2137": "int",
+          "2274": "linkv",
+          "2328": "linkv",
+          "2407": "phrase",
+          "2493": "int",
+          "2877": "article",
+          "2951": "int",
+          "3058": "auxv",
+          "3338": "int",
+          "3346": "int",
+          "3404": "phrase",
+          "3522": "int",
+          "3635": "linkv",
+          "3847": "auxv",
+          "3971": "auxv",
+          "3981": "int",
+          "4415": "article",
+          "4600": "auxv",
+          "4684": "phrase",
+          "4901": "phrase",
+          "5033": "int",
+          "5037": "linkv",
+          "5043": "linkv",
+          "5091": "int",
+          "5447": "phrase",
+          "5489": "int",
+          "5596": "linkv",
+          "5659": "int",
+          "5943": "linkv",
+          "5993": "int",
+          "6145": "linkv"
+        },
+        "blank_lines": [
+          3199,
+          5234
+        ],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/完全版考研考纲词汇（乱序）.txt",
+      "git_blob_sha1": "4c68d85016fed754b8b39184c8a5bb5a21fb729a",
+      "sha256": "89bac2a456fa03a2ba53d6c4c678fed75c0e635bc6175ff202ebaf905746b2c0",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "89bac2a456fa03a2ba53d6c4c678fed75c0e635bc6175ff202ebaf905746b2c0",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "16": "article",
+          "119": "auxv",
+          "323": "article",
+          "554": "phrase",
+          "592": "linkv",
+          "829": "auxv",
+          "1050": "linkv",
+          "1350": "phrase",
+          "1357": "int",
+          "1371": "det",
+          "1633": "linkv",
+          "1790": "det",
+          "1927": "det",
+          "1993": "linkv",
+          "2077": "linkv",
+          "2236": "auxv",
+          "2293": "int",
+          "2533": "auxv",
+          "2989": "phrase",
+          "3059": "det",
+          "3362": "int",
+          "3725": "phrase",
+          "3753": "int",
+          "3920": "modalv",
+          "4106": "int",
+          "4300": "int",
+          "4455": "int",
+          "4563": "int",
+          "4626": "auxv",
+          "4630": "linkv",
+          "4666": "linkv",
+          "4681": "int",
+          "5085": "auxv",
+          "5091": "int",
+          "5104": "linkv",
+          "5300": "int",
+          "5359": "linkv",
+          "5457": "phrase",
+          "5469": "int",
+          "5545": "int",
+          "5546": "int"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/托福基础词汇.txt",
+      "git_blob_sha1": "90d9c96ef841a85f9360acfc98cf570baabfbaa1",
+      "sha256": "4465c4f041bb608e33dd9532736151e1077f3f48ddb941cece5edbc065e6f233",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "4465c4f041bb608e33dd9532736151e1077f3f48ddb941cece5edbc065e6f233",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "234": "int",
+          "1335": "auxv",
+          "1484": "phrase"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/托福高级词汇.txt",
+      "git_blob_sha1": "ee1b119ba2bb2d2f8859a3e764f626e1691d29b0",
+      "sha256": "912b0c02d140edb4d0373531560994ae612bf2c79215f8c42119d6d731cb4bd8",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "912b0c02d140edb4d0373531560994ae612bf2c79215f8c42119d6d731cb4bd8",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "111": "prefix",
+          "425": "int",
+          "882": "prefix"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/考研形近易混词汇.txt",
+      "git_blob_sha1": "9d25cd98fda583f01475cd0417bafc893102851a",
+      "sha256": "e9180052f322ab3a8229b745e69528e3da638534c9d8b3fa100f230e6875d3fe",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "e9180052f322ab3a8229b745e69528e3da638534c9d8b3fa100f230e6875d3fe",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "128": "int",
+          "129": "int",
+          "673": "int",
+          "805": "linkv",
+          "887": "auxv"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/词根词缀巧记妙用高考重难点词汇.txt",
+      "git_blob_sha1": "ee28f83847ec9b33d741bf3594d9ee7698a6b406",
+      "sha256": "0a4a967660049780f9059e9ad314f9f5a39a197d40edd8422cb536f31aee6af9",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "0a4a967660049780f9059e9ad314f9f5a39a197d40edd8422cb536f31aee6af9",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "527": "int"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {}
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/雅思NAWL学术词汇.txt",
+      "git_blob_sha1": "253eaf372e780bf96a38bc2d6325882aea9f5399",
+      "sha256": "09571cd0c3b3bda913f60d6e018056afc5418172fa03f0ef44c07bd277d9d68c",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "09571cd0c3b3bda913f60d6e018056afc5418172fa03f0ef44c07bd277d9d68c",
+        "encoding": "gb18030",
+        "pos_lines": {
+          "342": "pref",
+          "351": "prefix",
+          "481": "prefix",
+          "513": "prefix"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {
+          "871": "source_pos_mismatch"
+        }
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/高考考纲词汇(2021版).txt",
+      "git_blob_sha1": "c38b8d084d65eb8d1aadc374c2e4f6b7ec6003ce",
+      "sha256": "1a0ddca0fd0d4209c276b50fa484438a021868a9b2c2f254a7426f11115ee14d",
+      "review_status": "text_rows_reviewed",
+      "text_profile": {
+        "sha256": "1a0ddca0fd0d4209c276b50fa484438a021868a9b2c2f254a7426f11115ee14d",
+        "encoding": "utf-8-sig",
+        "pos_lines": {
+          "199": "int",
+          "442": "int",
+          "693": "int",
+          "1051": "phrase",
+          "1514": "int",
+          "1614": "int",
+          "1861": "int",
+          "2070": "int",
+          "2531": "article"
+        },
+        "blank_lines": [],
+        "quarantine_lines": {
+          "945": "suspected_source_corruption"
+        }
+      }
+    }
+  ]
+}

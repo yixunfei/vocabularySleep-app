@@ -1002,9 +1002,25 @@ class _DailyChoiceHubState extends ConsumerState<DailyChoiceHub> {
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final weatherState = widget.weatherStateOverride;
-    final appState = weatherState == null ? ref.watch(appStateProvider) : null;
     final module = _selectedModule;
+    final weather = widget.weatherStateOverride;
+    final (enabled, loading, snapshot) = weather != null
+        ? (
+            weather.weatherEnabled,
+            weather.weatherLoading,
+            weather.weatherSnapshot,
+          )
+        : module.id == DailyChoiceModuleId.wear.storageValue
+        ? ref.watch(
+            appStateProvider.select(
+              (state) => (
+                state.weatherEnabled,
+                state.weatherLoading,
+                state.weatherSnapshot,
+              ),
+            ),
+          )
+        : (false, false, null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -1033,16 +1049,15 @@ class _DailyChoiceHubState extends ConsumerState<DailyChoiceHub> {
           LinearProgressIndicator(color: module.accent)
         else
           AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 260),
             child: _buildSelectedModule(
               i18n,
               module,
-              weatherEnabled:
-                  weatherState?.weatherEnabled ?? appState!.weatherEnabled,
-              weatherLoading:
-                  weatherState?.weatherLoading ?? appState!.weatherLoading,
-              weatherSnapshot:
-                  weatherState?.weatherSnapshot ?? appState!.weatherSnapshot,
+              weatherEnabled: enabled,
+              weatherLoading: loading,
+              weatherSnapshot: snapshot,
             ),
           ),
       ],

@@ -7,6 +7,7 @@ import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../modal_helpers.dart';
 import '../wordbook_localization.dart';
+import 'lexicon_local_directory_page.dart';
 import 'wordbook_editor_page.dart';
 
 class WordbookManagementPage extends ConsumerWidget {
@@ -32,6 +33,24 @@ class WordbookManagementPage extends ConsumerWidget {
             onDownloadOnline: () =>
                 _downloadOnlineWordbooks(context, state, i18n),
           ),
+          if (state.offlineLexiconDirectory case final directory?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                key: const ValueKey('lexicon-offline-directory'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.square(48),
+                  visualDensity: VisualDensity.standard,
+                ),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LexiconLocalDirectoryPage(directory),
+                  ),
+                ),
+                icon: const Icon(Icons.local_library_outlined),
+                label: Text(i18n.t('lexicon.directory.title')),
+              ),
+            ),
           const SizedBox(height: 16),
           for (final book in state.wordbooks) ...<Widget>[
             _WordbookCard(

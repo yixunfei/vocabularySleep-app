@@ -1,0 +1,113 @@
+{
+  "upstream_commit": "6996d60339f21501efb7796a959165e083b5a7f5",
+  "samples": [
+    {
+      "source": "1.全国各大教材版本中小学同步/人教版/人教版一年级起点一年级上.xlsx",
+      "local_path": "build/wordbook_planning_629/sample_0.xlsx",
+      "sha256": "3799dd7c7604795d984ebe803126aab4b2bea4a975a3559ec2b385039e8e677a",
+      "git_blob": "407aaf8636366d0437836e3e6c82e727ad9d3bca",
+      "bytes": 9536,
+      "magic_hex": "504b03041400000008003380",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "rows": 54,
+          "cols": 4,
+          "column_headers": [
+            "单词",
+            "英音",
+            "美音",
+            "释义"
+          ],
+          "inspection_scope": "sheet metadata and first four rows only; rows is worksheet max_row, not validated entry count"
+        }
+      ]
+    },
+    {
+      "source": "3.四级/2010星火四级词汇必背乱序版.xlsx",
+      "local_path": "build/wordbook_planning_629/sample_1.xlsx",
+      "sha256": "31d4d0f906248ce3b56b42a2098665dc00f9e3d96bdfc9e1cbe2139f0b18a4c9",
+      "git_blob": "8072bf040c203f409af208182ef07ce386b65acc",
+      "bytes": 172407,
+      "magic_hex": "504b03041400000008000c12",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "rows": 2262,
+          "cols": 4,
+          "column_headers": [
+            "单词",
+            "英音",
+            "美音",
+            "释义"
+          ],
+          "inspection_scope": "sheet metadata and first four rows only; rows is worksheet max_row, not validated entry count"
+        }
+      ]
+    },
+    {
+      "source": "7.雅思/2013雅思词汇乱序版.xlsx",
+      "local_path": "build/wordbook_planning_629/sample_2.xlsx",
+      "sha256": "47b7c7378d2def99d513b7c98a270cee8d3d6e2859d616faa52dbe1f79ebb0af",
+      "git_blob": "6f720f6405107d21f07d5982052a7473548615a0",
+      "bytes": 272389,
+      "magic_hex": "504b0304140000000800191f",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "rows": 3616,
+          "cols": 4,
+          "column_headers": [
+            "单词",
+            "英音",
+            "美音",
+            "释义"
+          ],
+          "inspection_scope": "sheet metadata and first four rows only; rows is worksheet max_row, not validated entry count"
+        }
+      ]
+    },
+    {
+      "source": "8.新概念英语/新概念英语第一册（新版）.xlsx",
+      "local_path": "build/wordbook_planning_629/sample_3.xlsx",
+      "sha256": "e8d65b1af925976931bb482fc9c3a2df4840f98fca1cea21ae5f2bdd891af624",
+      "git_blob": "a600f31738cc5f0eeca3789bb775fe641ed5ed74",
+      "bytes": 74646,
+      "magic_hex": "504b0304140000000800b743",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "rows": 909,
+          "cols": 4,
+          "column_headers": [
+            "单词",
+            "英音",
+            "美音",
+            "释义"
+          ],
+          "inspection_scope": "sheet metadata and first four rows only; rows is worksheet max_row, not validated entry count"
+        }
+      ]
+    },
+    {
+      "source": "9.扇贝英语（IT）/JAVA程序员英语通关单词.xls",
+      "local_path": "build/wordbook_planning_629/sample_4.xls",
+      "sha256": "fcd5ea015125ee288bb0736dd7948bb64965ce90c13203e2c654cdb0bf78e5f9",
+      "git_blob": "87698380a18b9dbef103f9817f751899d4d58e19",
+      "bytes": 314880,
+      "magic_hex": "d0cf11e0a1b11ae100000000",
+      "inspection": "OLE binary XLS signature verified; row inspection deferred (xlrd not installed in bundled runtime)"
+    },
+    {
+      "source": "9.扇贝英语（IT）/六级真题核心词汇书.txt",
+      "local_path": "build/wordbook_planning_629/sample_5.txt",
+      "sha256": "31b19e1e0b526251dcd76c003bc04f14c99a5524195d9279ee13e9c2d8f789a4",
+      "git_blob": "627e3d3c76bdbc53dd50a4243eca1ad8e550f7ac",
+      "bytes": 114081,
+      "magic_hex": "6d6f6e6f706f6c79206e2ee5",
+      "encoding": "utf-8",
+      "line_count": 1640
+    }
+  ],
+  "synthetic_golden": "tests/test_pipeline.py; fixed inline Unicode, homograph, extension/media/style, invalid-format fixtures"
+}

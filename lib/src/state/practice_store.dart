@@ -55,6 +55,10 @@ class PracticeStore {
     wordMemoryProgressRevision += 1;
   }
 
+  void clearWordMemoryProgress() {
+    replaceWordMemoryProgress(<int, WordMemoryProgress>{});
+  }
+
   void markWordMemoryProgressChanged() {
     wordMemoryProgressRevision += 1;
   }

@@ -60,7 +60,7 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
       _scene = await ToolboxSoothingAudioService.load(_mode.id);
       _updateStageSpectrum(force: true);
       if (_playing) {
-        _orbitController.repeat();
+        _syncOrbit();
       }
       _SoothingRuntimeStore.notifyChanged();
       if (mounted) {
@@ -331,9 +331,11 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
         modeId: mode.id,
       );
       if (_isLoadTokenActive(loadToken)) {
-        if (shouldAutoplay) {
+        if (shouldAutoplay && _playbackIntent) {
           await _player.seek(Duration.zero);
-          await _player.resume();
+          if (_isLoadTokenActive(loadToken) && _playbackIntent) {
+            await _player.resume();
+          }
           await Future<void>.delayed(const Duration(milliseconds: 50));
         } else {
           await _player.stop();
@@ -351,10 +353,11 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
       _SoothingRuntimeStore.activeTrackIndex = restoredTrackIndex;
       _SoothingRuntimeStore.activeVolume = _volume;
       _SoothingRuntimeStore.activeMuted = _muted;
-      _SoothingRuntimeStore.activePlaying = shouldAutoplay;
+      _SoothingRuntimeStore.activePlaying = shouldAutoplay && _playbackIntent;
       _setViewState(() {
         _scene = scene;
-        _playing = shouldAutoplay;
+        _playing = shouldAutoplay && _playbackIntent;
+        _syncOrbit();
         _updateStageSpectrum(force: true);
       });
       _SoothingRuntimeStore.notifyChanged();
@@ -386,6 +389,31 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
     }
   }
 
+  Future<void> _pausePlayback() async {
+    try {
+      _playbackIntent = false;
+      await _runSerializedPlayerMutation<void>(() async {
+        await _player.pause();
+      });
+      if (!mounted || _disposed || _playbackIntent) return;
+      _setViewState(() {
+        _playing = false;
+      });
+      _SoothingRuntimeStore.activePlaying = false;
+      _SoothingRuntimeStore.notifyChanged();
+      _syncOrbit();
+    } catch (error, stack) {
+      if (!mounted || _disposed) return;
+      _playbackIntent = _playing;
+      _log.e(
+        'soothing_audio',
+        'pause playback failed',
+        error: error,
+        stackTrace: stack,
+      );
+    }
+  }
+
   Future<void> _togglePlayback() async {
     if (_loading) return;
     if (_scene == null) {
@@ -393,19 +421,7 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
       await _loadMode(_mode, autoplay: true);
       return;
     }
-    if (_playing) {
-      _playbackIntent = false;
-      await _runSerializedPlayerMutation<void>(() async {
-        await _player.pause();
-      });
-      _setViewState(() {
-        _playing = false;
-      });
-      _SoothingRuntimeStore.activePlaying = false;
-      _SoothingRuntimeStore.notifyChanged();
-      _orbitController.stop();
-      return;
-    }
+    if (_playing) return _pausePlayback();
     // CRITICAL FIX: Wait for player to be ready before resuming.
     // Without this, resume() may be called before the audio source is loaded,
     // causing no sound output.
@@ -421,15 +437,18 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
         timeout: const Duration(seconds: 5),
       );
       await _runSerializedPlayerMutation<void>(() async {
-        await _player.resume();
+        if (mounted && !_disposed && _playbackIntent) {
+          await _player.resume();
+        }
       });
+      if (!mounted || _disposed || !_playbackIntent) return;
       _setViewState(() {
         _playing = true;
       });
       _rememberRecent(_mode.id);
       _SoothingRuntimeStore.activePlaying = true;
       _SoothingRuntimeStore.notifyChanged();
-      _orbitController.repeat();
+      _syncOrbit();
     } catch (error, stackTrace) {
       _playbackIntent = false;
       _setViewState(() {
@@ -601,9 +620,11 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
         modeId: _mode.id,
       );
       if (_isLoadTokenActive(loadToken)) {
-        if (shouldResume) {
+        if (shouldResume && _playbackIntent) {
           await _player.seek(Duration.zero);
-          await _player.resume();
+          if (_isLoadTokenActive(loadToken) && _playbackIntent) {
+            await _player.resume();
+          }
         } else {
           await _player.stop();
         }
@@ -614,9 +635,10 @@ extension _SoothingMusicV2Playback on _SoothingMusicV2PageState {
       _updateStageSpectrum(force: true);
       _SoothingRuntimeStore.activeDuration = _duration;
       if (!_isLoadTokenActive(loadToken)) return;
-      _SoothingRuntimeStore.activePlaying = shouldResume;
+      _SoothingRuntimeStore.activePlaying = shouldResume && _playbackIntent;
       _setViewState(() {
-        _playing = shouldResume;
+        _playing = shouldResume && _playbackIntent;
+        _syncOrbit();
       });
     } catch (error, stackTrace) {
       _log.e(

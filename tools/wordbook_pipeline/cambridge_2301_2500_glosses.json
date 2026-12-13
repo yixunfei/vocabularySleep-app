@@ -1,0 +1,121 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "avian migrant": [
+      "迁徙鸟类",
+      "https://pubmed.ncbi.nlm.nih.gov/19946085/"
+    ],
+    "evolutionary and population biology": [
+      "进化生物学与种群生物学",
+      "https://dictionary.cambridge.org/dictionary/english/evolutionary"
+    ],
+    "flying capacity": [
+      "飞行能力",
+      "https://dictionary.cambridge.org/dictionary/english/capacity"
+    ],
+    "magnetic sense": [
+      "磁感知",
+      "https://pubmed.ncbi.nlm.nih.gov/19946085/"
+    ],
+    "migratory animal": [
+      "迁徙动物",
+      "https://pubmed.ncbi.nlm.nih.gov/19946085/"
+    ],
+    "navigational skill": [
+      "导航技能",
+      "https://dictionary.cambridge.org/dictionary/english/navigation"
+    ],
+    "sensory cue": [
+      "感觉线索",
+      "https://pubmed.ncbi.nlm.nih.gov/19946085/"
+    ],
+    "sophisticated navigational aids and instruments": [
+      "精密的导航辅助设备与仪器",
+      "https://dictionary.cambridge.org/dictionary/english/navigation"
+    ],
+    "visual landmark": [
+      "视觉地标",
+      "https://dictionary.cambridge.org/dictionary/english/landmark"
+    ],
+    "avian intelligence": [
+      "鸟类智力",
+      "https://dictionary.cambridge.org/dictionary/english/avian"
+    ],
+    "biochemical change": [
+      "生化变化",
+      "https://dictionary.cambridge.org/dictionary/english/biochemical"
+    ],
+    "emotional characteristic": [
+      "情绪特征",
+      "https://dictionary.cambridge.org/dictionary/english/emotional"
+    ],
+    "tasty treat": [
+      "美味的食物",
+      "https://dictionary.cambridge.org/dictionary/english/treat"
+    ],
+    "internal hormonal and neural mechanism": [
+      "体内激素与神经机制",
+      "https://dictionary.cambridge.org/dictionary/english/neural"
+    ],
+    "a desired treat": [
+      "想要的美食",
+      "https://dictionary.cambridge.org/dictionary/english/treat"
+    ],
+    "an innate ability": [
+      "一种先天能力",
+      "https://dictionary.cambridge.org/dictionary/english/innate"
+    ],
+    "linguistic and numerical abilities": [
+      "语言与数理能力",
+      "https://dictionary.cambridge.org/dictionary/english/numerical"
+    ],
+    "navigational ability": [
+      "导航能力",
+      "https://dictionary.cambridge.org/dictionary/english/navigation"
+    ],
+    "theory of innate language ability": [
+      "先天语言能力理论",
+      "https://dictionary.cambridge.org/dictionary/english/innate"
+    ],
+    "visual form of language": [
+      "语言的视觉形式",
+      "https://dictionary.cambridge.org/dictionary/english/visual"
+    ],
+    "coastal subsidence": [
+      "海岸地面沉降",
+      "https://pubs.usgs.gov/circ/1998/c1172/h5.html"
+    ],
+    "concentrate monitoring efforts": [
+      "集中监测力量",
+      "https://dictionary.cambridge.org/dictionary/english/monitor"
+    ],
+    "earthquake-triggered mudflow": [
+      "地震引发的泥流",
+      "https://dictionary.cambridge.org/dictionary/english/mudflow"
+    ],
+    "fault slippage": [
+      "断层滑移",
+      "https://pubs.usgs.gov/circ/1998/c1172/h5.html"
+    ],
+    "federal support": [
+      "联邦支持",
+      "https://dictionary.cambridge.org/dictionary/english/federal"
+    ],
+    "ground crack": [
+      "地面裂缝",
+      "https://dictionary.cambridge.org/dictionary/english/crack"
+    ],
+    "inconclusive research": [
+      "未得出明确结论的研究",
+      "https://dictionary.cambridge.org/dictionary/english/inconclusive"
+    ],
+    "ionised groundwater": [
+      "电离地下水",
+      "https://dictionary.cambridge.org/dictionary/english/ionize"
+    ],
+    "non-damaging earthquake": [
+      "未造成破坏的地震",
+      "https://dictionary.cambridge.org/dictionary/english/earthquake"
+    ]
+  }
+}

@@ -42,14 +42,10 @@ extension _VerbalMemoryView on _VerbalMemoryCardState {
           ],
         ),
         const SizedBox(height: 12),
-        _buildSettings(context, i18n),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              _buildModeStrip(context, i18n),
-              const SizedBox(height: 12),
               _buildStage(context, i18n),
               const SizedBox(height: 12),
               _VerbalMemoryFeedback(
@@ -63,6 +59,8 @@ extension _VerbalMemoryView on _VerbalMemoryCardState {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _buildSettings(context, i18n),
       ],
     );
   }
@@ -90,7 +88,7 @@ extension _VerbalMemoryView on _VerbalMemoryCardState {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
-      height: _stageHeight.toDouble(),
+      constraints: BoxConstraints(minHeight: _stageHeight.toDouble()),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
@@ -440,6 +438,8 @@ extension _VerbalMemoryView on _VerbalMemoryCardState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          _buildModeStrip(context, i18n),
+          const SizedBox(height: 14),
           Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_verbal_memory_view.stage_height_81f26a',

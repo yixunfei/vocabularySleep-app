@@ -47,7 +47,7 @@ class WordbookPageCursorStore {
     return null;
   }
 
-  void record(int offset, List<WordEntry> entries) {
+  void record(int offset, List<WordEntry> entries, {int? scopeWordbookId}) {
     if (entries.isEmpty) return;
     void add(int position, WordEntry entry, bool before) {
       final id = entry.id;
@@ -56,7 +56,7 @@ class WordbookPageCursorStore {
       final key = (position, before);
       _boundaries.remove(key);
       _boundaries[key] = WordbookPageCursor(
-        wordbookId: entry.wordbookId,
+        wordbookId: scopeWordbookId ?? entry.wordbookId,
         sortIndex: sortIndex,
         wordId: id,
         before: before,

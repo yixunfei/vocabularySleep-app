@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+
+import '../../models/word_entry.dart';
 import 'learning_today_plan.dart';
 
 typedef LearningTodayPlanReader = Future<LearningTodayPlan?> Function();
@@ -82,31 +84,41 @@ class LearningTodayPlanLoader extends ChangeNotifier {
     _retry = Timer(const Duration(seconds: 1), refresh);
   }
 
-  Future<void> start(ValueChanged<LearningTodayPlan> onStart) async {
+  Future<void> start(ValueChanged<LearningTodayPlan> onStart) =>
+      _confirm(onStart, needsQueue: true);
+
+  Future<void> explain(ValueChanged<LearningTodayPlan> onExplain) =>
+      _confirm(onExplain, needsQueue: false);
+
+  Future<void> _confirm(
+    ValueChanged<LearningTodayPlan> onConfirmed, {
+    required bool needsQueue,
+  }) async {
     final shown = plan;
     if (_disposed ||
         !_visible ||
         busy ||
         failed ||
         shown == null ||
-        shown.queue.isEmpty) {
+        shown.goalScopeMismatch ||
+        (needsQueue && shown.queue.isEmpty)) {
       return;
     }
     _running = true;
     final generation = ++_generation;
     notifyListeners();
-    LearningTodayPlan? launch;
+    var confirmed = false;
     try {
       final current = await read();
       if (!_current(generation)) return;
       plan = current;
-      if (current == null || !_sameLaunch(shown, current)) {
+      if (current == null || !_samePlan(shown, current)) {
         changed = true;
         if (current == null) _retryUnavailable();
         return;
       }
       changed = false;
-      launch = shown;
+      confirmed = true;
     } catch (_) {
       if (_current(generation)) {
         plan = null;
@@ -115,7 +127,7 @@ class LearningTodayPlanLoader extends ChangeNotifier {
     } finally {
       _finish();
     }
-    if (launch != null && _current(generation)) onStart(launch);
+    if (confirmed && _current(generation)) onConfirmed(shown);
   }
 
   void _finish() {
@@ -135,13 +147,29 @@ class LearningTodayPlanLoader extends ChangeNotifier {
   }
 }
 
-bool _sameLaunch(LearningTodayPlan shown, LearningTodayPlan current) =>
+bool _samePlan(LearningTodayPlan shown, LearningTodayPlan current) =>
     current.wordbookId == shown.wordbookId &&
     current.revision == shown.revision &&
+    current.scopeRevision == shown.scopeRevision &&
+    !current.goalScopeMismatch &&
     current.generatedAt.year == shown.generatedAt.year &&
     current.generatedAt.month == shown.generatedAt.month &&
     current.generatedAt.day == shown.generatedAt.day &&
-    listEquals(
-      current.queue.map((w) => w.id).toList(),
-      shown.queue.map((w) => w.id).toList(),
-    );
+    current.newCompleted == shown.newCompleted &&
+    current.reviewCompleted == shown.reviewCompleted &&
+    current.overflowCount == shown.overflowCount &&
+    _sameMembers(current.due, shown.due) &&
+    _sameMembers(current.fresh, shown.fresh);
+
+bool _sameMembers(List<WordEntry> left, List<WordEntry> right) {
+  if (left.length != right.length) return false;
+  for (var index = 0; index < left.length; index++) {
+    final a = left[index], b = right[index];
+    if (a.id != b.id ||
+        a.wordbookId != b.wordbookId ||
+        a.entryUid != b.entryUid) {
+      return false;
+    }
+  }
+  return true;
+}

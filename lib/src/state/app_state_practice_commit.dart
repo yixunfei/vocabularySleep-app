@@ -37,17 +37,23 @@ extension _AppStatePracticeCommit on AppState {
     }
   }
 
-  Future<void> _commitDurablePracticeAnswer(
+  Future<PracticePinnedRecoveryCheckpoint?> _commitDurablePracticeAnswer(
     PracticeSessionSubmission submission,
     String title,
     List<WordEntry> words,
     PracticeRecoveryContext? recoveryContext,
   ) async {
     if (_disposed) throw StateError('AppState is disposed');
-    final ids = words.map((entry) => entry.id).toList(growable: false);
-    await _withPracticeSubmissionBarrier(() async {
+    final pinned = recoveryContext?.contentSnapshot != null;
+    if (pinned && recoveryContext!.title.trim() != title.trim()) {
+      throw StateError('Pinned practice session title changed');
+    }
+    final ids = pinned
+        ? const <int?>[]
+        : words.map((entry) => entry.id).toList(growable: false);
+    return _withPracticeSubmissionBarrier(() async {
       if (_disposed) throw StateError('AppState is disposed');
-      if (_busy || wordbookImportActive) {
+      if (_busy || lexiconMaintenanceActive || wordbookImportActive) {
         throw StateError('Application data maintenance is active');
       }
       if (!_supportsAtomicPracticePersistence ||
@@ -60,41 +66,67 @@ extension _AppStatePracticeCommit on AppState {
         'legacy.flush',
         _flushLegacyPracticeBeforeCommit,
       );
+      Map<String, Object?>? recoveryView;
+      if (recoveryContext != null) {
+        if (recoveryContext.sessionId != submission.sessionId) {
+          throw StateError('Recovery/answer session mismatch');
+        }
+        final input = jsonDecode(submission.payload) as Map;
+        recoveryView = (input['recoveryView'] as Map).cast<String, Object?>();
+      }
       PracticeSessionWriter? writer;
+      var releaseOnCaller = true;
       try {
+        final registeredWriter = _practiceWriter;
+        if (pinned &&
+            identical(_registeredRecoveryContext, recoveryContext) &&
+            registeredWriter != null &&
+            !registeredWriter.isClosed) {
+          writer = registeredWriter;
+          releaseOnCaller = false;
+          final (result, outboxFailure) = await LearningPerformanceTrace.async(
+            'submit.with_lease',
+            () => registeredWriter.submitWithLease(submission),
+          );
+          if (outboxFailure case (final error, final stack)) {
+            _logTaskOutboxFailure(
+              PracticeWriterException(error),
+              StackTrace.fromString(stack),
+            );
+          }
+          return _validatedPinnedCheckpoint(result, recoveryContext!);
+        }
         writer = await LearningPerformanceTrace.async(
           'writer.acquire',
           _acquirePracticeWriter,
         );
         if (recoveryContext != null) {
-          if (recoveryContext.sessionId != submission.sessionId) {
-            throw StateError('Recovery/answer session mismatch');
-          }
-          final input = jsonDecode(submission.payload) as Map;
           await _registerRecoveryContext(
             writer!,
             recoveryContext,
-            (input['recoveryView'] as Map).cast<String, Object?>(),
+            recoveryView!,
           );
         }
-        final signature = jsonEncode([title.trim(), ids]);
-        final registered = _registeredPracticeSessions[submission.sessionId];
-        if (registered != null && registered != signature) {
-          throw StateError('Practice session metadata changed');
-        }
-        if (registered == null) {
-          await writer!.startSession(
-            sessionId: submission.sessionId,
-            title: title,
-            wordIds: ids,
-          );
-          if (_registeredPracticeSessions.length >= 128) {
-            _registeredPracticeSessions.clear();
-            _registeredRecoveryContext = null;
+        if (!pinned) {
+          final signature = jsonEncode([title.trim(), ids]);
+          final registered = _registeredPracticeSessions[submission.sessionId];
+          if (registered != null && registered != signature) {
+            throw StateError('Practice session metadata changed');
           }
-          _registeredPracticeSessions[submission.sessionId] = signature;
+          if (registered == null) {
+            await writer!.startSession(
+              sessionId: submission.sessionId,
+              title: title,
+              wordIds: ids,
+            );
+            if (_registeredPracticeSessions.length >= 128) {
+              _registeredPracticeSessions.clear();
+              _registeredRecoveryContext = null;
+            }
+            _registeredPracticeSessions[submission.sessionId] = signature;
+          }
         }
-        await LearningPerformanceTrace.async(
+        final result = await LearningPerformanceTrace.async(
           'submit.roundtrip',
           () => writer!.submit(submission),
         );
@@ -104,16 +136,18 @@ extension _AppStatePracticeCommit on AppState {
             () => _drainPracticeTasks(writer!),
           );
         } catch (error, stack) {
-          _log.e(
-            'practice',
-            'Task outbox retained for retry',
-            error: error,
-            stackTrace: stack,
-          );
+          _logTaskOutboxFailure(error, stack);
         }
+        if (!pinned) return null;
+        return _validatedPinnedCheckpoint(result, recoveryContext!);
       } finally {
         try {
-          await writer?.release();
+          if (releaseOnCaller && writer != null) {
+            await LearningPerformanceTrace.async(
+              'writer.release',
+              writer.release,
+            );
+          }
         } finally {
           if (writer?.isClosed == true) {
             _practiceWriter = null;
@@ -136,6 +170,25 @@ extension _AppStatePracticeCommit on AppState {
       }
     });
   }
+
+  PracticePinnedRecoveryCheckpoint _validatedPinnedCheckpoint(
+    Map<String, Object?> result,
+    PracticeRecoveryContext context,
+  ) {
+    final checkpoint = result['pinnedCheckpoint'];
+    if (checkpoint is! PracticePinnedRecoveryCheckpoint ||
+        checkpoint.context.definition != context.definition) {
+      throw StateError('Missing or mismatched committed pinned checkpoint');
+    }
+    return checkpoint;
+  }
+
+  void _logTaskOutboxFailure(Object error, StackTrace stack) => _log.e(
+    'practice',
+    'Task outbox retained for retry',
+    error: error,
+    stackTrace: stack,
+  );
 
   Future<PracticeSessionWriter> _acquirePracticeWriter() async {
     final existing = _practiceWriter;

@@ -5,7 +5,9 @@ import '../../i18n/app_i18n.dart';
 import '../../services/database_service.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
+import 'lexicon_backup_page.dart';
 import '../modal_helpers.dart';
+import '../reading/reading_archive_page.dart';
 import '../widgets/setting_tile.dart';
 
 class DataManagementPage extends ConsumerWidget {
@@ -14,6 +16,7 @@ class DataManagementPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(appStateProvider);
+    if (state.supportsLexiconBackup) return const LexiconBackupPage();
     final i18n = AppI18n(state.uiLanguage);
 
     return Scaffold(
@@ -133,6 +136,7 @@ class DataManagementPage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           _buildBackupRestoreCard(context, state, i18n),
+          ReadingArchiveEntry(i18n: i18n),
           if ((state.lastBackupPath ?? '').trim().isNotEmpty) ...<Widget>[
             const SizedBox(height: 16),
             Card(
@@ -305,31 +309,56 @@ class DataManagementPage extends ConsumerWidget {
     AppI18n i18n,
     DatabaseBackupInfo backup,
   ) async {
-    final confirmed = await showConfirmDialog(
-      context: context,
-      title: i18n.t(
-        'inline.ui.pages.data_management_page.restore_backup_9c7c0d',
-      ),
-      message: i18n.t(
-        'inline.ui.pages.data_management_page.the_selected_backup_will_replace_the_current_database_co_f0a532',
-      ),
-      confirmText: i18n.t('toolbox.hub.edit.restore_action'),
-      danger: true,
-    );
-    if (!confirmed) return;
-
-    final success = await state.restoreDatabaseBackup(backup);
-    if (!context.mounted || !success) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
+    final DatabaseBackupRestorePreview preview;
+    try {
+      preview = await state.prepareDatabaseBackupRestore(backup);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(i18n.t('lexicon.backup.preview_failed'))),
+        );
+      }
+      return;
+    }
+    try {
+      if (!context.mounted) return;
+      final confirmed = await showConfirmDialog(
+        context: context,
+        title: i18n.t(
+          'inline.ui.pages.data_management_page.restore_backup_9c7c0d',
+        ),
+        message: [
           i18n.t(
-            'inline.ui.pages.data_management_page.backup_restored_and_app_data_reloaded_6d30b1',
+            'inline.ui.pages.data_management_page.the_selected_backup_will_replace_the_current_database_co_f0a532',
+          ),
+          i18n.t(
+            'reading.archive.backup_count',
+            params: {'count': preview.readingCount},
+          ),
+        ].join('\n\n'),
+        confirmText: i18n.t('toolbox.hub.edit.restore_action'),
+        danger: true,
+      );
+      if (!confirmed || !context.mounted) return;
+
+      final success = await state.restoreDatabaseBackup(
+        backup,
+        preview: preview,
+      );
+      if (!context.mounted || !success) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            i18n.t(
+              'inline.ui.pages.data_management_page.backup_restored_and_app_data_reloaded_6d30b1',
+            ),
           ),
         ),
-      ),
-    );
+      );
+    } finally {
+      await preview.release();
+    }
   }
 
   Future<void> _deleteBackup(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,7 +8,7 @@ import '../../models/word_entry.dart';
 import '../../services/app_log_service.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
-import '../ai/ai_study_entry.dart';
+import '../ai/ai_word_usage_page.dart';
 import '../modal_helpers.dart';
 import '../widgets/section_header.dart';
 import '../widgets/word_card.dart';
@@ -19,11 +21,15 @@ class WordDetailPage extends ConsumerStatefulWidget {
     super.key,
     required this.initialWord,
     this.lockToInitialEntry = false,
-  });
+    this.useFrozenEntry = false,
+    this.allowStudyAssistant = true,
+  }) : assert(!useFrozenEntry || lockToInitialEntry);
 
   final WordEntry initialWord;
   // Practice keeps the original entry even when the study cursor changes.
   final bool lockToInitialEntry;
+  final bool useFrozenEntry;
+  final bool allowStudyAssistant;
 
   @override
   ConsumerState<WordDetailPage> createState() => _WordDetailPageState();
@@ -31,6 +37,7 @@ class WordDetailPage extends ConsumerStatefulWidget {
 
 class _WordDetailPageState extends ConsumerState<WordDetailPage> {
   int _transitionDirection = 1;
+  bool _moving = false;
 
   static const double _contentMaxWidth = 600;
 
@@ -55,10 +62,7 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
 
   WordEntry? _resolveWord(AppState state) {
     if (widget.lockToInitialEntry) {
-      final detailed = state.wordDetailsForEntry(widget.initialWord);
-      return detailed.sameEntryAs(widget.initialWord)
-          ? detailed
-          : widget.initialWord;
+      return widget.initialWord;
     }
     final current = state.currentWord;
     if (current != null &&
@@ -93,12 +97,27 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
     required int currentIndex,
     required int offset,
   }) async {
-    if (visibleWords.isEmpty) return;
+    if (visibleWords.isEmpty || _moving) return;
     _setTransitionDirection(offset >= 0 ? 1 : -1);
     final safeIndex = currentIndex < 0 ? 0 : currentIndex;
     final nextIndex =
         (safeIndex + offset + visibleWords.length) % visibleWords.length;
-    await state.selectWordEntry(visibleWords[nextIndex]);
+    setState(() => _moving = true);
+    try {
+      await state.selectWordEntry(visibleWords[nextIndex]);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppI18n(state.uiLanguage).t('wordbook.details.load_failed'),
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _moving = false);
+    }
   }
 
   Future<void> _openFollowAlong(
@@ -106,7 +125,22 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
     AppState state,
     WordEntry word,
   ) async {
-    if (!widget.lockToInitialEntry) await state.selectWordEntry(word);
+    if (!widget.lockToInitialEntry) {
+      try {
+        await state.selectWordEntry(word);
+      } catch (_) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                AppI18n(state.uiLanguage).t('wordbook.details.load_failed'),
+              ),
+            ),
+          );
+        }
+        return;
+      }
+    }
     if (!context.mounted) return;
     final current = state.currentWord;
     final updatedWord =
@@ -140,6 +174,50 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
       );
     }
 
+    final details = widget.useFrozenEntry
+        ? word
+        : state.wordDetailsForEntry(word);
+    if (details is Future<WordEntry>) {
+      return FutureBuilder<WordEntry>(
+        key: ValueKey('${word.wordbookId}:${word.id}:${word.entryUid}'),
+        future: details,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done &&
+              snapshot.hasData &&
+              snapshot.data!.sameEntryAs(word)) {
+            return _buildDetails(context, state, i18n, snapshot.data!);
+          }
+          return Scaffold(
+            appBar: AppBar(title: Text(word.word)),
+            body: Center(
+              child: snapshot.hasError
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(i18n.t('wordbook.details.load_failed')),
+                        TextButton(
+                          onPressed: () => setState(() {}),
+                          child: Text(i18n.t('app.bootstrap.retry')),
+                        ),
+                      ],
+                    )
+                  : CircularProgressIndicator(
+                      semanticsLabel: i18n.t('wordbook.details.loading'),
+                    ),
+            ),
+          );
+        },
+      );
+    }
+    return _buildDetails(context, state, i18n, details);
+  }
+
+  Widget _buildDetails(
+    BuildContext context,
+    AppState state,
+    AppI18n i18n,
+    WordEntry word,
+  ) {
     AppLogService.instance.d(
       'word_detail',
       'Displaying word details',
@@ -181,13 +259,25 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(word.word),
+        bottom: _moving
+            ? PreferredSize(
+                preferredSize: const Size.fromHeight(3),
+                child: LinearProgressIndicator(
+                  semanticsLabel: i18n.t('wordbook.details.loading'),
+                ),
+              )
+            : null,
         actions: <Widget>[
-          AiStudyEntry(
-            i18n: i18n,
-            word: word.word,
-            meaning: word.displayMeaning,
-            compact: true,
-          ),
+          if (widget.allowStudyAssistant)
+            IconButton(
+              tooltip: i18n.t('ai.title'),
+              icon: const Icon(Icons.auto_awesome_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => AiWordUsagePage(entry: word),
+                ),
+              ),
+            ),
           IconButton(
             onPressed: () {
               state.updateConfig(

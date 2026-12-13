@@ -1,0 +1,33 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "faint praise": [
+      "不热烈的赞扬",
+      "https://dictionary.cambridge.org/us/dictionary/english/faint-praise"
+    ],
+    "historical prejudice": [
+      "历史偏见",
+      "https://dictionary.cambridge.org/dictionary/english/prejudice"
+    ],
+    "tourist trail": [
+      "旅游路线",
+      "https://stat.gov.pl/en/metainformation/glossary/terms-used-in-official-statistics/4794%2Cterm.html?contrast=black-white"
+    ],
+    "Master of Public Administration": [
+      "公共管理硕士",
+      "https://catalog.uconn.edu/graduate/degree-programs/public-administration-mpa/public-administration-mpa.pdf"
+    ],
+    "Master of Science in Finance": [
+      "金融理学硕士",
+      "https://bus.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Fbus-assets%2Fdocument%2Fabout-the-school%2Fbrochure-download%2FTPg_Program-booklet-CN.pdf"
+    ],
+    "apply for admission into ...": [
+      "申请进入……学习",
+      "https://www.un.org/en/internaljustice/files/undt/judgments/undt-2024-029.pdf"
+    ],
+    "malicious overdraft": [
+      "恶意透支",
+      "https://www.spp.gov.cn/spp/llyj/202301/t20230120_599065.shtml"
+    ]
+  }
+}

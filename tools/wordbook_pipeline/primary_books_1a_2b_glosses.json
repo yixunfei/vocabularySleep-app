@@ -1,0 +1,65 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "a book": [
+      "一本书",
+      "https://dictionary.cambridge.org/dictionary/english/book"
+    ],
+    "a pencil": [
+      "一支铅笔",
+      "https://dictionary.cambridge.org/dictionary/english/pencil"
+    ],
+    "a pencil box": [
+      "一个铅笔盒",
+      "https://dictionary.cambridge.org/dictionary/english/pencil-case"
+    ],
+    "a pear": [
+      "一个梨",
+      "https://dictionary.cambridge.org/dictionary/english/pear"
+    ],
+    "a mango": [
+      "一个芒果",
+      "https://dictionary.cambridge.org/dictionary/english/mango"
+    ],
+    "a mouth": [
+      "一张嘴",
+      "https://dictionary.cambridge.org/dictionary/english/mouth"
+    ],
+    "a red packet": [
+      "一个红包",
+      "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/eng-edu/Chi_Fest/ChineseNewYear/PartC.html"
+    ],
+    "a panda": [
+      "一只熊猫",
+      "https://dictionary.cambridge.org/dictionary/english/panda"
+    ],
+    "a lion": [
+      "一只狮子",
+      "https://dictionary.cambridge.org/dictionary/english/lion"
+    ],
+    "a jeep": [
+      "一辆吉普车",
+      "https://dictionary.cambridge.org/dictionary/english/jeep"
+    ],
+    "a puzzle": [
+      "一个益智玩具或谜题",
+      "https://dictionary.cambridge.org/dictionary/english/puzzle"
+    ],
+    "a yo-yo": [
+      "一个悠悠球",
+      "https://dictionary.cambridge.org/dictionary/english/yo-yo"
+    ],
+    "a puppet": [
+      "一个木偶",
+      "https://dictionary.cambridge.org/dictionary/english/puppet"
+    ],
+    "a blouse": [
+      "一件女式衬衫",
+      "https://dictionary.cambridge.org/dictionary/english/blouse"
+    ],
+    "a bottle": [
+      "一个瓶子",
+      "https://dictionary.cambridge.org/dictionary/english/bottle"
+    ]
+  }
+}

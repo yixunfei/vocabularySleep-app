@@ -464,7 +464,6 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   Widget _buildBottomNavigationChrome({
     required double height,
-    required double bottomInset,
     required int selectedIndex,
     required AppI18n i18n,
     required bool visible,
@@ -481,7 +480,8 @@ class _AppShellState extends ConsumerState<AppShell> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: bottomInset,
+              // NavigationBar already reserves the bottom safe area.
+              bottom: 0,
               child: AnimatedOpacity(
                 key: const ValueKey<String>(
                   'app-shell-bottom-navigation-opacity',
@@ -1080,7 +1080,6 @@ class _AppShellState extends ConsumerState<AppShell> {
                           ),
                           _buildBottomNavigationChrome(
                             height: navigationChromeHeight,
-                            bottomInset: bottomInset,
                             selectedIndex: safeIndex,
                             i18n: i18n,
                             visible: navigationContentVisible,

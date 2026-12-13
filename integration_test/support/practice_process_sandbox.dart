@@ -23,6 +23,9 @@ String? practiceProcessSetting(String name) {
     'PRACTICE_PROCESS_TEST_WORKFLOW': String.fromEnvironment(
       'PRACTICE_PROCESS_TEST_WORKFLOW',
     ),
+    'PRACTICE_PROCESS_TEST_HISTORICAL_SCHEMA': String.fromEnvironment(
+      'PRACTICE_PROCESS_TEST_HISTORICAL_SCHEMA',
+    ),
     'PRACTICE_PROCESS_TEST_SCENARIO': String.fromEnvironment(
       'PRACTICE_PROCESS_TEST_SCENARIO',
     ),
@@ -44,10 +47,14 @@ class PracticeProcessSandbox extends PathProviderPlatform {
   static PracticeProcessSandbox open() {
     final base = practiceProcessSetting('PRACTICE_PROCESS_TEST_BASE');
     final requested = practiceProcessSetting('PRACTICE_PROCESS_TEST_ROOT');
-    if (base == null ||
-        requested == null ||
-        !p.isAbsolute(base) ||
-        !p.isAbsolute(requested)) {
+    if (base == null || requested == null) {
+      throw StateError('An absolute test base and test root are required');
+    }
+    return PracticeProcessSandbox.openAt(base, requested);
+  }
+
+  static PracticeProcessSandbox openAt(String base, String requested) {
+    if (!p.isAbsolute(base) || !p.isAbsolute(requested)) {
       throw StateError('An absolute test base and test root are required');
     }
     final resolvedBase = Directory(base).resolveSymbolicLinksSync();

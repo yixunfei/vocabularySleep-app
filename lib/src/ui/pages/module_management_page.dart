@@ -58,6 +58,13 @@ class ModuleManagementPage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           _ModuleGroupCard(
+            title: localizedModuleLabel(i18n, ModuleIds.study),
+            modules: ModuleRegistry.descriptorsByGroup(ModuleGroup.study),
+            state: state,
+            i18n: i18n,
+          ),
+          const SizedBox(height: 12),
+          _ModuleGroupCard(
             title: i18n.t(
               'inline.ui.pages.module_management_page.toolbox_tools_6fde48',
             ),

@@ -1,0 +1,29 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "the corruption of public morality": [
+      "社会公德的败坏",
+      "https://www.unodc.org/e4j/en/anti-corruption/module-1/key-issues/deeper-meanings-of-corruption.html"
+    ],
+    "the lack of moral sense": [
+      "道德意识的缺失",
+      "https://dictionary.cambridge.org/dictionary/english/morality"
+    ],
+    "false promise": [
+      "虚假承诺",
+      "https://www.ftc.gov/industry/franchises-business-opportunities-investments"
+    ],
+    "the crisis of trust": [
+      "信任危机",
+      "https://desapublications.un.org/policy-briefs/un-desa-policy-brief-no-184-erosion-trust-threat-social-progress"
+    ],
+    "compete for benefits": [
+      "争夺利益",
+      "https://dictionary.cambridge.org/dictionary/english/compete"
+    ],
+    "academic corruption": [
+      "学术腐败",
+      "https://www.iiep.unesco.org/en/articles/chea-and-iiep-unesco-issue-advisory-statement-combatting-corruption-higher-education"
+    ]
+  }
+}

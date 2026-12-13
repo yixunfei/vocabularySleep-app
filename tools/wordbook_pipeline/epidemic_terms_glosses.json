@@ -1,0 +1,65 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "novel coronavirus": [
+      "新型冠状病毒",
+      "https://www.who.int/europe/health-topics/coronavirus"
+    ],
+    "2019-nCoV": [
+      "2019新型冠状病毒（病毒的早期暂用名）",
+      "https://www.who.int/europe/health-topics/coronavirus"
+    ],
+    "novel coronavirus pneumonia": [
+      "新型冠状病毒肺炎（2020年暂用名称）",
+      "https://www.nhc.gov.cn/ylyjs/zcwj/202002/dc4d6506b34e45e8ae71998078a53c4d.shtml"
+    ],
+    "imported case": [
+      "输入性病例",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "breathing difficulty": [
+      "呼吸困难",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "seafood market": [
+      "海鲜市场",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "contain the outbreak": [
+      "遏制疫情蔓延",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "first-level public health emergency response": [
+      "突发公共卫生事件一级响应",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "epidemic prevention and control": [
+      "疫情防控",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "Public Health Emergency of International Concern": [
+      "国际关注的突发公共卫生事件",
+      "https://www.who.int/zh/news/item/27-04-2020-who-timeline---covid-19"
+    ],
+    "PHEIC": [
+      "国际关注的突发公共卫生事件",
+      "https://www.who.int/zh/news/item/27-04-2020-who-timeline---covid-19"
+    ],
+    "a city is on lockdown": [
+      "一座城市处于封锁状态",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "protective suits": [
+      "防护服",
+      "https://wsb.wuhu.gov.cn/ztzl/fyyd/8216234.html"
+    ],
+    "National Health Commission": [
+      "国家卫生健康委员会",
+      "https://en.nhc.gov.cn/search.html"
+    ],
+    "National Healthcare Security Administration": [
+      "国家医疗保障局",
+      "https://www.nhsa.gov.cn/art/2019/5/27/art_14_1339.html"
+    ]
+  }
+}

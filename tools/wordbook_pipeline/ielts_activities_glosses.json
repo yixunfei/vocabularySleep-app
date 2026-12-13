@@ -1,0 +1,45 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "express emotions": [
+      "表达情感",
+      "https://dictionary.cambridge.org/dictionary/learner-english/emotion"
+    ],
+    "join clubs": [
+      "加入俱乐部",
+      "https://fitness.asu.edu/programs/sportclubs/join"
+    ],
+    "basketball clubs": [
+      "篮球俱乐部",
+      "https://sport.skku.edu/eng_sports/campus/activities.do"
+    ],
+    "badminton clubs": [
+      "羽毛球俱乐部",
+      "https://clubsandvarsity.monash.edu/Clubs/monashbaddy"
+    ],
+    "painting clubs": [
+      "绘画俱乐部",
+      "https://www.bmcc.cuny.edu/academics/departments/music-and-art/art-clubs-on-campus/"
+    ],
+    "sports clubs": [
+      "体育俱乐部",
+      "https://www.fullerton.edu/sll/involvement/sports/"
+    ],
+    "butterfly specimens": [
+      "蝴蝶标本",
+      "https://naturalhistory.si.edu/research/entomology/collections-overview/lepidoptera"
+    ],
+    "perfume bottles": [
+      "香水瓶",
+      "https://americanhistory.si.edu/collections/object/nmah_882408"
+    ],
+    "sway the body": [
+      "摆动身体",
+      "https://dictionary.cambridge.org/dictionary/english/sway"
+    ],
+    "graceful dance": [
+      "优雅的舞蹈",
+      "https://dictionary.cambridge.org/dictionary/english/graceful"
+    ]
+  }
+}

@@ -5,6 +5,8 @@ import '../../i18n/app_i18n.dart';
 import '../../models/word_entry.dart';
 import '../../models/word_field.dart';
 import '../../state/app_state_provider.dart';
+import '../../state/app_state.dart';
+import 'lexicon_editor_page.dart';
 import '../modal_helpers.dart';
 import '../ui_copy.dart';
 
@@ -140,6 +142,10 @@ class _WordEditorPageState extends ConsumerState<WordEditorPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(appStateProvider);
+    final original = widget.original;
+    if (original != null && state.usesLexiconEditor(original)) {
+      return LexiconEditorPage(original: original);
+    }
     final i18n = AppI18n(state.uiLanguage);
     return Scaffold(
       appBar: AppBar(

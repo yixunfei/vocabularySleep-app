@@ -4,14 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/word_entry.dart';
+import '../../models/indexed_word_entries.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../module/module_access.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/page_header.dart';
 import '../widgets/word_row.dart';
+import '../word_details_navigation.dart';
 import 'follow_along_page.dart';
-import 'practice_session_page.dart';
+import 'practice_session_launch_page.dart';
 import 'review_session_preparation.dart';
 import 'review_preparation_gate.dart';
 
@@ -21,11 +23,13 @@ class ReviewSessionPage extends ConsumerStatefulWidget {
     required this.title,
     required this.words,
     this.subtitle,
+    this.sourceIsCurrent,
   });
 
   final String title;
   final List<WordEntry> words;
   final String? subtitle;
+  final bool Function()? sourceIsCurrent;
 
   @override
   ConsumerState<ReviewSessionPage> createState() => _ReviewSessionPageState();
@@ -66,18 +70,40 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
       );
     }
 
-    if (widget.words.length > 100) {
+    if (widget.words is IndexedWordEntries ||
+        widget.words.length > 100 ||
+        widget.sourceIsCurrent != null) {
       final words = widget.words, order = _order;
       return ReviewPreparationGate(
         title: widget.title,
         i18n: i18n,
-        prepare: (current) => prepareReviewAsync(
-          words: words,
-          order: order,
-          now: DateTime.now(),
-          progressFor: state.memoryProgressForWordEntry,
-          isCurrent: () => current() && !state.isDisposed,
-        ),
+        prepare: (current) async {
+          bool valid() =>
+              current() &&
+              !state.isDisposed &&
+              (widget.sourceIsCurrent?.call() ?? true);
+          if (words is IndexedWordEntries) {
+            final prepared = await prepareIndexedReviewAsync(
+              words: words,
+              order: order,
+              now: DateTime.now(),
+              progressForId: state.memoryProgressForWordId,
+              isCurrent: valid,
+            );
+            if (prepared == null || !valid()) return null;
+            // Load the preview inside the gate so a failed summary read is
+            // retryable, rather than throwing later in the widget builder.
+            prepared.words.take(20).toList(growable: false);
+            return valid() ? prepared : null;
+          }
+          return prepareReviewAsync(
+            words: words,
+            order: order,
+            now: DateTime.now(),
+            progressFor: state.memoryProgressForWordEntry,
+            isCurrent: valid,
+          );
+        },
         builder: (context, prepared) =>
             _buildPrepared(context, state, prepared),
       );
@@ -322,11 +348,12 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
   }) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => PracticeSessionPage(
+        builder: (_) => PracticeSessionLaunchPage(
           title: title,
           words: words,
           subtitle: subtitle,
           shuffle: shuffle,
+          sourceIsCurrent: widget.sourceIsCurrent,
         ),
       ),
     );
@@ -338,7 +365,8 @@ class _ReviewSessionPageState extends ConsumerState<ReviewSessionPage> {
     WordEntry word,
   ) async {
     // Speaking practice keeps the selected entry and the study cursor separate.
-    final detailed = state.wordDetailsForEntry(word);
+    final detailed = await loadWordDetailsForNavigation(context, state, word);
+    if (detailed == null) return;
     final resolvedWord = detailed.sameEntryAs(word) ? detailed : word;
     if (!context.mounted) return;
     await Navigator.of(context).push(

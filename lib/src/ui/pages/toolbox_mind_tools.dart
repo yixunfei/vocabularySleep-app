@@ -14,11 +14,59 @@ class SchulteGridToolPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
+    final summary = i18n.t(
+      'inline.ui.pages.toolbox_mind_tools.tap_numbers_or_custom_tokens_in_order_to_train_steady_at_2b3c19',
+    );
+    final instructions = i18n.t(
+      'toolbox.mindTools.schulte.schulte_grid_training.b22cd9c4',
+    );
     return ToolboxToolPage(
       title: i18n.t('inline.ui.module.module_access.schulte_grid_0e6b45'),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_mind_tools.tap_numbers_or_custom_tokens_in_order_to_train_steady_at_2b3c19',
-      ),
+      subtitle: summary,
+      showPageHeader: false,
+      appBarActions: [
+        IconButton(
+          tooltip: instructions,
+          icon: const Icon(Icons.help_outline_rounded),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              scrollable: true,
+              title: Text(instructions),
+              content: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(summary),
+                  const SizedBox(height: 12),
+                  Text(
+                    i18n.t(
+                      'toolbox.mindTools.schulte.designed_to_train_visual_search_sustained_attention.f75a0237',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    i18n.t('toolbox.mindTools.schulte.training_board.e36ff4af'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    i18n.t(
+                      'toolbox.mindTools.schulte.use_this_area_to_start_a_fresh.33d0a1c3',
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(MaterialLocalizations.of(context).okButtonLabel),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
       child: const SchulteGridTrainingCard(),
     );
   }
@@ -47,7 +95,7 @@ class PrayerBeadsToolPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
     return ToolboxToolPage(
-      title: i18n.t('inline.ui.module.module_access.prayer_beads_2fe197'),
+      title: i18n.t('toolbox.prayerBeads.prayer_bead_practice.900e39d0'),
       subtitle: i18n.t(
         'inline.ui.pages.toolbox_mind_tools.advance_bead_by_bead_to_keep_a_steady_rhythm_and_a_quiet_92c820',
       ),

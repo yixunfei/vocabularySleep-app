@@ -1,0 +1,37 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "sustainable urban development": [
+      "城市可持续发展",
+      "https://unhabitat.org/media/news/urban-lingo-a-un-habitat-dictionary"
+    ],
+    "affordable housing project": [
+      "可负担住房项目",
+      "https://www.eastriding.gov.uk/news/article/?entry=affordable_housing_project_underway_for_east_riding_residents_affected_by_coastal_erosion"
+    ],
+    "clean renewable energy": [
+      "清洁可再生能源",
+      "https://www.un.org/sites/un2.un.org/files/un-energy-transition-report_2025.pdf"
+    ],
+    "provide medical services": [
+      "提供医疗服务",
+      "https://iris.who.int/bitstream/handle/10665/341092/WHO-HIS-HSR-17.34-eng.pdf"
+    ],
+    "reduce the emission of greenhouse gases": [
+      "减少温室气体排放",
+      "https://www.unep.org/news-and-stories/story/heat-records-fall-experts-call-reductions-often-overlooked-greenhouse-gas"
+    ],
+    "cooperate with others": [
+      "与他人合作",
+      "https://dictionary.cambridge.org/dictionary/english/cooperate"
+    ],
+    "buy lottery tickets": [
+      "购买彩票",
+      "https://www.rushmoor.gov.uk/community-parks-and-leisure/rushmoor-community-lottery/"
+    ],
+    "enhance environmental awareness": [
+      "增强环保意识",
+      "https://whc.unesco.org/document/160478"
+    ]
+  }
+}

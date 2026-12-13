@@ -1,18 +1,37 @@
 part of 'practice_notebook_page.dart';
 
 extension _PracticeNotebookPageActions on _PracticeNotebookPageState {
+  Future<void> _openReading(
+    BuildContext context,
+    AppI18n i18n,
+    List<WordEntry> checked,
+    List<WordEntry> filtered,
+  ) => openReadingCreation(
+    context,
+    state: ref.read(appStateProvider),
+    sources: [
+      if (checked.isNotEmpty)
+        ReadingWordSource.entries(i18n.t('reading.source.checked'), checked),
+      ReadingWordSource.entries(i18n.t('reading.source.filtered'), filtered),
+    ],
+    initialEntries: checked.isEmpty
+        ? filtered.take(recommendedReadingTargets).toList(growable: false)
+        : checked,
+  );
+
   Future<void> _openPractice(
     BuildContext context,
     AppI18n i18n,
     List<WordEntry> words, {
     required bool shuffle,
+    PracticeQuestionType? questionType,
   }) async {
     if (words.isEmpty) {
       return;
     }
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => PracticeSessionPage(
+        builder: (_) => PracticeSessionLaunchPage(
           title: i18n.t(
             'inline.ui.pages.practice_notebook_page_actions.wrong_notebook_review_88939c',
           ),
@@ -25,6 +44,7 @@ extension _PracticeNotebookPageActions on _PracticeNotebookPageState {
           ),
           words: words,
           shuffle: shuffle,
+          questionType: questionType,
         ),
       ),
     );
@@ -146,7 +166,8 @@ extension _PracticeNotebookPageActions on _PracticeNotebookPageState {
     AppState state,
     WordEntry word,
   ) async {
-    final detailed = state.wordDetailsForEntry(word);
+    final detailed = await loadWordDetailsForNavigation(context, state, word);
+    if (detailed == null) return;
     final resolvedWord = detailed.sameEntryAs(word) ? detailed : word;
     if (!context.mounted) return;
     await Navigator.of(context).push(

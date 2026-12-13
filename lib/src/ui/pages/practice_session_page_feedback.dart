@@ -32,7 +32,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
   }) {
     final theme = Theme.of(context);
     final meaning = _practiceMeaningForEntry(feedback.current);
-    final isLastItem = _index + 1 >= _sessionWords.length;
+    final isLastItem = _index + 1 >= _sessionLength;
     final selectedReasons = feedback.weakReasonIds.toSet();
 
     return Semantics(
@@ -87,13 +87,15 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                   ],
                 ),
               ),
-              AiStudyEntry(
+              PracticeAnswerCoach(
                 i18n: i18n,
+                type: _resolvedQuestionType,
                 word: feedback.current.word,
                 meaning: meaning,
-                reasons: feedback.weakReasonIds
-                    .map((id) => practiceWeakReasonLabel(i18n, id))
-                    .toList(),
+                reasonIds: feedback.weakReasonIds,
+                submitted: feedback.objectiveCorrect == null
+                    ? null
+                    : _objectiveSubmittedAnswer,
               ),
               PracticeQualityControls(
                 i18n: i18n,
@@ -107,7 +109,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                 adviceDecision: feedback.adviceDecision,
                 onQuality: (quality) {
                   if (!_isCurrentFeedback(feedback)) return;
-                  _updateAnswerFeedback(
+                  _updateSession(
                     () => _pendingAnswerFeedback = feedback.copyWith(
                       quality: quality,
                       addToWrongNotebook: !quality.isRemembered,
@@ -117,7 +119,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                 },
                 onAdopt: () {
                   if (!_isCurrentFeedback(feedback)) return;
-                  _updateAnswerFeedback(
+                  _updateSession(
                     () => _pendingAnswerFeedback = feedback.copyWith(
                       weakReasonIds: {
                         ...feedback.weakReasonIds,
@@ -129,7 +131,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                 },
                 onIgnore: () {
                   if (!_isCurrentFeedback(feedback)) return;
-                  _updateAnswerFeedback(
+                  _updateSession(
                     () => _pendingAnswerFeedback = feedback.copyWith(
                       adviceDecision: 'ignored',
                     ),
@@ -153,7 +155,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                   value: feedback.addToWrongNotebook,
                   onChanged: (value) {
                     if (!_isCurrentFeedback(feedback)) return;
-                    _updateAnswerFeedback(() {
+                    _updateSession(() {
                       _pendingAnswerFeedback = feedback.copyWith(
                         addToWrongNotebook: value,
                       );
@@ -190,7 +192,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                             } else {
                               nextReasons.remove(reasonId);
                             }
-                            _updateAnswerFeedback(() {
+                            _updateSession(() {
                               _pendingAnswerFeedback = feedback.copyWith(
                                 adviceDecision: 'modified',
                                 weakReasonIds: nextReasons.toList(
@@ -222,7 +224,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                   TextButton(
                     onPressed: () {
                       if (!_isCurrentFeedback(feedback)) return;
-                      _updateAnswerFeedback(() {
+                      _updateSession(() {
                         _pendingAnswerFeedback = null;
                       });
                     },
@@ -270,7 +272,7 @@ extension _PracticeFeedback on _PracticeSessionPageState {
   }) {
     final i18n = AppI18n(state.uiLanguage);
     final meaning = _practiceMeaningForEntry(current);
-    final isLastItem = _index + 1 >= _sessionWords.length;
+    final isLastItem = _index + 1 >= _sessionLength;
     final initialReasons = weakReasonIds.isNotEmpty
         ? weakReasonIds
         : (_selectedWeakReasons.isEmpty
@@ -280,6 +282,10 @@ extension _PracticeFeedback on _PracticeSessionPageState {
     var adviceDecision = 'none';
     var addToWrongNotebook = !remembered;
     final selectedReasons = Set<String>.from(initialReasons);
+    final type = _resolvedQuestionType;
+    final submitted = objectiveCorrect == null
+        ? null
+        : _objectiveSubmittedAnswer;
 
     return showDialog<_PracticeAnswerDecision>(
       context: context,
@@ -340,13 +346,13 @@ extension _PracticeFeedback on _PracticeSessionPageState {
                         ],
                       ),
                     ),
-                    AiStudyEntry(
+                    PracticeAnswerCoach(
                       i18n: i18n,
+                      type: type,
                       word: current.word,
                       meaning: meaning,
-                      reasons: selectedReasons
-                          .map((id) => practiceWeakReasonLabel(i18n, id))
-                          .toList(),
+                      reasonIds: selectedReasons.toList(),
+                      submitted: submitted,
                     ),
                     PracticeQualityControls(
                       i18n: i18n,

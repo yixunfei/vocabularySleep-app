@@ -14,6 +14,47 @@ class ToolboxHumanBalanceTilt {
   }
 }
 
+/// The sensor follows the device's natural axes, even after screen rotation.
+/// Capture the holding angle before clamping so a steep pose can be neutral.
+class ToolboxBalanceCalibration {
+  ToolboxBalanceCalibration({
+    required double x,
+    required double y,
+    required double z,
+    this.landscape = false,
+  }) : _reverse = landscape ? x < -1.0 : y < -4.9 {
+    _neutral = _angles(x, y, z);
+  }
+
+  final bool landscape;
+  final bool _reverse;
+  late final ToolboxHumanBalanceTilt _neutral;
+
+  ToolboxHumanBalanceTilt _angles(double x, double y, double z) {
+    final horizontal = (landscape ? y : -x) * (_reverse ? -1 : 1);
+    final vertical = (landscape ? x : y) * (_reverse ? -1 : 1);
+    return ToolboxHumanBalanceTilt(
+      xDegrees:
+          math.atan2(horizontal, math.sqrt(vertical * vertical + z * z)) *
+          180 /
+          math.pi,
+      yDegrees: math.atan2(vertical, z) * 180 / math.pi,
+    );
+  }
+
+  ToolboxHumanBalanceTilt read(double x, double y, double z) {
+    final current = _angles(x, y, z);
+    return ToolboxHumanBalanceTilt(
+      xDegrees: ToolboxHumanBalanceController.clampTilt(
+        current.xDegrees - _neutral.xDegrees,
+      ),
+      yDegrees: ToolboxHumanBalanceController.clampTilt(
+        (current.yDegrees - _neutral.yDegrees + 180) % 360 - 180,
+      ),
+    );
+  }
+}
+
 class ToolboxHumanBalanceState {
   const ToolboxHumanBalanceState({
     required this.x,
@@ -26,6 +67,10 @@ class ToolboxHumanBalanceState {
     required this.maxTiltMagnitude,
     required this.running,
     required this.fallen,
+    this.targetSeconds,
+    this.windAngle,
+    this.centerSeconds = 0,
+    this.offsetIntegral = 0,
   });
 
   const ToolboxHumanBalanceState.idle()
@@ -37,6 +82,10 @@ class ToolboxHumanBalanceState {
       maxOffset = 0,
       initialImpulse = 0,
       maxTiltMagnitude = 0,
+      targetSeconds = null,
+      windAngle = null,
+      centerSeconds = 0,
+      offsetIntegral = 0,
       running = false,
       fallen = false;
 
@@ -50,6 +99,19 @@ class ToolboxHumanBalanceState {
   final double maxTiltMagnitude;
   final bool running;
   final bool fallen;
+  final int? targetSeconds;
+  final double? windAngle;
+  final double centerSeconds;
+  final double offsetIntegral;
+
+  bool get completed =>
+      !fallen && targetSeconds != null && elapsedSeconds >= targetSeconds!;
+
+  double get centerPercent =>
+      elapsedSeconds == 0 ? 0 : 100 * centerSeconds / elapsedSeconds;
+
+  double get meanOffsetPercent =>
+      elapsedSeconds == 0 ? 0 : 100 * offsetIntegral / elapsedSeconds;
 
   double get currentOffset => math.max(x.abs(), y.abs());
 
@@ -80,6 +142,10 @@ class ToolboxHumanBalanceState {
       maxTiltMagnitude: maxTiltMagnitude ?? this.maxTiltMagnitude,
       running: running ?? this.running,
       fallen: fallen ?? this.fallen,
+      targetSeconds: targetSeconds,
+      windAngle: windAngle,
+      centerSeconds: centerSeconds,
+      offsetIntegral: offsetIntegral,
     );
   }
 }
@@ -90,6 +156,8 @@ class ToolboxHumanBalanceController {
 
   static const double maxTiltDegrees = 42;
   static const double fallLimit = 1.07;
+  static const double centerRadius = 0.35;
+  static const double _windAcceleration = 0.26;
   static const double maxBallSpeed = 0.82;
   static const double _gravityScale = 0.98;
   static const double _dampingPerSecond = 0.60;
@@ -109,7 +177,10 @@ class ToolboxHumanBalanceController {
     _state = const ToolboxHumanBalanceState.idle();
   }
 
-  void start({math.Random? random}) {
+  void start({math.Random? random, int? targetSeconds}) {
+    if (targetSeconds != null && targetSeconds <= 0) {
+      throw ArgumentError.value(targetSeconds, 'targetSeconds');
+    }
     final source = random ?? _random;
     final direction = source.nextDouble() * math.pi * 2;
     final impulse =
@@ -126,6 +197,8 @@ class ToolboxHumanBalanceController {
       maxTiltMagnitude: 0,
       running: true,
       fallen: false,
+      targetSeconds: targetSeconds,
+      windAngle: targetSeconds == null ? null : direction,
     );
   }
 
@@ -134,14 +207,35 @@ class ToolboxHumanBalanceController {
     required double tiltXDegrees,
     required double tiltYDegrees,
   }) {
-    if (!_state.running || _state.fallen || dtSeconds <= 0) {
+    if (!_state.running ||
+        !dtSeconds.isFinite ||
+        dtSeconds <= 0 ||
+        dtSeconds > 1) {
       return;
     }
-    final dt = dtSeconds.clamp(0.001, 0.08).toDouble();
+    // Integrate delayed frames in small steps without discarding elapsed time.
+    var remaining = dtSeconds;
+    while (remaining > 0 && _state.running) {
+      final step = math.min(remaining, 1 / 60);
+      _step(step, tiltXDegrees, tiltYDegrees);
+      remaining -= step;
+    }
+  }
+
+  void _step(double seconds, double tiltXDegrees, double tiltYDegrees) {
+    final target = _state.targetSeconds;
+    final elapsed = _state.elapsedSeconds;
+    final completed = target != null && elapsed + seconds >= target - 1e-9;
+    final dt = completed ? target - elapsed : seconds;
     final clampedX = clampTilt(tiltXDegrees);
     final clampedY = clampTilt(tiltYDegrees);
-    final ax = math.sin(_toRadians(_effectiveTilt(clampedX))) * _gravityScale;
-    final ay = math.sin(_toRadians(_effectiveTilt(clampedY))) * _gravityScale;
+    final wind = _state.windAngle;
+    final ax =
+        math.sin(_toRadians(_effectiveTilt(clampedX))) * _gravityScale +
+        (wind == null ? 0 : math.cos(wind) * _windAcceleration);
+    final ay =
+        math.sin(_toRadians(_effectiveTilt(clampedY))) * _gravityScale +
+        (wind == null ? 0 : math.sin(wind) * _windAcceleration);
     final damping = math.pow(_dampingPerSecond, dt).toDouble();
     var vx = (_state.vx + ax * dt) * damping;
     var vy = (_state.vy + ay * dt) * damping;
@@ -175,19 +269,26 @@ class ToolboxHumanBalanceController {
       y: y,
       vx: vx,
       vy: vy,
-      elapsedSeconds: _state.elapsedSeconds + dt,
+      elapsedSeconds: completed ? target.toDouble() : elapsed + dt,
       maxOffset: math.max(_state.maxOffset, currentOffset),
       initialImpulse: _state.initialImpulse,
       maxTiltMagnitude: math.max(
         _state.maxTiltMagnitude,
         tiltMagnitude.toDouble(),
       ),
-      running: !fallen,
+      running: !fallen && !completed,
       fallen: fallen,
+      targetSeconds: target,
+      windAngle: wind == null ? null : wind + dt * 0.22,
+      centerSeconds:
+          _state.centerSeconds +
+          (x * x + y * y <= centerRadius * centerRadius ? dt : 0),
+      offsetIntegral: _state.offsetIntegral + currentOffset * dt,
     );
   }
 
   static double clampTilt(double value) {
+    if (!value.isFinite) return 0;
     return value.clamp(-maxTiltDegrees, maxTiltDegrees).toDouble();
   }
 
@@ -223,12 +324,7 @@ class ToolboxHumanBalanceController {
     required double y,
     required double z,
   }) {
-    final pitch = math.atan2(-x, math.sqrt(y * y + z * z)) * 180 / math.pi;
-    final roll = math.atan2(y, z) * 180 / math.pi;
-    return ToolboxHumanBalanceTilt(
-      xDegrees: clampTilt(roll),
-      yDegrees: clampTilt(pitch),
-    );
+    return ToolboxBalanceCalibration(x: 0, y: 0, z: 1).read(x, y, z);
   }
 
   static double _toRadians(double degrees) => degrees * math.pi / 180;

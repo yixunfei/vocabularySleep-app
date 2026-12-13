@@ -133,6 +133,7 @@ class WordEntry {
     this.schemaVersion,
     this.sortIndex,
     this.sourcePayloadJson,
+    this.sourceLanguage,
     List<WordFieldItem> fields = const <WordFieldItem>[],
     this.rawContent = '',
     String rawFieldsJson = '',
@@ -157,6 +158,7 @@ class WordEntry {
       schemaVersion = source.schemaVersion,
       sortIndex = source.sortIndex,
       sourcePayloadJson = source.sourcePayloadJson,
+      sourceLanguage = source.sourceLanguage,
       rawContent = source.rawContent,
       _fields = List.of(resolved),
       _rawFieldsJson = '',
@@ -178,6 +180,9 @@ class WordEntry {
   final String? schemaVersion;
   final int? sortIndex;
   final String? sourcePayloadJson;
+
+  /// Language of the loaded canonical detail, reconstructed from its revision.
+  final String? sourceLanguage;
   final String rawContent;
   final List<WordFieldItem> _fields;
   final String _rawFieldsJson;
@@ -526,6 +531,7 @@ class WordEntry {
     String? schemaVersion,
     int? sortIndex,
     String? sourcePayloadJson,
+    String? sourceLanguage,
     List<WordFieldItem>? fields,
     String? rawContent,
     String? rawFieldsJson,
@@ -547,6 +553,7 @@ class WordEntry {
       schemaVersion: schemaVersion ?? this.schemaVersion,
       sortIndex: sortIndex ?? this.sortIndex,
       sourcePayloadJson: sourcePayloadJson ?? this.sourcePayloadJson,
+      sourceLanguage: sourceLanguage ?? this.sourceLanguage,
       fields: fields == null || fields.isEmpty ? _fields : fields,
       rawContent: rawContent ?? this.rawContent,
       rawFieldsJson: fields == null ? (rawFieldsJson ?? _rawFieldsJson) : '',

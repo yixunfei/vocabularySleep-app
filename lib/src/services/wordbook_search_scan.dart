@@ -1,6 +1,7 @@
 import 'package:sqlite3/sqlite3.dart';
 
 import 'wordbook_search_query.dart';
+import 'wordbook_scope_query.dart';
 
 /// Keep the cheap ordered scan when its first bounded segment has a match.
 /// Otherwise probe only chooses a plan: the final subquery rechecks all current
@@ -12,7 +13,7 @@ import 'wordbook_search_query.dart';
 ) {
   final matches = database.select(
     'SELECT id FROM (SELECT id, search_word_compact FROM words '
-    'WHERE wordbook_id = ? ORDER BY sort_index,id LIMIT 64) '
+    'WHERE ${wordbookReadScope(database, wordbookId)} ORDER BY sort_index,id LIMIT 64) '
     'WHERE search_word_compact LIKE ? LIMIT 1',
     [wordbookId, pattern],
   );
@@ -20,7 +21,7 @@ import 'wordbook_search_query.dart';
     return ('search_word_compact LIKE ?', [pattern]);
   }
   return (
-    'id IN (SELECT id FROM words WHERE wordbook_id = ? '
+    'id IN (SELECT id FROM words WHERE ${wordbookReadScope(database, wordbookId)} '
         'AND search_word_compact LIKE ?)',
     [wordbookId, pattern],
   );

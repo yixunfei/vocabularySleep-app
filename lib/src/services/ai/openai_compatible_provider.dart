@@ -12,6 +12,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -25,6 +26,7 @@ typedef AiApiKeyReader = Future<String?> Function();
 typedef AiEnabledReader = Future<bool> Function();
 
 class OpenAiCompatibleProvider implements AiAssistantProvider {
+  // Keep the public constructor parameter names when initializing private fields.
   OpenAiCompatibleProvider({
     required this.endpoint,
     required this.model,
@@ -34,9 +36,12 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
     Duration timeout = const Duration(seconds: 25),
     this.systemInstruction =
         'You are a concise vocabulary study assistant. Answer briefly.',
+    // ignore: prefer_initializing_formals
   }) : _apiKeyReader = apiKeyReader,
+       // ignore: prefer_initializing_formals
        _enabledReader = enabledReader,
        _httpClient = httpClient ?? http.Client(),
+       // ignore: prefer_initializing_formals
        _timeout = timeout;
 
   static const String id = 'openai_compatible';
@@ -54,10 +59,6 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
   final AiEnabledReader _enabledReader;
   final http.Client _httpClient;
   final Duration _timeout;
-
-  // [lint 说明] 私有字段带前导下划线，initializing formal 会要求公开构造
-  // 参数也叫 _apiKeyReader/_enabledReader/_httpClient/_timeout，破坏公开 API
-  // 命名；保持显式初始化列表（与 ai_assistant_service.dart 同一约定）。
 
   // 缓存仅用于 provider 选择，发送前仍复核开关与密钥。
   bool? _availabilityCache;
@@ -127,16 +128,17 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
 
     http.Response response;
     try {
-      final pending = _httpClient
-          .post(
-            Uri.parse(endpoint),
-            headers: <String, String>{
-              'Authorization': 'Bearer $apiKey',
-              'Content-Type': 'application/json',
-            },
-            body: body,
-          )
-          .timeout(_timeout);
+      final outbound = http.Request('POST', Uri.parse(endpoint))
+        // The confirmation binds the request to this endpoint.
+        ..followRedirects = false
+        ..headers['Authorization'] = 'Bearer $apiKey'
+        ..headers['Content-Type'] = 'application/json'
+        ..body = body;
+      final pending = _readResponse(
+        outbound,
+        request.responseByteLimit,
+        cancellation,
+      ).timeout(_timeout);
       response = await Future.any([
         pending,
         if (cancellation != null)
@@ -158,6 +160,9 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
     }
     cancellation?.throwIfCancelled();
 
+    if (response.statusCode == 429) {
+      throw const AiAssistantException(AiAssistantErrorKind.rateLimited);
+    }
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw AiAssistantException(
         AiAssistantErrorKind.providerFailure,
@@ -165,7 +170,7 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
       );
     }
 
-    final text = _extractFirstChoiceContent(response.body);
+    final text = _extractFirstChoiceContent(response.bodyBytes);
     if (text == null) {
       throw const AiAssistantException(AiAssistantErrorKind.invalidResponse);
     }
@@ -177,9 +182,41 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
     );
   }
 
-  String? _extractFirstChoiceContent(String responseBody) {
+  Future<http.Response> _readResponse(
+    http.Request request,
+    int? limit,
+    AiCancellationToken? token,
+  ) async {
+    final response = await _httpClient.send(request);
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      // Classify the HTTP status before applying the successful content limit.
+      await response.stream.listen(null).cancel();
+      return http.Response('', response.statusCode);
+    }
+    if (limit == null) return http.Response.fromStream(response);
+    final length = response.contentLength;
+    final encoding = response.headers['content-encoding'];
+    // For compressed HTTP bodies the declared size may differ from the bytes we read.
+    if (length != null &&
+        length > limit &&
+        (encoding == null || encoding.toLowerCase() == 'identity')) {
+      await response.stream.listen(null).cancel();
+      throw const AiAssistantException(AiAssistantErrorKind.invalidResponse);
+    }
+    final bytes = BytesBuilder(copy: false);
+    await for (final chunk in response.stream) {
+      token?.throwIfCancelled();
+      if (bytes.length + chunk.length > limit) {
+        throw const AiAssistantException(AiAssistantErrorKind.invalidResponse);
+      }
+      bytes.add(chunk);
+    }
+    return http.Response.bytes(bytes.takeBytes(), response.statusCode);
+  }
+
+  String? _extractFirstChoiceContent(List<int> responseBytes) {
     try {
-      final decoded = jsonDecode(responseBody);
+      final decoded = jsonDecode(utf8.decode(responseBytes));
       if (decoded is! Map) {
         return null;
       }
@@ -191,6 +228,7 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
       if (first is! Map) {
         return null;
       }
+      if (first['finish_reason'] == 'length') return null;
       final message = first['message'];
       if (message is! Map) {
         return null;
@@ -200,7 +238,7 @@ class OpenAiCompatibleProvider implements AiAssistantProvider {
         return content.trim();
       }
       return null;
-    } catch (_) {
+    } on FormatException {
       return null;
     }
   }

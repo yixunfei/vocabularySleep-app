@@ -10,6 +10,7 @@ import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
 import '../../state/wordbook_import_store.dart';
 import '../module/module_access.dart';
+import '../reading/reading_library_page.dart';
 import '../ui_copy.dart';
 import '../wordbook_localization.dart';
 import 'library_page.dart';
@@ -57,6 +58,20 @@ class StudyPage extends ConsumerWidget {
     return Column(
       children: <Widget>[
         StudyPracticeEntry(onOpenPractice: onOpenPractice),
+        if (token.readingEnabled)
+          TextButton.icon(
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: studyLocked
+                ? null
+                : () => pushModuleRoute<void>(
+                    context,
+                    state: state,
+                    moduleId: ModuleIds.studyReading,
+                    builder: (_) => const ReadingLibraryPage(),
+                  ),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(i18n.t('reading.library.title')),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: LayoutBuilder(
@@ -197,6 +212,7 @@ class _StudyPageRebuildToken {
   const _StudyPageRebuildToken({
     required this.uiLanguage,
     required this.studyEnabled,
+    required this.readingEnabled,
     required this.wordbookImportActive,
     required this.selectedWordbookId,
     required this.selectedWordbookName,
@@ -215,6 +231,7 @@ class _StudyPageRebuildToken {
       return _StudyPageRebuildToken(
         uiLanguage: state.uiLanguage,
         studyEnabled: state.isModuleEnabled(ModuleIds.study),
+        readingEnabled: state.isModuleEnabled(ModuleIds.studyReading),
         wordbookImportActive: state.wordbookImportActive,
         selectedWordbookId: selected?.id,
         selectedWordbookName: selected?.name ?? '',
@@ -231,6 +248,7 @@ class _StudyPageRebuildToken {
 
   final String uiLanguage;
   final bool studyEnabled;
+  final bool readingEnabled;
   final bool wordbookImportActive;
   final int? selectedWordbookId;
   final String selectedWordbookName;
@@ -247,6 +265,7 @@ class _StudyPageRebuildToken {
     return other is _StudyPageRebuildToken &&
         other.uiLanguage == uiLanguage &&
         other.studyEnabled == studyEnabled &&
+        other.readingEnabled == readingEnabled &&
         other.wordbookImportActive == wordbookImportActive &&
         other.selectedWordbookId == selectedWordbookId &&
         other.selectedWordbookName == selectedWordbookName &&
@@ -263,6 +282,7 @@ class _StudyPageRebuildToken {
   int get hashCode => Object.hash(
     uiLanguage,
     studyEnabled,
+    readingEnabled,
     wordbookImportActive,
     selectedWordbookId,
     selectedWordbookName,

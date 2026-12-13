@@ -10,14 +10,14 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'package:vocabulary_sleep_app/src/models/play_config.dart';
+import 'package:vocabulary_sleep_app/src/models/word_entry.dart';
 import 'package:vocabulary_sleep_app/src/services/app_log_service.dart';
+import 'package:vocabulary_sleep_app/src/services/playback_service.dart';
 import 'package:vocabulary_sleep_app/src/services/tts_service.dart';
 
-class _FakePathProviderPlatform extends PathProviderPlatform
-    with MockPlatformInterfaceMixin {
+class _FakePathProviderPlatform extends PathProviderPlatform {
   _FakePathProviderPlatform({
     required this.temporaryPath,
     required this.applicationSupportPath,
@@ -310,6 +310,270 @@ void main() {
       throwsA(isA<TtsConfigurationException>()),
     );
   });
+
+  test(
+    'Android sends voice locale and restores the fallback when the voice is removed',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final selections = <Object?>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ttsChannel, (call) async {
+            switch (call.method) {
+              case 'getVoices':
+                return [
+                  {'name': 'Studio', 'locale': 'en-GB'},
+                  {'name': 'Studio', 'locale': 'en-US'},
+                  {'name': 'Unavailable', 'locale': 'en-US'},
+                ];
+              case 'setVoice':
+                final value = Map<String, String>.from(call.arguments as Map);
+                selections.add(value);
+                return value['name'] == 'Studio' && value['locale'] == 'en-US'
+                    ? 1
+                    : 0;
+              case 'setLanguage':
+                selections.add(call.arguments);
+                return 1;
+              case 'clearVoice':
+                selections.add('default');
+                return 1;
+              case 'speak':
+                scheduleMicrotask(() {
+                  unawaited(emitTtsCallback('speak.onComplete'));
+                });
+                return 1;
+            }
+            return 1;
+          });
+
+      final service = TtsService();
+      addTearDown(service.stop);
+      final config = PlayConfig.defaults.tts.copyWith(
+        provider: TtsProviderType.local,
+        localVoice: 'Studio',
+        language: 'en-US',
+      );
+      const selected = {'name': 'Studio', 'locale': 'en-US'};
+
+      await service.speak('first', config);
+      await service.speak('same voice', config);
+      await service.speak(
+        'configured language',
+        config.copyWith(localVoice: ''),
+      );
+      await service.speak('explicit voice again', config);
+      await service.speak(
+        'saved voice removed',
+        config.copyWith(localVoice: 'Deleted', language: 'auto'),
+      );
+      await service.speak(
+        'engine rejected voice',
+        config.copyWith(localVoice: 'Unavailable'),
+      );
+
+      expect(selections, [
+        selected,
+        selected,
+        'en-US',
+        selected,
+        'default',
+        {'name': 'Unavailable', 'locale': 'en-US'},
+        'en-US',
+      ]);
+    },
+  );
+
+  test(
+    'required Windows reading language blocks missing or rejected installed voices and retries',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      const englishVoice = {'name': 'Zira', 'locale': 'en-US'};
+      const japaneseVoice = {'name': 'Haruka', 'locale': 'ja-JP'};
+      final voices = [englishVoice];
+      final requests = <MethodCall>[];
+      var acceptJapanese = false;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ttsChannel, (call) async {
+            requests.add(call);
+            switch (call.method) {
+              case 'getVoices':
+                return voices;
+              case 'setVoice':
+                final voice = (call.arguments as Map)['name'];
+                return voice == 'Zira' || acceptJapanese ? 1 : 0;
+              case 'speak':
+                scheduleMicrotask(
+                  () => unawaited(emitTtsCallback('speak.onComplete')),
+                );
+            }
+            // The Windows plugin can return 1 for a language it cannot set.
+            return 1;
+          });
+
+      final playback = PlaybackService(TtsService());
+      addTearDown(playback.dispose);
+      final defaults = PlayConfig.defaults;
+      final english = defaults.copyWith(
+        tts: defaults.tts.copyWith(language: 'en'),
+      );
+      final japanese = defaults.copyWith(
+        tts: defaults.tts.copyWith(language: 'ja'),
+      );
+      await playback.speakText('Previous word', english);
+      requests.clear();
+
+      const passage = '図書館で本を予約します。';
+      Future<void> read() =>
+          playback.speakText(passage, japanese, requireLocalLanguage: true);
+      await expectLater(read(), throwsA(isA<TtsConfigurationException>()));
+      expect(
+        requests.where(
+          (call) => ['setVoice', 'setLanguage', 'speak'].contains(call.method),
+        ),
+        isEmpty,
+      );
+
+      voices.add(japaneseVoice);
+      await expectLater(read(), throwsA(isA<TtsConfigurationException>()));
+      expect(
+        requests.where(
+          (call) => ['setLanguage', 'speak'].contains(call.method),
+        ),
+        isEmpty,
+      );
+
+      acceptJapanese = true;
+      await read();
+      expect(
+        requests
+            .where((call) => call.method == 'setVoice')
+            .map((call) => call.arguments),
+        [japaneseVoice, japaneseVoice],
+      );
+      expect(
+        requests
+            .where((call) => call.method == 'speak')
+            .map((call) => call.arguments),
+        [passage],
+      );
+    },
+  );
+
+  test(
+    'required Android reading language blocks speech until the engine confirms the switch',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final selections = <Object?>[];
+      final spoken = <Object?>[];
+      var hasJapanese = false;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ttsChannel, (call) async {
+            switch (call.method) {
+              case 'setLanguage':
+                selections.add(call.arguments);
+                return call.arguments == 'ja-JP' && !hasJapanese ? 0 : 1;
+              case 'speak':
+                spoken.add(call.arguments);
+                scheduleMicrotask(
+                  () => unawaited(emitTtsCallback('speak.onComplete')),
+                );
+            }
+            return 1;
+          });
+
+      final service = TtsService();
+      addTearDown(service.dispose);
+      final config = PlayConfig.defaults.tts.copyWith(language: 'en-US');
+      await service.speak('Previous word', config);
+      const passage = '図書館で本を予約します。';
+      Future<void> read() => service.speak(
+        passage,
+        config.copyWith(language: 'ja-JP'),
+        requireLocalLanguage: true,
+      );
+      await expectLater(read(), throwsA(isA<TtsConfigurationException>()));
+      expect(spoken, ['Previous word']);
+
+      hasJapanese = true;
+      await read();
+      expect(selections, ['en-US', 'ja-JP', 'ja-JP']);
+      expect(spoken, ['Previous word', passage]);
+    },
+  );
+
+  test(
+    'late paragraph language confirmation cannot interrupt a new word queue',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final selectingJapanese = Completer<void>();
+      final confirmJapanese = Completer<int>();
+      final firstWordStarted = Completer<void>();
+      final spoken = <Object?>[];
+      var stops = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ttsChannel, (call) async {
+            switch (call.method) {
+              case 'setLanguage' when call.arguments == 'ja-JP':
+                selectingJapanese.complete();
+                return confirmJapanese.future;
+              case 'stop':
+                stops++;
+              case 'speak':
+                final args = call.arguments;
+                final text = args is Map ? args['text'] : args;
+                spoken.add(text);
+                if (text == 'first') {
+                  firstWordStarted.complete();
+                } else {
+                  scheduleMicrotask(
+                    () => unawaited(emitTtsCallback('speak.onComplete')),
+                  );
+                }
+            }
+            return 1;
+          });
+
+      final playback = PlaybackService(TtsService());
+      addTearDown(playback.dispose);
+      final defaults = PlayConfig.defaults;
+      final english = defaults.copyWith(
+        order: PlayOrder.sequential,
+        overallRepeat: 1,
+        repeats: const {'word': 1},
+        fieldSettings: const {},
+        delayBetweenUnitsMs: 0,
+        tts: defaults.tts.copyWith(language: 'en-US'),
+      );
+      final japanese = english.copyWith(
+        tts: english.tts.copyWith(language: 'ja-JP'),
+      );
+      final reading = playback.speakText(
+        '図書館で本を予約します。',
+        japanese,
+        requireLocalLanguage: true,
+        shouldStartLocal: () => !playback.isPlaying,
+      );
+      await selectingJapanese.future.timeout(const Duration(seconds: 3));
+      final queue = playback.playWords(
+        words: const [
+          WordEntry(wordbookId: 2, word: 'first'),
+          WordEntry(wordbookId: 2, word: 'second'),
+        ],
+        startIndex: 0,
+        config: english,
+      );
+      await firstWordStarted.future.timeout(const Duration(seconds: 3));
+      confirmJapanese.complete(1);
+      await reading.timeout(const Duration(seconds: 3));
+      expect(spoken, ['first']);
+      expect(stops, 0);
+      expect(playback.isPlaying, isTrue);
+      await emitTtsCallback('speak.onComplete');
+      await queue.timeout(const Duration(seconds: 3));
+      expect(spoken, ['first', 'second']);
+      expect(stops, 0);
+    },
+  );
 
   test(
     'windows local tts switches voices between English word and Chinese meaning',

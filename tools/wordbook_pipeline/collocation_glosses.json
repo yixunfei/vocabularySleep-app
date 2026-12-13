@@ -1,0 +1,71 @@
+{
+  "publisher": "Cambridge University Press & Assessment",
+  "editorial_scope": "Original Chinese glosses for exact English collocations with dictionary or grammar evidence.",
+  "review_format": "wordbook.p3.collocation-placeholder-review.v1",
+  "terms": {
+    "be cautious about": [
+      "对……持谨慎态度",
+      "https://dictionary.cambridge.org/dictionary/english/cautious"
+    ],
+    "be puzzled by": [
+      "因……感到困惑",
+      "https://dictionary.cambridge.org/dictionary/english/puzzled?topic=confusion-confusing-and-feeling-confused"
+    ],
+    "prevent ... from doing": [
+      "阻止……做某事",
+      "https://dictionary.cambridge.org/dictionary/english/prevent"
+    ],
+    "be unprepared for": [
+      "没有为……做好准备",
+      "https://dictionary.cambridge.org/us/dictionary/english/unprepared"
+    ],
+    "persuade sb. to do sth.": [
+      "说服某人做某事",
+      "https://dictionary.cambridge.org/us/dictionary/english/persuade"
+    ],
+    "be reluctant to do sth.": [
+      "不愿意做某事",
+      "https://dictionary.cambridge.org/dictionary/english/reluctant"
+    ],
+    "be skeptical about": [
+      "对……持怀疑态度",
+      "https://dictionary.cambridge.org/dictionary/english/skeptical?topic=suspecting-and-questioning"
+    ],
+    "be skeptical of": [
+      "对……持怀疑态度",
+      "https://dictionary.cambridge.org/dictionary/english/skeptical?topic=suspecting-and-questioning"
+    ],
+    "bother to do": [
+      "费心去做……",
+      "https://dictionary.cambridge.org/dictionary/english/bother"
+    ],
+    "refrain from doing sth.": [
+      "克制自己不做某事",
+      "https://dictionary.cambridge.org/dictionary/english/refrain?topic=sentences-and-expressions"
+    ],
+    "restrain sb. from doing sth.": [
+      "约束某人，使其不做某事",
+      "https://dictionary.cambridge.org/dictionary/english/restrain"
+    ],
+    "be in the mood to do sth.": [
+      "有心情做某事",
+      "https://dictionary.cambridge.org/dictionary/english/be-in-the-mood-for-to-do"
+    ],
+    "become addicted to": [
+      "开始对……上瘾",
+      "https://dictionary.cambridge.org/dictionary/english/addicted"
+    ],
+    "object to doing sth.": [
+      "反对做某事",
+      "https://dictionary.cambridge.org/dictionary/english/object-to"
+    ],
+    "be likely to do": [
+      "很可能会做……",
+      "https://dictionary.cambridge.org/grammar/british-grammar/likely-and-unlikely"
+    ],
+    "be used to doing": [
+      "习惯于做……",
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/used-to"
+    ]
+  }
+}

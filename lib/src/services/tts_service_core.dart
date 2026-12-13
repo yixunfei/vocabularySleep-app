@@ -53,6 +53,8 @@ extension TtsServiceCore on TtsService {
     String text,
     TtsConfig config, {
     bool preCacheOnly = false,
+    bool requireLocalLanguage = false,
+    bool Function()? shouldStartLocal,
   }) async {
     if (_disposed) {
       throw StateError('TtsService has been disposed.');
@@ -63,13 +65,18 @@ extension TtsServiceCore on TtsService {
       if (config.provider == TtsProviderType.local) {
         // No pre-cache needed for local TTS
         if (!preCacheOnly) {
-          await _speakByLocal(content, config);
+          await _speakByLocal(
+            content,
+            config,
+            requireLanguage: requireLocalLanguage,
+            shouldStart: shouldStartLocal,
+          );
         }
       } else {
         await _speakByApi(content, config, preCacheOnly: preCacheOnly);
       }
     } catch (error, stackTrace) {
-      if (error is _ApiSpeakInterrupted) {
+      if (error is _ApiSpeakInterrupted || error is _LocalSpeakSuperseded) {
         return;
       }
       _log.e(

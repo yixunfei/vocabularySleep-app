@@ -298155,6 +298155,138 @@
       "reason": "PLAN_512 clarifies the streak as global across wordbooks with practice.learning.global_streak_label. Catalog retained.",
       "retiredAt": "2026-11-01",
       "owner": "Codex"
+    },
+    {
+      "key": "reading.reader.no_example",
+      "reason": "PLAN_660 replaces the reading creation message with one covering both local templates and dictionary examples. Catalog retained.",
+      "retiredAt": "2026-12-02",
+      "owner": "Codex"
+    },
+    {
+      "key": "toolbox.hub.section.tests.title",
+      "reason": "Use toolbox.hub.entry.tests.title across module management, the hub and the challenge page.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.module.module_access.human_tests_b16d34",
+      "reason": "Use toolbox.hub.entry.tests.title across module management, the hub and the challenge page.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_reaction.hold_the_stage_b10f50",
+      "reason": "Remove unreachable primary controls. Each reaction mode starts on its own input surface.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_reaction.restart_set_e97c28",
+      "reason": "Remove unreachable primary controls. Each reaction mode starts on its own input surface.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_reaction.start_next_818f58",
+      "reason": "Remove unreachable primary controls. Each reaction mode starts on its own input surface.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.currentplan_left_goaltext_currentplan_right_goaltext_ea34a6",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.idle_985a20",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.keep_the_ball_alive_a9006f",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.not_counted_9b2fbc",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.preparing_left_and_right_tasks_dc1327",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.rest_side_2430f3",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.start_before_jumping_da4574",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.start_before_the_serve_5cd72e",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.time_the_moving_platform_then_tap_or_charge_d73f00",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.trace_the_segment_into_the_next_node_cfe6d4",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_bimanual.waiting_for_pair_08b5c8",
+      "reason": "The two lanes now show independent controls, goals and feedback. The previous combined prompts no longer appear.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_daily_choice.daily_choice_place_map_panel.fullscreen_02daa7",
+      "reason": "The shared challenge toolbar now provides the fullscreen label.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "platform.linux.cmakelists.txt.release_82546b",
+      "reason": "Use a dedicated finger release cue in the reaction challenge.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "toolbox.human.balance.state.result",
+      "reason": "The balance result now distinguishes completing the timer from falling.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "toolbox.sleep.assist.track",
+      "reason": "Tracking rounds now identify each course and its width in the settings and report.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
+    },
+    {
+      "key": "inline.ui.pages.toolbox_human_tests_cognition.next_tap_only_on_x_99c88d",
+      "reason": "The attention challenge now shows instructions for the selected task and n-back span.",
+      "retiredAt": "2026-12-13",
+      "owner": "Codex"
     }
   ],
   "duplicateKeys": []

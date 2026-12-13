@@ -1,0 +1,979 @@
+{
+  "profiles": [
+    {
+      "path": "1.全国各大教材版本中小学同步/剑桥版/JOIN版剑桥小学英语四年级下册.xlsx",
+      "git_blob_sha1": "79bf61750288dfcb704371470d9fff5948b53f27",
+      "sha256": "a5ffd76cec2127eb60e799e6a292eddf1f14711a8acfa7f8501fc4ffd910a8e0",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "a5ffd76cec2127eb60e799e6a292eddf1f14711a8acfa7f8501fc4ffd910a8e0",
+        "rows": {
+          "Sheet1!81": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/外研版/外研版一年级起点一年级上.xlsx",
+      "git_blob_sha1": "58af7b14c7ac2e85f6871c210bb223c8ba6e0b74",
+      "sha256": "016ac6a5a7305ea54b3c21087deeb0150ec09720dcefa529ca235ec979c705ad",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "016ac6a5a7305ea54b3c21087deeb0150ec09720dcefa529ca235ec979c705ad",
+        "rows": {
+          "Sheet1!97": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/外研版/外研版一年级起点一年级下.xlsx",
+      "git_blob_sha1": "128ae6eb7781a320219a47bd70b88045340b73b2",
+      "sha256": "521ef88d16b8d5deea2458a29329caf66e253496a8bc09994bf64095688d7576",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "521ef88d16b8d5deea2458a29329caf66e253496a8bc09994bf64095688d7576",
+        "rows": {
+          "Sheet1!48": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "1ec66a124e026cfb2b4bb7db41989a923cd50edbabcb1d91cbe98ca2c4854a40"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/外研版/外研版三年级起点三年级上.xlsx",
+      "git_blob_sha1": "bbe6a581b6460cc0d7661f279d07549fea44e147",
+      "sha256": "8604e46eebbba774c8cc2d03b4541e925545c218dca0eac7062b411a7b083e73",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "8604e46eebbba774c8cc2d03b4541e925545c218dca0eac7062b411a7b083e73",
+        "rows": {
+          "Sheet1!118": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/外研版/外研版三年级起点三年级下.xlsx",
+      "git_blob_sha1": "b6dafa6df29ec01a06728ec4aab4f089bc5d3551",
+      "sha256": "1db0a0311ef2e245e39da0097f739a149d8931f7754f65d920d00d2bdde098bb",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "1db0a0311ef2e245e39da0097f739a149d8931f7754f65d920d00d2bdde098bb",
+        "rows": {
+          "Sheet1!8": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "1ec66a124e026cfb2b4bb7db41989a923cd50edbabcb1d91cbe98ca2c4854a40"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/广州版/广州版三年级起点三年级上.xlsx",
+      "git_blob_sha1": "824734296ee8f619cd2f72c7da0af78df4a28e29",
+      "sha256": "f79a1870de81b68214b92febda106daa9526bb8a9afb3af03375930f576a691e",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "f79a1870de81b68214b92febda106daa9526bb8a9afb3af03375930f576a691e",
+        "rows": {
+          "Sheet1!110": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/译林版/译林版一年级下.xlsx",
+      "git_blob_sha1": "02722b7f02ec44c6059c9afe4e6cc1818192b06e",
+      "sha256": "4dcb93980d0cd4438983ba168ece27c20ce71fbeaf6848053b6b8ca48e47f678",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "4dcb93980d0cd4438983ba168ece27c20ce71fbeaf6848053b6b8ca48e47f678",
+        "rows": {
+          "Sheet1!34": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "1ec66a124e026cfb2b4bb7db41989a923cd50edbabcb1d91cbe98ca2c4854a40"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/译林版/译林版三年级起点三年级下.xlsx",
+      "git_blob_sha1": "c44306064253a549db1a7ae66520e90f7179c887",
+      "sha256": "1fa1e288e78db20c6d7c5bfdc38235f20806d60e9343d7d3983033a60f6fcdec",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "1fa1e288e78db20c6d7c5bfdc38235f20806d60e9343d7d3983033a60f6fcdec",
+        "rows": {
+          "Sheet1!36": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "ff65084ef1958cd0f5f801c2b5d590f22f5d86773ca43899299a4ef3e99c8cec"
+          },
+          "Sheet1!98": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "1ec66a124e026cfb2b4bb7db41989a923cd50edbabcb1d91cbe98ca2c4854a40"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/译林版/译林版三年级起点六年级下.xlsx",
+      "git_blob_sha1": "e002200dd53dcb92c334af74cabfe25009e422de",
+      "sha256": "70b8c1504b364013db0c3c586fa6c2226241f83b42ffb74f96bb9e4931929673",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "70b8c1504b364013db0c3c586fa6c2226241f83b42ffb74f96bb9e4931929673",
+        "rows": {
+          "Sheet1!76": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "deb2f07b04a5e109b2559166430122f02c094f9330df909c2d587783dc7a8a33"
+          }
+        }
+      }
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/闽教版/闽教版三年级起点四年级上.xlsx",
+      "git_blob_sha1": "739e05ecfd49021033fde487b3ef4656c08fc879",
+      "sha256": "3f8117fa6ef2b9947f90021b7b7900a4ff484e9fa6dbc7670db40566f7af793d",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "3f8117fa6ef2b9947f90021b7b7900a4ff484e9fa6dbc7670db40566f7af793d",
+        "rows": {
+          "Sheet1!16": {
+            "action": "hold_formula",
+            "column": 2,
+            "before_sha256": "6c8323053903f50b58a172e0d0df2b9f4b2acb501da2a976e56b048daa6817da"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/陕西版/陕西版三年级起点三年级上.xlsx",
+      "git_blob_sha1": "c6080aff4cd29a07633e5d74f97c60e6056f0493",
+      "sha256": "539e273ca2e96f52d97c71b00ee84e3944fe0a1effaf1db79f3d61d2ff612372",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "539e273ca2e96f52d97c71b00ee84e3944fe0a1effaf1db79f3d61d2ff612372",
+        "rows": {
+          "Sheet1!58": {
+            "action": "hold_formula",
+            "column": 2,
+            "before_sha256": "6c8323053903f50b58a172e0d0df2b9f4b2acb501da2a976e56b048daa6817da"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "1.全国各大教材版本中小学同步/鲁科版/鲁科版五四学制三年级下册.xlsx",
+      "git_blob_sha1": "be8e384190f415ad7b480f24c6b0b51a97d4075f",
+      "sha256": "029a7c2cb87843df3d04bcbe0a519866752f37d5a9a7519321ee30c413d5f3f1",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "029a7c2cb87843df3d04bcbe0a519866752f37d5a9a7519321ee30c413d5f3f1",
+        "rows": {
+          "Sheet1!28": {
+            "action": "hold_formula",
+            "column": 2,
+            "before_sha256": "6c8323053903f50b58a172e0d0df2b9f4b2acb501da2a976e56b048daa6817da"
+          },
+          "Sheet1!39": {
+            "action": "restore_literal_gloss",
+            "column": 2,
+            "language": "en",
+            "before_sha256": "fdf1c628d6fd2b8d0a1ec9dd5c78af7e21bba207a9ef1373658a879d9a24facc"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "2.高考/星火最新高考必备.xlsx",
+      "git_blob_sha1": "bfc34fd4c3cfe903c1665736d822dcadfc0cc4ba",
+      "sha256": "e62e8d3f7110b6796d7f2106f4d6c5db263dcd46fb4741a16de908c95faf901b",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "e62e8d3f7110b6796d7f2106f4d6c5db263dcd46fb4741a16de908c95faf901b",
+        "rows": {
+          "Sheet1!6308": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "1ec66a124e026cfb2b4bb7db41989a923cd50edbabcb1d91cbe98ca2c4854a40"
+          },
+          "Sheet1!6996": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "34b0d2813c65196bdd5dc20a43e56643f8de7eea2371baf27db99b0853ab1026"
+          },
+          "Sheet1!7000": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "7698ee75e81bbb5d840dacde625b9794ece299c7eeffe22142c53e87f6245241"
+          }
+        }
+      }
+    },
+    {
+      "path": "3.四级/四六级常考词组必备.xlsx",
+      "git_blob_sha1": "bf40567c9485e0ac253aa45a13d46a4c3d5f8760",
+      "sha256": "f882befbe6710e142d82fb3259aa62c46afaf300e8a4ab11de2c6d1cd7b7397a",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "f882befbe6710e142d82fb3259aa62c46afaf300e8a4ab11de2c6d1cd7b7397a",
+        "rows": {
+          "Sheet1!1504": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "d935e097944a9e933568748caa8710c3b6849c2fba5cb6d5197de66c75c26bb1"
+          }
+        }
+      }
+    },
+    {
+      "path": "3.大学英语/新编大学英语2（第二版）.xlsx",
+      "git_blob_sha1": "a95357c8cc646b7ddff56c5249173a77c4f62411",
+      "sha256": "ab0e33ac52faa06815697d48b37f0b49cc00503486bcc75f47c5740ed4d01f09",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "ab0e33ac52faa06815697d48b37f0b49cc00503486bcc75f47c5740ed4d01f09",
+        "rows": {
+          "Sheet1!671": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "b5ce6be1b8c8d6497462b83894fc86a952b505db7ff3f2c7654fdba26086d5c3"
+          }
+        }
+      }
+    },
+    {
+      "path": "4.专八/专八词汇乱序版.xlsx",
+      "git_blob_sha1": "0723a8a2a8710a636d7477627e244cb977a1ffa0",
+      "sha256": "1a34b5ca19686cd8d2f8e6ef8493461328e63a0a647cdfc19a58c40e5bb26ab7",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "1a34b5ca19686cd8d2f8e6ef8493461328e63a0a647cdfc19a58c40e5bb26ab7",
+        "rows": {
+          "Sheet1!5703": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "b50eb51f153c6d37785036d9e6a51b5dabc04afda08e9fa1d5784651c4ac0da6"
+          }
+        }
+      }
+    },
+    {
+      "path": "4.专八/专八词汇正序版.xlsx",
+      "git_blob_sha1": "084ebc3bb1f5980ab7f2985bfc1e3b80f9993f7f",
+      "sha256": "3acc0ba7e2605bb46b4c720b70391f92a98ca265a6d9dc0c2a31a8117484a0d8",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "3acc0ba7e2605bb46b4c720b70391f92a98ca265a6d9dc0c2a31a8117484a0d8",
+        "rows": {
+          "Sheet1!5705": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "b50eb51f153c6d37785036d9e6a51b5dabc04afda08e9fa1d5784651c4ac0da6"
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/20天突破考研英语核心短语.xlsx",
+      "git_blob_sha1": "0d46d16ade22bf8a31272500281bad4a69f55b8e",
+      "sha256": "984337ccebe48ca5de89825d4533f72dbb286a619497f5ef5c8712eec843d85b",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "984337ccebe48ca5de89825d4533f72dbb286a619497f5ef5c8712eec843d85b",
+        "rows": {
+          "Sheet1!1032": {
+            "action": "restore_literal_gloss",
+            "column": 2,
+            "language": "en",
+            "before_sha256": "9e6b446a8115a222d931b3d9638561846e7af86ae31fe05dcb8e35399356d31f"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "5.考研/热词红宝书 第1版.xlsx",
+      "git_blob_sha1": "2747e0b812034f045cdf5cc5071e6dcd576cdceb",
+      "sha256": "1817f0c71463dae753848af50c278d6ea7b0f7600d633a3981dd5326fa0c2461",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "1817f0c71463dae753848af50c278d6ea7b0f7600d633a3981dd5326fa0c2461",
+        "rows": {
+          "Sheet1!253": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "3a9b3f0339736e015e3a02264973a047141f19759687baa6edfde7f86138ce7d"
+          }
+        }
+      }
+    },
+    {
+      "path": "5.考研/热词红宝书 第2版.xlsx",
+      "git_blob_sha1": "06aa6a9ec2b97793bbfda5dce91ec4f00651a39d",
+      "sha256": "cae9e8db3b90c80739e72e960728ee56292a21837ea884dfd138f8d8adea9574",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "cae9e8db3b90c80739e72e960728ee56292a21837ea884dfd138f8d8adea9574",
+        "rows": {
+          "Sheet1!249": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "3a9b3f0339736e015e3a02264973a047141f19759687baa6edfde7f86138ce7d"
+          }
+        }
+      }
+    },
+    {
+      "path": "6.考博/考博词汇乱序版.xlsx",
+      "git_blob_sha1": "2c1b06ee933de854411c70222e005a53b350d7a5",
+      "sha256": "31c9415ba378da6020ee9d82cbf1b544d09b8a8d4893961afbc9032cebf80d98",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "31c9415ba378da6020ee9d82cbf1b544d09b8a8d4893961afbc9032cebf80d98",
+        "rows": {
+          "Sheet1!4615": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "6.考博/考博词汇便携版.xlsx",
+      "git_blob_sha1": "a8656c1f1793b8eab6734f89c4c90ebb7db40059",
+      "sha256": "a185899d1426728a21033fb7fd0e1961a85492e8d2383272b0fc82c2facc0bf6",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "a185899d1426728a21033fb7fd0e1961a85492e8d2383272b0fc82c2facc0bf6",
+        "rows": {
+          "Sheet1!4541": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "6.考博/考博词汇正序版.xlsx",
+      "git_blob_sha1": "3746f9438ebdb226fa56ce09db8f8ae897d3dfce",
+      "sha256": "5d2f4353f0c0f3c55f10ef67fb538ba866f65948b17244297975424341e1b36f",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "5d2f4353f0c0f3c55f10ef67fb538ba866f65948b17244297975424341e1b36f",
+        "rows": {
+          "Sheet1!4632": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.托福/100个句子记完7000个托福单词.xlsx",
+      "git_blob_sha1": "fd9eeee098a785166d796392882324e06fdde6c3",
+      "sha256": "6e0dae649af84118eb2800e2332e59e97b160febf95d885f0c1124f3375d0ff0",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "6e0dae649af84118eb2800e2332e59e97b160febf95d885f0c1124f3375d0ff0",
+        "rows": {
+          "Sheet1!5328": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "cb70afbba3dee4be90341c90d5ebf49d31562fc68752207a888c3e74cae3b6f6"
+          },
+          "Sheet1!6109": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "a12063f891d094803f50c784fa12088c917ba5d1ee9c8f755428fda186df8852"
+          },
+          "Sheet1!9418": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.托福/TOEFLiBT  词以类记.xlsx",
+      "git_blob_sha1": "bb0b699b9858512ebd9ac8190ede5aa7ea16e849",
+      "sha256": "1b832a4cc851b7b1794eb82c5d385eb22dbfb14316e44c3fe9bb8ca86dbd709d",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "1b832a4cc851b7b1794eb82c5d385eb22dbfb14316e44c3fe9bb8ca86dbd709d",
+        "rows": {
+          "Sheet1!1880": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          },
+          "Sheet1!3488": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.托福/TOEFLiBT  词以类记2.0.xlsx",
+      "git_blob_sha1": "89191d08e5d522427f3cecf72c0c7788fd6e4c78",
+      "sha256": "b65042ad1ffa5ff446c95b14e10a6e3e83dc176e45ee600887d6294e42952696",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "b65042ad1ffa5ff446c95b14e10a6e3e83dc176e45ee600887d6294e42952696",
+        "rows": {
+          "Sheet1!3395": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          },
+          "Sheet1!4088": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.托福/TOEFL词汇.xlsx",
+      "git_blob_sha1": "c98488a09c028f5f55a9f8935fd3dd96764b54bd",
+      "sha256": "58bd735960f562b5f5df420345ec0d9130c4263736e44b918a43f9fd02205416",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "58bd735960f562b5f5df420345ec0d9130c4263736e44b918a43f9fd02205416",
+        "rows": {
+          "Sheet1!3094": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.雅思/2015雅思词组必备.xlsx",
+      "git_blob_sha1": "92e80b4569f5a9cc2da01c08c74b0c445d31f135",
+      "sha256": "db749327190e779bbbd453f6cc7f6214cf448869b6fa5201cd07c7373c4f33e3",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "db749327190e779bbbd453f6cc7f6214cf448869b6fa5201cd07c7373c4f33e3",
+        "rows": {
+          "Sheet1!605": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "d01555039531531133facb3109cb065766ca9789ebbb6750344fdc0021ae55f0"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.雅思/IELTS词汇词以类记.xlsx",
+      "git_blob_sha1": "f5134f7541ccba9728398dff422722d6ba09cfa0",
+      "sha256": "73b260a9d4d6b4c0fe3ee9018914faff49aeaf0d91f6ac70fbf177f56845b439",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "73b260a9d4d6b4c0fe3ee9018914faff49aeaf0d91f6ac70fbf177f56845b439",
+        "rows": {
+          "Sheet1!1874": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "before_sha256": "2b5a70d1c97722fc25d7ef53028e9887e1ac7ae59c7928d20be7d8b25aa02a8b"
+          },
+          "Sheet1!2990": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "before_sha256": "2b5a70d1c97722fc25d7ef53028e9887e1ac7ae59c7928d20be7d8b25aa02a8b"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.雅思/雅思分级词汇21天进阶.xlsx",
+      "git_blob_sha1": "c81a3cbd3902430ce8bd4ef846d7e2af860bad99",
+      "sha256": "95fb966cb8307b300aea713cb18187068c78286d6ce2f8a1725d7b4c80775e61",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "95fb966cb8307b300aea713cb18187068c78286d6ce2f8a1725d7b4c80775e61",
+        "rows": {
+          "Sheet1!2400": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "7.雅思/雅思词组必备.xlsx",
+      "git_blob_sha1": "8c80865a13b2f71b8e2649fcd2105a7b90d55d7d",
+      "sha256": "8242aa862f6f261b7575332ec98f4b41a3ed536c2b35fa3515c9bdae8bb430ea",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "8242aa862f6f261b7575332ec98f4b41a3ed536c2b35fa3515c9bdae8bb430ea",
+        "rows": {
+          "Sheet1!605": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "d01555039531531133facb3109cb065766ca9789ebbb6750344fdc0021ae55f0"
+          }
+        }
+      }
+    },
+    {
+      "path": "8.商务英语/BEC词汇乱序版.xlsx",
+      "git_blob_sha1": "6de9ad1b3266f5bc1c92926f3d1a1d6028715c70",
+      "sha256": "e45ab1d331a4f00ecee33b6eecb8c6b67b42157abf8b85864e48a28ead3e6e77",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "e45ab1d331a4f00ecee33b6eecb8c6b67b42157abf8b85864e48a28ead3e6e77",
+        "rows": {
+          "Sheet1!3581": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "a23a3b9c7113b479d7a04a51c3fb9e0bd97078fe3a29ad92824f2ba5ecf7709b"
+          },
+          "Sheet1!3595": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "1290dc0c21013cb6d4669067852b403b6b01bc559fbdacd8c6865d1d299b0539"
+          },
+          "Sheet1!3606": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "57fb0620fb3b0f8084194a58f0779123aa4a8902a1e10f9e4224e53c726f986f"
+          },
+          "Sheet1!3612": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "439fe305661ea8cc842999bd91382d1e9d8501f0d72127182496d536d1ca552a"
+          },
+          "Sheet1!3642": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "b76f23845a8b0abc1c9cbd66c890b3016528943d26766d5d4738446e6d80f425"
+          },
+          "Sheet1!3651": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "df5aca50d112ac0d75e051b2a81c98b248c4c9c87b2791db52c1570e9134b60c"
+          }
+        }
+      }
+    },
+    {
+      "path": "8.新概念英语/新概念英语第三册（新版）.xlsx",
+      "git_blob_sha1": "86b5f5644d990e3bdd9b49f864b6bb3e923b78ec",
+      "sha256": "aed760e47832a93e9d064af0774f2fabbafe6711c95397bdcd1ab0788a7603af",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "aed760e47832a93e9d064af0774f2fabbafe6711c95397bdcd1ab0788a7603af",
+        "rows": {
+          "Sheet1!87": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "3f77a013d03e3cc9b28edf8a870be1dbec46dfedef931f60950ff9a3a4b87d5d"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/2012SAT词汇乱序版.xlsx",
+      "git_blob_sha1": "16e14c1fd3885c4e89e411fbef30e3a3a8edeaff",
+      "sha256": "3a1ce3bc29181c73128c24039d78cc26b53591a30d2dec4ec7b28e2c41d0689f",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "3a1ce3bc29181c73128c24039d78cc26b53591a30d2dec4ec7b28e2c41d0689f",
+        "rows": {
+          "Sheet1!5791": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "1ddd97d62011f7fa65e65ac8c8b75365069a759ffe45e2f83714938a2902bbcc"
+          },
+          "Sheet1!6882": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "794a77d85ab11ed75fa6270676110535c576b612233dbc913cb06cd117c56a9a"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/GMAT词汇  词以类记.xlsx",
+      "git_blob_sha1": "6869a3221ed260cc867dcdfe4b4f9084ab560fbc",
+      "sha256": "2a948958b3b735dea087239e3085ee68bbb037bff41432d8b688f43a9ca2a583",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "2a948958b3b735dea087239e3085ee68bbb037bff41432d8b688f43a9ca2a583",
+        "rows": {
+          "Sheet1!2514": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/GRE词汇精选乱序版.xlsx",
+      "git_blob_sha1": "b0eff6e5b7e7e1fd5561f91cfc03beaa0c27bf58",
+      "sha256": "cb89f08ee1db8d983b96ca377dbe3d474bf67eab11cbefab22a1bbe873c93cb3",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "cb89f08ee1db8d983b96ca377dbe3d474bf67eab11cbefab22a1bbe873c93cb3",
+        "rows": {
+          "Sheet1!2231": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/GRE词汇精选（NEW）.xlsx",
+      "git_blob_sha1": "ac36221556d110edbe7312af52c838bb95e7bd87",
+      "sha256": "bc1ddb6bfea5f7306513211bfc35d7bcf61eb426834e448a5ffc34a4528a252b",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "bc1ddb6bfea5f7306513211bfc35d7bcf61eb426834e448a5ffc34a4528a252b",
+        "rows": {
+          "Sheet1!1903": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/SAT词汇乱序版.xlsx",
+      "git_blob_sha1": "38499c6f8c8943fb6bd15f9781715d980c681f31",
+      "sha256": "b0f32bb977fa0e7ff467ffee2abc8eb023d5b9bc4307bf9c8c19801fa0031f09",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "b0f32bb977fa0e7ff467ffee2abc8eb023d5b9bc4307bf9c8c19801fa0031f09",
+        "rows": {
+          "Sheet1!5569": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "1ddd97d62011f7fa65e65ac8c8b75365069a759ffe45e2f83714938a2902bbcc"
+          },
+          "Sheet1!6687": {
+            "action": "hold_formula",
+            "column": 4,
+            "before_sha256": "794a77d85ab11ed75fa6270676110535c576b612233dbc913cb06cd117c56a9a"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/TOEIC 990分核心词汇.xlsx",
+      "git_blob_sha1": "dc6fb12eb399524c66473cf35be385cf02496537",
+      "sha256": "6c88707c7bc0d694938953891c85a52e4c6ae8024d6ed2e380a17d98b2c52803",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "6c88707c7bc0d694938953891c85a52e4c6ae8024d6ed2e380a17d98b2c52803",
+        "rows": {
+          "Sheet1!1414": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "f4aabd9a8e4cfc8c72bb17fc301217dcfeac112a68606d1d05d7d965af18124a"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/医学英语词汇.xlsx",
+      "git_blob_sha1": "510785023500ec3c4dd6161eb450da5dd30f0ffe",
+      "sha256": "308ce6831d156eabf254f076853c5bfcbef465ca80574c6504e48ad08eb22f9c",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "308ce6831d156eabf254f076853c5bfcbef465ca80574c6504e48ad08eb22f9c",
+        "rows": {
+          "Sheet1!6177": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/单词密码：英语单词应该这样背.xlsx",
+      "git_blob_sha1": "3f9e7a1f957f6af744253211b5d1983247f1cebe",
+      "sha256": "273012ebc66c7d56e034bb6c02975cd8d09d8e605e1acdfceaa71ff082e14cad",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "273012ebc66c7d56e034bb6c02975cd8d09d8e605e1acdfceaa71ff082e14cad",
+        "rows": {
+          "Sheet1!1959": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/终极单词(4) - 英语母语水平3000词.xlsx",
+      "git_blob_sha1": "8289949669957ca5d6b5c5e56276b410f8662b48",
+      "sha256": "e28862bac7d364ed29a87245157e3ad19af92685cd6232feb0173fc602e7d733",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "e28862bac7d364ed29a87245157e3ad19af92685cd6232feb0173fc602e7d733",
+        "rows": {
+          "Sheet1!2188": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/美国当代语料库 20200.xlsx",
+      "git_blob_sha1": "4c3ea454705fc1fde90a5380895161a0ef8719c0",
+      "sha256": "9ab041e3617384019c2fca62407f07f2755a0559a82b46a4eed8838e1c02506e",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "9ab041e3617384019c2fca62407f07f2755a0559a82b46a4eed8838e1c02506e",
+        "rows": {
+          "Sheet1!642": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/英语词汇速记大全1：词根词缀记忆法.xlsx",
+      "git_blob_sha1": "d740a8bb43ffab47ed4b35aed81bb5727ef12404",
+      "sha256": "2505afcf3371db26be8a5ff24b8af023822ef42080d5ca1a0babcf19bfe32e6b",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "2505afcf3371db26be8a5ff24b8af023822ef42080d5ca1a0babcf19bfe32e6b",
+        "rows": {
+          "Sheet1!5071": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "before_sha256": "2b5a70d1c97722fc25d7ef53028e9887e1ac7ae59c7928d20be7d8b25aa02a8b"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/英语词组全书（上）.xlsx",
+      "git_blob_sha1": "e07b97ffdb46a453069637b8d8e1dd1f5157e230",
+      "sha256": "8c7cedf377243f7ace8ca393c0beae215fa31232d77ab6608f22aa72e7b69fc2",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "8c7cedf377243f7ace8ca393c0beae215fa31232d77ab6608f22aa72e7b69fc2",
+        "rows": {
+          "Sheet1!657": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "en",
+            "before_sha256": "146af86d3014a3ba6a1f466dcc0af4d46d6cf44e42ce68a9e16b645b30ff3077"
+          },
+          "Sheet1!1533": {
+            "action": "restore_literal_gloss",
+            "column": 4,
+            "language": "zh",
+            "before_sha256": "57463ca167223c21daf378eb61da2910a527b704ceb55e32c61faf8404e496af"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.其他（更多）/词汇进阶 12000.xlsx",
+      "git_blob_sha1": "c9115242572f964a92630e081ccaae264d41641b",
+      "sha256": "90a7cfd4b54ded0ae36cf6eb942af0203306af766cdfd9868e11e2dbbd815c83",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "90a7cfd4b54ded0ae36cf6eb942af0203306af766cdfd9868e11e2dbbd815c83",
+        "rows": {
+          "Sheet1!718": {
+            "action": "restore_inline_lemma",
+            "column": 1,
+            "lemma": "null",
+            "ipa_fix": "[nʌl]",
+            "before_sha256": "94384499ba9d1ee72ae0f31eaaeaee22bbeacabc24ea70d3a43049b85f3ca37f"
+          }
+        }
+      }
+    },
+    {
+      "path": "9.扇贝英语（IT）/JAVA程序员英语通关单词.xls",
+      "git_blob_sha1": "87698380a18b9dbef103f9817f751899d4d58e19",
+      "sha256": "fcd5ea015125ee288bb0736dd7948bb64965ce90c13203e2c654cdb0bf78e5f9",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "fcd5ea015125ee288bb0736dd7948bb64965ce90c13203e2c654cdb0bf78e5f9",
+        "rows": {
+          "Sheet1!178": {
+            "action": "restore_boolean_lemma",
+            "column": 1,
+            "before_sha256": "e1c88d638c9cc9f9c86e595f319785dee2a429d24fe19148d504ef4e7d62559d",
+            "lemma": "true"
+          },
+          "Sheet1!296": {
+            "action": "restore_boolean_lemma",
+            "column": 1,
+            "before_sha256": "77b87e7eda009c74313c6b50d38f1422a7b20d76d961d589c95db3aa87e69f34",
+            "lemma": "false"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "9.扇贝英语（IT）/Python词汇（基础版）.xls",
+      "git_blob_sha1": "f6eeca10fee9696eac1584842a96d1570b20be94",
+      "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "94b2eefa81020799ed2eca7906ff4c0bdbe8f18ec4aa33512d99fd6dd71fcfac",
+        "rows": {
+          "Sheet1!846": {
+            "action": "restore_boolean_lemma",
+            "column": 1,
+            "before_sha256": "77b87e7eda009c74313c6b50d38f1422a7b20d76d961d589c95db3aa87e69f34",
+            "lemma": "false"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    },
+    {
+      "path": "9.扇贝英语（IT）/计算机专业英语词汇.xls",
+      "git_blob_sha1": "0f5e55f2928a10c3c0ce455a54016d0d5bb67670",
+      "sha256": "9cac4654e19dbfe2a4f1f8db771d413c20adee756640683bfe925364b7780c40",
+      "review_status": "table_rows_reviewed",
+      "table_profile": {
+        "sha256": "9cac4654e19dbfe2a4f1f8db771d413c20adee756640683bfe925364b7780c40",
+        "rows": {
+          "Sheet1!846": {
+            "action": "restore_boolean_lemma",
+            "column": 1,
+            "before_sha256": "77b87e7eda009c74313c6b50d38f1422a7b20d76d961d589c95db3aa87e69f34",
+            "lemma": "false"
+          }
+        }
+      },
+      "columns": [
+        "word",
+        "meaning"
+      ]
+    }
+  ]
+}

@@ -53,6 +53,7 @@ class ToolboxQuickEntryPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Container(
                         width: 38,
@@ -84,15 +85,20 @@ class ToolboxQuickEntryPanel extends StatelessWidget {
                           ),
                         ),
                       ),
-                      TextButton.icon(
-                        key: const ValueKey<String>(
-                          'toolbox_manage_quick_entries',
+                      Flexible(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton.icon(
+                            key: const ValueKey<String>(
+                              'toolbox_manage_quick_entries',
+                            ),
+                            onPressed: availableEntries.isEmpty
+                                ? null
+                                : () => _showQuickEntrySheet(context),
+                            icon: const Icon(Icons.add_rounded),
+                            label: Text(i18n.t('toolbox.hub.quick.manage')),
+                          ),
                         ),
-                        onPressed: availableEntries.isEmpty
-                            ? null
-                            : () => _showQuickEntrySheet(context),
-                        icon: const Icon(Icons.add_rounded),
-                        label: Text(i18n.t('toolbox.hub.quick.manage')),
                       ),
                     ],
                   ),
@@ -128,104 +134,112 @@ class ToolboxQuickEntryPanel extends StatelessWidget {
   }
 
   void _showQuickEntrySheet(BuildContext context) {
+    // Set retains the pin order, including temporarily disabled shortcuts.
+    final selected = state.toolboxLayoutState.quick.toSet();
     final availableIds = availableEntries
         .map((entry) => entry.moduleId)
         .toSet();
-    final selected = <String>{
-      for (final moduleId in state.toolboxLayoutState.quick)
-        if (availableIds.contains(moduleId)) moduleId,
-    };
 
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      constraints: const BoxConstraints(
+        maxWidth: ToolboxUiTokens.contentMaxWidth,
+      ),
       builder: (context) {
         final theme = Theme.of(context);
         return StatefulBuilder(
           builder: (context, setModalState) {
             void saveAndClose() {
-              state.setToolboxQuickEntries(
-                availableEntries
-                    .where((entry) => selected.contains(entry.moduleId))
-                    .map((entry) => entry.moduleId)
-                    .toList(growable: false),
-              );
+              state.setToolboxQuickEntries(selected.toList(growable: false));
               Navigator.of(context).pop();
             }
 
             return SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      i18n.t('toolbox.hub.quick.choose_title'),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      i18n.t('toolbox.hub.quick.choose_desc'),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    for (final entry in availableEntries)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: ToolboxSurfaceCard(
-                          padding: EdgeInsets.zero,
-                          radius: ToolboxUiTokens.cardRadius,
-                          color: theme.colorScheme.surfaceContainerLowest,
-                          borderColor: selected.contains(entry.moduleId)
-                              ? entry.accent.withValues(alpha: 0.34)
-                              : theme.colorScheme.outlineVariant,
-                          shadowColor: entry.accent,
-                          shadowOpacity: selected.contains(entry.moduleId)
-                              ? 0.05
-                              : 0,
-                          child: Material(
-                            color: Colors.transparent,
-                            child: CheckboxListTile(
-                              value: selected.contains(entry.moduleId),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 4,
-                              ),
-                              secondary: CircleAvatar(
-                                backgroundColor: entry.accent.withValues(
-                                  alpha: 0.16,
-                                ),
-                                foregroundColor: entry.accent,
-                                child: Icon(entry.icon),
-                              ),
-                              title: Text(entry.title),
-                              subtitle: Text(entry.subtitle),
-                              onChanged: (value) {
-                                setModalState(() {
-                                  if (value == true) {
-                                    selected.add(entry.moduleId);
-                                  } else {
-                                    selected.remove(entry.moduleId);
-                                  }
-                                });
-                              },
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Flexible(
+                      child: ListView(
+                        shrinkWrap: true,
+                        children: [
+                          Text(
+                            i18n.t('toolbox.hub.quick.choose_title'),
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
-                        ),
+                          const SizedBox(height: 6),
+                          Text(
+                            i18n.t('toolbox.hub.quick.choose_desc'),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          for (final entry in availableEntries)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: ToolboxSurfaceCard(
+                                padding: EdgeInsets.zero,
+                                radius: ToolboxUiTokens.cardRadius,
+                                color: theme.colorScheme.surfaceContainerLowest,
+                                borderColor: selected.contains(entry.moduleId)
+                                    ? entry.accent.withValues(alpha: 0.34)
+                                    : theme.colorScheme.outlineVariant,
+                                shadowColor: entry.accent,
+                                shadowOpacity: selected.contains(entry.moduleId)
+                                    ? 0.05
+                                    : 0,
+                                child: Material(
+                                  color: Colors.transparent,
+                                  child: CheckboxListTile(
+                                    value: selected.contains(entry.moduleId),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 4,
+                                    ),
+                                    secondary: CircleAvatar(
+                                      backgroundColor: entry.accent.withValues(
+                                        alpha: 0.16,
+                                      ),
+                                      foregroundColor: entry.accent,
+                                      child: Icon(entry.icon),
+                                    ),
+                                    title: Text(entry.title),
+                                    subtitle: Text(entry.subtitle),
+                                    onChanged: (value) {
+                                      setModalState(() {
+                                        if (value == true) {
+                                          selected.add(entry.moduleId);
+                                        } else {
+                                          selected.remove(entry.moduleId);
+                                        }
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
+                    ),
                     const SizedBox(height: 8),
                     Row(
                       children: <Widget>[
                         Expanded(
                           child: OutlinedButton.icon(
-                            onPressed: selected.isEmpty
+                            onPressed: !selected.any(availableIds.contains)
                                 ? null
                                 : () {
-                                    setModalState(selected.clear);
+                                    setModalState(
+                                      () => selected.removeAll(availableIds),
+                                    );
                                   },
                             icon: const Icon(Icons.clear_rounded),
                             label: Text(i18n.t('toolbox.hub.quick.clear')),
@@ -361,8 +375,7 @@ class _QuickEntryDragTarget extends StatelessWidget {
           !quickIds.contains(details.data.moduleId),
       onAcceptWithDetails: (details) {
         state.setToolboxQuickEntries(<String>[
-          for (final moduleId in state.toolboxLayoutState.quick)
-            if (availableIds.contains(moduleId)) moduleId,
+          ...state.toolboxLayoutState.quick,
           details.data.moduleId,
         ]);
       },

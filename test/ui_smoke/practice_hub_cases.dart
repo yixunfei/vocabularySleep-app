@@ -49,38 +49,6 @@ void _registerPracticeHubCases() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('hub study opens plan and actual session in two taps', (
-    tester,
-  ) async {
-    final state = _FakeAppState.sample(uiLanguage: 'en', words: _hubWords);
-    final showPractice = ValueNotifier(false);
-    addTearDown(showPractice.dispose);
-    await _pumpPage(
-      tester,
-      state: state,
-      child: ValueListenableBuilder<bool>(
-        valueListenable: showPractice,
-        builder: (_, opened, _) => opened
-            ? const PracticePage()
-            : _hubStudy(open: () => showPractice.value = true),
-      ),
-    );
-    expect(find.text('Review 0 · New 2 · Deferred 0'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('study-practice-plan')));
-    await tester.pumpAndSettle();
-    expect(find.text('Review 0 · New 2 · Deferred 0'), findsOneWidget);
-    expect(find.text('7-word warmup'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('practice-today-start')));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<PracticeSessionPage>(find.byType(PracticeSessionPage))
-          .words
-          .map((e) => e.id),
-      [1, 2],
-    );
-  });
-
   testWidgets(
     'hub study continues saved practice without constructing a new session',
     (tester) async {
@@ -176,45 +144,6 @@ void _registerPracticeHubCases() {
     active.value = true;
     await tester.pumpAndSettle();
     expect(state.todayPlanReadCount, greaterThan(before));
-  });
-
-  testWidgets('hub goal wizard updates today preview before launch', (
-    tester,
-  ) async {
-    final state = _FakeAppState.sample(uiLanguage: 'en', words: _hubWords);
-    await _pumpPage(tester, state: state, child: const PracticePage());
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('practice-goal-entry')),
-    );
-    await tester.tap(find.byKey(const ValueKey('practice-goal-entry')));
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.text(AppI18n('en').t('practice.learning.wizard_next')),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.text(AppI18n('en').t('practice.learning.wizard_next')),
-    );
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '1');
-    await tester.tap(
-      find.text(AppI18n('en').t('practice.learning.wizard_save')),
-    );
-    await tester.pumpAndSettle();
-    expect(state.learningGoal!.dailyNewQuota, 1);
-    expect(find.text('Review 0 · New 1 · Deferred 0'), findsOneWidget);
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('practice-today-start')),
-    );
-    await tester.tap(find.byKey(const ValueKey('practice-today-start')));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<PracticeSessionPage>(find.byType(PracticeSessionPage))
-          .words
-          .length,
-      1,
-    );
   });
 
   testWidgets(

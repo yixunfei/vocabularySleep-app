@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,7 +18,7 @@ import '../modal_helpers.dart';
 import '../widgets/practice_quality_summary.dart';
 import 'practice_support.dart';
 
-enum _PracticeReviewRange { today, last7Days, last30Days, all }
+part 'practice_review_period.dart';
 
 enum _PracticeTrendMetric { accuracy, reviewed, weak }
 
@@ -50,8 +51,12 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
 
   Widget _buildContent(BuildContext context, AppState state) {
     final i18n = AppI18n(state.uiLanguage);
-    final now = DateTime.now();
-    final filteredHistory = _filterHistory(state.practiceSessionHistory, now);
+    final (records: filteredHistory, :dates) = _reviewPeriod(
+      state.practiceSessionHistory,
+      _range,
+      clock.now(),
+    );
+    final rangeLabel = _datedRangeLabel(i18n, _rangeLabel(i18n, _range), dates);
     final filteredNotebook = state.practiceWrongNotebookEntries;
     final trendBuckets = _buildTrendBuckets(filteredHistory);
     final reasonCounts = <String, int>{};
@@ -70,8 +75,19 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
     );
     final remembered = filteredHistory.fold<int>(
       0,
-      (sum, record) => sum + record.remembered,
+      (sum, record) => sum + record.remembered.clamp(0, record.total),
     );
+    final historySummary = reviewed == 0
+        ? i18n.t('ai.plan.history_empty')
+        : i18n.t(
+            'ai.plan.history_counts',
+            params: {
+              'range': rangeLabel,
+              'total': reviewed,
+              'remembered': remembered,
+              'missed': reviewed - remembered,
+            },
+          );
     final accuracy = reviewed <= 0
         ? 0
         : ((remembered / reviewed) * 100).round();
@@ -97,11 +113,10 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                     ),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  AiStudyEntry(
-                    i18n: i18n,
-                    summary:
-                        '${_rangeLabel(i18n, _range)}: ${i18n.t('ai.session_counts', params: {'attempts': reviewed, 'remembered': remembered, 'reinforce': reviewed - remembered})}',
-                  ),
+                  if (reviewed == 0 && dates != null) Text(rangeLabel),
+                  Text(historySummary),
+                  if (reviewed > 0)
+                    AiStudyEntry(i18n: i18n, summary: historySummary),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
@@ -134,7 +149,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
               context,
               state: state,
               moduleId: ModuleIds.practice,
-              builder: (_) => const PracticeNotebookPage(),
+              builder: (_) => const PracticeNotebookPage(fromReport: true),
             ),
             icon: const Icon(Icons.fitness_center_rounded),
             label: Text(i18n.t('practice.result.open_notebook')),
@@ -281,6 +296,7 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
                                     moduleId: ModuleIds.practice,
                                     builder: (_) => PracticeNotebookPage(
                                       initialReason: entry.key,
+                                      fromReport: true,
                                     ),
                                   ),
                                   avatar: Icon(
@@ -329,29 +345,6 @@ class _PracticeReviewPageState extends ConsumerState<PracticeReviewPage> {
         ],
       ),
     );
-  }
-
-  List<PracticeSessionRecord> _filterHistory(
-    List<PracticeSessionRecord> source,
-    DateTime now,
-  ) {
-    final todayStart = DateTime(now.year, now.month, now.day);
-    final rangeStart = switch (_range) {
-      _PracticeReviewRange.today => todayStart,
-      _PracticeReviewRange.last7Days => todayStart.subtract(
-        const Duration(days: 6),
-      ),
-      _PracticeReviewRange.last30Days => todayStart.subtract(
-        const Duration(days: 29),
-      ),
-      _PracticeReviewRange.all => null,
-    };
-    if (rangeStart == null) {
-      return source;
-    }
-    return source
-        .where((record) => !record.practicedAt.toLocal().isBefore(rangeStart))
-        .toList(growable: false);
   }
 
   Widget _buildTrendCard(

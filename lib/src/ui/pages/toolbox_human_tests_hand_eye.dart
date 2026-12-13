@@ -6,9 +6,6 @@ enum _JoystickTestMode { timed, targetCount }
 
 enum _HandEyeVisibleMode { timed, untilTaps }
 
-const bool _showHandEyeFullscreenEntry = true;
-const bool _showJoystickHandEyeFullscreenEntry = true;
-
 class _HandEyeRoundResult {
   const _HandEyeRoundResult({
     required this.success,
@@ -53,39 +50,19 @@ class _HumanTestViewSignal extends ChangeNotifier {
   }
 }
 
-class HandEyeCoordinationTestPage extends StatelessWidget {
+class HandEyeCoordinationTestPage extends StatefulWidget {
   const HandEyeCoordinationTestPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    return _HumanTestScaffold(
-      title: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye.hand_eye_coordination_b6b32b',
-      ),
-      subtitle: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye.targets_appear_at_random_times_and_positions_move_quickl_a1eebc',
-      ),
-      accent: const Color(0xFFB55D42),
-      icon: Icons.center_focus_strong_rounded,
-      status: i18n.t(
-        'inline.ui.pages.toolbox_human_tests_hand_eye.next_start_and_wait_for_the_target_74af45',
-      ),
-      child: const _HandEyeCoordinationCard(),
-    );
-  }
-}
-
-class _HandEyeCoordinationCard extends StatefulWidget {
-  const _HandEyeCoordinationCard();
-
-  @override
-  State<_HandEyeCoordinationCard> createState() =>
+  State<HandEyeCoordinationTestPage> createState() =>
       _HandEyeCoordinationCardState();
 }
 
-class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
-    with SingleTickerProviderStateMixin {
+class _HandEyeCoordinationCardState extends State<HandEyeCoordinationTestPage>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  bool _openingFullscreen = false;
+  final _boardKey = GlobalKey();
+
   static const Color _accent = Color(0xFFB55D42);
 
   final math.Random _random = math.Random();
@@ -170,6 +147,7 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _roundCountController = TextEditingController(text: '$_roundCount');
     _displayMsController = TextEditingController(text: '$_displayMs');
     _movementAmplitudeController = TextEditingController(
@@ -196,6 +174,7 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _token += 1;
     _spawnTimer?.cancel();
     _visibleTimer?.cancel();
@@ -223,6 +202,7 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
   }
 
   void _start() {
+    _revealHumanBoard(_boardKey);
     _token += 1;
     _spawnTimer?.cancel();
     _visibleTimer?.cancel();
@@ -550,8 +530,8 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
         ? Offset.zero
         : Offset(-direction.dy / length, direction.dx / length);
     final wave = normal * math.sin(t * math.pi * 2) * waveAmount;
-    final xEdge = (diameter / 2 / size.width).clamp(0.04, 0.18);
-    final yEdge = (diameter / 2 / size.height).clamp(0.04, 0.18);
+    final xEdge = (diameter / 2 / size.width).clamp(0.04, 0.50);
+    final yEdge = (diameter / 2 / size.height).clamp(0.04, 0.50);
     final normalized = Offset(
       (line.dx + wave.dx).clamp(xEdge, 1 - xEdge),
       (line.dy + wave.dy).clamp(yEdge, 1 - yEdge),
@@ -682,6 +662,7 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
 
   void _handlePrimaryAction() {
     if (_paused) {
+      _revealHumanBoard(_boardKey);
       _resume();
       return;
     }
@@ -822,21 +803,31 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
     };
   }
 
-  Future<void> _openFullscreen() async {
-    await _enterHumanTestLandscapeFullscreen();
-    if (!mounted) {
-      await _exitHumanTestFullscreen();
-      return;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _pause();
     }
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        fullscreenDialog: true,
-        builder: (_) => _HandEyeFullscreenView(state: this),
-      ),
-    );
-    await _exitHumanTestFullscreen();
-    if (mounted) {
-      _updateView(() {});
+  }
+
+  Future<void> _openFullscreen() async {
+    if (_openingFullscreen) return;
+    _openingFullscreen = true;
+    FocusScope.of(context).unfocus();
+    try {
+      await _enterHumanTestLandscapeFullscreen();
+      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          fullscreenDialog: true,
+          builder: (_) => _HandEyeFullscreenView(state: this),
+        ),
+      );
+    } finally {
+      await _exitHumanTestFullscreen();
+      _openingFullscreen = false;
+      if (mounted) _updateView(() {});
     }
   }
 
@@ -854,7 +845,7 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
         context: context,
         builder: (_) => _HandEyeCompletionReportDialog(
           results: List<_HandEyeRoundResult>.unmodifiable(_results),
-          roundCount: _roundCount,
+          roundCount: _results.length,
           totalBlankTaps: _totalBlankTaps,
           totalDistractorTaps: _totalDistractorTaps,
           accent: _accent,
@@ -919,6 +910,26 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
+    return _HumanTestScaffold(
+      title: i18n.t(
+        'inline.ui.pages.toolbox_human_tests_hand_eye.hand_eye_coordination_b6b32b',
+      ),
+      subtitle: i18n.t(
+        'inline.ui.pages.toolbox_human_tests_hand_eye.targets_appear_at_random_times_and_positions_move_quickl_a1eebc',
+      ),
+      accent: const Color(0xFFB55D42),
+      icon: Icons.center_focus_strong_rounded,
+      status: i18n.t(
+        'inline.ui.pages.toolbox_human_tests_hand_eye.next_start_and_wait_for_the_target_74af45',
+      ),
+      openFullscreen: _openFullscreen,
+      fullscreenKey: const ValueKey('hand_eye_fullscreen_button'),
+      child: _buildGame(context),
+    );
+  }
+
+  Widget _buildGame(BuildContext context) {
+    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
     final averageReaction = _averageReaction;
     final attempted = _results.length;
     return Column(
@@ -957,27 +968,8 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
           ],
         ),
         const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_hand_eye_parts.target_settings_7eb6ea',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_hand_eye.rounds_visible_time_movement_strength_target_size_and_re_6edeb3',
-          ),
-          child: _buildTargetSettings(i18n),
-        ),
-        const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.advanced_interference_7d48f7',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_hand_eye.off_by_default_one_or_more_color_coded_false_targets_may_269442',
-          ),
-          child: _buildDistractorSettings(i18n),
-        ),
-        const SizedBox(height: 12),
         _HandEyePlayStage(
+          key: _boardKey,
           state: this,
           heightForConstraints: (constraints) =>
               math.min(420, constraints.maxWidth * 0.88),
@@ -999,18 +991,33 @@ class _HandEyeCoordinationCardState extends State<_HandEyeCoordinationCard>
               icon: const Icon(Icons.restart_alt_rounded),
               label: Text(i18n.t('appearanceReset')),
             ),
-            if (_showHandEyeFullscreenEntry)
+            if (_phase == _HandEyePhase.done)
               OutlinedButton.icon(
-                key: const ValueKey<String>('hand_eye_fullscreen_button'),
-                onPressed: _openFullscreen,
-                icon: const Icon(Icons.fullscreen_rounded),
-                label: Text(
-                  i18n.t(
-                    'inline.ui.pages.toolbox_daily_choice.daily_choice_place_map_panel.fullscreen_02daa7',
-                  ),
-                ),
+                onPressed: _showCompletionReport,
+                icon: const Icon(Icons.assessment_outlined),
+                label: Text(i18n.t('toolbox.sleep.assist.reportCard')),
               ),
           ],
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_hand_eye_parts.target_settings_7eb6ea',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_hand_eye.rounds_visible_time_movement_strength_target_size_and_re_6edeb3',
+          ),
+          child: _buildTargetSettings(i18n),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.advanced_interference_7d48f7',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_hand_eye.off_by_default_one_or_more_color_coded_false_targets_may_269442',
+          ),
+          child: _buildDistractorSettings(i18n),
         ),
         if (_results.isNotEmpty) ...<Widget>[
           const SizedBox(height: 12),

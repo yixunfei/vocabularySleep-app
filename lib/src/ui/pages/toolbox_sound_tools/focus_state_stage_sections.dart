@@ -991,47 +991,70 @@ extension _FocusBeatsToolStateStageSectionsX on _FocusBeatsToolState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: controlPalette.accent,
-                    foregroundColor: const Color(0xFF09111B),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final stacked =
+                  constraints.maxWidth < 340 ||
+                  MediaQuery.textScalerOf(context).scale(14) > 17;
+              return Flex(
+                direction: stacked ? Axis.vertical : Axis.horizontal,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Flexible(
+                    fit: stacked ? FlexFit.loose : FlexFit.tight,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: controlPalette.accent,
+                          foregroundColor: const Color(0xFF09111B),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ),
+                        onPressed: _running ? _stop : _start,
+                        icon: Icon(
+                          _running
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                        ),
+                        label: Text(
+                          _running
+                              ? controlI18n.t('toolbox.sound.focus.controlStop')
+                              : controlI18n.t(
+                                  'toolbox.sound.focus.controlStart',
+                                ),
+                        ),
+                      ),
                     ),
                   ),
-                  onPressed: _running ? _stop : _start,
-                  icon: Icon(
-                    _running ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  SizedBox(width: 10, height: stacked ? 10 : 0),
+                  Flexible(
+                    fit: stacked ? FlexFit.loose : FlexFit.tight,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.tonalIcon(
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ),
+                        onPressed: _tapTempo,
+                        icon: const Icon(Icons.touch_app_rounded),
+                        label: Text(
+                          controlI18n.t('toolbox.sound.focus.controlTapTempo'),
+                        ),
+                      ),
+                    ),
                   ),
-                  label: Text(
-                    _running
-                        ? controlI18n.t('toolbox.sound.focus.controlStop')
-                        : controlI18n.t('toolbox.sound.focus.controlStart'),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              FilledButton.tonalIcon(
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 16,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-                onPressed: _tapTempo,
-                icon: const Icon(Icons.touch_app_rounded),
-                label: Text(
-                  controlI18n.t('toolbox.sound.focus.controlTapTempo'),
-                ),
-              ),
-            ],
+                ],
+              );
+            },
           ),
           const SizedBox(height: 12),
           Wrap(

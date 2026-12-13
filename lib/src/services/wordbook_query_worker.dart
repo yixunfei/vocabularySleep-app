@@ -6,6 +6,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../models/word_entry.dart';
 import '../models/word_entry_lite_decoder.dart';
 import 'wordbook_search_query.dart';
+import 'wordbook_scope_query.dart';
 import 'wordbook_search_scan.dart';
 import 'learning/learning_performance_trace.dart';
 
@@ -51,7 +52,7 @@ Future<List<WordEntry>> loadWordbookSnapshotInBackground({
         final page = ids.sublist(start, (start + 100).clamp(0, ids.length));
         final rows = database.select(
           'SELECT $_wordEntryLiteSelectColumns FROM words '
-          'WHERE wordbook_id = ? AND id IN (${List.filled(page.length, '?').join(',')})',
+          'WHERE ${wordbookReadScope(database, wordbookId)} AND id IN (${List.filled(page.length, '?').join(',')})',
           <Object?>[wordbookId, ...page],
         );
         final byId = {
@@ -167,6 +168,7 @@ WordbookSearchResult _searchWordbookLite({
     database.execute('PRAGMA query_only = ON;');
     database.execute('PRAGMA busy_timeout = 5000;');
     final plan = buildWordbookSearchSqlPlan(
+      readScope: wordbookReadScope(database, wordbookId),
       wordbookId: wordbookId,
       query: query,
       mode: mode,
@@ -186,7 +188,7 @@ WordbookSearchResult _searchWordbookLite({
         ? const []
         : database.select(
             'SELECT $_wordEntryLiteSelectColumns FROM words '
-            'WHERE wordbook_id = ? AND id IN (${List.filled(firstIds.length, '?').join(',')}) '
+            'WHERE ${wordbookReadScope(database, wordbookId)} AND id IN (${List.filled(firstIds.length, '?').join(',')}) '
             'ORDER BY sort_index ASC, id ASC',
             <Object?>[wordbookId, ...firstIds],
           );
@@ -256,7 +258,7 @@ T _queryWordbookLiteRows<T>({
       SELECT
         $_wordEntryLiteSelectColumns
       FROM words
-      WHERE wordbook_id = ?
+      WHERE ${wordbookReadScope(database, wordbookId)}
       ORDER BY sort_index ASC, id ASC
       LIMIT ? OFFSET ?
       ''',

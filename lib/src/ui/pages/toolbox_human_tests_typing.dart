@@ -752,16 +752,6 @@ class _TypingTestCardState extends State<_TypingTestCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_typing.typing_settings_537bf6',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_typing.mode_language_topic_and_length_settings_fold_away_to_sav_5c731e',
-          ),
-          child: _typingBuildSettings(this, context, i18n),
-        ),
-        const SizedBox(height: 12),
         _HumanPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -831,6 +821,16 @@ class _TypingTestCardState extends State<_TypingTestCard> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_typing.typing_settings_537bf6',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_typing.mode_language_topic_and_length_settings_fold_away_to_sav_5c731e',
+          ),
+          child: _typingBuildSettings(this, context, i18n),
         ),
         if (_report != null) ...<Widget>[
           const SizedBox(height: 12),

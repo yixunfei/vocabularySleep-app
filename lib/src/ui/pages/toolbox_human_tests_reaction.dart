@@ -76,7 +76,8 @@ class _ReactionTestCard extends StatefulWidget {
   State<_ReactionTestCard> createState() => _ReactionTestCardState();
 }
 
-class _ReactionTestCardState extends State<_ReactionTestCard> {
+class _ReactionTestCardState extends State<_ReactionTestCard>
+    with WidgetsBindingObserver {
   static const Color _accent = ReactionTestPage._accent;
   static const double _directionSwipeThreshold = 34;
 
@@ -118,11 +119,45 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
   int _roundTarget = 5;
   int _roundToken = 0;
   Offset? _directionPointerOrigin;
-  bool _directionPointerActive = false;
+  int? _directionPointer;
+  int? _holdPointer;
+  bool get _directionPointerActive => _directionPointer != null;
   bool _reportDialogOpen = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _cancelCurrentSignal();
+    }
+  }
+
+  void _cancelCurrentSignal() {
+    if (_phase != _ReactionPhase.waiting && _phase != _ReactionPhase.ready) {
+      return;
+    }
+    _cancelTimers();
+    setState(() {
+      _holdPointer = null;
+      _pressed = false;
+      _clearDirectionPointer();
+      _phase = _attempts.isEmpty
+          ? _ReactionPhase.idle
+          : _ReactionPhase.feedback;
+      _colorTarget = null;
+      _direction = null;
+    });
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _cancelTimers();
     super.dispose();
   }
@@ -299,7 +334,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
         : successCount / reportAttempts.length;
     final averageMs = _averageMs;
     final bestMs = _bestMs;
-    final beat = _beatPercentile();
+    final median = _medianMs;
     final streak = _streak;
     final mode = _mode;
     final pace = _pace;
@@ -322,7 +357,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
           accuracy: accuracy,
           averageMs: averageMs,
           bestMs: bestMs,
-          beatPercentile: beat,
+          medianMs: median,
           modeLabel: _modeSpec(
             AppI18n(Localizations.localeOf(dialogContext).languageCode),
             mode,
@@ -352,14 +387,6 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
     }
     _pressed = true;
     _startRound(holding: true);
-  }
-
-  void _handleStageUp() {
-    if (_mode == _ReactionMode.release) {
-      _handleRelease();
-      return;
-    }
-    _handleStageTap();
   }
 
   void _handleStageTap() {
@@ -452,19 +479,25 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
   }
 
   void _handleDirectionPointerDown(PointerDownEvent event) {
+    if (_directionPointer != null) return;
+    _directionPointer = event.pointer;
     _startDirectionGesture(event.position);
   }
 
   void _handleDirectionPointerMove(PointerMoveEvent event) {
-    _updateDirectionGesture(event.position);
+    if (_directionPointer == event.pointer) {
+      _updateDirectionGesture(event.position);
+    }
   }
 
   void _handleDirectionPointerUp(PointerUpEvent event) {
-    _endDirectionGesture(event.position);
+    if (_directionPointer == event.pointer) {
+      _endDirectionGesture(event.position);
+    }
   }
 
   void _handleDirectionPointerCancel(PointerCancelEvent event) {
-    _clearDirectionPointer();
+    if (_directionPointer == event.pointer) _cancelCurrentSignal();
   }
 
   void _startDirectionGesture(Offset position) {
@@ -472,7 +505,6 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
       return;
     }
     _directionPointerOrigin = position;
-    _directionPointerActive = true;
     if (_phase == _ReactionPhase.idle ||
         _phase == _ReactionPhase.feedback ||
         _phase == _ReactionPhase.done) {
@@ -526,7 +558,8 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
 
   void _clearDirectionPointer() {
     _directionPointerOrigin = null;
-    _directionPointerActive = false;
+    _directionPointer = null;
+    _holdPointer = null;
   }
 
   _ReactionDirection? _directionFromDelta(Offset delta) {
@@ -571,33 +604,12 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
     return _times.reduce(math.min);
   }
 
-  int? _beatPercentile() {
-    final average = _averageMs;
-    if (average == null) {
-      return null;
-    }
-    if (average <= 160) {
-      return 99;
-    }
-    if (average <= 210) {
-      return 90;
-    }
-    if (average <= 250) {
-      return 75;
-    }
-    if (average <= 300) {
-      return 50;
-    }
-    if (average <= 360) {
-      return 25;
-    }
-    return 10;
-  }
+  int? get _medianMs => _medianLatency(_times);
 
   _ReactionModeSpec _modeSpec(AppI18n i18n, _ReactionMode mode) {
     return switch (mode) {
       _ReactionMode.release => _ReactionModeSpec(
-        label: i18n.t('platform.linux.cmakelists.txt.release_82546b'),
+        label: i18n.t('toolbox.human.reaction.release'),
         description: i18n.t(
           'inline.ui.pages.toolbox_human_tests_reaction.hold_wait_for_green_then_release_dfd6b7',
         ),
@@ -683,7 +695,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
               ),
       _ReactionPhase.ready =>
         _mode == _ReactionMode.release
-            ? i18n.t('platform.linux.cmakelists.txt.release_82546b')
+            ? i18n.t('toolbox.human.reaction.release')
             : _mode == _ReactionMode.direction
             ? i18n.t(
                 'inline.ui.pages.toolbox_human_tests_reaction.slide_direction_e5eb80',
@@ -725,9 +737,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
             )
           : ms <= 260
           ? i18n.t('inline.ui.pages.toolbox_human_tests_reaction.sharp_d18182')
-          : i18n.t(
-              'inline.ui.pages.toolbox_human_tests_auditory_lab.saved_147d6b',
-            );
+          : i18n.t('toolbox.human.reaction.hit');
       return '$rank · ${_formatMilliseconds(ms)}';
     }
     if (latest.falseStart) {
@@ -777,94 +787,113 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
     final accuracy = _attempts.isEmpty
         ? null
         : (_successCount / _attempts.length * 100).round();
-    final beat = _beatPercentile();
+    final median = _medianMs;
+    final focused = _HumanStageScope.focusedOf(context);
+    final size = MediaQuery.sizeOf(context);
+    final across =
+        focused &&
+        size.width >= 600 &&
+        size.height < 500 &&
+        _mode != _ReactionMode.release;
+    final metrics = _HumanMetricWrap(
+      metrics: <(String, String)>[
+        (i18n.t('rounds'), '${_attempts.length}/$_roundTarget'),
+        (
+          i18n.t('inline.ui.pages.toolbox_human_tests_reaction.average_68111e'),
+          _averageMs == null ? '-' : _formatMilliseconds(_averageMs!),
+        ),
+        (
+          i18n.t('toolbox.breathing.best'),
+          _bestMs == null ? '-' : _formatMilliseconds(_bestMs!),
+        ),
+        (
+          i18n.t('inline.ui.pages.practice_review_page.accuracy_8cf5a1'),
+          accuracy == null ? '-' : '$accuracy%',
+        ),
+        (
+          i18n.t('inline.ui.pages.toolbox_human_tests_reaction.streak_78b2bd'),
+          '$_streak',
+        ),
+        (
+          i18n.t('toolbox.human.report.median'),
+          median == null ? '-' : _formatMilliseconds(median),
+        ),
+      ],
+    );
+    final controls = switch (_mode) {
+      _ReactionMode.direction => _buildDirectionControls(context, i18n),
+      _ReactionMode.colorMatch => _buildColorControls(context, i18n),
+      _ReactionMode.release => _resetButton(i18n),
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        _HumanMetricWrap(
-          metrics: <(String, String)>[
-            (i18n.t('rounds'), '${_attempts.length}/$_roundTarget'),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.average_68111e',
+        if (!across) ...[metrics, const SizedBox(height: 10)],
+        if (across)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    _buildStage(context, i18n),
+                    const SizedBox(height: 8),
+                    metrics,
+                  ],
+                ),
               ),
-              _averageMs == null ? '-' : _formatMilliseconds(_averageMs!),
-            ),
-            (
-              i18n.t('toolbox.breathing.best'),
-              _bestMs == null ? '-' : _formatMilliseconds(_bestMs!),
-            ),
-            (
-              i18n.t('inline.ui.pages.practice_review_page.accuracy_8cf5a1'),
-              accuracy == null ? '-' : '$accuracy%',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.streak_78b2bd',
-              ),
-              '$_streak',
-            ),
-            (
-              i18n.t('toolbox.sound.focus.stageBeatLabel'),
-              beat == null ? '-' : '$beat%',
-            ),
-          ],
-        ),
+              const SizedBox(width: 10),
+              Expanded(child: controls),
+            ],
+          )
+        else ...[
+          _buildStage(context, i18n),
+          const SizedBox(height: 10),
+          controls,
+        ],
         const SizedBox(height: 12),
-        _buildModes(context, i18n),
-        const SizedBox(height: 12),
-        _buildSettings(context, i18n),
-        const SizedBox(height: 12),
-        _buildStage(context, i18n),
-        const SizedBox(height: 12),
-        if (_mode == _ReactionMode.direction)
-          _buildDirectionControls(context, i18n)
-        else if (_mode == _ReactionMode.colorMatch)
-          _buildColorControls(context, i18n)
-        else
-          _buildPrimaryControls(context, i18n),
-        const SizedBox(height: 12),
+        if (_phase == _ReactionPhase.done)
+          OutlinedButton.icon(
+            onPressed: _showCompletionReport,
+            icon: const Icon(Icons.assessment_outlined),
+            label: Text(i18n.t('toolbox.sleep.assist.reportCard')),
+          ),
+        if (!focused) ...[
+          _buildSettings(context, i18n),
+          const SizedBox(height: 12),
+        ],
         _buildTrail(context, i18n),
       ],
     );
   }
 
   Widget _buildModes(BuildContext context, AppI18n i18n) {
-    return _HumanPanel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            i18n.t('toolbox.sound.soothing.modes_button_label'),
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
-          ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: _ReactionMode.values
-                .map((mode) {
-                  final spec = _modeSpec(i18n, mode);
-                  return ChoiceChip(
-                    selected: _mode == mode,
-                    avatar: Icon(spec.icon, size: 18),
-                    label: Text(spec.label),
-                    onSelected: (_) => _setMode(mode),
-                  );
-                })
-                .toList(growable: false),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            _modeSpec(i18n, _mode).description,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(height: 1.35),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          i18n.t('toolbox.sound.soothing.modes_button_label'),
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _ReactionMode.values
+              .map((mode) {
+                final spec = _modeSpec(i18n, mode);
+                return ChoiceChip(
+                  selected: _mode == mode,
+                  avatar: _mode == mode ? null : Icon(spec.icon, size: 18),
+                  label: Text(spec.label),
+                  onSelected: (_) => _setMode(mode),
+                );
+              })
+              .toList(growable: false),
+        ),
+      ],
     );
   }
 
@@ -872,13 +901,20 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
     final theme = Theme.of(context);
     final stageColor = _stageColor(context);
     final foreground = _foregroundFor(stageColor);
-    final stage = AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      curve: Curves.easeOutCubic,
-      height: 260,
+    final focused = _HumanStageScope.focusedOf(context);
+    final short = focused && MediaQuery.sizeOf(context).height < 500;
+    // Show the cue immediately. A color transition would run into reaction time.
+    final stage = Container(
+      constraints: BoxConstraints(
+        minHeight: short
+            ? 148
+            : focused && _mode == _ReactionMode.release
+            ? (MediaQuery.sizeOf(context).height * .5).clamp(210.0, 470.0)
+            : 190,
+      ),
       width: double.infinity,
       alignment: Alignment.center,
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(short ? 10 : 16),
       decoration: BoxDecoration(
         color: stageColor,
         borderRadius: BorderRadius.circular(24),
@@ -891,8 +927,8 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
               _mode == _ReactionMode.colorMatch &&
               _colorTarget != null) ...<Widget>[
             Container(
-              width: 74,
-              height: 74,
+              width: short ? 48 : 74,
+              height: short ? 48 : 74,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: _colorTarget!.color,
@@ -907,20 +943,23 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
           Text(
             _stageText(i18n),
             textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              color: foreground,
-              fontWeight: FontWeight.w900,
-            ),
+            style:
+                (short
+                        ? theme.textTheme.titleLarge
+                        : theme.textTheme.headlineMedium)
+                    ?.copyWith(color: foreground, fontWeight: FontWeight.w900),
           ),
-          const SizedBox(height: 10),
-          Text(
-            _stageHint(i18n),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: foreground.withValues(alpha: 0.86),
-              height: 1.35,
+          if (!short) ...[
+            const SizedBox(height: 10),
+            Text(
+              _stageHint(i18n),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: foreground.withValues(alpha: 0.86),
+                height: 1.35,
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -930,15 +969,28 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
         child: stage,
       );
     }
-    return GestureDetector(
-      key: const ValueKey<String>('reaction_stage'),
-      onTapDown: (_) => _handleStageDown(),
-      onTapUp: (_) => _handleStageUp(),
-      onTapCancel: () {
-        if (_mode == _ReactionMode.release) {
+    if (_mode == _ReactionMode.release) {
+      return _HumanPointerDragBoundary(
+        key: const ValueKey('reaction_stage'),
+        onPointerDown: (event) {
+          if (_holdPointer != null) return;
+          _holdPointer = event.pointer;
+          _handleStageDown();
+        },
+        onPointerUp: (event) {
+          if (event.pointer != _holdPointer) return;
+          _holdPointer = null;
           _handleRelease();
-        }
-      },
+        },
+        onPointerCancel: (event) {
+          if (event.pointer == _holdPointer) _cancelCurrentSignal();
+        },
+        child: stage,
+      );
+    }
+    return GestureDetector(
+      key: const ValueKey('reaction_stage'),
+      onTap: _handleStageTap,
       child: stage,
     );
   }
@@ -954,73 +1006,40 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
     );
   }
 
-  Widget _buildPrimaryControls(BuildContext context, AppI18n i18n) {
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: _HumanActionButton(
-            label: _primaryActionLabel(i18n),
-            icon: _phase == _ReactionPhase.done
-                ? Icons.restart_alt_rounded
-                : Icons.play_arrow_rounded,
-            onPressed: _mode == _ReactionMode.release
-                ? null
-                : () => _handleStageTap(),
-          ),
-        ),
-        const SizedBox(width: 10),
-        OutlinedButton.icon(
-          onPressed: _reset,
-          icon: const Icon(Icons.restart_alt_rounded),
-          label: Text(i18n.t('appearanceReset')),
-          style: OutlinedButton.styleFrom(minimumSize: const Size(104, 48)),
-        ),
-      ],
-    );
-  }
-
-  String _primaryActionLabel(AppI18n i18n) {
-    if (_mode == _ReactionMode.release) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.hold_the_stage_b10f50',
-      );
-    }
-    if (_phase == _ReactionPhase.done) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.restart_set_e97c28',
-      );
-    }
-    return _phase == _ReactionPhase.waiting
-        ? i18n.t(
-            'inline.ui.pages.toolbox_human_tests_reaction.false_start_5a5bbc',
-          )
-        : i18n.t(
-            'inline.ui.pages.toolbox_human_tests_reaction.start_next_818f58',
-          );
-  }
+  Widget _resetButton(AppI18n i18n) => OutlinedButton.icon(
+    onPressed: _reset,
+    icon: const Icon(Icons.restart_alt_rounded),
+    label: Text(i18n.t('appearanceReset')),
+    style: OutlinedButton.styleFrom(minimumSize: const Size(104, 48)),
+  );
 
   Widget _buildDirectionControls(BuildContext context, AppI18n i18n) {
     final theme = Theme.of(context);
     return _HumanPanel(
+      padding: _HumanStageScope.focusedOf(context)
+          ? const EdgeInsets.all(8)
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            i18n.t(
-              'inline.ui.pages.toolbox_human_tests_reaction.direction_d_pad_41b017',
+          if (!_HumanStageScope.focusedOf(context)) ...[
+            Text(
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_reaction.direction_d_pad_41b017',
+              ),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+              ),
             ),
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w900,
+            const SizedBox(height: 6),
+            Text(
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_reaction.hold_the_center_then_slide_up_down_left_or_right_after_t_e149c7',
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(height: 1.35),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            i18n.t(
-              'inline.ui.pages.toolbox_human_tests_reaction.hold_the_center_then_slide_up_down_left_or_right_after_t_e149c7',
-            ),
-            style: theme.textTheme.bodySmall?.copyWith(height: 1.35),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
+          ],
           Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
@@ -1041,12 +1060,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
             ],
           ),
           const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: _reset,
-            icon: const Icon(Icons.restart_alt_rounded),
-            label: Text(i18n.t('appearanceReset')),
-            style: OutlinedButton.styleFrom(minimumSize: const Size(104, 48)),
-          ),
+          _resetButton(i18n),
         ],
       ),
     );
@@ -1054,12 +1068,14 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
 
   Widget _buildDirectionButton(_ReactionDirection direction) {
     return SizedBox(
-      width: 68,
-      height: 56,
+      width: 56,
+      height: 50,
       child: FilledButton(
         onPressed: () => _handleDirectionTap(direction),
+        style: FilledButton.styleFrom(padding: EdgeInsets.zero),
         child: Text(
           _directionGlyph(direction),
+          textScaler: TextScaler.noScaling,
           style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
         ),
       ),
@@ -1073,7 +1089,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
       key: const ValueKey<String>('reaction_direction_center'),
       child: Container(
         width: 92,
-        height: 72,
+        constraints: const BoxConstraints(minHeight: 72),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
@@ -1112,25 +1128,30 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
   Widget _buildColorControls(BuildContext context, AppI18n i18n) {
     final theme = Theme.of(context);
     return _HumanPanel(
+      padding: _HumanStageScope.focusedOf(context)
+          ? const EdgeInsets.all(8)
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            i18n.t(
-              'inline.ui.pages.toolbox_human_tests_reaction.color_buttons_f9c0d5',
+          if (!_HumanStageScope.focusedOf(context)) ...[
+            Text(
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_reaction.color_buttons_f9c0d5',
+              ),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+              ),
             ),
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w900,
+            const SizedBox(height: 6),
+            Text(
+              i18n.t(
+                'inline.ui.pages.toolbox_human_tests_reaction.tap_any_color_to_start_then_tap_the_matching_color_after_ae99c4',
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(height: 1.35),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            i18n.t(
-              'inline.ui.pages.toolbox_human_tests_reaction.tap_any_color_to_start_then_tap_the_matching_color_after_ae99c4',
-            ),
-            style: theme.textTheme.bodySmall?.copyWith(height: 1.35),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
+          ],
           Wrap(
             spacing: 10,
             runSpacing: 10,
@@ -1140,12 +1161,7 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
                 .toList(growable: false),
           ),
           const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: _reset,
-            icon: const Icon(Icons.restart_alt_rounded),
-            label: Text(i18n.t('appearanceReset')),
-            style: OutlinedButton.styleFrom(minimumSize: const Size(104, 48)),
-          ),
+          _resetButton(i18n),
         ],
       ),
     );
@@ -1154,15 +1170,16 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
   Widget _buildColorButton(AppI18n i18n, _ReactionColorTarget target) {
     return SizedBox(
       width: 116,
-      height: 52,
       child: FilledButton(
         onPressed: () => _handleColorTap(target),
         style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           backgroundColor: target.color,
           foregroundColor: _foregroundFor(target.color),
           textStyle: const TextStyle(fontWeight: FontWeight.w900),
         ),
-        child: Text(target.label(i18n)),
+        child: Text(target.label(i18n), textAlign: TextAlign.center),
       ),
     );
   }
@@ -1178,6 +1195,8 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          _buildModes(context, i18n),
+          const SizedBox(height: 14),
           Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_cognition.round_count_058a83',
@@ -1296,226 +1315,6 @@ class _ReactionTestCardState extends State<_ReactionTestCard> {
             ),
         ],
       ),
-    );
-  }
-
-  String _attemptLabel(AppI18n i18n, _ReactionAttempt attempt) {
-    if (attempt.success && attempt.milliseconds != null) {
-      return _formatMilliseconds(attempt.milliseconds!);
-    }
-    if (attempt.falseStart) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.early_0766fc',
-      );
-    }
-    if (attempt.wrongDirection) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.wrong_2a4363',
-      );
-    }
-    if (attempt.wrongColor) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.wrong_color_2430f5',
-      );
-    }
-    return i18n.t('inline.ui.pages.toolbox_human_tests_bimanual.miss_7876fa');
-  }
-}
-
-class _ReactionCompletionReportDialog extends StatelessWidget {
-  const _ReactionCompletionReportDialog({
-    required this.attempts,
-    required this.roundTarget,
-    required this.successCount,
-    required this.falseStarts,
-    required this.wrongDirections,
-    required this.wrongColors,
-    required this.accuracy,
-    required this.averageMs,
-    required this.bestMs,
-    required this.beatPercentile,
-    required this.modeLabel,
-    required this.paceLabel,
-    required this.streak,
-    required this.accent,
-  });
-
-  final List<_ReactionAttempt> attempts;
-  final int roundTarget;
-  final int successCount;
-  final int falseStarts;
-  final int wrongDirections;
-  final int wrongColors;
-  final double? accuracy;
-  final int? averageMs;
-  final int? bestMs;
-  final int? beatPercentile;
-  final String modeLabel;
-  final String paceLabel;
-  final int streak;
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final accuracyText = accuracy == null
-        ? '-'
-        : '${(accuracy! * 100).round()}%';
-    final averageText = averageMs == null
-        ? '-'
-        : _formatMilliseconds(averageMs!);
-    final bestText = bestMs == null ? '-' : _formatMilliseconds(bestMs!);
-    final beatText = beatPercentile == null ? '-' : '$beatPercentile%';
-    final analysis = _analysisText(i18n);
-    return _HumanReportDialogFrame(
-      title: Text(
-        i18n.t(
-          'inline.ui.pages.toolbox_human_tests_reaction.reaction_test_report_57a5c4',
-        ),
-      ),
-      accent: accent,
-      children: <Widget>[
-        _HumanMetricWrap(
-          metrics: <(String, String)>[
-            (i18n.t('toolbox.sound.piano.mode'), modeLabel),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_cognition.pace_194760',
-              ),
-              paceLabel,
-            ),
-            (i18n.t('rounds'), '$successCount/$roundTarget'),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.successes_93fe69',
-              ),
-              '$successCount',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_auditory.false_starts_9a365d',
-              ),
-              '$falseStarts',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.wrong_direction_e67d8e',
-              ),
-              '$wrongDirections',
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.wrong_color_2430f5',
-              ),
-              '$wrongColors',
-            ),
-            (
-              i18n.t('inline.ui.pages.practice_review_page.accuracy_8cf5a1'),
-              accuracyText,
-            ),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.average_68111e',
-              ),
-              averageText,
-            ),
-            (i18n.t('toolbox.breathing.best'), bestText),
-            (i18n.t('toolbox.sound.focus.stageBeatLabel'), beatText),
-            (
-              i18n.t(
-                'inline.ui.pages.toolbox_human_tests_reaction.streak_78b2bd',
-              ),
-              '$streak',
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        _HumanPanel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_memory.analysis_b0b53c',
-                ),
-                style: Theme.of(
-                  context,
-                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                analysis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(height: 1.35),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        _HumanPanel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_reaction.set_trail_69ed01',
-                ),
-                style: Theme.of(
-                  context,
-                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: attempts
-                    .map(
-                      (attempt) => Chip(
-                        label: Text(_attemptLabel(i18n, attempt)),
-                        avatar: Icon(
-                          attempt.success
-                              ? Icons.check_circle_rounded
-                              : Icons.close_rounded,
-                          size: 18,
-                          color: attempt.success
-                              ? accent
-                              : Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                    )
-                    .toList(growable: false),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  String _analysisText(AppI18n i18n) {
-    if (falseStarts > 0 && falseStarts >= wrongDirections + wrongColors) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.false_starts_are_the_main_issue_stabilize_timing_before_51253a',
-      );
-    }
-    if (accuracy != null && accuracy! < 0.7) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.accuracy_is_still_low_make_the_action_clean_first_then_r_d55829',
-      );
-    }
-    if ((averageMs ?? 9999) <= 240 && (accuracy ?? 0) >= 0.85) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.the_rhythm_is_steady_move_to_a_faster_pace_to_keep_trimm_8e6ccc',
-      );
-    }
-    if (wrongDirections > 0 || wrongColors > 0) {
-      return i18n.t(
-        'inline.ui.pages.toolbox_human_tests_reaction.most_misses_come_from_direction_or_color_choice_practice_b14c70',
-      );
-    }
-    return i18n.t(
-      'inline.ui.pages.toolbox_human_tests_reaction.overall_performance_is_steady_keep_the_current_mode_and_c9f13c',
     );
   }
 

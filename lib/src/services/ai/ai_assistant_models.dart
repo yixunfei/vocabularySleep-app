@@ -21,6 +21,11 @@ enum AiCapability {
   /// 会话/阶段学习总结。
   summarizeSession,
 
+  /// Generate a structured passage from explicitly selected senses.
+  reading,
+  wordUsage,
+  sentenceReview,
+
   /// 用户主动发起的自由问答。
   freeChat,
 }
@@ -61,6 +66,9 @@ enum AiAssistantErrorKind {
 
   /// 响应无法解析。
   invalidResponse,
+
+  /// 用户确认后，在线连接配置发生变更。
+  connectionChanged,
 }
 
 class AiAssistantException implements Exception {
@@ -122,6 +130,8 @@ class AiAssistantRequest {
     required this.prompt,
     this.context = const AiAssistantContext(),
     this.maxTokens,
+    this.responseByteLimit,
+    this.acceptsResponse,
   });
 
   final AiCapability capability;
@@ -133,6 +143,8 @@ class AiAssistantRequest {
 
   /// provider 侧的生成长度上限（可选）。
   final int? maxTokens;
+  final int? responseByteLimit;
+  final bool Function(String)? acceptsResponse;
 
   /// 缓存键：能力 + prompt 摘要 + 上下文摘要 + 隐私级别。
   String cacheKey() {

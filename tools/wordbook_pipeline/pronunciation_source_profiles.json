@@ -1,0 +1,184 @@
+{
+  "profiles": [
+    {
+      "path": "3.四级/考虫四级单词的减法.xlsx",
+      "git_blob_sha1": "541370ceb7973e5de9cfef88b7358d65d5592205",
+      "sha256": "6be94b64b0d80f4f7efd3dda947f0e99edbb7d47a1653833baa079a5d5a4a64a",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "6be94b64b0d80f4f7efd3dda947f0e99edbb7d47a1653833baa079a5d5a4a64a",
+        "groups": 1,
+        "rows": 2,
+        "group_sha256": "36ced06babb38a7741cbc7760eac0daa7cec35a623f4e1cf6a0c70b27feaf6b1"
+      }
+    },
+    {
+      "path": "3.大学英语/大学英语精读4（第三版）.xlsx",
+      "git_blob_sha1": "5e344dfba7cbde2477561f4a7008212a5487199f",
+      "sha256": "ba4ea0f0cda43c447bcf9dcbe2f7c936225a7a99d516e5c577057231b551ed56",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "ba4ea0f0cda43c447bcf9dcbe2f7c936225a7a99d516e5c577057231b551ed56",
+        "groups": 1,
+        "rows": 2,
+        "group_sha256": "549ec030122c8d8d05d6f92145ba3119dbd14b89094b6dba59ef8d2277299f50"
+      }
+    },
+    {
+      "path": "5.考研/2013考研词汇正序版.xlsx",
+      "git_blob_sha1": "9e7d8350b820fc905c1ad2d03a27c970242f5f8b",
+      "sha256": "c5ce7851b71427f8431225eff05ed5ef7bcb34e518cff716fdbcec568d6a4c73",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "c5ce7851b71427f8431225eff05ed5ef7bcb34e518cff716fdbcec568d6a4c73",
+        "groups": 43,
+        "rows": 86,
+        "group_sha256": "8ad9f4176ecd9fe8570e10e58499726c2a79d03a970ca17dedc21ffa0ac3e03e"
+      }
+    },
+    {
+      "path": "5.考研/2019老蒋8天搞定英二真题词汇.xlsx",
+      "git_blob_sha1": "ebed418e8f9ee2648fc8058b8b3ac93982bf3d10",
+      "sha256": "fd223505f5ca2f69a2f092d1fcf9725cf6fc822d5c5f76a973d853fb2e678bc1",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "fd223505f5ca2f69a2f092d1fcf9725cf6fc822d5c5f76a973d853fb2e678bc1",
+        "groups": 3,
+        "rows": 13,
+        "group_sha256": "532f594cb77376f999bf7500e7ad88ffc4d7f7216471e70d739002e0c851f010"
+      }
+    },
+    {
+      "path": "5.考研/2020华研考研英语一念念不忘基础本.xlsx",
+      "git_blob_sha1": "800c12ba67f85fb565596cf8a6eb4ea3d93d2943",
+      "sha256": "f945130063da9c16eef6e2360d20e8cad1ac7ff88b5101494a359eb192e6d0e0",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "f945130063da9c16eef6e2360d20e8cad1ac7ff88b5101494a359eb192e6d0e0",
+        "groups": 1,
+        "rows": 2,
+        "group_sha256": "0d0c1209a9ab47d61c488502fba0aced2c8253639e6d4649160eb00da1110961"
+      }
+    },
+    {
+      "path": "5.考研/2022考研英语（二）老蒋讲词汇.xlsx",
+      "git_blob_sha1": "cc3603c6862902c579403e423ba01d03208af795",
+      "sha256": "48c1a7ce32979ccadfa1c0d37aa3a5e83e0f9fb02181e582b86e465430b2bee7",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "48c1a7ce32979ccadfa1c0d37aa3a5e83e0f9fb02181e582b86e465430b2bee7",
+        "groups": 6,
+        "rows": 12,
+        "group_sha256": "133e1b3a83b7cc0947b9910665a2800fd07aeaf6be08288ecda9038702c97570"
+      }
+    },
+    {
+      "path": "5.考研/2022考研词汇闪过.xlsx",
+      "git_blob_sha1": "356e3f5c6979009dce248d810f6a93413b79a0b4",
+      "sha256": "1d3a9549ae5852b0020a343e5e8315ebfa81f1fb3d7f1a7750e04169ebb2fe46",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "1d3a9549ae5852b0020a343e5e8315ebfa81f1fb3d7f1a7750e04169ebb2fe46",
+        "groups": 1,
+        "rows": 2,
+        "group_sha256": "c609982e18da0670c29653f525798b69c552291d7a05e176edbfef7cca242ea0"
+      }
+    },
+    {
+      "path": "5.考研/2023你还在“背”单词吗？.xlsx",
+      "git_blob_sha1": "eac3451d9043175a8a194f6475cc0c518d99e4cd",
+      "sha256": "c6949edc3c41af651be4ece129171b9f4b506db7bd1fa6a83a4c84c507a6ad40",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "c6949edc3c41af651be4ece129171b9f4b506db7bd1fa6a83a4c84c507a6ad40",
+        "groups": 234,
+        "rows": 469,
+        "group_sha256": "328831fe1e40f42c85490dbfefa41b61659e26636f030c26edc8bcdcbfd598f9"
+      }
+    },
+    {
+      "path": "7.托福/TOEFL词汇.xlsx",
+      "git_blob_sha1": "c98488a09c028f5f55a9f8935fd3dd96764b54bd",
+      "sha256": "58bd735960f562b5f5df420345ec0d9130c4263736e44b918a43f9fd02205416",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "58bd735960f562b5f5df420345ec0d9130c4263736e44b918a43f9fd02205416",
+        "groups": 297,
+        "rows": 629,
+        "group_sha256": "a7a30f049acb7dc1399c0bf523dbc4bc8a8cb64b323dfc467e4b5e8b285569bb"
+      }
+    },
+    {
+      "path": "7.雅思/IELTS词汇词以类记.xlsx",
+      "git_blob_sha1": "f5134f7541ccba9728398dff422722d6ba09cfa0",
+      "sha256": "73b260a9d4d6b4c0fe3ee9018914faff49aeaf0d91f6ac70fbf177f56845b439",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "73b260a9d4d6b4c0fe3ee9018914faff49aeaf0d91f6ac70fbf177f56845b439",
+        "groups": 172,
+        "rows": 365,
+        "group_sha256": "20ed39950dd0a5105bb88a88342fb8f6cd6c9b809d080ac08b8edffe2948ec74"
+      }
+    },
+    {
+      "path": "7.雅思/雅思真词汇（第6版）.xlsx",
+      "git_blob_sha1": "07148405e28c4180d0f520489c49eea0a107fee3",
+      "sha256": "746e828655c1cee792702c222f7185c48d9ddd17610ddb8719c91f333bf5d057",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "746e828655c1cee792702c222f7185c48d9ddd17610ddb8719c91f333bf5d057",
+        "groups": 3,
+        "rows": 6,
+        "group_sha256": "b304219de7337684a2521d4959f9c388e928ea7d3e270ce6c54c093e8a3bc848"
+      }
+    },
+    {
+      "path": "8.新概念英语/新概念英语第三册（新版）.xlsx",
+      "git_blob_sha1": "86b5f5644d990e3bdd9b49f864b6bb3e923b78ec",
+      "sha256": "aed760e47832a93e9d064af0774f2fabbafe6711c95397bdcd1ab0788a7603af",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "aed760e47832a93e9d064af0774f2fabbafe6711c95397bdcd1ab0788a7603af",
+        "groups": 1,
+        "rows": 2,
+        "group_sha256": "f466bea638a09c890280c1181184d47594c77613294ce9eedbbb893fdcfec2d7"
+      }
+    },
+    {
+      "path": "9.其他（更多）/GRE高频真词表便携版.xlsx",
+      "git_blob_sha1": "4a1932f21fdca1a479a5fa612df062f581157bb1",
+      "sha256": "ba37f1d60d137c24058b9e6ed5b315c8574f365bed60a19f9fe2d15a3462e16e",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "ba37f1d60d137c24058b9e6ed5b315c8574f365bed60a19f9fe2d15a3462e16e",
+        "groups": 5,
+        "rows": 23,
+        "group_sha256": "add9b2bf1ea0d6e6663df5f2066e5c2f4907a23fa1a0bd2641faee7048a65655"
+      }
+    },
+    {
+      "path": "9.其他（更多）/单词密码：英语单词应该这样背.xlsx",
+      "git_blob_sha1": "3f9e7a1f957f6af744253211b5d1983247f1cebe",
+      "sha256": "273012ebc66c7d56e034bb6c02975cd8d09d8e605e1acdfceaa71ff082e14cad",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "273012ebc66c7d56e034bb6c02975cd8d09d8e605e1acdfceaa71ff082e14cad",
+        "groups": 12,
+        "rows": 24,
+        "group_sha256": "a0994b07b721265be8aa6b32610256436dba0708dcb9d0376cc9b4698917f02f"
+      }
+    },
+    {
+      "path": "9.其他（更多）/英语词汇速记大全1：词根词缀记忆法.xlsx",
+      "git_blob_sha1": "d740a8bb43ffab47ed4b35aed81bb5727ef12404",
+      "sha256": "2505afcf3371db26be8a5ff24b8af023822ef42080d5ca1a0babcf19bfe32e6b",
+      "review_status": "pronunciation_groups_reviewed",
+      "pronunciation_profile": {
+        "sha256": "2505afcf3371db26be8a5ff24b8af023822ef42080d5ca1a0babcf19bfe32e6b",
+        "groups": 98,
+        "rows": 203,
+        "group_sha256": "0aef295af1d127cd8bd4ba6e00cfba67bdd34c83dd363406686c8d242c7f59ef"
+      }
+    }
+  ]
+}

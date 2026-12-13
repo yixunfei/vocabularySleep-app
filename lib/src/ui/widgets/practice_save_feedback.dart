@@ -7,10 +7,12 @@ class PracticeSaveFeedback extends StatelessWidget {
     required this.i18n,
     required this.saving,
     required this.onRetry,
+    this.preparingNext = false,
   });
   final AppI18n i18n;
   final bool saving;
   final VoidCallback onRetry;
+  final bool preparingNext;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -35,7 +37,9 @@ class PracticeSaveFeedback extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      saving
+                      preparingNext
+                          ? i18n.t('practice.session.prepare.loading')
+                          : saving
                           ? i18n.t('practice.session.save.saving')
                           : i18n.t('practice.session.save.failed'),
                     ),

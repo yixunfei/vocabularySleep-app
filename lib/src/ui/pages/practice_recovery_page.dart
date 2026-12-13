@@ -83,13 +83,21 @@ class _PracticeRecoveryPageState extends ConsumerState<PracticeRecoveryPage> {
     if (!state.isModuleEnabled(ModuleIds.practice)) return;
     setState(() => _working = true);
     try {
-      final saved = await state.readPracticeRecovery(id);
+      final pinned = _rows.any(
+        (row) =>
+            row['session_id'] == id &&
+            row['recoverability'] == 'pinned_content',
+      );
+      final page = pinned
+          ? PracticeSessionPage.pinned(
+              await state.readPinnedPracticeRecovery(id),
+            )
+          : PracticeSessionPage.recovered(await state.readPracticeRecovery(id));
       if (!mounted ||
           state.isDisposed ||
           !state.isModuleEnabled(ModuleIds.practice)) {
         return;
       }
-      final page = PracticeSessionPage.recovered(saved);
       await pushModuleRoute<void>(
         context,
         state: state,

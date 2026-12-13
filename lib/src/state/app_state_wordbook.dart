@@ -21,6 +21,11 @@ extension _AppStateWordbook on AppState {
     _searchMode = mode;
     _invalidateVisibleWordsCache();
     _currentWordCacheValid = false;
+    if (_lexiconUpdateActive) {
+      _wordbookSearchStore.cancel();
+      _notifyStateChanged();
+      return;
+    }
     if (_shouldSearchWordbookInBackground) {
       await _searchSelectedWordbookInBackground();
       return;
@@ -155,11 +160,24 @@ extension _AppStateWordbook on AppState {
     Wordbook? wordbook, {
     String? focusWord,
     int? focusWordId,
+    bool forceLoad = false,
   }) async {
     if (wordbook == null || _disposed) return;
     final loadGeneration = ++_wordbookLoadGeneration;
     _wordbookSearchStore.cancel();
     _currentWordCacheValid = false;
+    if (_lexiconUpdateActive) {
+      _selectedWordbook = wordbook;
+      _lexiconUpdateFocus = (
+        wordbook.id,
+        focusWordId,
+        forceLoad || focusWordId != null,
+      );
+      _clearSelectedWordbookWords();
+      _currentWordIndex = 0;
+      _notifyStateChanged();
+      return;
+    }
     if (_wordbookLoadBusyGeneration != null) {
       _wordbookLoadBusyGeneration = null;
       _wordbookLoadStore.finish();
@@ -268,6 +286,7 @@ extension _AppStateWordbook on AppState {
       }
     }
     final shouldDeferLargeWordbookLoad =
+        !forceLoad &&
         _shouldUseLiteWordQueries(wordbook) &&
         focusWordId == null &&
         (normalizedFocusWord ?? '').isEmpty &&
@@ -373,6 +392,10 @@ extension _AppStateWordbook on AppState {
     }
     _ensureCurrentWordInScope();
     resetTestModeProgress();
+    if (_wordbookRepository is RevisionedWordDetails) {
+      await _primeCurrentWordDetails();
+      if (_disposed || loadGeneration != _wordbookLoadGeneration) return;
+    }
     _notifyStateChanged();
     if (previousSelection?.id != wordbook.id) {
       await _syncPlaybackToSelectedWordbook(wordbook);
@@ -381,9 +404,11 @@ extension _AppStateWordbook on AppState {
 
   void _selectWordIndexImpl(int index) {
     if (index < 0 || index >= _words.length) return;
+    _wordSelectionGeneration++;
     _currentWordIndex = index;
     resetTestModeProgress();
     _notifyStateChanged();
+    unawaited(_primeCurrentWordDetails());
   }
 
   int _indexOfExactWordText(List<WordEntry> entries, String word) {
@@ -405,16 +430,44 @@ extension _AppStateWordbook on AppState {
   }
 
   void _selectWordByTextImpl(String word) {
+    _wordSelectionGeneration++;
     final index = _indexOfExactWordText(_words, word);
     if (index >= 0) {
       _currentWordIndex = index;
       resetTestModeProgress();
       _notifyStateChanged();
+      unawaited(_primeCurrentWordDetails());
     }
   }
 
   Future<void> _selectWordEntryImpl(WordEntry entry) async {
-    final resolved = _hydrateWordEntryIfNeeded(entry);
+    if (_lexiconUpdateActive) {
+      _lexiconUpdateFocus = (
+        _selectedWordbook?.id ?? entry.wordbookId,
+        entry.id,
+        true,
+      );
+      return;
+    }
+    final generation = ++_wordSelectionGeneration;
+    final bookGeneration = _wordbookLoadGeneration;
+    final WordEntry resolved;
+    try {
+      final details = _hydrateWordEntryIfNeeded(entry);
+      resolved = details is Future<WordEntry> ? await details : details;
+    } catch (_) {
+      if (_disposed ||
+          generation != _wordSelectionGeneration ||
+          bookGeneration != _wordbookLoadGeneration) {
+        return;
+      }
+      rethrow;
+    }
+    if (_disposed ||
+        generation != _wordSelectionGeneration ||
+        bookGeneration != _wordbookLoadGeneration) {
+      return;
+    }
     _setCurrentWordByEntry(resolved);
     resetTestModeProgress();
     _notifyStateChanged();

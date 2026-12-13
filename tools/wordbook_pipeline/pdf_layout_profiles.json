@@ -1,0 +1,212 @@
+{
+  "profiles": [
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story18-社畜辞职记（完整版）/Story18-社畜辞职记(词汇表）.pdf",
+      "sha256": "105b39e8cd0dee36b1e22a49ea16d105682b5fed6b54a6721a1373e86bc0b04a",
+      "git_blob_sha1": "bde34d19ac28f2f86779549510f76aedd479b72b",
+      "layout": "numbered_with_notes_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story21-留子图书馆搞笑记（完整版）/Story21-留子图书馆搞笑记(词汇表）.pdf",
+      "sha256": "e2c681f6573648a2f203c44271ac742926878050188bec5abd7c4515139732a0",
+      "git_blob_sha1": "df20c10c35f35f9289b695f6a85111ea44899558",
+      "layout": "numbered_with_notes_pipe",
+      "joins": {
+        "3": {
+          "line": 9,
+          "line_sha256": "2906b7fb12195207a337e036142dee83c688b232244887b20ea4125daaa70b65",
+          "next_sha256": "6b993754dd0d5f15f39fbd2bf7cb1cdfa7f26fc4251e032a8bec021a76916ca8"
+        }
+      }
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story37-留子实验记（完整版）/Story37-留子实验记（词汇表）【公众号：密知圈】.pdf",
+      "sha256": "20b13c9e5413bd4535c6b2a8c0d4dcd349de77e3f93883a40f6aed8af877711a",
+      "git_blob_sha1": "59d2c25b37b7c70bfcded4a6eec41a4f4374c09a",
+      "layout": "offset_baseline",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story40-留子究竟呆在哪个国家（完整版）/Story40-留子究竟呆在哪个国家（词汇表）【公众号：密知圈】.pdf",
+      "sha256": "f5b24eea458715ef7ea419d22b0b3dc86412b57fd62b7977d993a921d3be15f9",
+      "git_blob_sha1": "0a7db06e2640f9dee981ebbe566fea21890fac7b",
+      "layout": "offset_baseline",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story45-留子KTV误会记（完整版）/Story45-留子KTV误会记(词汇表）.pdf",
+      "sha256": "6eec3ced8801b1ec909c8baad8f5f4820ea94aef2322f7214ed7ad904b2f42ec",
+      "git_blob_sha1": "a81cfa9ecce9f776086bc4045254c8f1ebae2790",
+      "layout": "offset_baseline",
+      "joins": {
+        "3": {
+          "line": 1,
+          "split_at": 24,
+          "line_sha256": "b2d42bfb6c95a1aa1f8309b0d7b00bd7bb89ee44e5f7c6be50a2c05bf5eaa139",
+          "next_sha256": "1453cecd76386f57bf0a428e99bb57181df1d1c435bfffd34bb725c35f524b86"
+        }
+      }
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story71-留子社死名场面（完整版）/Story71-留学生之社死名场面（词汇表）.pdf",
+      "sha256": "a700dc2295169cf3af8e4337324d68e15cf05c2b336016e55c1d68c95ba40eef",
+      "git_blob_sha1": "9e3ab75ef7bf8b5b7c1b29dd7fb8b76c6d88482e",
+      "layout": "inline",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story74-留子的问路史（完整版）/Story74-留子的问路史（词汇表）【公众号：密知圈】.pdf",
+      "sha256": "89b1df3313c9eb07fcd9e44333cbf8488c559356b1f7054fe065fb49cdae663b",
+      "git_blob_sha1": "d193cf088e69c90cf8a1ef2af5800ff035cc8b41",
+      "layout": "inline",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story81-留子发疯实录(完整版）/Story81-留子发疯实录（词汇表）.pdf",
+      "sha256": "849549796967697ae8d8c5479ecdb3970976292c25c5abef35b15a736cc178ec",
+      "git_blob_sha1": "59edafbb413d9413a0964258bb8dd707ddefd6e3",
+      "layout": "inline",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story95-留子初到枫叶国是怎么样的（完整版）/Story95-留子初到枫叶国是怎么样的（词汇表）.pdf",
+      "sha256": "fabf1abfdb405d98654277e8163ff237178702ee67e19f9904d3d82707030aea",
+      "git_blob_sha1": "35bbe88b1c78603530f146ffdbb767df87f4356d",
+      "layout": "inline",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story10-留子与老师的搞笑事（完整版）/Story10-留子老师的搞笑事(词汇表）.pdf",
+      "sha256": "31d651d53ddb5052aa332e25ed1aacea02e4a84903ded3a129eb0a5004d5909a",
+      "git_blob_sha1": "f21b220e9d5590bf2eba8dcd8bf45054db9d31b0",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story11-留子与拉面的故事（完整版）/Story11-留子与拉面的故事(词汇表）.pdf",
+      "sha256": "a3915dc1219bb86c4e5ccf485cac8733f436c443e3333470b90b7a5e939ae471",
+      "git_blob_sha1": "1307d363b0371e8ad038a96058fb17f8c6b25210",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story12-留子与雅思考官的缘分（完整版）/Story12-留子与雅思考官的缘分(词汇表）.pdf",
+      "sha256": "d6789ec1420794bb81d9377360d6e337735a46a402f671f5a6347e8b563c8a82",
+      "git_blob_sha1": "8d134ca41785d2a04884f10263f0842c57978540",
+      "layout": "numbered_offset_pipe",
+      "joins": {
+        "4": {
+          "line": 11,
+          "line_sha256": "77809cebbb743581af88b91c3c45b0f87bcf769fbe4d7ea4fd3b7215eaf28dc7",
+          "next_sha256": "ac2162b0bc4d7b7b6a69744c9183cb6c127d11252a8dfdd4fb654fbf66848b67"
+        }
+      }
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story29-留子与臭豆腐的缘分（完整版）/Story29-留子与臭豆腐的缘分（词汇表）.pdf",
+      "sha256": "28a3c1d8b42e3bee34258ddb9a137bdaed7542dd8417872500f099d316c1b581",
+      "git_blob_sha1": "3bf873eec5f4a361ec0ed8d25c9da59275e5c479",
+      "layout": "numbered_inline_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story3-留子酒吧打工血泪史（完整版）/Story3-留子酒吧打工血泪史(词汇表）.pdf",
+      "sha256": "412b1f8f86486c3f91250d598c321a0840395029e8eb245d2e4c01ddc61d48eb",
+      "git_blob_sha1": "92fcfc358a0fa7d50ab2d2b689dea65a46fd2b9b",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story4-留子海关惊魂记（完整版）/Story4-留子海关惊魂记(词汇表）【公众号：密知圈】.pdf",
+      "sha256": "94da755b627aa4918c2dc85460bd8f47f51dc95aaca11f3cadabe5e1516dca19",
+      "git_blob_sha1": "bd6c051f6bdcb0b978573e1c292979b108615a48",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story5-留子社死名场面（完整版）/Story5-留美社死名场面（词汇表）.pdf",
+      "sha256": "c6c542f7ccdae19283f2ccbd35bc4521a8bba32ff628440f3a2500e4582e42fd",
+      "git_blob_sha1": "f6200ce594b7cab09d147c75c23eb67fba422227",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story50-留子上班记（完整版）/Story50-留子上班记(词汇表）.pdf",
+      "sha256": "c421b377bff5d2717f598696c1b435e35d4e0d645ed4587677d6fb2f3cb88613",
+      "git_blob_sha1": "644a0388e6b60c18297f32db81997b2d93ba5e92",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story52-国庆惊魂记（完整版）/Story52-国庆惊魂记（词汇表）.pdf",
+      "sha256": "59c1e0fa961970394d25ab303978e19ede74326e14286297237e0c2b5bfc3d90",
+      "git_blob_sha1": "67738bb0d61fb9f642658bcd9291f31ca84182db",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story53-前任的英语有多差？（完整版）/Story53-前任英语有多差？（词汇表）.pdf",
+      "sha256": "586aa3abfedf34b721829a5b8a6349f72261bc069eb083c1ba5d05200d7d50b3",
+      "git_blob_sha1": "34588508a38e082133ad5807becf85fd9af53521",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story7-留子买车记（完整版）/Story7-留子买车记(词汇表）.pdf",
+      "sha256": "bde753f555f9c10ae0d8aa486e124279d1fa520370b79bec568e1635f1ef47ea",
+      "git_blob_sha1": "825d14f104943f679cc14b2cad56fc8f3a1f2f29",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story78-当27岁“小学生”勇闯外企，全公司以为老板偷偷招了童工（完整版）/Story78-当27岁“小学生”勇闯外企，全公司以为老板偷偷招了童工（词汇表）.pdf",
+      "sha256": "9bdbb462b7298d8c02b231bb36553bf8e3a48c95cab1d378b8e137995f24d982",
+      "git_blob_sha1": "ca90f054791295b2b74a52d51224a5d3d599d1e9",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story8-留子入关风波（完整版）/Story8-留子入关风波（词汇表）.pdf",
+      "sha256": "703cff6d4852da9f8cd0de8c168d42407811d062d460f325b6a31cb7121c3b3f",
+      "git_blob_sha1": "8219e92baf0f12af5342884214f7f3720e438815",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story87-留子赶论文，deadline is deadline（完整版）/Story87-留子赶论文，deadline is deadline(词汇表）【公众号：密知圈】.pdf",
+      "sha256": "aee088715575750c16679b5094662f8d6986037e995e91f64597db8255807b05",
+      "git_blob_sha1": "b7a6dfc5b326a1ddff804749de385c3a0e2efcc8",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story9-留子与袋鼠的爱恨情仇（完整版）/Story9-留子与袋鼠的爱恨情仇(词汇表）.pdf",
+      "sha256": "50e1908bb33705b343b46e818e95e6c1a4503acef5b3dec8366781ecba4476fa",
+      "git_blob_sha1": "356ea67c907335ff9f8773c48f0852755f6c53f9",
+      "layout": "numbered_offset_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story91-当留子遇上中国历史（完整版）/Story91当留子遇上中国历史(词汇表）.pdf",
+      "sha256": "39e3607911f84d3a779369cba1742684cf98393afd74868be80006b073853957",
+      "git_blob_sha1": "ac838cc8db66428e5cea63616f7504c89bfcd1f6",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story94-从非洲到欧洲，一碗泡面引发的逃亡（完整版）/Story94-从非洲到欧洲，一碗泡面引发的逃亡(词汇表）.pdf",
+      "sha256": "e4d8e8b8edd612f39f44a43da778d23c9f3f51ec5896a0b7dc69c1cbe5b89a12",
+      "git_blob_sha1": "101e5529da6dd333091d600e0809731f6c373f2c",
+      "layout": "gloss_then_ipa_pipe",
+      "joins": {}
+    },
+    {
+      "path": "7.雅思/雅思9400词（词汇版、复习版、学习版、漫画版）/Story99-留子的血亏事件（完整版）/Story99-留子的血亏事件(词汇表）【公众号：密知圈】.pdf",
+      "sha256": "de2a787c8fb806b2dd91b1a0d6ae426004519e2200d4a020dd8e09860ea41e09",
+      "git_blob_sha1": "c92ac606ac327b4869a9d8578247693fab40e405",
+      "layout": "gloss_first_pipe",
+      "joins": {}
+    }
+  ]
+}

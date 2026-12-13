@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../models/word_entry.dart';
 import '../models/wordbook.dart';
 import '../models/wordbook_page_cursor.dart';
@@ -78,7 +80,7 @@ abstract class WordbookRepository {
 
   List<int> findWordIdsByExactText(int wordbookId, String word);
 
-  WordEntry? hydrateWordEntry(WordEntry entry);
+  FutureOr<WordEntry?> hydrateWordEntry(WordEntry entry);
 
   int countSearchWords(
     int wordbookId, {
@@ -184,6 +186,12 @@ abstract class WordbookRepository {
     required int targetWordbookId,
     required bool deleteSourceAfterMerge,
   });
+}
+
+/// Repositories whose details live outside summary rows expose a revision key.
+/// Null means this entry is handled by the ordinary native detail path.
+abstract interface class RevisionedWordDetails {
+  String? wordDetailsRevision(WordEntry entry);
 }
 
 class DatabaseWordbookRepository implements WordbookRepository {
@@ -382,7 +390,7 @@ class DatabaseWordbookRepository implements WordbookRepository {
       _database.findWordIdsByExactText(wordbookId, word);
 
   @override
-  WordEntry? hydrateWordEntry(WordEntry entry) {
+  FutureOr<WordEntry?> hydrateWordEntry(WordEntry entry) {
     return _database.hydrateWordEntry(entry);
   }
 

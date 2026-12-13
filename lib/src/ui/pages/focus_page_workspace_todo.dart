@@ -114,146 +114,81 @@ extension _FocusPageWorkspaceTodoExtension on _FocusPageState {
     required bool hasCompletedTodos,
     required BoxConstraints constraints,
   }) {
+    final header = <Widget>[
+      _buildTodoHeader(
+        focus: focus,
+        i18n: i18n,
+        theme: theme,
+        hasCompletedTodos: hasCompletedTodos,
+        compactLayout: true,
+        actions: <Widget>[
+          IconButton(
+            key: const ValueKey<String>('todo-notes-sheet-button'),
+            tooltip: i18n.t('quickNotes'),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints.tightFor(width: 30, height: 30),
+            padding: EdgeInsets.zero,
+            onPressed: () => _showNotesSheet(focus, i18n),
+            icon: const Icon(Icons.sticky_note_2_outlined),
+          ),
+          _buildTodoMetricsToggleButton(i18n),
+        ],
+      ),
+      const SizedBox(height: 6),
+      TextField(
+        key: const ValueKey<String>('todo-editor-entry'),
+        readOnly: true,
+        onTap: () => _showTodoEditor(focus, i18n),
+        decoration: InputDecoration(
+          isDense: true,
+          filled: true,
+          fillColor: theme.colorScheme.surfaceContainerLowest,
+          hintText: i18n.t(
+            'inline.ui.pages.focus_page_workspace_todo.quick_add_a_task_2a6942',
+          ),
+          prefixIcon: const Icon(Icons.add_task_rounded),
+          suffixIcon: const Icon(Icons.edit_note_rounded),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 10,
+            vertical: 9,
+          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
+        ),
+      ),
+      const SizedBox(height: 6),
+      _buildTodoMetricsStrip(metrics, i18n, compact: true),
+      const SizedBox(height: 6),
+      _buildTodoControls(i18n, manualSort: manualSort, compact: true),
+      const SizedBox(height: 10),
+    ];
+    final scaledHeight = MediaQuery.textScalerOf(context).scale(360);
+    // At keyboard height the header must scroll with the list.
+    final scrollWholePanel =
+        !constraints.hasBoundedHeight || constraints.maxHeight < scaledHeight;
     final listBody = _buildTodoListBody(
       focus: focus,
       i18n: i18n,
       planSections: planSections,
       displayTodos: displayTodos,
       manualSort: manualSort,
-      scrollable: true,
+      scrollable: !scrollWholePanel,
     );
-
-    final metricsRow = _buildTodoMetricsStrip(metrics, i18n, compact: true);
-
-    final commandRow = _buildTodoControls(
-      i18n,
-      manualSort: manualSort,
-      compact: true,
-    );
-
+    const padding = EdgeInsets.all(10);
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        _buildTodoHeader(
-          focus: focus,
-          i18n: i18n,
-          theme: theme,
-          hasCompletedTodos: hasCompletedTodos,
-          compactLayout: true,
-          actions: <Widget>[
-            IconButton(
-              key: const ValueKey<String>('todo-notes-sheet-button'),
-              tooltip: i18n.t('quickNotes'),
-              visualDensity: VisualDensity.compact,
-              constraints: const BoxConstraints.tightFor(width: 30, height: 30),
-              padding: EdgeInsets.zero,
-              onPressed: () => _showNotesSheet(focus, i18n),
-              icon: const Icon(Icons.sticky_note_2_outlined),
-            ),
-            _buildTodoMetricsToggleButton(i18n),
-          ],
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          key: const ValueKey<String>('todo-editor-entry'),
-          readOnly: true,
-          onTap: () => _showTodoEditor(focus, i18n),
-          decoration: InputDecoration(
-            isDense: true,
-            filled: true,
-            fillColor: theme.colorScheme.surfaceContainerLowest,
-            hintText: i18n.t(
-              'inline.ui.pages.focus_page_workspace_todo.quick_add_a_task_2a6942',
-            ),
-            prefixIcon: const Icon(Icons.add_task_rounded),
-            suffixIcon: const Icon(Icons.edit_note_rounded),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 9,
-            ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
-          ),
-        ),
-        const SizedBox(height: 6),
-        metricsRow,
-        const SizedBox(height: 6),
-        commandRow,
-        const SizedBox(height: 10),
-        Expanded(child: listBody),
+        ...header,
+        if (scrollWholePanel) listBody else Expanded(child: listBody),
       ],
     );
-
-    if (!constraints.maxHeight.isFinite) {
+    if (scrollWholePanel) {
       return SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            _buildTodoHeader(
-              focus: focus,
-              i18n: i18n,
-              theme: theme,
-              hasCompletedTodos: hasCompletedTodos,
-              compactLayout: true,
-              actions: <Widget>[
-                IconButton(
-                  key: const ValueKey<String>('todo-notes-sheet-button'),
-                  tooltip: i18n.t('quickNotes'),
-                  visualDensity: VisualDensity.compact,
-                  constraints: const BoxConstraints.tightFor(
-                    width: 30,
-                    height: 30,
-                  ),
-                  padding: EdgeInsets.zero,
-                  onPressed: () => _showNotesSheet(focus, i18n),
-                  icon: const Icon(Icons.sticky_note_2_outlined),
-                ),
-                _buildTodoMetricsToggleButton(i18n),
-              ],
-            ),
-            const SizedBox(height: 6),
-            TextField(
-              key: const ValueKey<String>('todo-editor-entry'),
-              readOnly: true,
-              onTap: () => _showTodoEditor(focus, i18n),
-              decoration: InputDecoration(
-                isDense: true,
-                filled: true,
-                fillColor: theme.colorScheme.surfaceContainerLowest,
-                hintText: i18n.t(
-                  'inline.ui.pages.focus_page_workspace_todo.quick_add_a_task_2a6942',
-                ),
-                prefixIcon: const Icon(Icons.add_task_rounded),
-                suffixIcon: const Icon(Icons.edit_note_rounded),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 9,
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(18),
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
-            metricsRow,
-            const SizedBox(height: 6),
-            commandRow,
-            const SizedBox(height: 10),
-            _buildTodoListBody(
-              focus: focus,
-              i18n: i18n,
-              planSections: planSections,
-              displayTodos: displayTodos,
-              manualSort: manualSort,
-              scrollable: false,
-            ),
-          ],
-        ),
+        padding: padding,
+        child: content,
       );
     }
-
-    return Padding(padding: const EdgeInsets.all(10), child: content);
+    return Padding(padding: padding, child: content);
   }
 
   Widget _buildTodoListBody({

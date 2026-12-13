@@ -63,13 +63,17 @@ class AppDependencies {
   final AppState appState;
   final AiStudyController aiAssistantGateway;
 
-  factory AppDependencies.create() {
+  factory AppDependencies.create({
+    AppDatabaseService? database,
+    WordbookRepository Function(AppDatabaseService database)?
+    wordbookRepositoryBuilder,
+  }) {
     final importer = WordbookImportService();
     final cstCloudResourceCache = CstCloudResourceCacheService();
     final cstCloudResourcePrewarm = CstCloudResourcePrewarmService(
       cstCloudResourceCache,
     );
-    final database = AppDatabaseService(
+    database ??= AppDatabaseService(
       importer,
       builtInWordbookSource: CstCloudBuiltInWordbookSource(
         cstCloudResourceCache,
@@ -79,7 +83,9 @@ class AppDependencies {
     final settingsStoreRepository = DatabaseSettingsStoreRepository(database);
     final maintenanceRepository = DatabaseMaintenanceRepository(database);
     final settings = SettingsService.fromRepository(settingsStoreRepository);
-    final wordbookRepository = DatabaseWordbookRepository(database);
+    final wordbookRepository =
+        wordbookRepositoryBuilder?.call(database) ??
+        DatabaseWordbookRepository(database);
     final practiceRepository = DatabasePracticeRepository(database);
     final ambientRepository = DatabaseAmbientRepository(database);
     final focusRepository = DatabaseFocusRepository(database);

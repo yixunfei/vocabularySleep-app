@@ -1,0 +1,49 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "western buffet": [
+      "西式自助餐",
+      "https://dictionary.cambridge.org/dictionary/english/buffet"
+    ],
+    "cooking class": [
+      "烹饪课",
+      "https://dictionary.cambridge.org/dictionary/english/cooking"
+    ],
+    "various dishes": [
+      "各种菜肴",
+      "https://dictionary.cambridge.org/dictionary/english/dish"
+    ],
+    "home-made meal": [
+      "家制餐食",
+      "https://dictionary.cambridge.org/dictionary/english/home-made"
+    ],
+    "The Food Guide Pyramid": [
+      "食物指南金字塔",
+      "https://lod.nal.usda.gov/nalt/en/page/40915"
+    ],
+    "major energy source": [
+      "主要能量来源",
+      "https://dictionary.cambridge.org/dictionary/english/energy-source"
+    ],
+    "apple skin": [
+      "苹果皮",
+      "https://dictionary.cambridge.org/dictionary/english/peel"
+    ],
+    "pear core": [
+      "梨核",
+      "https://dictionary.cambridge.org/us/dictionary/english/pear"
+    ],
+    "tangerine skin": [
+      "柑橘皮",
+      "https://dictionary.cambridge.org/dictionary/english/tangerine"
+    ],
+    "peel a banana": [
+      "给香蕉剥皮",
+      "https://dictionary.cambridge.org/dictionary/english/peel"
+    ],
+    "sweet fruit": [
+      "甜水果",
+      "https://dictionary.cambridge.org/dictionary/english/sweet"
+    ]
+  }
+}

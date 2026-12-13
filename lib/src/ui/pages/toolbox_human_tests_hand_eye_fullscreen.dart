@@ -54,8 +54,9 @@ class _JoystickFullscreenViewState extends State<_JoystickFullscreenView>
   }
 
   void _syncTicker() {
-    final shouldRun = state._running || _practiceControlActive;
+    final shouldRun = state._needsMotion || _fullscreenJoystickPointer != null;
     if (shouldRun && !_fullscreenTicker.isAnimating) {
+      state._lastTick = Duration.zero;
       _fullscreenTicker.repeat();
       return;
     }
@@ -107,19 +108,19 @@ class _JoystickFullscreenViewState extends State<_JoystickFullscreenView>
   EdgeInsets _sideZoneMargin(Size surfaceSize, {required bool leftSide}) {
     final horizontalSplit = surfaceSize.width >= surfaceSize.height;
     if (!horizontalSplit) {
-      return _controlMargin;
+      return const EdgeInsets.fromLTRB(10, 120, 10, 10);
     }
     final centerGap = surfaceSize.width * 0.52;
     return leftSide
         ? EdgeInsets.fromLTRB(
             _controlMargin.left,
-            _controlMargin.top,
+            70,
             centerGap,
             _controlMargin.bottom,
           )
         : EdgeInsets.fromLTRB(
             centerGap,
-            _controlMargin.top,
+            70,
             _controlMargin.right,
             _controlMargin.bottom,
           );
@@ -271,108 +272,117 @@ class _JoystickFullscreenViewState extends State<_JoystickFullscreenView>
     return Scaffold(
       key: const ValueKey<String>('joystick_hand_eye_fullscreen_view'),
       backgroundColor: Colors.white,
-      body: AnimatedBuilder(
-        animation: state._viewSignal,
-        builder: (context, _) {
-          return LayoutBuilder(
-            builder: (context, constraints) {
-              final surfaceSize = Size(
-                constraints.maxWidth,
-                constraints.maxHeight,
-              );
-              final compact = surfaceSize.shortestSide < 380;
-              final joystickSize = compact ? 96.0 : 124.0;
-              final joystickControlSize = Size.square(joystickSize + 16);
-              final fireHeight = compact ? 84.0 : 104.0;
-              final fireControlSize = Size(
-                compact ? 118 : 142,
-                fireHeight + 16,
-              );
-              final joystickCenter = _clampControlCenter(
-                _joystickCenter ??
-                    _defaultJoystickCenter(surfaceSize, joystickControlSize),
-                surfaceSize,
-                joystickControlSize,
-                margin: _sideZoneMargin(surfaceSize, leftSide: true),
-              );
-              final fireCenter = _clampControlCenter(
-                _fireCenter ?? _defaultFireCenter(surfaceSize, fireControlSize),
-                surfaceSize,
-                fireControlSize,
-                margin: _sideZoneMargin(surfaceSize, leftSide: false),
-              );
-              return Stack(
-                key: const ValueKey<String>('joystick_fullscreen_white_stage'),
-                children: <Widget>[
-                  Positioned.fill(
-                    child: _stageBox(
-                      activePadding: EdgeInsets.fromLTRB(
-                        12,
-                        compact ? 50 : 62,
-                        12,
-                        12,
+      body: SafeArea(
+        child: AnimatedBuilder(
+          animation: state._viewSignal,
+          builder: (context, _) {
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final surfaceSize = Size(
+                  constraints.maxWidth,
+                  constraints.maxHeight,
+                );
+                final compact = surfaceSize.shortestSide < 380;
+                final joystickSize = compact ? 96.0 : 124.0;
+                final joystickControlSize = Size.square(joystickSize + 16);
+                final fireHeight = compact ? 84.0 : 104.0;
+                final fireControlSize = Size(
+                  compact ? 118 : 142,
+                  fireHeight + 16,
+                );
+                final joystickCenter = _clampControlCenter(
+                  _joystickCenter ??
+                      _defaultJoystickCenter(surfaceSize, joystickControlSize),
+                  surfaceSize,
+                  joystickControlSize,
+                  margin: _sideZoneMargin(surfaceSize, leftSide: true),
+                );
+                final fireCenter = _clampControlCenter(
+                  _fireCenter ??
+                      _defaultFireCenter(surfaceSize, fireControlSize),
+                  surfaceSize,
+                  fireControlSize,
+                  margin: _sideZoneMargin(surfaceSize, leftSide: false),
+                );
+                return Stack(
+                  key: const ValueKey<String>(
+                    'joystick_fullscreen_white_stage',
+                  ),
+                  children: <Widget>[
+                    Positioned.fill(
+                      child: _stageBox(
+                        activePadding: EdgeInsets.fromLTRB(
+                          12,
+                          surfaceSize.width < 480 ? 114 : 70,
+                          12,
+                          12,
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned.fill(
-                    child: Listener(
-                      behavior: HitTestBehavior.translucent,
-                      onPointerDown: (event) => _handleFullscreenFieldDown(
-                        context,
-                        event,
-                        surfaceSize,
-                        joystickControlSize,
-                        fireControlSize,
+                    Positioned.fill(
+                      child: Listener(
+                        behavior: HitTestBehavior.translucent,
+                        onPointerDown: (event) => _handleFullscreenFieldDown(
+                          context,
+                          event,
+                          surfaceSize,
+                          joystickControlSize,
+                          fireControlSize,
+                        ),
+                        onPointerMove: (event) =>
+                            _handleJoystickFieldMove(context, event),
+                        onPointerUp: _handleJoystickFieldUp,
+                        onPointerCancel: _handleJoystickFieldUp,
                       ),
-                      onPointerMove: (event) =>
-                          _handleJoystickFieldMove(context, event),
-                      onPointerUp: _handleJoystickFieldUp,
-                      onPointerCancel: _handleJoystickFieldUp,
                     ),
-                  ),
-                  Positioned(
-                    top: compact ? 6 : 8,
-                    left: compact ? 6 : 8,
-                    right: compact ? 6 : 8,
-                    child: SafeArea(
-                      bottom: false,
-                      child: _topFullscreenBar(context, compact: compact),
+                    Positioned(
+                      top: compact ? 6 : 8,
+                      left: compact ? 6 : 8,
+                      right: compact ? 6 : 8,
+                      child: SafeArea(
+                        bottom: false,
+                        child: _topFullscreenBar(
+                          context,
+                          compact: compact,
+                          narrow: surfaceSize.width < 480,
+                        ),
+                      ),
                     ),
-                  ),
-                  if (_fullscreenJoystickPointer != null)
+                    if (_fullscreenJoystickPointer != null)
+                      _floatingControl(
+                        key: const ValueKey<String>(
+                          'joystick_fullscreen_left_controls',
+                        ),
+                        center: joystickCenter,
+                        size: joystickControlSize,
+                        onPointerDown: (event) => _handleJoystickFieldDown(
+                          context,
+                          event,
+                          surfaceSize,
+                          joystickControlSize,
+                        ),
+                        child: _joystickControl(size: joystickSize),
+                      ),
                     _floatingControl(
                       key: const ValueKey<String>(
-                        'joystick_fullscreen_left_controls',
+                        'joystick_fullscreen_right_controls',
                       ),
-                      center: joystickCenter,
-                      size: joystickControlSize,
-                      onPointerDown: (event) => _handleJoystickFieldDown(
+                      center: fireCenter,
+                      size: fireControlSize,
+                      onPointerDown: (event) => _moveFireControl(
                         context,
                         event,
                         surfaceSize,
-                        joystickControlSize,
+                        fireControlSize,
                       ),
-                      child: _joystickControl(size: joystickSize),
+                      child: _fireControl(height: fireHeight),
                     ),
-                  _floatingControl(
-                    key: const ValueKey<String>(
-                      'joystick_fullscreen_right_controls',
-                    ),
-                    center: fireCenter,
-                    size: fireControlSize,
-                    onPointerDown: (event) => _moveFireControl(
-                      context,
-                      event,
-                      surfaceSize,
-                      fireControlSize,
-                    ),
-                    child: _fireControl(height: fireHeight),
-                  ),
-                ],
-              );
-            },
-          );
-        },
+                  ],
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }
@@ -397,7 +407,11 @@ class _JoystickFullscreenViewState extends State<_JoystickFullscreenView>
     );
   }
 
-  Widget _topFullscreenBar(BuildContext context, {required bool compact}) {
+  Widget _topFullscreenBar(
+    BuildContext context, {
+    required bool compact,
+    required bool narrow,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -415,10 +429,17 @@ class _JoystickFullscreenViewState extends State<_JoystickFullscreenView>
                 onToggle: _toggleStatus,
               ),
             ),
-            const SizedBox(width: 8),
-            _JoystickFullscreenSessionActions(state: state),
+            if (!narrow) ...[
+              const SizedBox(width: 8),
+              _JoystickFullscreenSessionActions(state: state),
+            ],
           ],
         ),
+        if (narrow)
+          Align(
+            alignment: Alignment.centerRight,
+            child: _JoystickFullscreenSessionActions(state: state),
+          ),
         if (_statusExpanded) ...<Widget>[
           const SizedBox(height: 8),
           Align(
@@ -620,7 +641,7 @@ class _JoystickFullscreenSessionActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-    final reportEnabled = state._shots != 0 || state._hits != 0 || state._done;
+    final reportEnabled = state._done;
     return _HumanTestFullscreenPanel(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: Row(
@@ -645,7 +666,7 @@ class _JoystickFullscreenSessionActions extends StatelessWidget {
           IconButton(
             key: const ValueKey<String>('joystick_fullscreen_settings_button'),
             tooltip: i18n.t('settings'),
-            onPressed: () => _showSettings(context),
+            onPressed: state._running ? null : () => _showSettings(context),
             icon: const Icon(Icons.tune_rounded),
           ),
           IconButton(
@@ -671,58 +692,48 @@ class _JoystickFullscreenSettingsDialog extends StatelessWidget {
       animation: state._viewSignal,
       builder: (context, _) {
         final i18n = AppI18n(Localizations.localeOf(context).languageCode);
-        final mediaSize = MediaQuery.sizeOf(context);
-        final dialogWidth = math.min(
-          420.0,
-          math.max(280.0, mediaSize.width - 32),
-        );
-        return AlertDialog(
+        return _HumanDialog(
           key: const ValueKey<String>('joystick_fullscreen_settings_dialog'),
           title: Text(
             i18n.t(
               'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.joystick_settings_00005b',
             ),
           ),
-          contentPadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-          content: SizedBox(
-            width: dialogWidth,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  _HumanSettingsSection(
-                    title: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.joystick_settings_00005b',
-                    ),
-                    subtitle: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.test_mode_crosshair_response_speed_and_respawn_timing_c4a9dd',
-                    ),
-                    child: state._buildJoystickSettings(i18n),
-                  ),
-                  const SizedBox(height: 12),
-                  _HumanSettingsSection(
-                    title: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.target_movement_settings_6a2aa5',
-                    ),
-                    subtitle: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.off_by_default_keeps_targets_moving_after_spawn_for_hard_b87d42',
-                    ),
-                    child: state._buildJoystickMovementSettings(i18n),
-                  ),
-                  const SizedBox(height: 12),
-                  _HumanSettingsSection(
-                    title: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.advanced_interference_7d48f7',
-                    ),
-                    subtitle: i18n.t(
-                      'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.off_by_default_color_coded_false_targets_may_appear_arou_0283f8',
-                    ),
-                    child: state._buildJoystickDistractorSettings(i18n),
-                  ),
-                ],
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _HumanSettingsSection(
+                initiallyExpanded: true,
+                title: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.joystick_settings_00005b',
+                ),
+                subtitle: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.test_mode_crosshair_response_speed_and_respawn_timing_c4a9dd',
+                ),
+                child: state._buildJoystickSettings(i18n),
               ),
-            ),
+              const SizedBox(height: 12),
+              _HumanSettingsSection(
+                title: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.target_movement_settings_6a2aa5',
+                ),
+                subtitle: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.off_by_default_keeps_targets_moving_after_spawn_for_hard_b87d42',
+                ),
+                child: state._buildJoystickMovementSettings(i18n),
+              ),
+              const SizedBox(height: 12),
+              _HumanSettingsSection(
+                title: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.advanced_interference_7d48f7',
+                ),
+                subtitle: i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.off_by_default_color_coded_false_targets_may_appear_arou_0283f8',
+                ),
+                child: state._buildJoystickDistractorSettings(i18n),
+              ),
+            ],
           ),
           actions: <Widget>[
             TextButton(
@@ -755,9 +766,12 @@ class _JoystickFullscreenFireButton extends StatelessWidget {
         key: const ValueKey<String>('joystick_fullscreen_fire_button'),
         onPressed: state._running ? state._fire : null,
         icon: const Icon(Icons.my_location_rounded, size: 28),
-        label: Text(
-          i18n.t(
-            'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.fire_a0fc54',
+        label: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            i18n.t(
+              'inline.ui.pages.toolbox_human_tests_hand_eye_fullscreen.fire_a0fc54',
+            ),
           ),
         ),
         style: FilledButton.styleFrom(

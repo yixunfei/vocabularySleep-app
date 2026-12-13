@@ -97,7 +97,7 @@ class SleepNightHome extends StatelessWidget {
         key: ValueKey('sleep-intent-$name'),
         onTap: () => onIntent(intent),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
               Icon(icon, color: colors.primary, size: 28),

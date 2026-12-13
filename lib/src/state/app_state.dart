@@ -24,6 +24,29 @@ import '../models/practice_question_type.dart';
 import '../models/practice_session_record.dart';
 import '../models/practice_recovery_context.dart';
 import '../models/practice_recovered_session.dart';
+import '../models/practice_pinned_recovery_checkpoint.dart';
+import '../models/pinned_practice_outcome.dart';
+import '../models/pinned_practice_launch_cursor.dart';
+import '../services/learning/pinned_practice_question.dart';
+import '../models/lexicon_practice_content_snapshot_v2.dart';
+import '../repositories/pinned_practice_content_repository.dart';
+import '../repositories/lexicon_edit_repository.dart';
+import '../services/lexicon_local_media_draft_v2.dart';
+import '../repositories/lexicon_export_repository.dart';
+import '../repositories/lexicon_collection_import_repository.dart';
+import '../models/lexicon_collection_import_v2.dart';
+import '../models/lexicon_wordbook_export_v2.dart';
+import '../models/lexicon_edit_draft_v2.dart';
+import '../models/lexicon_overlay_v2.dart';
+import '../models/lexicon_book_update_v2.dart';
+import '../models/lexicon_application_backup_v2.dart';
+import '../models/lexicon_restore_preview_v2.dart';
+import '../repositories/lexicon_backup_repository.dart';
+import '../models/lexicon_book_update_preview_v2.dart';
+import '../repositories/lexicon_update_repository.dart';
+import '../repositories/lexicon_directory_repository.dart';
+import '../services/lexicon_local_directory_v2.dart';
+import '../services/learning/pinned_practice_session_controller.dart';
 import '../models/practice_session_submission.dart';
 import '../models/settings_dto.dart';
 import '../models/sleep_daily_log.dart';
@@ -31,6 +54,7 @@ import '../models/sleep_plan.dart';
 import '../models/sleep_profile.dart';
 import '../models/sleep_routine_template.dart';
 import '../models/study_startup_tab.dart';
+import '../models/study_sense_snapshot.dart';
 import '../models/todo_item.dart';
 import '../models/user_data_export.dart';
 import '../models/weather_snapshot.dart';
@@ -46,6 +70,7 @@ import '../models/word_field.dart';
 import '../models/word_memory_progress.dart';
 import '../models/wordbook.dart';
 import '../repositories/repositories.dart';
+import '../repositories/reading_library_store.dart';
 import '../services/ambient_service.dart';
 import '../services/app_log_service.dart';
 import '../services/asr_service.dart';
@@ -95,14 +120,22 @@ part 'app_state_special_collections.dart';
 part 'app_state_practice_persistence.dart';
 part 'app_state_practice_commit.dart';
 part 'app_state_practice_recovery.dart';
+part 'app_state_pinned_practice.dart';
+part 'app_state_lexicon_edit.dart';
+part 'app_state_lexicon_export.dart';
+part 'app_state_lexicon_update.dart';
+part 'app_state_lexicon_directory.dart';
+part 'app_state_lexicon_backup.dart';
 part 'app_state_playback.dart';
 part 'app_state_startup.dart';
 part 'app_state_sleep.dart';
 part 'app_state_wordbook.dart';
+part 'app_state_word_details.dart';
 part 'app_state_ambient.dart';
 part 'app_state_asr.dart';
 part 'app_state_weather.dart';
 part 'app_state_export.dart';
+part 'app_state_reading.dart';
 
 class PronunciationComparison {
   const PronunciationComparison({
@@ -182,7 +215,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     WordbookImportStore? wordbookImportStore,
     WordbookLoadStore? wordbookLoadStore,
     DailyQuoteService? dailyQuoteService,
-  }) : _maintenanceRepository =
+  }) : _database = database,
+       _maintenanceRepository =
            maintenanceRepository ?? DatabaseMaintenanceRepository(database),
        _wordbookRepository =
            wordbookRepository ?? DatabaseWordbookRepository(database),
@@ -225,6 +259,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
   }
 
+  final AppDatabaseService _database;
   final MaintenanceRepository _maintenanceRepository;
   final WordbookRepository _wordbookRepository;
   final PracticeRepository _practiceRepository;
@@ -244,6 +279,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   final Uuid _uuid = const Uuid();
   PracticeSessionWriter? _practiceWriter;
   Completer<void>? _practiceSubmissionBarrier;
+  bool _lexiconUpdateActive = false;
+  bool _lexiconBackupActive = false;
+  bool _lexiconRestartRequired = false;
+  (int, int?, bool)? _lexiconUpdateFocus;
   Future<void>? _specialCollectionSync;
   int _specialCollectionRequest = 0;
   final List<VoidCallback> _deferredPracticeMutations = [];
@@ -277,6 +316,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       LinkedHashMap<int, WordMemoryProgress?>();
   bool _disposed = false;
   int _pronunciationPreviewGeneration = 0;
+  bool _studySpeechReplayActive = false;
   int _ambientSyncGeneration = 0;
 
   FocusService get focusService => _focusService;
@@ -415,10 +455,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // every cache hit O(n) via List.remove/removeAt(0).
   final LinkedHashMap<String, WordEntry> _hydratedWordCache =
       LinkedHashMap<String, WordEntry>();
+  final _pendingWordDetails = <String, Future<WordEntry>>{};
+  int _wordDetailsGeneration = 0;
+  int _wordSelectionGeneration = 0;
+  bool _wordDetailsPrimeRequested = false;
+  Future<void>? _wordDetailsPrimeRunner;
 
   bool get initializing => _initializing;
   bool get initialized => _initialized;
-  bool get busy => _busy;
+  bool get busy => _busy || _lexiconUpdateActive || lexiconMaintenanceActive;
   String? get busyMessageKey => _busyMessageKey;
   String? get busyMessage {
     final key = _busyMessageKey;
@@ -615,6 +660,37 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _practiceStore.sessionHistory.firstOrNull?.practicedAt;
   List<PracticeSessionRecord> get practiceSessionHistory =>
       List<PracticeSessionRecord>.unmodifiable(_practiceStore.sessionHistory);
+  bool get supportsPinnedPracticeContent =>
+      _wordbookRepository is PinnedPracticeContentRepository;
+
+  bool canExportLexiconBook(int wordbookId) {
+    final repository = _wordbookRepository;
+    return !_disposed &&
+        repository is LexiconExportRepository &&
+        (repository as LexiconExportRepository).canExportCanonicalBook(
+          wordbookId,
+        );
+  }
+
+  bool get lexiconBookUpdateActive => _lexiconUpdateActive;
+  bool get supportsLexiconBackup =>
+      _wordbookRepository is LexiconBackupRepository;
+  bool get canRestoreLexiconOnRestart =>
+      _wordbookRepository is LexiconBackupRepository &&
+      (_wordbookRepository as LexiconBackupRepository).canRestoreOnRestart;
+  bool get lexiconRestartRequired => _lexiconRestartRequired;
+  bool get lexiconMaintenanceActive =>
+      _lexiconBackupActive || _lexiconRestartRequired;
+
+  int? lexiconBookGeneration(int wordbookId) {
+    final repository = _wordbookRepository;
+    return !_disposed && repository is LexiconUpdateRepository
+        ? (repository as LexiconUpdateRepository).canonicalBookGeneration(
+            wordbookId,
+          )
+        : null;
+  }
+
   bool get practiceAutoAddWeakWordsToTask =>
       _practiceStore.autoAddWeakWordsToTask;
   bool get practiceAutoPlayPronunciation =>
@@ -770,6 +846,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         todayAnswerCounts: counts,
         now: time,
         revision: practiceRevisionListenable.value,
+        scopeRevision: _wordsVersion,
         goal: learningGoal,
       ),
     );
@@ -829,6 +906,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   List<WordEntry> get visibleWords {
+    if (_lexiconUpdateActive) return const [];
     if (_visibleWordsCache != null &&
         _visibleWordsCacheVersion == _wordsVersion &&
         _visibleWordsCacheQuery == _searchQuery &&
@@ -874,7 +952,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   WordMemoryProgress? memoryProgressForWordEntry(WordEntry entry) {
-    final wordId = entry.id;
+    return memoryProgressForWordId(entry.id);
+  }
+
+  /// Scalar progress lookup for indexed queues; no content row is needed.
+  WordMemoryProgress? memoryProgressForWordId(int? wordId) {
     if (wordId == null || wordId <= 0) {
       return null;
     }
@@ -946,6 +1028,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _clearPracticeWeakWordsImpl(masteredOnly: masteredOnly);
 
   int get visibleWordCount {
+    if (_lexiconUpdateActive) return 0;
     final selectedWordbook = _selectedWordbook;
     if (selectedWordbook == null) {
       return 0;
@@ -984,6 +1067,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Page reads are bounded; whole-book consumers use explicit load/snapshot APIs.
   List<WordEntry> getVisibleWordsPage({required int limit, int offset = 0}) {
+    if (_lexiconUpdateActive) return const [];
     if (limit <= 0) return const <WordEntry>[];
     RangeError.checkValueInInterval(
       limit,
@@ -1121,7 +1205,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           ? _wordbookRepository.getWordsLiteAtCursor(cursor, limit: limit)
           : anchoredPage ??
                 _queryWordbookEntries(wordbook, limit: limit, offset: offset);
-      _deferredWordbookCursors.record(offset, page);
+      _deferredWordbookCursors.record(
+        offset,
+        page,
+        scopeWordbookId: wordbook.id,
+      );
       return page;
     }
     return _queryWordbookEntries(wordbook, limit: limit, offset: offset);
@@ -1279,7 +1367,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   WordEntry? get currentWord {
     // [性能] 签名命中则直接返回缓存，避免每次 notifyListeners 被各页面 token 重复 O(n) 计算。
-    if (_currentWordCacheValid &&
+    if (_wordbookRepository is! RevisionedWordDetails &&
+        _currentWordCacheValid &&
         _currentWordCacheWordsVersion == _wordsVersion &&
         _currentWordCacheIndex == _currentWordIndex &&
         identical(_currentWordCacheTransient, _transientCurrentWord) &&
@@ -1301,6 +1390,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   WordEntry? _computeCurrentWord() {
+    if (_lexiconUpdateActive) return null;
     WordEntry? resolveHydrated(WordEntry? entry) {
       if (entry == null) return null;
       return _hydratedWordCache[_hydrationCacheKey(entry)] ?? entry;
@@ -1608,6 +1698,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<List<DatabaseBackupInfo>> listDatabaseBackups() =>
       AppStateExportDomain(this).listDatabaseBackups();
 
+  Future<DatabaseBackupRestorePreview> prepareDatabaseBackupRestore(
+    DatabaseBackupInfo backup,
+  ) => _database.prepareSafetyBackupRestore(backup.path);
+
   Future<bool> deleteDatabaseBackup(DatabaseBackupInfo backup) =>
       AppStateExportDomain(this).deleteDatabaseBackup(backup);
 
@@ -1675,8 +1769,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     metadata: metadata,
   );
 
-  Future<bool> restoreDatabaseBackup(DatabaseBackupInfo backup) =>
-      AppStateExportDomain(this).restoreDatabaseBackup(backup);
+  Future<bool> restoreDatabaseBackup(
+    DatabaseBackupInfo backup, {
+    DatabaseBackupRestorePreview? preview,
+  }) => AppStateExportDomain(
+    this,
+  ).restoreDatabaseBackup(backup, preview: preview);
 
   Future<void> ensureRemoteResourcePrewarmOnDemand() =>
       _ensureRemoteResourcePrewarmOnDemandImpl();
@@ -1800,7 +1898,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     required String title,
     required List<WordEntry> words,
     PracticeRecoveryContext? recoveryContext,
-  }) => _commitDurablePracticeAnswer(submission, title, words, recoveryContext);
+  }) async {
+    await _commitDurablePracticeAnswer(
+      submission,
+      title,
+      words,
+      recoveryContext,
+    );
+  }
 
   Future<void> preparePracticeRecovery(
     PracticeRecoveryContext context,
@@ -1825,6 +1930,22 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   );
   Future<PracticeRecoveredSession> readPracticeRecovery(String id) =>
       _withRecoveryWriter((writer) => writer.readRecovery(id));
+
+  Future<PracticePinnedRecoveryCheckpoint> readPinnedPracticeRecovery(
+    String id,
+  ) => _withRecoveryWriter((writer) => writer.readPinnedRecovery(id));
+
+  Future<List<PracticeRecoveredAnswer>> readPinnedPracticeAnswers(
+    PracticePinnedRecoveryCheckpoint checkpoint, {
+    int offset = 0,
+    int limit = 60,
+  }) => _withRecoveryWriter(
+    (writer) => writer.readPinnedRecoveryAnswers(
+      checkpoint,
+      offset: offset,
+      limit: limit,
+    ),
+  );
 
   Future<void> waitForPracticeSubmission() async {
     while (_practiceSubmissionBarrier != null) {
@@ -1937,8 +2058,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Read details without moving the study/playback cursor. Missing or removed
   /// entries retain the practice snapshot rather than resolving another word.
-  WordEntry wordDetailsForEntry(WordEntry entry) =>
-      _hydrateWordEntryIfNeeded(entry);
+  FutureOr<WordEntry> wordDetailsForEntry(WordEntry entry) {
+    try {
+      return _hydrateWordEntryIfNeeded(entry);
+    } catch (error, stack) {
+      return Future<WordEntry>.error(error, stack);
+    }
+  }
 
   Future<void> createWordbook(String name) async {
     if (name.trim().isEmpty) return;
@@ -2598,19 +2724,36 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> previewPronunciation(String word) async {
+    await _previewPronunciation(word);
+  }
+
+  Future<bool> replayStudySpeech(String text) => _replayStudySpeech(text);
+
+  Future<bool> _previewPronunciation(
+    String word, {
+    bool showMessage = true,
+    bool Function()? isActive,
+  }) async {
     final target = word.trim();
-    if (_disposed || target.isEmpty) return;
+    if (_disposed ||
+        _lexiconUpdateActive ||
+        lexiconMaintenanceActive ||
+        target.isEmpty) {
+      return false;
+    }
     final generation = ++_pronunciationPreviewGeneration;
     bool isCurrent() =>
-        !_disposed && generation == _pronunciationPreviewGeneration;
+        !_disposed &&
+        generation == _pronunciationPreviewGeneration &&
+        (isActive?.call() ?? true);
     final configSnapshot = _config;
     final isRemotePreview =
         configSnapshot.tts.provider != TtsProviderType.local;
     try {
       await _playback.speakText(target, configSnapshot);
-      return;
+      return isCurrent();
     } catch (error, stackTrace) {
-      if (!isCurrent()) return;
+      if (!isCurrent()) return false;
       _log.e(
         'app_state',
         'preview pronunciation failed',
@@ -2622,14 +2765,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         },
       );
 
-      _setMessage(
-        'errorInitFailed',
-        params: <String, Object?>{'error': 'preview pronunciation: $error'},
-      );
-      _notifyStateChanged();
+      if (showMessage) {
+        _setMessage(
+          'errorInitFailed',
+          params: <String, Object?>{'error': 'preview pronunciation: $error'},
+        );
+        _notifyStateChanged();
+      }
       // Error listeners may synchronously start another preview or stop playback.
       if (!isRemotePreview || !isCurrent()) {
-        return;
+        return false;
       }
 
       final fallbackConfig = configSnapshot.copyWith(
@@ -2644,8 +2789,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       );
       try {
         await _playback.speakText(target, fallbackConfig);
+        return isCurrent();
       } catch (fallbackError, fallbackStackTrace) {
-        if (!isCurrent()) return;
+        if (!isCurrent()) return false;
         _log.e(
           'app_state',
           'preview pronunciation local fallback failed',
@@ -2656,14 +2802,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
             'word': target,
           },
         );
-        _setMessage(
-          'errorInitFailed',
-          params: <String, Object?>{
-            'error':
-                'preview pronunciation: $error; local fallback: $fallbackError',
-          },
-        );
-        _notifyStateChanged();
+        if (showMessage) {
+          _setMessage(
+            'errorInitFailed',
+            params: <String, Object?>{
+              'error':
+                  'preview pronunciation: $error; local fallback: $fallbackError',
+            },
+          );
+          _notifyStateChanged();
+        }
+        return false;
       }
     }
   }
@@ -3313,7 +3462,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         if (!alreadyExists) {
           nextWords.insert(
             0,
-            optimisticWord.copyWith(wordbookId: specialWordbook.id),
+            optimisticWord.schemaVersion == 'pipeline.v2.0'
+                ? optimisticWord
+                : optimisticWord.copyWith(wordbookId: specialWordbook.id),
           );
         }
       } else {
@@ -3449,54 +3600,6 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   bool _isSameWordEntry(WordEntry a, WordEntry b) {
     return a.sameEntryAs(b);
-  }
-
-  WordEntry _hydrateWordEntryIfNeeded(WordEntry entry) {
-    final wordbook = _resolveWordbookForEntry(entry);
-    if (wordbook == null || !_shouldUseLiteWordQueries(wordbook)) {
-      return entry;
-    }
-    final cacheKey = _hydrationCacheKey(entry);
-    final cached = _hydratedWordCache[cacheKey];
-    if (cached != null) {
-      _touchHydratedWordCache(cacheKey, cached);
-      return cached;
-    }
-    final hydrated = _wordbookRepository.hydrateWordEntry(entry);
-    if (hydrated == null) {
-      return entry;
-    }
-    _touchHydratedWordCache(cacheKey, hydrated);
-    return hydrated;
-  }
-
-  String _hydrationCacheKey(WordEntry entry) {
-    final id = entry.id;
-    if (id != null && id > 0) {
-      return 'wb:${entry.wordbookId}|id:$id';
-    }
-    final entryUid = entry.entryUid?.trim() ?? '';
-    if (entryUid.isNotEmpty) {
-      return 'wb:${entry.wordbookId}|uid:$entryUid';
-    }
-    return 'wb:${entry.wordbookId}|word:${entry.word}|gloss:${entry.primaryGloss ?? ''}';
-  }
-
-  void _touchHydratedWordCache(String key, WordEntry entry) {
-    _hydratedWordCache.remove(key);
-    _hydratedWordCache[key] = entry;
-    while (_hydratedWordCache.length > _maxHydratedWordCacheEntries) {
-      _hydratedWordCache.remove(_hydratedWordCache.keys.first);
-    }
-    _currentWordCacheValid = false;
-  }
-
-  void _clearHydratedWordCache() {
-    if (_hydratedWordCache.isEmpty) {
-      return;
-    }
-    _hydratedWordCache.clear();
-    _currentWordCacheValid = false;
   }
 
   Wordbook? _resolveWordbookForEntry(WordEntry entry) {

@@ -262,7 +262,9 @@ class _MiniGamesHub extends StatelessWidget {
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
-            final compact = constraints.maxWidth < 760;
+            final compact =
+                constraints.maxWidth < 560 ||
+                MediaQuery.textScalerOf(context).scale(14) > 16;
             final spacing = 12.0;
             final cardWidth = compact
                 ? constraints.maxWidth
@@ -314,6 +316,7 @@ class _MiniGameEntryCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: () {
+          if (ModalRoute.of(context)?.isCurrent == false) return;
           Navigator.of(
             context,
           ).push(MaterialPageRoute<void>(builder: (_) => entry.pageBuilder()));

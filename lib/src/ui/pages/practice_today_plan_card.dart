@@ -108,12 +108,39 @@ class _PracticeTodayPlanCardState extends State<PracticeTodayPlanCard>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              i18n.t('practice.today.title'),
-              style: Theme.of(context).textTheme.titleLarge,
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        i18n.t('practice.today.title'),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        summary,
+                        key: const ValueKey('practice-today-summary'),
+                      ),
+                    ],
+                  ),
+                ),
+                if (plan != null && !plan.goalScopeMismatch)
+                  IconButton(
+                    tooltip: i18n.t('ai.plan.explain'),
+                    icon: const Icon(Icons.info_outline),
+                    onPressed: _loader.busy
+                        ? null
+                        : () => unawaited(
+                            _loader.explain(
+                              (confirmed) =>
+                                  unawaited(_explain(context, i18n, confirmed)),
+                            ),
+                          ),
+                  ),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(summary, key: const ValueKey('practice-today-summary')),
             if (plan != null && !plan.goalScopeMismatch && plan.queue.isEmpty)
               Text(i18n.t('practice.today.done')),
             Text(
@@ -130,7 +157,11 @@ class _PracticeTodayPlanCardState extends State<PracticeTodayPlanCard>
             FilledButton.icon(
               key: const ValueKey('practice-today-start'),
               style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: _loader.busy || plan == null || plan.queue.isEmpty
+              onPressed:
+                  _loader.busy ||
+                      plan == null ||
+                      plan.goalScopeMismatch ||
+                      plan.queue.isEmpty
                   ? null
                   : () => unawaited(_loader.start(widget.onStart)),
               icon: const Icon(Icons.play_arrow_rounded),
@@ -141,4 +172,31 @@ class _PracticeTodayPlanCardState extends State<PracticeTodayPlanCard>
       ),
     );
   }
+
+  Future<void> _explain(
+    BuildContext context,
+    AppI18n i18n,
+    LearningTodayPlan plan,
+  ) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(i18n.t('ai.plan.explain')),
+      content: Text(
+        i18n.t(
+          'ai.plan.counts',
+          params: {
+            'review': plan.due.length,
+            'fresh': plan.fresh.length,
+            'overflow': plan.overflowCount,
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(i18n.t('ai.cancel')),
+        ),
+      ],
+    ),
+  );
 }

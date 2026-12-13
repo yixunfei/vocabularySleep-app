@@ -3,21 +3,25 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/module_system/module_id.dart';
 import '../../i18n/app_i18n.dart';
 import '../../models/play_config.dart';
 import '../../models/weather_snapshot.dart';
 import '../../models/word_entry.dart';
 import '../../state/app_state.dart';
 import '../../state/app_state_provider.dart';
+import '../ai/ai_word_usage_page.dart';
 import '../modal_helpers.dart';
 import '../sheets/ambient_sheet.dart';
 import '../theme/app_theme.dart';
 import '../ui_copy.dart';
+import '../word_details_navigation.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/section_header.dart';
 import '../widgets/status_badge.dart';
 import '../widgets/study_wordbook_status.dart';
 import '../widgets/study_search_loading_view.dart';
+import '../widgets/study_speech_guide.dart';
 import '../widgets/word_card.dart';
 import 'follow_along_page.dart';
 
@@ -99,6 +103,11 @@ class _PlayPageState extends ConsumerState<PlayPage> {
       appStateProvider.select(_PlayPageRebuildToken.fromState),
     );
     final state = ref.read(appStateProvider);
+    final readingEnabled = ref.watch(
+      appStateProvider.select(
+        (state) => state.isModuleEnabled(ModuleIds.studyReading),
+      ),
+    );
     final i18n = AppI18n(token.uiLanguage);
     final selectedWordbook = state.selectedWordbook;
     final current = state.currentWord;
@@ -216,6 +225,51 @@ class _PlayPageState extends ConsumerState<PlayPage> {
         ),
         const SizedBox(height: 16),
         _buildPlaybackControlCard(context, i18n, state),
+        if (readingEnabled)
+          TextButton.icon(
+            onPressed: state.wordbookImportActive
+                ? null
+                : () async {
+                    final captured = state.currentWord;
+                    if (captured == null) return;
+                    final details = await loadWordDetailsForNavigation(
+                      context,
+                      state,
+                      captured,
+                    );
+                    if (details == null ||
+                        !context.mounted ||
+                        !state.isModuleEnabled(ModuleIds.studyReading))
+                      return;
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => AiWordUsagePage(entry: details),
+                      ),
+                    );
+                  },
+            icon: const Icon(Icons.bookmark_add_outlined),
+            label: Text(i18n.t('reading.source.capture_current')),
+          ),
+        TextButton.icon(
+          onPressed: () async {
+            final captured = state.currentWord;
+            if (captured == null) return;
+            final details = await loadWordDetailsForNavigation(
+              context,
+              state,
+              captured,
+            );
+            if (details == null || !context.mounted) return;
+            await showStudySpeechGuide(
+              context,
+              i18n,
+              details,
+              replay: state.replayStudySpeech,
+            );
+          },
+          icon: const Icon(Icons.record_voice_over_outlined),
+          label: Text(i18n.t('ai.speech.guide')),
+        ),
         const SizedBox(height: 16),
         _buildPlaybackProgressCard(
           context,

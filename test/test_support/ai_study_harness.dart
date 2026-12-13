@@ -1,8 +1,23 @@
 import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:vocabulary_sleep_app/src/repositories/settings_store_repository.dart';
 import 'package:vocabulary_sleep_app/src/services/secure_key_value_store.dart';
 import 'package:vocabulary_sleep_app/src/services/settings_service.dart';
 import 'package:vocabulary_sleep_app/src/services/ai/ai_study_controller.dart';
+
+class ClosingAiTestClient extends MockClient {
+  ClosingAiTestClient(super.fn, void Function() onClose) : _onClose = onClose;
+
+  void Function()? _onClose;
+
+  @override
+  void close() {
+    final onClose = _onClose;
+    _onClose = null;
+    super.close();
+    onClose?.call();
+  }
+}
 
 class AiMemorySettings implements SettingsStoreRepository {
   final values = <String, String>{};

@@ -6,8 +6,6 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        _buildModeSwitcher(context, i18n),
-        const SizedBox(height: 12),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           switchInCurve: Curves.easeOutCubic,
@@ -16,44 +14,35 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
               ? _buildSymbolMode(context, i18n)
               : _buildBallCountMode(context, i18n),
         ),
+        const SizedBox(height: 12),
+        if (mode == _DynamicVisionMode.symbol)
+          _buildSymbolSettings(context, i18n)
+        else
+          _buildBallSettings(context, i18n),
       ],
     );
   }
 
   Widget _buildModeSwitcher(BuildContext context, AppI18n i18n) {
-    return SegmentedButton<_DynamicVisionMode>(
-      segments: <ButtonSegment<_DynamicVisionMode>>[
-        ButtonSegment<_DynamicVisionMode>(
-          value: _DynamicVisionMode.symbol,
-          icon: const Icon(Icons.text_fields_rounded),
-          label: Text(
-            i18n.t(
-              'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.moving_symbol_9705c3',
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final option in _DynamicVisionMode.values)
+          ChoiceChip(
+            selected: mode == option,
+            label: Text(
+              option == _DynamicVisionMode.symbol
+                  ? i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.moving_symbol_9705c3',
+                    )
+                  : i18n.t(
+                      'inline.ui.pages.toolbox_human_tests_bimanual.ball_count_6464c6',
+                    ),
             ),
+            onSelected: (_) => unawaited(changeMode(option)),
           ),
-        ),
-        ButtonSegment<_DynamicVisionMode>(
-          value: _DynamicVisionMode.ballCount,
-          icon: const Icon(Icons.bubble_chart_rounded),
-          label: Text(
-            i18n.t(
-              'inline.ui.pages.toolbox_human_tests_bimanual.ball_count_6464c6',
-            ),
-          ),
-        ),
       ],
-      selected: <_DynamicVisionMode>{mode},
-      onSelectionChanged: (values) => unawaited(changeMode(values.first)),
-      showSelectedIcon: false,
-      style: ButtonStyle(
-        visualDensity: VisualDensity.compact,
-        textStyle: WidgetStatePropertyAll<TextStyle>(
-          Theme.of(
-                context,
-              ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800) ??
-              const TextStyle(fontWeight: FontWeight.w800),
-        ),
-      ),
     );
   }
 
@@ -99,8 +88,6 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        _buildSymbolSettings(context, i18n),
         const SizedBox(height: 12),
         _HumanPanel(
           padding: EdgeInsets.zero,
@@ -264,6 +251,8 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          _buildModeSwitcher(context, i18n),
+          const SizedBox(height: 12),
           _DynamicSettingSlider(
             label: i18n.t(
               'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.test_rounds_74da1b',
@@ -494,8 +483,6 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
           ],
         ),
         const SizedBox(height: 12),
-        _buildBallSettings(context, i18n),
-        const SizedBox(height: 12),
         _HumanPanel(
           padding: EdgeInsets.zero,
           child: buildBallStage(context, i18n),
@@ -556,6 +543,7 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
             ),
           ],
         ),
+
         const SizedBox(height: 12),
         _HumanMetricWrap(
           metrics: <(String, String)>[
@@ -595,13 +583,15 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
           child: Stack(
             children: <Widget>[
               Positioned.fill(
-                child: CustomPaint(
-                  painter: _DynamicVisionBallPainter(
-                    balls: visibleBalls,
-                    accent: accent,
-                    surface: Theme.of(context).colorScheme.surface,
-                    outline: Theme.of(context).colorScheme.outlineVariant,
-                    repaint: ballAnimation,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _DynamicVisionBallPainter(
+                      balls: visibleBalls,
+                      accent: accent,
+                      surface: Theme.of(context).colorScheme.surface,
+                      outline: Theme.of(context).colorScheme.outlineVariant,
+                      repaint: ballAnimation,
+                    ),
                   ),
                 ),
               ),
@@ -657,6 +647,8 @@ extension _DynamicVisionCardUi on _DynamicVisionCardState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          _buildModeSwitcher(context, i18n),
+          const SizedBox(height: 12),
           _DynamicSettingSlider(
             label: i18n.t(
               'inline.ui.pages.toolbox_human_tests_dynamic_vision_ui.starting_balls_1dd555',

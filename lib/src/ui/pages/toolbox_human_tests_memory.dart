@@ -397,7 +397,10 @@ class _ChimpTestCardState extends State<_ChimpTestCard> {
     });
   }
 
+  final _boardKey = GlobalKey();
+
   Future<void> _startRound() async {
+    _revealHumanBoard(_boardKey);
     if (_sessionEnded || _failed) {
       setState(() {
         _level = math.min(_initialLevel, _maxTargetCount);
@@ -677,211 +680,9 @@ class _ChimpTestCardState extends State<_ChimpTestCard> {
         ),
         const SizedBox(height: 12),
         _HumanPanel(
+          key: _boardKey,
           child: Column(
             children: <Widget>[
-              _HumanSettingsSection(
-                title: i18n.t('settings'),
-                subtitle: i18n.t(
-                  'inline.ui.pages.toolbox_human_tests_memory.mode_board_size_difficulty_cap_and_assists_09be90',
-                ),
-                initiallyExpanded: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _ChimpMode.values
-                          .map(
-                            (mode) => ChoiceChip(
-                              label: Text(_modeLabel(i18n, mode)),
-                              selected: _mode == mode,
-                              onSelected: !canEditSettings
-                                  ? null
-                                  : (_) {
-                                      _applySetting(() {
-                                        _mode = mode;
-                                      });
-                                    },
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_memory.max_board_size_fc548b',
-                      ),
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    Slider(
-                      value: _gridSize.toDouble(),
-                      min: _minGridSize.toDouble(),
-                      max: _maxGridSize.toDouble(),
-                      divisions: _maxGridSize - _minGridSize,
-                      label: '$_gridSize x $_gridSize',
-                      onChanged: !canEditSettings
-                          ? null
-                          : (value) {
-                              _applySetting(() {
-                                _gridSize = value.round();
-                                _maxTargetCount = math.min(
-                                  _maxTargetCount,
-                                  _gridCount,
-                                );
-                              });
-                            },
-                    ),
-                    Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_memory.set_target_cap_cf9ed0',
-                      ),
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    Slider(
-                      value: _maxTargetCount.toDouble(),
-                      min: 4,
-                      max: _gridCount.toDouble(),
-                      divisions: math.max(1, _gridCount - 4),
-                      label: '$_maxTargetCount',
-                      onChanged: !canEditSettings
-                          ? null
-                          : (value) {
-                              _applySetting(() {
-                                _maxTargetCount = value.round();
-                                _level = math.min(_level, _maxTargetCount);
-                              });
-                            },
-                    ),
-                    if (_mode != _ChimpMode.classic) ...<Widget>[
-                      const SizedBox(height: 10),
-                      Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.number_color_switch_speed_25b9c8',
-                        ),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      Slider(
-                        value: _sequenceSpeedMs.toDouble(),
-                        min: 260,
-                        max: 900,
-                        divisions: 16,
-                        label: '$_sequenceSpeedMs ms',
-                        onChanged: !canEditSettings
-                            ? null
-                            : (value) {
-                                _applySetting(
-                                  () => _sequenceSpeedMs = value.round(),
-                                );
-                              },
-                      ),
-                    ],
-                    if (_mode == _ChimpMode.colorSequence) ...<Widget>[
-                      Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.color_count_47de48',
-                        ),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      Slider(
-                        value: _colorCount.toDouble(),
-                        min: 3,
-                        max: 8,
-                        divisions: 5,
-                        label: '$_colorCount',
-                        onChanged: !canEditSettings
-                            ? null
-                            : (value) {
-                                _applySetting(
-                                  () => _colorCount = value.round(),
-                                );
-                              },
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.show_answer_611b2f',
-                        ),
-                      ),
-                      subtitle: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.keep_numbers_colors_or_target_positions_visible_during_i_0b001d',
-                        ),
-                      ),
-                      value: _showAnswer,
-                      onChanged: !canEditSettings
-                          ? null
-                          : (value) {
-                              _applySetting(() => _showAnswer = value);
-                            },
-                    ),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.next_step_hint_9df1c2',
-                        ),
-                      ),
-                      subtitle: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.off_by_default_outline_the_next_expected_cell_7bd6ba',
-                        ),
-                      ),
-                      value: _showNextHint,
-                      onChanged: !canEditSettings
-                          ? null
-                          : (value) {
-                              _applySetting(() => _showNextHint = value);
-                            },
-                    ),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.one_mistake_rescue_2bdd0b',
-                        ),
-                      ),
-                      subtitle: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.off_by_default_the_first_wrong_tap_warns_instead_of_endi_62df64',
-                        ),
-                      ),
-                      value: _oneMistakeRescue,
-                      onChanged: !canEditSettings
-                          ? null
-                          : (value) {
-                              _applySetting(() => _oneMistakeRescue = value);
-                            },
-                    ),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_auditory.auto_report_4b91e0',
-                        ),
-                      ),
-                      subtitle: Text(
-                        i18n.t(
-                          'inline.ui.pages.toolbox_human_tests_memory.show_the_statistical_report_when_the_test_ends_9cbaf9',
-                        ),
-                      ),
-                      value: _autoReport,
-                      onChanged: !canEditSettings
-                          ? null
-                          : (value) {
-                              _applySetting(
-                                () => _autoReport = value,
-                                resetStats: false,
-                              );
-                            },
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
               AspectRatio(
                 aspectRatio: 1,
                 child: GridView.builder(
@@ -993,6 +794,204 @@ class _ChimpTestCardState extends State<_ChimpTestCard> {
                     label: Text(i18n.t('toolbox.sleep.assist.reportCard')),
                   ),
                 ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t('settings'),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_memory.mode_board_size_difficulty_cap_and_assists_09be90',
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _ChimpMode.values
+                    .map(
+                      (mode) => ChoiceChip(
+                        label: Text(_modeLabel(i18n, mode)),
+                        selected: _mode == mode,
+                        onSelected: !canEditSettings
+                            ? null
+                            : (_) {
+                                _applySetting(() {
+                                  _mode = mode;
+                                });
+                              },
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_memory.max_board_size_fc548b',
+                ),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              Slider(
+                value: _gridSize.toDouble(),
+                min: _minGridSize.toDouble(),
+                max: _maxGridSize.toDouble(),
+                divisions: _maxGridSize - _minGridSize,
+                label: '$_gridSize x $_gridSize',
+                onChanged: !canEditSettings
+                    ? null
+                    : (value) {
+                        _applySetting(() {
+                          _gridSize = value.round();
+                          _maxTargetCount = math.min(
+                            _maxTargetCount,
+                            _gridCount,
+                          );
+                        });
+                      },
+              ),
+              Text(
+                i18n.t(
+                  'inline.ui.pages.toolbox_human_tests_memory.set_target_cap_cf9ed0',
+                ),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              Slider(
+                value: _maxTargetCount.toDouble(),
+                min: 4,
+                max: _gridCount.toDouble(),
+                divisions: math.max(1, _gridCount - 4),
+                label: '$_maxTargetCount',
+                onChanged: !canEditSettings
+                    ? null
+                    : (value) {
+                        _applySetting(() {
+                          _maxTargetCount = value.round();
+                          _level = math.min(_level, _maxTargetCount);
+                        });
+                      },
+              ),
+              if (_mode != _ChimpMode.classic) ...<Widget>[
+                const SizedBox(height: 10),
+                Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.number_color_switch_speed_25b9c8',
+                  ),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                Slider(
+                  value: _sequenceSpeedMs.toDouble(),
+                  min: 260,
+                  max: 900,
+                  divisions: 16,
+                  label: '$_sequenceSpeedMs ms',
+                  onChanged: !canEditSettings
+                      ? null
+                      : (value) {
+                          _applySetting(() => _sequenceSpeedMs = value.round());
+                        },
+                ),
+              ],
+              if (_mode == _ChimpMode.colorSequence) ...<Widget>[
+                Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.color_count_47de48',
+                  ),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                Slider(
+                  value: _colorCount.toDouble(),
+                  min: 3,
+                  max: 8,
+                  divisions: 5,
+                  label: '$_colorCount',
+                  onChanged: !canEditSettings
+                      ? null
+                      : (value) {
+                          _applySetting(() => _colorCount = value.round());
+                        },
+                ),
+              ],
+              const SizedBox(height: 8),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.show_answer_611b2f',
+                  ),
+                ),
+                subtitle: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.keep_numbers_colors_or_target_positions_visible_during_i_0b001d',
+                  ),
+                ),
+                value: _showAnswer,
+                onChanged: !canEditSettings
+                    ? null
+                    : (value) {
+                        _applySetting(() => _showAnswer = value);
+                      },
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.next_step_hint_9df1c2',
+                  ),
+                ),
+                subtitle: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.off_by_default_outline_the_next_expected_cell_7bd6ba',
+                  ),
+                ),
+                value: _showNextHint,
+                onChanged: !canEditSettings
+                    ? null
+                    : (value) {
+                        _applySetting(() => _showNextHint = value);
+                      },
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.one_mistake_rescue_2bdd0b',
+                  ),
+                ),
+                subtitle: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.off_by_default_the_first_wrong_tap_warns_instead_of_endi_62df64',
+                  ),
+                ),
+                value: _oneMistakeRescue,
+                onChanged: !canEditSettings
+                    ? null
+                    : (value) {
+                        _applySetting(() => _oneMistakeRescue = value);
+                      },
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_auditory.auto_report_4b91e0',
+                  ),
+                ),
+                subtitle: Text(
+                  i18n.t(
+                    'inline.ui.pages.toolbox_human_tests_memory.show_the_statistical_report_when_the_test_ends_9cbaf9',
+                  ),
+                ),
+                value: _autoReport,
+                onChanged: !canEditSettings
+                    ? null
+                    : (value) {
+                        _applySetting(
+                          () => _autoReport = value,
+                          resetStats: false,
+                        );
+                      },
               ),
             ],
           ),
@@ -1319,7 +1318,10 @@ class _SequenceMemoryCardState extends State<_SequenceMemoryCard> {
   int _flashSerial = 0;
   int _roundToken = 0;
 
+  final _boardKey = GlobalKey();
+
   Future<void> _startRound() async {
+    _revealHumanBoard(_boardKey);
     final token = ++_roundToken;
     final sequence = List<int>.generate(
       _level,
@@ -1491,49 +1493,8 @@ class _SequenceMemoryCardState extends State<_SequenceMemoryCard> {
           ],
         ),
         const SizedBox(height: 12),
-        _HumanSettingsSection(
-          title: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_memory.sequence_settings_f62cef',
-          ),
-          subtitle: i18n.t(
-            'inline.ui.pages.toolbox_human_tests_memory.adjust_the_icon_count_before_starting_a_new_round_25d2fa',
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      i18n.t(
-                        'inline.ui.pages.toolbox_human_tests_memory.icon_count_bca327',
-                      ),
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    '$_itemCount',
-                    style: Theme.of(context).textTheme.labelMedium,
-                  ),
-                ],
-              ),
-              Slider(
-                value: _itemCount.toDouble(),
-                min: _minItemCount.toDouble(),
-                max: _maxItemCount.toDouble(),
-                divisions: _maxItemCount - _minItemCount,
-                label: '$_itemCount',
-                onChanged: (_showing || _input)
-                    ? null
-                    : (value) => _setItemCount(value.round()),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
         _HumanPanel(
+          key: _boardKey,
           child: Column(
             children: <Widget>[
               GridView.builder(
@@ -1722,6 +1683,48 @@ class _SequenceMemoryCardState extends State<_SequenceMemoryCard> {
                     label: Text(i18n.t('appearanceReset')),
                   ),
                 ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        _HumanSettingsSection(
+          title: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_memory.sequence_settings_f62cef',
+          ),
+          subtitle: i18n.t(
+            'inline.ui.pages.toolbox_human_tests_memory.adjust_the_icon_count_before_starting_a_new_round_25d2fa',
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      i18n.t(
+                        'inline.ui.pages.toolbox_human_tests_memory.icon_count_bca327',
+                      ),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '$_itemCount',
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ],
+              ),
+              Slider(
+                value: _itemCount.toDouble(),
+                min: _minItemCount.toDouble(),
+                max: _maxItemCount.toDouble(),
+                divisions: _maxItemCount - _minItemCount,
+                label: '$_itemCount',
+                onChanged: (_showing || _input)
+                    ? null
+                    : (value) => _setItemCount(value.round()),
               ),
             ],
           ),

@@ -1,0 +1,37 @@
+{
+  "review_format": "wordbook.p3.learner-pattern-placeholder-review.v1",
+  "terms": {
+    "tuition fees and other expenses": [
+      "学费和其他费用",
+      "https://dictionary.cambridge.org/dictionary/english/tuition-fees"
+    ],
+    "apply for admission to ...": [
+      "申请进入……就读",
+      "https://dictionary.cambridge.org/dictionary/english/admission"
+    ],
+    "separation between liberal arts and science": [
+      "文科与理科的分离",
+      "https://dictionary.cambridge.org/dictionary/learner-english/liberal-arts"
+    ],
+    "relaxing college life": [
+      "轻松的大学生活",
+      "https://dictionary.cambridge.org/dictionary/english/relaxing"
+    ],
+    "affect school achievements": [
+      "影响学业表现",
+      "https://dictionary.cambridge.org/example/english/academic-achievement"
+    ],
+    "advancements in science and technology": [
+      "科学技术的进步",
+      "https://dictionary.cambridge.org/example/english/advancement-of-science"
+    ],
+    "never stop making progress": [
+      "不断取得进步",
+      "https://dictionary.cambridge.org/dictionary/english/progress"
+    ],
+    "era of knowledge explosion": [
+      "知识爆炸的时代",
+      "https://dictionary.cambridge.org/dictionary/english/explosion"
+    ]
+  }
+}

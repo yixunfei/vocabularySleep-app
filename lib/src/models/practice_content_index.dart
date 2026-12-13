@@ -4,9 +4,16 @@ String normalizePracticeText(String value) => value.toLowerCase().replaceAll(
   '',
 );
 
+/// Synchronous lookup for immutable, normalized and ordered meaning candidates.
+abstract interface class PracticeMeaningPool {
+  int get length;
+  int? indexOf(String normalized);
+  String at(int index);
+}
+
 /// Derived queue content, safe to transfer independently of rich word objects.
 /// It is never persisted; the first display text wins normalized duplicates.
-final class PracticeContentIndex {
+final class PracticeContentIndex implements PracticeMeaningPool {
   factory PracticeContentIndex(Iterable<String> meanings) {
     final texts = <String>[];
     final indexes = <String, int>{};
@@ -27,4 +34,10 @@ final class PracticeContentIndex {
   const PracticeContentIndex._(this.meanings, this.meaningIndexes);
   final List<String> meanings;
   final Map<String, int> meaningIndexes;
+  @override
+  int get length => meanings.length;
+  @override
+  int? indexOf(String normalized) => meaningIndexes[normalized];
+  @override
+  String at(int index) => meanings[index];
 }

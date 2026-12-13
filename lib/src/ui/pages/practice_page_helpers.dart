@@ -199,6 +199,7 @@ Future<void> _openPracticeSession(
   required String subtitle,
   required List<WordEntry> words,
   required bool shuffle,
+  bool Function()? sourceIsCurrent,
   String? rotationKey,
   PracticeRoundSource? rotationSource,
   int? rotationSourceCount,
@@ -208,7 +209,7 @@ Future<void> _openPracticeSession(
 }) async {
   final prepared = PracticeCollectionsScope.of(context);
   Future<void> launch() async {
-    if (words.isEmpty) return;
+    if (words.isEmpty || sourceIsCurrent?.call() == false) return;
     final appState = ProviderScope.containerOf(
       context,
       listen: false,
@@ -227,6 +228,36 @@ Future<void> _openPracticeSession(
         rotationSource != null &&
         rotationSourceCount != null &&
         rotationBatchSize != null;
+    if (appState.supportsPinnedPracticeContent) {
+      final sourceWords = !canRotate
+          ? words
+          : switch (rotationSource) {
+              PracticeRoundSource.taskWords when prepared != null =>
+                prepared.entries.taskWords,
+              PracticeRoundSource.favorites when prepared != null =>
+                prepared.entries.favoriteWords,
+              _ => appState.practiceBatchSourceWords(rotationSource),
+            };
+      await pushModuleRoute<void>(
+        context,
+        state: appState,
+        moduleId: ModuleIds.practice,
+        builder: (_) => PracticeSessionLaunchPage(
+          title: title,
+          subtitle: subtitle,
+          words: sourceWords,
+          shuffle: shuffle,
+          wordbookId: appState.selectedWordbook?.id,
+          sourceIsCurrent: sourceIsCurrent ?? prepared?.entries.isSourceCurrent,
+          rotationKey: canRotate ? rotationKey : null,
+          rotationSource: canRotate ? rotationSource : null,
+          rotationBatchSize: canRotate ? rotationBatchSize : null,
+          rotationCursorAdvance: canRotate ? rotationCursorAdvance : null,
+          rotationAnchorWord: rotationAnchorWord,
+        ),
+      );
+      return;
+    }
     if (canRotate) {
       final source = rotationSource;
       final key = rotationKey;
@@ -319,7 +350,8 @@ Future<void> _openReviewSession(
       context,
       listen: false,
     ).read(appStateProvider);
-    final loaded = words is IndexedWordEntries
+    final loaded =
+        words is IndexedWordEntries && !appState.supportsPinnedPracticeContent
         ? await LearningPerformanceTrace.async(
             'review.load_snapshot',
             words.snapshot,
@@ -332,8 +364,14 @@ Future<void> _openReviewSession(
       context,
       state: appState,
       moduleId: ModuleIds.practice,
-      builder: (_) =>
-          ReviewSessionPage(title: title, subtitle: subtitle, words: loaded),
+      builder: (_) => ReviewSessionPage(
+        title: title,
+        subtitle: subtitle,
+        words: loaded,
+        sourceIsCurrent: appState.supportsPinnedPracticeContent
+            ? prepared?.entries.isSourceCurrent
+            : null,
+      ),
     );
   }
 

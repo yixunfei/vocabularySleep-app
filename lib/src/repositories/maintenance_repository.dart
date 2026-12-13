@@ -11,7 +11,10 @@ abstract class MaintenanceRepository {
 
   Future<String> getDefaultUserDataExportDirectoryPath();
 
-  Future<void> restoreSafetyBackup(String backupPath);
+  Future<void> restoreSafetyBackup(
+    String backupPath, {
+    DatabaseBackupRestorePreview? preview,
+  });
 
   Future<String> createSafetyBackup({String reason});
 
@@ -45,8 +48,11 @@ class DatabaseMaintenanceRepository implements MaintenanceRepository {
   }
 
   @override
-  Future<void> restoreSafetyBackup(String backupPath) {
-    return _database.restoreSafetyBackup(backupPath);
+  Future<void> restoreSafetyBackup(
+    String backupPath, {
+    DatabaseBackupRestorePreview? preview,
+  }) {
+    return _database.restoreSafetyBackup(backupPath, preview: preview);
   }
 
   @override

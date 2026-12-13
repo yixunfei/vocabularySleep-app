@@ -19,6 +19,7 @@ class PracticeRoundOutcome {
   final Map<String, WordEntry> _words = {};
   final Map<String, PracticeAnswerRecord> _latest = {};
   int get uniqueCount => _words.length;
+  List<WordEntry> get all => _words.values.toList(growable: false);
   List<WordEntry> get remembered => [
     for (final key in _words.keys)
       if (_latest[key]!.remembered) _words[key]!,

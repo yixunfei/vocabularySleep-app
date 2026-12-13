@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vocabulary_sleep_app/src/i18n/app_i18n.dart';
+import 'package:vocabulary_sleep_app/src/models/answer_quality.dart';
 import 'package:vocabulary_sleep_app/src/ui/pages/practice_session_page.dart';
 import 'test_support/practice_recovery_harness.dart';
 
@@ -177,6 +179,89 @@ void main() {
           debugDefaultTargetPlatformOverride = null;
         }
       },
+    );
+    testWidgets(
+      '${platform.name} flashcard recall restores focus and preserves the self-rating',
+      (tester) async {
+        tester.view.physicalSize = const Size(375, 667);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        h.state.updatePracticeSessionPreferences(
+          showAnswerFeedbackDialog: true,
+        );
+        final word = h.words.first;
+        await h.mount(
+          tester,
+          PracticeSessionPage(title: 'Flashcard recall', words: [word]),
+          textScale: 1.4,
+        );
+        final recall = find.widgetWithText(TextButton, 'Restate the meaning');
+        expect(recall, findsNothing);
+        await h.tap(tester, find.text('Reveal answer'));
+        expect(recall, findsOneWidget);
+        await tabTo(tester, recall);
+        final beforeRating = FocusManager.instance.primaryFocus;
+        await h.drive(
+          tester,
+          () => tester.sendKeyEvent(LogicalKeyboardKey.enter),
+        );
+        expect(find.text(word.word, findRichText: true), findsOneWidget);
+        expect(
+          find.text(word.displayMeaning, findRichText: true),
+          findsNothing,
+        );
+        await h.tap(tester, find.widgetWithText(TextButton, 'Reveal answer'));
+        expect(
+          find.text(word.displayMeaning, findRichText: true),
+          findsOneWidget,
+        );
+        await h.drive(tester, tester.binding.handlePopRoute);
+        expect(FocusManager.instance.primaryFocus, same(beforeRating));
+        expect(h.sql.select('SELECT * FROM practice_answer_receipts'), isEmpty);
+
+        await h.tap(tester, find.widgetWithText(OutlinedButton, 'Not yet'));
+        final feedback = platform == TargetPlatform.android
+            ? find.byType(AlertDialog)
+            : find.byKey(const ValueKey('practice-answer-feedback-card'));
+        Finder inFeedback(Finder finder) =>
+            find.descendant(of: feedback, matching: finder);
+        final reason = inFeedback(find.widgetWithText(FilterChip, 'Meaning'));
+        await h.tap(tester, reason);
+        await h.tap(tester, inFeedback(find.text('Answer coaching')));
+        final restateAfterRating = inFeedback(recall);
+        await tabTo(tester, restateAfterRating);
+        final duringRating = FocusManager.instance.primaryFocus;
+        await h.drive(
+          tester,
+          () => tester.sendKeyEvent(LogicalKeyboardKey.enter),
+        );
+        expect(
+          find.text(word.displayMeaning, findRichText: true),
+          findsNothing,
+        );
+        await h.drive(tester, tester.binding.handlePopRoute);
+        expect(FocusManager.instance.primaryFocus, same(duringRating));
+        expect(tester.widget<FilterChip>(reason).selected, isTrue);
+        final again = inFeedback(
+          find.byKey(const ValueKey('practice-quality-again')),
+        );
+        expect(tester.widget<ChoiceChip>(again).selected, isTrue);
+        expect(h.sql.select('SELECT * FROM practice_answer_receipts'), isEmpty);
+        expect(h.sql.select('SELECT * FROM word_memory_events'), isEmpty);
+        await h.tap(tester, find.widgetWithText(FilledButton, 'Finish round'));
+        final receipt = h.sql
+            .select('SELECT payload FROM practice_answer_receipts')
+            .single;
+        final submitted = jsonDecode(receipt['payload'] as String) as Map;
+        expect(submitted['objectiveCorrect'], isNull);
+        expect(submitted['quality'], AnswerQuality.again.toSm2Quality());
+        expect(submitted['weakReasonIds'], contains('meaning'));
+        expect(h.sql.select('SELECT * FROM word_memory_events'), hasLength(1));
+        expect(tester.takeException(), isNull);
+        await h.disposeUi(tester);
+      },
+      variant: TargetPlatformVariant({platform}),
     );
   }
 }

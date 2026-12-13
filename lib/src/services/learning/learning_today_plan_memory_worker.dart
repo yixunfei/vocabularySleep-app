@@ -39,5 +39,6 @@ LearningTodayPlan _build(_MemoryInput input) => buildLearningTodayPlan(
   todayAnswerCounts: input.counts,
   now: input.request.now,
   revision: input.request.revision,
+  scopeRevision: input.request.scopeRevision,
   goal: input.request.goal,
 );
